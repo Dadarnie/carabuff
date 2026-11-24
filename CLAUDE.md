@@ -1,0 +1,43 @@
+# Carabuff
+
+A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Planning stage: no code yet.
+
+## Stack
+- Framework / runtime: not set up yet. Planned: React + Vite PWA, data in IndexedDB on the phone (see `gym-app-plan.md` §8).
+- Package manager: not chosen yet.
+
+## Commands
+- Install: none yet (no code in this folder)
+- Dev: none yet
+- Test: none yet
+- Build: none yet
+
+## Setup (once per project)
+- [x] Graphify: in Claude Code run `/graphify .` to build `graphify-out/`. Built 2026-11-24 (71 nodes, 12 communities).
+- [x] Graphify: run `graphify claude install` in the repo so Claude checks the graph automatically. Done 2026-11-24.
+- [ ] Optional: `graphify hook install` adds git hooks for the graph. Not a git repo yet.
+- RTK, UI UX Pro Max, claude-mem, superpowers, caveman and ponytail are global; no per-project setup.
+
+## Layout
+- `gym-app-plan.md` — the plan: users, core loop, phases, stack, risks
+- `core-features.md` — version 1 feature spec and decisions
+- `gym-app-research.md` — research notes and sources
+- Design canvas: https://claude.ai/artifact/PoWRqSmVdevXkLTYrQQbdx
+
+## Rules
+- Ask before adding dependencies.
+- Keep changes small and say what changed.
+- Don't guess commands or file contents. If unsure, say so.
+- Keep answers concise.
+- Read `core-features.md` at the start. Log non-obvious decisions in its "Open decisions" list.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.

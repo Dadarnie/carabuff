@@ -1,0 +1,24 @@
+# dependencies and builds
+node_modules/
+dist/
+build/
+.gradle/
+*.apk
+__pycache__/
+.venv/
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+local.properties
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# graphify local cache (the graph itself stays tracked)
+graphify-out/cache/
+graphify-out/.graphify_python
+graphify-out/.graphify_root

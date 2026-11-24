@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>graphify - graphify-out/graph.html</title>
+<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"
+        integrity="sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"
+        crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #0f0f1a; --panel: #1a1a2e; --border: #2a2a4e; --input-border: #3a3a5e;
+    --text: #e0e0e0; --text-2: #aaa; --text-3: #ccc; --muted: #555; --count: #666;
+    --neighbor-border: #333; --node-label: #ffffff;
+  }
+  [data-theme="light"] {
+    --bg: #ffffff; --panel: #f8f9fa; --border: #d9dee5; --input-border: #c3cad4;
+    --text: #222222; --text-2: #666666; --text-3: #333333; --muted: #888888; --count: #777777;
+    --neighbor-border: #ccc; --node-label: #222222;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: flex; height: 100vh; overflow: hidden; }
+  #graph { flex: 1; }
+  #sidebar { width: 280px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+  #search-wrap { padding: 12px; border-bottom: 1px solid var(--border); }
+  #search { width: 100%; background: var(--bg); border: 1px solid var(--input-border); color: var(--text); padding: 7px 10px; border-radius: 6px; font-size: 13px; outline: none; }
+  #search:focus { border-color: #4E79A7; }
+  #search-results { max-height: 140px; overflow-y: auto; padding: 4px 12px; border-bottom: 1px solid var(--border); display: none; }
+  .search-item { padding: 4px 6px; cursor: pointer; border-radius: 4px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-item:hover { background: var(--border); }
+  #info-panel { padding: 14px; border-bottom: 1px solid var(--border); min-height: 140px; }
+  #info-panel h3 { font-size: 13px; color: var(--text-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  #info-content { font-size: 13px; color: var(--text-3); line-height: 1.6; }
+  #info-content .field { margin-bottom: 5px; }
+  #info-content .field b { color: var(--text); }
+  #info-content .empty { color: var(--muted); font-style: italic; }
+  .neighbor-link { display: block; padding: 2px 6px; margin: 2px 0; border-radius: 3px; cursor: pointer; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid var(--neighbor-border); }
+  .neighbor-link:hover { background: var(--border); }
+  #neighbors-list { max-height: 160px; overflow-y: auto; margin-top: 4px; }
+  #legend-wrap { flex: 1; overflow-y: auto; padding: 12px; }
+  #legend-wrap h3 { font-size: 13px; color: var(--text-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .legend-item { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; border-radius: 4px; font-size: 12px; }
+  .legend-item:hover { background: var(--border); padding-left: 4px; }
+  .legend-item.dimmed { opacity: 0.35; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .legend-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .legend-count { color: var(--count); font-size: 11px; }
+  #stats { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+  #legend-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 4px 0; }
+  #legend-controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: var(--text-2); user-select: none; }
+  #legend-controls label:hover { color: var(--text); }
+  .legend-cb, #select-all-cb { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--input-border); border-radius: 3px; background: var(--bg); cursor: pointer; position: relative; flex-shrink: 0; }
+  .legend-cb:checked, #select-all-cb:checked { background: #4E79A7; border-color: #4E79A7; }
+  .legend-cb:checked::after, #select-all-cb:checked::after { content: ''; position: absolute; left: 3.5px; top: 1px; width: 4px; height: 7px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  #select-all-cb:indeterminate { background: #4E79A7; border-color: #4E79A7; }
+  #select-all-cb:indeterminate::after { content: ''; position: absolute; left: 2px; top: 5px; width: 8px; height: 2px; background: #fff; border: none; transform: none; }
+  #theme-wrap { display: flex; gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  #theme-wrap button { flex: 1; background: var(--bg); color: var(--text-2); border: 1px solid var(--input-border); border-radius: 4px; padding: 3px 0; font-size: 11px; cursor: pointer; }
+  #theme-wrap button:hover { color: var(--text); }
+  #theme-wrap button[aria-pressed="true"] { background: #4E79A7; border-color: #4E79A7; color: #fff; }
+</style>
+<script id="graphify-theme-init">
+// Apply the saved theme before first paint (#3894). No saved choice keeps the
+// historical dark look; "system" follows prefers-color-scheme.
+(function () {
+  var pref = null;
+  try { pref = localStorage.getItem('graphify-theme'); } catch (e) {}
+  var t = pref === 'light' ? 'light'
+    : pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light'
+    : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body>
+<div id="graph"></div>
+<div id="sidebar">
+  <div id="theme-wrap" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="light">Light</button>
+    <button type="button" data-theme-choice="dark">Dark</button>
+    <button type="button" data-theme-choice="system">System</button>
+  </div>
+  <div id="search-wrap">
+    <input id="search" type="text" placeholder="Search nodes..." autocomplete="off">
+    <div id="search-results"></div>
+  </div>
+  <div id="info-panel">
+    <h3>Node Info</h3>
+    <div id="info-content"><span class="empty">Click a node to inspect it</span></div>
+  </div>
+  <div id="legend-wrap">
+    <h3>Communities</h3>
+    <div id="legend-controls">
+      <label><input type="checkbox" id="select-all-cb" checked onchange="toggleAllCommunities(!this.checked)">Select All</label>
+    </div>
+    <div id="legend"></div>
+  </div>
+  <div id="stats">71 nodes &middot; 80 edges &middot; 12 communities</div>
+</div>
+<script>
+const RAW_NODES = [{"id": "core_features_f12_backup_export_import", "label": "F12 Backup: export and import", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F12 Backup: export and import", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "concept", "degree": 1}, {"id": "core_features_f13_xp_levels_badges", "label": "F13 XP, levels and badges", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F13 XP, levels and badges", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "concept", "degree": 3}, {"id": "core_features_f3_daily_body_checkin", "label": "F3 Daily body check-in", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 30.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F3 Daily body check-in", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "concept", "degree": 4}, {"id": "core_features_f4_adaptive_workout_engine", "label": "F4 Adaptive workout engine", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 30.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F4 Adaptive workout engine", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "concept", "degree": 4}, {"id": "core_features_f5_workout_session_lifting_log", "label": "F5 Workout session and lifting log", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F5 Workout session and lifting log", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "concept", "degree": 2}, {"id": "core_features_f6_skipping_is_earned", "label": "F6 Skipping is earned", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 35.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F6 Skipping is earned", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "concept", "degree": 5}, {"id": "core_features_f9_exercise_library", "label": "F9 Exercise library (about 40)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F9 Exercise library (about 40)", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "concept", "degree": 3}, {"id": "core_features_mission_list", "label": "Approved mini mission list (joint-tagged)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Approved mini mission list (joint-tagged)", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_plan_adaptation_rules", "label": "Adaptation rules table (plain rules, no AI)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 30.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Adaptation rules table (plain rules, no AI)", "community": 0, "community_name": "Core hook and workout loop", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 4}, {"id": "gym_app_plan_core_loop", "label": "Core loop (reminder, check-in, adapt, earned skip, done)", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Core loop (reminder, check-in, adapt, earned skip, done)", "community": 0, "community_name": "Core hook and workout loop", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_plan_exercise_tags", "label": "Exercise tags: muscle, stresses, level, place, equipment", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Exercise tags: muscle, stresses, level, place, equipment", "community": 0, "community_name": "Core hook and workout loop", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 2}, {"id": "gym_app_research_menstrual_cycle_weak_evidence", "label": "Menstrual cycle: weak evidence, keep optional", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 30.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Menstrual cycle: weak evidence, keep optional", "community": 0, "community_name": "Core hook and workout loop", "source_file": "gym-app-research.md", "file_type": "concept", "degree": 4}, {"id": "gym_app_research_blagrove_2020", "label": "Blagrove 2020 meta-analysis", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Blagrove 2020 meta-analysis", "community": 0, "community_name": "Core hook and workout loop", "source_file": "gym-app-research.md", "file_type": "paper", "degree": 1}, {"id": "gym_app_research_colenso_semple_2023", "label": "Colenso-Semple 2023 umbrella review", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Colenso-Semple 2023 umbrella review", "community": 0, "community_name": "Core hook and workout loop", "source_file": "gym-app-research.md", "file_type": "paper", "degree": 1}, {"id": "gym_app_research_niering_2024", "label": "Niering 2024 meta-analysis", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Niering 2024 meta-analysis", "community": 0, "community_name": "Core hook and workout loop", "source_file": "gym-app-research.md", "file_type": "paper", "degree": 1}, {"id": "core_features_honor_system", "label": "Decision: honor system for proof of going", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Decision: honor system for proof of going", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "rationale", "degree": 1}, {"id": "core_features_hook_loop", "label": "The hook: F3 + F4 + F6", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 30.0, "font": {"size": 12, "color": "#ffffff"}, "title": "The hook: F3 + F4 + F6", "community": 0, "community_name": "Core hook and workout loop", "source_file": "core-features.md", "file_type": "rationale", "degree": 4}, {"id": "claude_graphify_setup", "label": "Graphify setup (blocked, not on PATH)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Graphify setup (blocked, not on PATH)", "community": 1, "community_name": "Project docs and phases", "source_file": "CLAUDE.md", "file_type": "concept", "degree": 1}, {"id": "core_features_f17_advanced_analytics", "label": "F17 Advanced analytics (Phase 4)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F17 Advanced analytics (Phase 4)", "community": 1, "community_name": "Project docs and phases", "source_file": "core-features.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_plan_advanced_mode", "label": "Advanced mode (RPE, periodization)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Advanced mode (RPE, periodization)", "community": 1, "community_name": "Project docs and phases", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_plan_phase_1_solo_mvp", "label": "Phase 1: Solo MVP as a PWA", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Phase 1: Solo MVP as a PWA", "community": 1, "community_name": "Project docs and phases", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_plan_phase_4_polish", "label": "Phase 4: Polish and growth", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Phase 4: Polish and growth", "community": 1, "community_name": "Project docs and phases", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 2}, {"id": "claude_carabuff", "label": "Carabuff (project overview)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 40.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Carabuff (project overview)", "community": 1, "community_name": "Project docs and phases", "source_file": "CLAUDE.md", "file_type": "document", "degree": 6}, {"id": "claude_design_canvas", "label": "Design canvas artifact", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Design canvas artifact", "community": 1, "community_name": "Project docs and phases", "source_file": "CLAUDE.md", "file_type": "document", "degree": 2}, {"id": "core_features_version_1_spec", "label": "Core Features version 1 spec", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 35.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Core Features version 1 spec", "community": 1, "community_name": "Project docs and phases", "source_file": "core-features.md", "file_type": "document", "degree": 5}, {"id": "gym_app_plan_carabuff_plan", "label": "Carabuff Gym App Plan", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Carabuff Gym App Plan", "community": 1, "community_name": "Project docs and phases", "source_file": "gym-app-plan.md", "file_type": "document", "degree": 3}, {"id": "gym_app_research_notes", "label": "Gym App Research Notes", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Gym App Research Notes", "community": 1, "community_name": "Project docs and phases", "source_file": "gym-app-research.md", "file_type": "document", "degree": 2}, {"id": "claude_project_rules", "label": "Project rules (ask before deps, log decisions)", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Project rules (ask before deps, log decisions)", "community": 1, "community_name": "Project docs and phases", "source_file": "CLAUDE.md", "file_type": "rationale", "degree": 2}, {"id": "core_features_f2_weekly_plan", "label": "F2 Weekly plan", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "F2 Weekly plan", "community": 10, "community_name": "Weekly plan", "source_file": "core-features.md", "file_type": "concept", "degree": 0}, {"id": "gym_app_plan_open_decisions", "label": "Plan open decisions", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Plan open decisions", "community": 11, "community_name": "Open decisions", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 0}, {"id": "core_features_f11_modes", "label": "F11 Modes: gentle, quiet, advanced", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 30.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F11 Modes: gentle, quiet, advanced", "community": 2, "community_name": "Target users and research", "source_file": "core-features.md", "file_type": "concept", "degree": 4}, {"id": "core_features_f1_onboarding_safety_screener", "label": "F1 Onboarding and safety screener", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F1 Onboarding and safety screener", "community": 2, "community_name": "Target users and research", "source_file": "core-features.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_plan_target_users", "label": "Target users: 18-30, Philippines first test market", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Target users: 18-30, Philippines first test market", "community": 2, "community_name": "Target users and research", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 2}, {"id": "gym_app_research_older_adults", "label": "Older adults: fear and misinformation", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Older adults: fear and misinformation", "community": 2, "community_name": "Target users and research", "source_file": "gym-app-research.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_research_philippines_market", "label": "Philippines inactivity market size", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Philippines inactivity market size", "community": 2, "community_name": "Target users and research", "source_file": "gym-app-research.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_research_women_social_barriers", "label": "Women: barriers are social, not knowledge", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 35.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Women: barriers are social, not knowledge", "community": 2, "community_name": "Target users and research", "source_file": "gym-app-research.md", "file_type": "concept", "degree": 5}, {"id": "gym_app_research_burton_2017", "label": "Burton 2017 systematic review", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Burton 2017 systematic review", "community": 2, "community_name": "Target users and research", "source_file": "gym-app-research.md", "file_type": "paper", "degree": 1}, {"id": "gym_app_research_cowley_schneider_2025", "label": "Cowley & Schneider 2025 (PLOS ONE, 279 women)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Cowley & Schneider 2025 (PLOS ONE, 279 women)", "community": 2, "community_name": "Target users and research", "source_file": "gym-app-research.md", "file_type": "paper", "degree": 1}, {"id": "gym_app_research_frontiers_2026_review", "label": "2026 Frontiers review (12+ week programs)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "2026 Frontiers review (12+ week programs)", "community": 2, "community_name": "Target users and research", "source_file": "gym-app-research.md", "file_type": "paper", "degree": 1}, {"id": "gym_app_research_mammoth_hunters_retention", "label": "Mammoth Hunters retention study 2026", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Mammoth Hunters retention study 2026", "community": 2, "community_name": "Target users and research", "source_file": "gym-app-research.md", "file_type": "paper", "degree": 2}, {"id": "gym_app_plan_safety_privacy_rules", "label": "Safety and privacy rules", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Safety and privacy rules", "community": 2, "community_name": "Target users and research", "source_file": "gym-app-plan.md", "file_type": "rationale", "degree": 2}, {"id": "claude_planned_stack", "label": "Planned stack: React + Vite PWA with IndexedDB", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Planned stack: React + Vite PWA with IndexedDB", "community": 3, "community_name": "Gamification and data model", "source_file": "CLAUDE.md", "file_type": "concept", "degree": 1}, {"id": "core_features_f7_streak_rest_tokens", "label": "F7 Streak with rest tokens", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F7 Streak with rest tokens", "community": 3, "community_name": "Gamification and data model", "source_file": "core-features.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_plan_data_model", "label": "Phase 1 data model (on the phone)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Phase 1 data model (on the phone)", "community": 3, "community_name": "Gamification and data model", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_plan_gamification", "label": "Gamification (reward showing up and honesty)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 35.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Gamification (reward showing up and honesty)", "community": 3, "community_name": "Gamification and data model", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 5}, {"id": "gym_app_plan_mercy_streak", "label": "Streaks with mercy (1 rest token per week)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Streaks with mercy (1 rest token per week)", "community": 3, "community_name": "Gamification and data model", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 2}, {"id": "gym_app_plan_my_design_system", "label": "my-design-system skill", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "my-design-system skill", "community": 3, "community_name": "Gamification and data model", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 2}, {"id": "gym_app_plan_tech_stack", "label": "Tech stack (all free)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Tech stack (all free)", "community": 3, "community_name": "Gamification and data model", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_plan_work_app_idea", "label": "Work App Idea (shared XP module reuse)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Work App Idea (shared XP module reuse)", "community": 3, "community_name": "Gamification and data model", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_plan_xp_table", "label": "XP table", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 30.0, "font": {"size": 12, "color": "#ffffff"}, "title": "XP table", "community": 3, "community_name": "Gamification and data model", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 4}, {"id": "core_features_f14_town_that_grows", "label": "F14 Town that grows", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F14 Town that grows", "community": 4, "community_name": "Mascot and visual identity", "source_file": "core-features.md", "file_type": "concept", "degree": 1}, {"id": "core_features_f8_mascot_reactions", "label": "F8 Mascot reactions", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F8 Mascot reactions", "community": 4, "community_name": "Mascot and visual identity", "source_file": "core-features.md", "file_type": "concept", "degree": 3}, {"id": "core_features_mascot_voice_levels", "label": "Mascot voice levels: gentle, normal, savage", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Mascot voice levels: gentle, normal, savage", "community": 4, "community_name": "Mascot and visual identity", "source_file": "core-features.md", "file_type": "concept", "degree": 2}, {"id": "gym_app_plan_carabao_mascot", "label": "Carabao mascot", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Carabao mascot", "community": 4, "community_name": "Mascot and visual identity", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_plan_growing_town", "label": "Growing town world (Baryo theme)", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Growing town world (Baryo theme)", "community": 4, "community_name": "Mascot and visual identity", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 3}, {"id": "gym_app_plan_taglish_pack", "label": "Taglish language and theme pack", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Taglish language and theme pack", "community": 4, "community_name": "Mascot and visual identity", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 2}, {"id": "gym_app_plan_visual_identity", "label": "Visual identity: jungle green #12805C, gold, cream", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Visual identity: jungle green #12805C, gold, cream", "community": 4, "community_name": "Mascot and visual identity", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_plan_clucky_inspiration", "label": "Clucky-inspired style (not a copy)", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Clucky-inspired style (not a copy)", "community": 4, "community_name": "Mascot and visual identity", "source_file": "gym-app-plan.md", "file_type": "rationale", "degree": 2}, {"id": "core_features_f16_family_mode", "label": "F16 Family mode (Phase 3)", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F16 Family mode (Phase 3)", "community": 5, "community_name": "Family mode and retention", "source_file": "core-features.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_plan_family_quest", "label": "Family quest and streak-only leaderboard", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Family quest and streak-only leaderboard", "community": 5, "community_name": "Family mode and retention", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 2}, {"id": "gym_app_plan_phase_3_family_mode", "label": "Phase 3: Family mode (backend)", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 30.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Phase 3: Family mode (backend)", "community": 5, "community_name": "Family mode and retention", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 4}, {"id": "gym_app_research_social_support_lever", "label": "Social support as strongest retention lever", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 20.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Social support as strongest retention lever", "community": 5, "community_name": "Family mode and retention", "source_file": "gym-app-research.md", "file_type": "concept", "degree": 2}, {"id": "gym_app_research_why_people_quit_apps", "label": "Why people quit apps", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 30.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Why people quit apps", "community": 5, "community_name": "Family mode and retention", "source_file": "gym-app-research.md", "file_type": "concept", "degree": 4}, {"id": "gym_app_research_fitbod_dropout", "label": "Fitbod dropout study (median 19 weeks)", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Fitbod dropout study (median 19 weeks)", "community": 5, "community_name": "Family mode and retention", "source_file": "gym-app-research.md", "file_type": "paper", "degree": 1}, {"id": "core_features_f10_ics_reminders", "label": "F10 Reminders via calendar file", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "F10 Reminders via calendar file", "community": 6, "community_name": "Reminders and risks", "source_file": "core-features.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_plan_risks", "label": "Risks and mitigations", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Risks and mitigations", "community": 6, "community_name": "Reminders and risks", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_plan_phase_0_validate", "label": "Phase 0: Validate (survey)", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Phase 0: Validate (survey)", "community": 7, "community_name": "Validation survey", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_research_gaps", "label": "Research gaps (Filipino women/seniors, joint pain)", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Research gaps (Filipino women/seniors, joint pain)", "community": 7, "community_name": "Validation survey", "source_file": "gym-app-research.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_plan_phase_2_testing", "label": "Phase 2: Test with real people", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Phase 2: Test with real people", "community": 8, "community_name": "Testing and success metrics", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 1}, {"id": "gym_app_plan_success_metrics", "label": "Success metrics (week-4 retention north star)", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 15.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Success metrics (week-4 retention north star)", "community": 8, "community_name": "Testing and success metrics", "source_file": "gym-app-plan.md", "file_type": "concept", "degree": 1}, {"id": "core_features_f15_history_insights", "label": "F15 History and insights", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "F15 History and insights", "community": 9, "community_name": "History and insights", "source_file": "core-features.md", "file_type": "concept", "degree": 0}];
+const RAW_EDGES = [{"from": "core_features_f13_xp_levels_badges", "to": "core_features_f12_backup_export_import", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f13_xp_levels_badges", "to": "gym_app_plan_xp_table", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f5_workout_session_lifting_log", "to": "core_features_f13_xp_levels_badges", "label": "shares_data_with", "title": "shares_data_with [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "core_features_hook_loop", "to": "core_features_f3_daily_body_checkin", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f3_daily_body_checkin", "to": "core_features_f4_adaptive_workout_engine", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f6_skipping_is_earned", "to": "core_features_f3_daily_body_checkin", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_research_menstrual_cycle_weak_evidence", "to": "core_features_f3_daily_body_checkin", "label": "rationale_for", "title": "rationale_for [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "core_features_f4_adaptive_workout_engine", "to": "gym_app_plan_adaptation_rules", "label": "implements", "title": "implements [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_hook_loop", "to": "core_features_f4_adaptive_workout_engine", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f4_adaptive_workout_engine", "to": "core_features_f9_exercise_library", "label": "shares_data_with", "title": "shares_data_with [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "core_features_f5_workout_session_lifting_log", "to": "core_features_f9_exercise_library", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_honor_system", "to": "core_features_f6_skipping_is_earned", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f6_skipping_is_earned", "to": "core_features_mission_list", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f6_skipping_is_earned", "to": "core_features_f7_streak_rest_tokens", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_hook_loop", "to": "core_features_f6_skipping_is_earned", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f9_exercise_library", "to": "gym_app_plan_exercise_tags", "label": "implements", "title": "implements [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_plan_core_loop", "to": "gym_app_plan_adaptation_rules", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_phase_1_solo_mvp", "to": "gym_app_plan_adaptation_rules", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_adaptation_rules", "to": "gym_app_plan_exercise_tags", "label": "shares_data_with", "title": "shares_data_with [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_core_loop", "to": "gym_app_research_why_people_quit_apps", "label": "cites", "title": "cites [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "core_features_hook_loop", "to": "gym_app_plan_core_loop", "label": "semantically_similar_to", "title": "semantically_similar_to [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_research_menstrual_cycle_weak_evidence", "to": "gym_app_research_niering_2024", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_research_menstrual_cycle_weak_evidence", "to": "gym_app_research_blagrove_2020", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_research_menstrual_cycle_weak_evidence", "to": "gym_app_research_colenso_semple_2023", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_carabuff", "to": "claude_graphify_setup", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f17_advanced_analytics", "to": "gym_app_plan_phase_4_polish", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_phase_1_solo_mvp", "to": "gym_app_plan_advanced_mode", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_phase_4_polish", "to": "gym_app_plan_advanced_mode", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f11_modes", "to": "gym_app_plan_advanced_mode", "label": "implements", "title": "implements [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "core_features_version_1_spec", "to": "gym_app_plan_phase_1_solo_mvp", "label": "implements", "title": "implements [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_carabuff", "to": "gym_app_plan_carabuff_plan", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_carabuff", "to": "core_features_version_1_spec", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_carabuff", "to": "gym_app_research_notes", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_carabuff", "to": "claude_design_canvas", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_carabuff", "to": "claude_project_rules", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_version_1_spec", "to": "claude_design_canvas", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_project_rules", "to": "core_features_version_1_spec", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_version_1_spec", "to": "gym_app_plan_carabuff_plan", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_carabuff_plan", "to": "gym_app_research_notes", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f1_onboarding_safety_screener", "to": "core_features_f11_modes", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_research_older_adults", "to": "core_features_f11_modes", "label": "rationale_for", "title": "rationale_for [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_research_women_social_barriers", "to": "core_features_f11_modes", "label": "rationale_for", "title": "rationale_for [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "core_features_f1_onboarding_safety_screener", "to": "core_features_mascot_voice_levels", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f1_onboarding_safety_screener", "to": "gym_app_plan_safety_privacy_rules", "label": "implements", "title": "implements [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_plan_target_users", "to": "gym_app_research_philippines_market", "label": "conceptually_related_to", "title": "conceptually_related_to [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_plan_target_users", "to": "gym_app_research_women_social_barriers", "label": "cites", "title": "cites [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_research_older_adults", "to": "gym_app_research_burton_2017", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_research_older_adults", "to": "gym_app_research_frontiers_2026_review", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_gamification", "to": "gym_app_research_women_social_barriers", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_research_women_social_barriers", "to": "gym_app_research_mammoth_hunters_retention", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_research_women_social_barriers", "to": "gym_app_research_cowley_schneider_2025", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_research_why_people_quit_apps", "to": "gym_app_research_mammoth_hunters_retention", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_phase_3_family_mode", "to": "gym_app_plan_safety_privacy_rules", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_planned_stack", "to": "gym_app_plan_tech_stack", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f7_streak_rest_tokens", "to": "gym_app_plan_mercy_streak", "label": "implements", "title": "implements [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_plan_data_model", "to": "core_features_f7_streak_rest_tokens", "label": "shares_data_with", "title": "shares_data_with [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_plan_data_model", "to": "gym_app_plan_xp_table", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_tech_stack", "to": "gym_app_plan_data_model", "label": "conceptually_related_to", "title": "conceptually_related_to [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_plan_gamification", "to": "gym_app_plan_my_design_system", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_gamification", "to": "gym_app_plan_xp_table", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_gamification", "to": "gym_app_plan_mercy_streak", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_gamification", "to": "gym_app_plan_family_quest", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_tech_stack", "to": "gym_app_plan_my_design_system", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_xp_table", "to": "gym_app_plan_work_app_idea", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f14_town_that_grows", "to": "gym_app_plan_growing_town", "label": "implements", "title": "implements [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "core_features_f8_mascot_reactions", "to": "gym_app_plan_taglish_pack", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f8_mascot_reactions", "to": "core_features_mascot_voice_levels", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f8_mascot_reactions", "to": "gym_app_plan_carabao_mascot", "label": "implements", "title": "implements [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_plan_carabao_mascot", "to": "gym_app_plan_growing_town", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_clucky_inspiration", "to": "gym_app_plan_carabao_mascot", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_growing_town", "to": "gym_app_plan_taglish_pack", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_clucky_inspiration", "to": "gym_app_plan_visual_identity", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f16_family_mode", "to": "gym_app_plan_phase_3_family_mode", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_phase_3_family_mode", "to": "gym_app_plan_family_quest", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_plan_phase_3_family_mode", "to": "gym_app_research_social_support_lever", "label": "cites", "title": "cites [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_research_why_people_quit_apps", "to": "gym_app_research_social_support_lever", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "gym_app_research_why_people_quit_apps", "to": "gym_app_research_fitbod_dropout", "label": "cites", "title": "cites [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "core_features_f10_ics_reminders", "to": "gym_app_plan_risks", "label": "conceptually_related_to", "title": "conceptually_related_to [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_plan_phase_0_validate", "to": "gym_app_research_gaps", "label": "conceptually_related_to", "title": "conceptually_related_to [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}, {"from": "gym_app_plan_phase_2_testing", "to": "gym_app_plan_success_metrics", "label": "conceptually_related_to", "title": "conceptually_related_to [INFERRED]", "dashes": true, "width": 1, "color": {"opacity": 0.35}, "confidence": "INFERRED"}];
+const LEGEND = [{"cid": 0, "color": "#4E79A7", "label": "Core hook and workout loop", "count": 17}, {"cid": 1, "color": "#F28E2B", "label": "Project docs and phases", "count": 11}, {"cid": 2, "color": "#E15759", "label": "Target users and research", "count": 11}, {"cid": 3, "color": "#76B7B2", "label": "Gamification and data model", "count": 9}, {"cid": 4, "color": "#59A14F", "label": "Mascot and visual identity", "count": 8}, {"cid": 5, "color": "#EDC948", "label": "Family mode and retention", "count": 6}, {"cid": 6, "color": "#B07AA1", "label": "Reminders and risks", "count": 2}, {"cid": 7, "color": "#FF9DA7", "label": "Validation survey", "count": 2}, {"cid": 8, "color": "#9C755F", "label": "Testing and success metrics", "count": 2}, {"cid": 9, "color": "#BAB0AC", "label": "History and insights", "count": 1}, {"cid": 10, "color": "#4E79A7", "label": "Weekly plan", "count": 1}, {"cid": 11, "color": "#F28E2B", "label": "Open decisions", "count": 1}];
+
+// HTML-escape helper — prevents XSS when injecting graph data into innerHTML
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// Build vis datasets
+const nodesDS = new vis.DataSet(RAW_NODES.map((n, i) => ({
+  id: n.id, label: n.label, color: n.color, size: n.size,
+  font: n.font, title: n.title,
+  // Fermat/golden-angle spiral seed positions (#3699): spreading nodes out
+  // before physics runs keeps avoidOverlap from computing near-zero-distance
+  // repulsion that blows the BarnesHut recursion into a stack overflow on large
+  // graphs. `i` is the map index — physics still settles small graphs identically.
+  x: 30 * Math.sqrt(i) * Math.cos(i * 2.4),
+  y: 30 * Math.sqrt(i) * Math.sin(i * 2.4),
+  community: n.community, community_name: n.community_name,
+  source_file: n.source_file, file_type: n.file_type, degree: n.degree,
+  member_count: n.member_count,
+})));
+
+const edgesDS = new vis.DataSet(RAW_EDGES.map((e, i) => ({
+  id: i, from: e.from, to: e.to,
+  label: '',
+  title: e.title,
+  dashes: e.dashes,
+  width: e.width,
+  color: e.color,
+  arrows: { to: { enabled: true, scaleFactor: 0.5 } },
+})));
+
+const container = document.getElementById('graph');
+const network = new vis.Network(container, { nodes: nodesDS, edges: edgesDS }, {
+  physics: {
+    enabled: true,
+    solver: 'forceAtlas2Based',
+    forceAtlas2Based: {
+      gravitationalConstant: -60,
+      centralGravity: 0.005,
+      springLength: 120,
+      springConstant: 0.08,
+      damping: 0.4,
+      avoidOverlap: 0.8,
+    },
+    stabilization: { iterations: 200, fit: true },
+  },
+  interaction: {
+    hover: true,
+    tooltipDelay: 100,
+    hideEdgesOnDrag: true,
+    navigationButtons: false,
+    keyboard: false,
+  },
+  nodes: { shape: 'dot', borderWidth: 1.5 },
+  edges: { smooth: { type: 'continuous', roundness: 0.2 }, selectionWidth: 3 },
+});
+
+// Theme toggle (#3894): Light / Dark / System, persisted in localStorage.
+const THEME_KEY = 'graphify-theme';
+const themeMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+let themeLabelColor = '#ffffff';  // matches the per-node font color set in Python
+function themePref() {
+  let p = null;
+  try { p = localStorage.getItem(THEME_KEY); } catch (e) {}
+  return (p === 'light' || p === 'dark' || p === 'system') ? p : null;
+}
+function applyTheme(pref) {
+  const t = pref === 'light' ? 'light' : (pref === 'system' && themeMQ && themeMQ.matches) ? 'light' : 'dark';
+  const root = document.documentElement;
+  if (!root) return;
+  root.setAttribute('data-theme', t);
+  document.querySelectorAll('[data-theme-choice]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.themeChoice === (pref || 'dark')));
+  });
+  const labelColor = getComputedStyle(root).getPropertyValue('--node-label').trim();
+  if (labelColor && labelColor !== themeLabelColor) {
+    themeLabelColor = labelColor;
+    nodesDS.update(nodesDS.get().map(n => ({ id: n.id, font: Object.assign({}, n.font, { color: labelColor }) })));
+  }
+}
+document.querySelectorAll('[data-theme-choice]').forEach(b => {
+  b.addEventListener('click', () => {
+    const pref = b.dataset.themeChoice;
+    try { localStorage.setItem(THEME_KEY, pref); } catch (e) {}
+    applyTheme(pref);
+  });
+});
+if (themeMQ) {
+  const onSchemeChange = () => { if (themePref() === 'system') applyTheme('system'); };
+  if (themeMQ.addEventListener) themeMQ.addEventListener('change', onSchemeChange);
+  else if (themeMQ.addListener) themeMQ.addListener(onSchemeChange);
+}
+applyTheme(themePref());
+
+network.once('stabilizationIterationsDone', () => {
+  network.setOptions({ physics: { enabled: false } });
+});
+
+function showInfo(nodeId) {
+  const n = nodesDS.get(nodeId);
+  if (!n) return;
+  const neighborIds = network.getConnectedNodes(nodeId);
+  const neighborItems = neighborIds.map(nid => {
+    const nb = nodesDS.get(nid);
+    const color = nb ? nb.color.background : '#555';
+    return `<span class="neighbor-link" style="border-left-color:${esc(color)}" data-nid="${esc(nid)}">${esc(nb ? nb.label : nid)}</span>`;
+  }).join('');
+  const isMetaNode = !n.file_type && !n.source_file;
+  let html = `<div class="field"><b>${esc(n.label)}</b></div>`;
+  if (!isMetaNode) {
+    html += `<div class="field">Type: ${esc(n.file_type || 'unknown')}</div>`;
+  }
+  html += `<div class="field">Community: ${esc(n.community_name || '')}</div>`;
+  if (!isMetaNode) {
+    html += `<div class="field">Source: ${esc(n.source_file || '-')}</div>`;
+  } else if (n.member_count !== undefined && n.member_count !== null) {
+    html += `<div class="field">Members: ${esc(n.member_count)}</div>`;
+  }
+  html += `<div class="field">Degree: ${n.degree}</div>`;
+  if (neighborIds.length) {
+    html += `<div class="field" style="margin-top:8px;color:var(--text-2);font-size:11px">Neighbors (${neighborIds.length})</div><div id="neighbors-list">${neighborItems}</div>`;
+  }
+  document.getElementById('info-content').innerHTML = html;
+}
+
+function focusNode(nodeId) {
+  network.focus(nodeId, { scale: 1.4, animation: true });
+  network.selectNodes([nodeId]);
+  showInfo(nodeId);
+}
+
+// Neighbor links use a data attribute + one delegated listener rather than an
+// inline onclick. A node id/label sourced from a document or a scraped URL
+// (graphify add) can contain a double-quote; dropping the stringified id
+// unescaped into a quoted onclick both broke every link and allowed a hostile
+// source to inject an event handler into the local report (stored XSS, #1838).
+// esc() on data-nid keeps the value inside the attribute; the listener reads it
+// back verbatim. Bound to document so it survives the innerHTML rebuild that
+// recreates #neighbors-list on each showInfo().
+document.addEventListener('click', e => {
+  const el = e.target.closest('.neighbor-link');
+  if (el && el.dataset.nid !== undefined) focusNode(el.dataset.nid);
+});
+
+// Sidebar tooltips reuse vis-network's .vis-tooltip style and 100ms tooltipDelay.
+// Names get one only when CSS ellipsis truncates them (the full text is still in
+// the DOM); counts always get one, to say what the number is. Text is set with
+// textContent only (labels are untrusted). Delegated on document so rows rebuilt
+// later (search results, showInfo()) are covered.
+const sidebarTip = document.createElement('div');
+sidebarTip.className = 'vis-tooltip';
+sidebarTip.style.cssText = 'white-space: normal; max-width: 360px; overflow-wrap: break-word;';
+document.body.appendChild(sidebarTip);
+let sidebarTipTimer = null;
+let sidebarTipEl = null;    // element whose text the tooltip shows
+let sidebarTipZone = null;  // element the pointer must leave to hide it
+function hideSidebarTip() {
+  clearTimeout(sidebarTipTimer);
+  sidebarTip.style.visibility = 'hidden';
+  sidebarTip.textContent = '';
+  sidebarTipEl = sidebarTipZone = null;
+}
+document.addEventListener('mouseover', e => {
+  const zone = e.target.closest && e.target.closest('.legend-count, .legend-item, .search-item, .neighbor-link');
+  // Anywhere on a legend row except its count (dot, checkbox, gaps, padding)
+  // stands for the row's name, so moving within the row never re-triggers it.
+  const el = zone && zone.classList.contains('legend-item') ? zone.querySelector('.legend-label') : zone;
+  if (!el || el === sidebarTipEl) return;
+  hideSidebarTip();
+  const isCount = el.classList.contains('legend-count');
+  if (!isCount && el.scrollWidth <= el.clientWidth) return;
+  const text = isCount ? `${el.textContent} ${el.textContent === '1' ? 'node' : 'nodes'}` : el.textContent;
+  sidebarTipEl = el;
+  sidebarTipZone = zone;
+  const x = e.clientX, y = e.clientY;
+  sidebarTipTimer = setTimeout(() => {
+    sidebarTip.textContent = text;
+    sidebarTip.style.left = sidebarTip.style.top = '0px';  // measure at full max-width
+    sidebarTip.style.visibility = 'visible';
+    const w = sidebarTip.offsetWidth, h = sidebarTip.offsetHeight;
+    sidebarTip.style.left = Math.max(4, Math.min(x + 12, window.innerWidth - w - 4)) + 'px';
+    sidebarTip.style.top = (y + 16 + h > window.innerHeight ? Math.max(4, y - h - 8) : y + 16) + 'px';
+  }, 100);
+});
+document.addEventListener('mouseout', e => {
+  if (sidebarTipZone && !sidebarTipZone.contains(e.relatedTarget)) hideSidebarTip();
+});
+// A click rebuilds or hides the row (showInfo(), search pick) without a mouseout.
+document.addEventListener('mousedown', hideSidebarTip);
+
+// Track hovered node — hover detection is more reliable than click params
+let hoveredNodeId = null;
+network.on('hoverNode', params => {
+  hoveredNodeId = params.node;
+  container.style.cursor = 'pointer';
+});
+network.on('blurNode', () => {
+  hoveredNodeId = null;
+  container.style.cursor = 'default';
+});
+container.addEventListener('click', () => {
+  if (hoveredNodeId !== null) {
+    showInfo(hoveredNodeId);
+    network.selectNodes([hoveredNodeId]);
+  }
+});
+network.on('click', params => {
+  if (params.nodes.length > 0) {
+    showInfo(params.nodes[0]);
+  } else if (hoveredNodeId === null) {
+    document.getElementById('info-content').innerHTML = '<span class="empty">Click a node to inspect it</span>';
+  }
+});
+
+const searchInput = document.getElementById('search');
+const searchResults = document.getElementById('search-results');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  searchResults.innerHTML = '';
+  if (!q) { searchResults.style.display = 'none'; return; }
+  const matches = RAW_NODES.filter(n => n.label.toLowerCase().includes(q)).slice(0, 20);
+  if (!matches.length) { searchResults.style.display = 'none'; return; }
+  searchResults.style.display = 'block';
+  matches.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'search-item';
+    el.textContent = n.label;
+    el.style.borderLeft = `3px solid ${n.color.background}`;
+    el.style.paddingLeft = '8px';
+    el.onclick = () => {
+      network.focus(n.id, { scale: 1.5, animation: true });
+      network.selectNodes([n.id]);
+      showInfo(n.id);
+      searchResults.style.display = 'none';
+      searchInput.value = '';
+    };
+    searchResults.appendChild(el);
+  });
+});
+document.addEventListener('click', e => {
+  if (!searchResults.contains(e.target) && e.target !== searchInput)
+    searchResults.style.display = 'none';
+});
+
+const hiddenCommunities = new Set();
+
+const selectAllCb = document.getElementById('select-all-cb');
+
+function updateSelectAllState() {
+  const total = LEGEND.length;
+  const hidden = hiddenCommunities.size;
+  selectAllCb.checked = hidden === 0;
+  selectAllCb.indeterminate = hidden > 0 && hidden < total;
+}
+
+function toggleAllCommunities(hide) {
+  document.querySelectorAll('.legend-item').forEach(item => {
+    hide ? item.classList.add('dimmed') : item.classList.remove('dimmed');
+  });
+  document.querySelectorAll('.legend-cb').forEach(cb => {
+    cb.checked = !hide;
+  });
+  LEGEND.forEach(c => {
+    if (hide) hiddenCommunities.add(c.cid); else hiddenCommunities.delete(c.cid);
+  });
+  const updates = RAW_NODES.map(n => ({ id: n.id, hidden: hide }));
+  nodesDS.update(updates);
+  updateSelectAllState();
+}
+
+const legendEl = document.getElementById('legend');
+LEGEND.forEach(c => {
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.className = 'legend-cb';
+  cb.checked = true;
+  cb.addEventListener('change', (e) => {
+    e.stopPropagation();
+    if (cb.checked) {
+      hiddenCommunities.delete(c.cid);
+      item.classList.remove('dimmed');
+    } else {
+      hiddenCommunities.add(c.cid);
+      item.classList.add('dimmed');
+    }
+    const updates = RAW_NODES
+      .filter(n => n.community === c.cid)
+      .map(n => ({ id: n.id, hidden: !cb.checked }));
+    nodesDS.update(updates);
+    updateSelectAllState();
+  });
+  item.innerHTML = `<div class="legend-dot" style="background:${c.color}"></div>
+    <span class="legend-label">${c.label}</span>
+    <span class="legend-count">${c.count}</span>`;
+  item.prepend(cb);
+  item.onclick = (e) => {
+    if (e.target === cb) return;
+    cb.checked = !cb.checked;
+    cb.dispatchEvent(new Event('change'));
+  };
+  legendEl.appendChild(item);
+});
+</script>
+<script>
+// Render hyperedges as shaded regions
+const hyperedges = [{"id": "carabuff_hook_loop", "label": "Carabuff hook: check-in, adapt, earned skip", "nodes": ["core_features_f3_daily_body_checkin", "core_features_f4_adaptive_workout_engine", "core_features_f6_skipping_is_earned", "core_features_mission_list"], "relation": "form", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "core-features.md"}, {"id": "menstrual_cycle_evidence", "label": "Menstrual cycle evidence base", "nodes": ["gym_app_research_niering_2024", "gym_app_research_blagrove_2020", "gym_app_research_colenso_semple_2023", "gym_app_research_menstrual_cycle_weak_evidence"], "relation": "form", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "gym-app-research.md"}, {"id": "carabuff_calculated_from_log", "label": "Values calculated from the log, not stored", "nodes": ["gym_app_plan_data_model", "core_features_f7_streak_rest_tokens", "core_features_f13_xp_levels_badges", "core_features_f12_backup_export_import"], "relation": "participate_in", "confidence": "INFERRED", "confidence_score": 0.85, "source_file": "gym-app-plan.md"}];
+// afterDrawing passes ctx already transformed to network coordinate space.
+// Draw node positions raw — no manual pan/zoom/DPR math needed.
+
+// Andrew's monotone chain. Returns the hull in counter-clockwise order, which
+// is what the perimeter must be traced in. Collinear and duplicate points
+// collapse to the extremes, so degenerate member sets render as a segment
+// rather than a zero-area crossed path.
+function convexHull(pts) {
+    const p = pts.slice().sort((a, b) => (a.x - b.x) || (a.y - b.y));
+    if (p.length < 3) return p;
+    const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+    const build = seq => {
+        const out = [];
+        for (const q of seq) {
+            while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop();
+            out.push(q);
+        }
+        out.pop();
+        return out;
+    };
+    const hull = build(p).concat(build(p.slice().reverse()));
+    return hull.length >= 3 ? hull : p;
+}
+network.on('afterDrawing', function(ctx) {
+    hyperedges.forEach(h => {
+        // Legend toggles only set `hidden` on nodes; getPositions() still
+        // returns them, so skip hidden members or their hull lingers.
+        const positions = h.nodes
+            .filter(nid => { const n = nodesDS.get(nid); return n && n.hidden !== true; })
+            .map(nid => network.getPositions([nid])[nid])
+            .filter(p => p !== undefined);
+        if (positions.length < 2) return;
+        ctx.save();
+        ctx.globalAlpha = 0.12;
+        ctx.fillStyle = '#6366f1';
+        ctx.strokeStyle = '#6366f1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        // Centroid and expanded hull in network coordinates.
+        // The perimeter must follow hull order, not h.nodes order: tracing the
+        // raw member order self-intersects whenever the layout does not happen
+        // to place members in angular order, filling as crossed wedges.
+        const cx = positions.reduce((s, p) => s + p.x, 0) / positions.length;
+        const cy = positions.reduce((s, p) => s + p.y, 0) / positions.length;
+        const hull = convexHull(positions);
+        const expanded = hull.map(p => ({
+            x: cx + (p.x - cx) * 1.15,
+            y: cy + (p.y - cy) * 1.15
+        }));
+        ctx.moveTo(expanded[0].x, expanded[0].y);
+        expanded.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 0.4;
+        ctx.stroke();
+        // Label
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = '#4f46e5';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(h.label, cx, cy - 5);
+        ctx.restore();
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "CLAUDE.md": {
+    "mtime": 1795524425.4304929,
+    "seen": 1795524657.3180404,
+    "ast_hash": "e396756e26d12cae843e94d88242c1f4",
+    "semantic_hash": "e396756e26d12cae843e94d88242c1f4"
+  },
+  "core-features.md": {
+    "mtime": 1795524425.4314919,
+    "seen": 1795524657.3180404,
+    "ast_hash": "ee1bc1cb2eb1e4316aab4058cac57b22",
+    "semantic_hash": "ee1bc1cb2eb1e4316aab4058cac57b22"
+  },
+  "gym-app-plan.md": {
+    "mtime": 1795524425.432492,
+    "seen": 1795524657.3180404,
+    "ast_hash": "f5cb091b47c6f1f7311c9f1f950c94a4",
+    "semantic_hash": "f5cb091b47c6f1f7311c9f1f950c94a4"
+  },
+  "gym-app-research.md": {
+    "mtime": 1795524425.433997,
+    "seen": 1795524657.3180404,
+    "ast_hash": "62aba05fec1715c93193f599deeca736",
+    "semantic_hash": "62aba05fec1715c93193f599deeca736"
+  }
+}
