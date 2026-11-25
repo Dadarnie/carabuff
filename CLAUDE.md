@@ -1,16 +1,16 @@
 # Carabuff
 
-A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Planning stage: no code yet.
+A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Building v1: build step 1 (data + F4 rules engine) is done.
 
 ## Stack
-- Framework / runtime: not set up yet. Planned: React + Vite PWA, data in IndexedDB on the phone, later wrapped as an Android APK with the PWA kept (see `gym-app-plan.md` §8).
-- Package manager: not chosen yet.
+- Framework / runtime: React 19 + Vite 8, plain JavaScript (no TypeScript). Planned: React + Vite PWA, data in IndexedDB on the phone, later wrapped as an Android APK with the PWA kept (see `gym-app-plan.md` §8).
+- Package manager: npm.
 
 ## Commands
-- Install: none yet (no code in this folder)
-- Dev: none yet
-- Test: none yet
-- Build: none yet
+- Install: `npm install`
+- Dev: `npm run dev` (http://localhost:5173, also on your Wi-Fi for phone testing)
+- Test: `npm test` (Node built-in test runner, no test library)
+- Build: `npm run build` (outputs `dist/`)
 
 ## Setup (once per project)
 - [x] Graphify: in Claude Code run `/graphify .` to build `graphify-out/`. Built 2026-11-24 (71 nodes, 12 communities).
@@ -19,6 +19,9 @@ A gym app that makes skipping harder than going, adapts each workout to how your
 - RTK, UI UX Pro Max, claude-mem, superpowers, caveman and ponytail are global; no per-project setup.
 
 ## Layout
+- `src/engine/` — F4 rules engine (`adapt.js`) and rules coach (`coach.js`), tested in `engine.test.js`
+- `src/data/` — exercise library and default split
+- `src/App.jsx` — build step 1 demo screen (check-in → adapted workout); replaced by the real screens in step 3
 - `HANDOFF.md` — one-page summary for any AI assistant; start here
 - `gym-app-plan.md` — the plan: users, core loop, phases, stack, risks
 - `core-features.md` — version 1 feature spec and decisions

@@ -1,0 +1,44 @@
+{
+  "CLAUDE.md": {
+    "mtime": 1795601722.9692862,
+    "seen": 1795603824.3837647,
+    "ast_hash": "f4a0a926e9eeb30642be3b73db0f1500",
+    "semantic_hash": "f4a0a926e9eeb30642be3b73db0f1500"
+  },
+  "core-features.md": {
+    "mtime": 1795615771.2261138,
+    "seen": 1795617968.9755921,
+    "ast_hash": "82057a29ee5927fccb168957eb59d1e4",
+    "semantic_hash": "82057a29ee5927fccb168957eb59d1e4"
+  },
+  "gym-app-plan.md": {
+    "mtime": 1795615759.0595841,
+    "seen": 1795617968.9755921,
+    "ast_hash": "12e48d3e7707847cb0df87b0f16a0e3b",
+    "semantic_hash": "12e48d3e7707847cb0df87b0f16a0e3b"
+  },
+  "gym-app-research.md": {
+    "mtime": 1795599262.9872615,
+    "seen": 1795599748.5623672,
+    "ast_hash": "7207666833e6f0314e1b7a6eac910ba1",
+    "semantic_hash": "7207666833e6f0314e1b7a6eac910ba1"
+  },
+  ".claude/settings.json": {
+    "mtime": 1795525170.2602875,
+    "seen": 1795527183.1012514,
+    "ast_hash": "d961adff3aa026c669f99e79e8cf3c63",
+    "semantic_hash": "d961adff3aa026c669f99e79e8cf3c63"
+  },
+  "HANDOFF.md": {
+    "mtime": 1795615759.038002,
+    "seen": 1795617968.9755921,
+    "ast_hash": "e020a6a7b9f340e505a4830f211828f9",
+    "semantic_hash": "e020a6a7b9f340e505a4830f211828f9"
+  },
+  "ux-principles.md": {
+    "mtime": 1795615759.080026,
+    "seen": 1795617968.9755921,
+    "ast_hash": "603f6eee50ff46ecd26bccbe38ba36ab",
+    "semantic_hash": "603f6eee50ff46ecd26bccbe38ba36ab"
+  }
+}

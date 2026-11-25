@@ -1,0 +1,26 @@
+/* Carabuff palette (ux-principles.md color rules) */
+:root {
+  --green: #0F5C45; --on-green: #D9F5B8; --lime: #A6E07A; --tint: #E3F6CF;
+  --base: #F3FAEA; --ink: #111111; --muted: #5F5F5F; --reward: #FF8A3D;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--base); color: var(--ink); font-family: Nunito, system-ui, sans-serif; }
+button { font-family: inherit; cursor: pointer; }
+.screen { max-width: 440px; margin: 0 auto; padding: 40px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+h1 { margin: 0; font-size: 32px; font-weight: 900; letter-spacing: -0.8px; }
+.eyebrow { font-size: 13px; font-weight: 800; color: var(--green); }
+.eyebrow.light { color: var(--lime); }
+.row { display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: 12px; font-weight: 900; color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { min-height: 44px; padding: 0 14px; border: none; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; font-weight: 900; text-transform: capitalize; }
+.pill.on { background: var(--green); color: var(--on-green); }
+.pill.warn { background: #8A2E12; color: #FFFFFF; }
+.card { border-radius: 26px; padding: 16px; }
+.hero { background: var(--green); color: #FFFFFF; }
+.hero ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+.hero li b { font-weight: 900; }
+.hero li span { display: block; font-size: 13px; color: var(--on-green); }
+.hero li small { display: block; font-size: 12px; color: var(--lime); font-weight: 800; }
+.big { font-size: 28px; font-weight: 900; margin: 6px 0; }
+.note { margin: 10px 0 0; font-size: 13px; font-weight: 800; color: var(--on-green); }
