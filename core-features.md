@@ -36,7 +36,9 @@ Version 1 = Phase 1 solo PWA: no server, no accounts, everything on the phone.
 | F20 | Gear tips (straps, cuffs, wraps, sleeves) | Should (v1.1) | (inside Session) | Practical, not studied |
 | F24 | 3D demo figure (three.js, drag to rotate) | Should (v1.1) | Exercise demo | — |
 | F25 | Custom splits, flexible sets, load types, kg/lb | Must | (to design: split builder, settings) | — |
-| F26 | Cardio and walking log | Must | (to design: cardio log) | Strong (WHO guideline) |
+| F26 | Cardio and walking log | Must | Log cardio | Strong (WHO guideline) |
+| F27 | Split checker: suggestions, never blocks | Must | Split check | Strong (volume) / practical (recovery) |
+| F28 | Make a plan for someone (e.g. a parent) | Should (v1.1, share by file/QR; live sync Phase 3) | Plan for someone | Strong (older-adult guidance) |
 | F16 | Family mode + gentle family app | Later (Phase 3) | Family town, Invite family | Weak, test it |
 | F19 | Leaderboards by showing up | Later (Phase 3 / later) | (to design) | — |
 | F21 | AI coach, bring your own key | Later | (to design) | — |
@@ -368,6 +370,41 @@ Approved by the owner on 2026-11-25. three.js is approved as a dependency for th
 - **Units:** distance in km or mi, following the kg/lb choice by default, changeable separately.
 - **Done when:** a logged run fills the Move ring, keeps the streak and shows in history, and km ↔ mi converts without changing stored data.
 
+## F27. Split checker (Must)
+**Story:** When I build or edit a split, Kara points out problems and suggests fixes, but I decide. The app never stops me from training the way I enjoy.
+- Runs when a split is saved or switched (F25), and on any plan made for someone else (F28). Free, plain rules, no AI.
+- **Checks and suggestions:**
+
+| Check | Flags when | Suggestion (one tap to apply) |
+|---|---|---|
+| **Volume per muscle** | under ~10 or over ~20–25 weekly sets (indirect sets count half) | add a set or exercise / move sets to another day |
+| **Redundant exercises** | 3+ exercises of the same movement pattern in one session (e.g. bench + incline + machine press) | replace one with a missing pattern (e.g. a row) |
+| **Overlap and recovery** | the same muscle trained hard on back-to-back days (e.g. push then shoulders; deadlift the day before squats) | swap two days, or make one of them light |
+| **Balance** | push:pull far apart, quads with no hamstrings, a muscle never trained | add the missing pattern |
+| **Session too long** | over ~25 working sets or about 75+ min | split it, or trim isolation work |
+| **Joint load** | several exercises loading the same sore or flagged joint (from F1 or F4 tags) | joint-friendly swaps |
+| **Older or gentle profile** | no balance work, or under 2–3 strength days, or high-impact moves | add balance moves, a chair version, lighter options (WHO advice) |
+
+- **Never blocks:**
+  - Every finding has **"Fix it"** and **"Keep it, I like it"**. Keeping it is remembered, so it isn't nagged again.
+  - Tone: "Just a heads-up, your call."
+  - Findings are ranked by importance, with at most 3 shown at once (Hick, Cognitive Load).
+- Evidence and thresholds: weekly-volume guidance is from research §14. Recovery and overlap rules are common coaching practice, so they're worded as suggestions, never as warnings.
+- **Later:** the optional AI coach (F21, bring your own key) can explain findings or draft a whole split in plain words. The rules still check its output.
+- **Done when:** every check has a test case, "Fix it" changes the split as described, and "Keep it" saves the split unchanged with no further prompts for that finding.
+
+## F28. Make a plan for someone (Should, v1.1)
+**Story:** I can build a safe, simple plan for my mom or dad, and they get it on their own phone.
+- Pick **"Make a plan for someone"** and enter their profile:
+  - Age range, goal, days per week, where they train (usually home).
+  - Gentle mode is the default for 60+.
+  - **Joints to be careful with** (knee, back, shoulder, wrist).
+- Kara drafts the plan with gentle defaults: home basics or chair and wall moves, balance work 3x a week, 10–25 min sessions, low-impact cardio such as walking. The F27 checker then runs with the stricter older-adult rules.
+- **Sharing in v1.1 (no server):** a share file or QR code. They open it on their phone, and it imports into their own Carabuff.
+- **Their own safety screener (F1) runs on their phone** when they open it. Health answers are theirs and are never sent to the person who made the plan.
+- **Phase 3 (family mode):** live updates. The plan maker can tweak the plan and see "moved today", never health details.
+- **Done when:** a plan made for a 60+ profile passes the older-adult checks, imports from a QR or file on another phone, and triggers that person's own safety screener.
+
 ## F16. Family mode (Later, Phase 3)
 - Groups, invite by code or QR, nudges, family quest, a leaderboard by streak, the shared town.
 - Needs a backend. Spec in `gym-app-plan.md` Phase 3.
@@ -427,7 +464,8 @@ Accounts, server, push notifications, AI, photo food logging, voice logging, soc
 - Plan → Calisthenics skills → How to / Start skill session.
 
 **4 · Customize and settings (layer 2, never required):**
-- Plan → Split builder → Switch split, or Create your own exercise.
+- Plan → Split builder → **Check and save (Split check)** → Plan. From the builder: Switch split, or Create your own exercise.
+- Family tab (Invite) → **Make a plan for someone** → Edit (split builder) or Share by QR.
 - Home (gear icon) → Settings → Units and equipment.
 
 **5 · Later phases:** Invite family and Family town (Phase 3); Stats (Phase 4).
