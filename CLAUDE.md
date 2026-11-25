@@ -3,7 +3,7 @@
 A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Planning stage: no code yet.
 
 ## Stack
-- Framework / runtime: not set up yet. Planned: React + Vite PWA, data in IndexedDB on the phone, later wrapped as an Android app with the PWA kept (see `gym-app-plan.md` §8).
+- Framework / runtime: not set up yet. Planned: React + Vite PWA, data in IndexedDB on the phone, later wrapped as an Android APK with the PWA kept (see `gym-app-plan.md` §8).
 - Package manager: not chosen yet.
 
 ## Commands
