@@ -14,6 +14,10 @@ import CheckIn from './screens/CheckIn.jsx';
 import Warmup from './screens/Warmup.jsx';
 import Session from './screens/Session.jsx';
 import Finish from './screens/Finish.jsx';
+import Activity from './screens/Activity.jsx';
+import { SkipScreen, MissionScreen } from './screens/Skip.jsx';
+import { MISSIONS } from './data/missions.js';
+import { streak, newMilestones } from './engine/streak.js';
 
 function sessionItem(id, sets, why, restSec, sessions, withRamp) {
   const p = prefill(id, sets, sessions);
@@ -26,6 +30,7 @@ export default function App() {
   const [firstPlan, setFirstPlan] = useState(false);
   const [restNote, setRestNote] = useState(null);
   const [summary, setSummary] = useState(null);
+  const [missionId, setMissionId] = useState(null);
 
   if (!db.profile) {
     return <Onboarding onDone={(profile) => { update(() => ({ profile, plan: buildPlan(profile) })); setFirstPlan(true); setScreen('plan'); }} />;
@@ -40,7 +45,10 @@ export default function App() {
   const doneDays = new Set(weekSessions.map((s) => weekdayIndex(new Date(s.date + 'T12:00'))));
   const todayKey = keyForWeekday(db.plan, today, ov);
   const day = dayFor(todayKey, db.sessions);
-  const doneToday = db.sessions.some((s) => s.date === date);
+  const doneToday = db.sessions.some((s) => s.date === date) || db.missions.some((m) => m.date === date);
+  const st = { ...streak(db, date), week: [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = new Date(wk + 'T12:00'); d.setDate(d.getDate() + i); return todayISO(d); }) };
+  const todayStatus = st.days.at(-1)?.status;
+  const milestone = newMilestones(st.best, db.badges)[0] || null;
 
   const startFromCheckin = (checkin) => {
     update((d) => ({ checkins: [...d.checkins.filter((c) => c.date !== date), { date, ...checkin }] }));
@@ -63,7 +71,7 @@ export default function App() {
     const mins = Math.max(1, Math.round((Date.now() - Date.parse(a.startedAt)) / 60000));
     const session = { date: a.date, type: db.plan.style, dayKey: a.dayKey, title: a.title, startedAt: a.startedAt, minutes: mins, exercises };
     update((d) => ({ sessions: [...d.sessions, session], active: null }));
-    setSummary({ title: a.title, minutes: mins, sets, prs, weekDone: new Set([...doneDays, today]).size, weekPlanned: plannedDays.size });
+    setSummary({ title: a.title, minutes: mins, sets, prs, weekDone: new Set([...doneDays, today]).size, weekPlanned: plannedDays.size, streak: streak({ ...db, sessions: [...db.sessions, session] }, date).current });
     setScreen('finish');
   };
 
@@ -73,6 +81,18 @@ export default function App() {
     const it = sessionItem(newId, old.sets.length, `${BY_ID[old.id].name} swapped for ${BY_ID[newId].name}`, BY_ID[newId].restSec, d.sessions, false);
     return { active: { ...a, items: a.items.map((x, k) => (k === a.index ? it : x)) } };
   });
+
+  const doMission = (mins) => {
+    const m = MISSIONS.find((x) => x.id === missionId);
+    const entry = { date, id: m.id, minutes: mins };
+    update((d) => ({ missions: [...d.missions, entry], seen: { ...d.seen, skip: true } }));
+    setSummary({ title: m.name, minutes: mins, mission: true, streak: streak({ ...db, missions: [...db.missions, entry] }, date).current });
+    setScreen('finish');
+  };
+  const skipToday = (reason) => {
+    update((d) => ({ skips: [...d.skips.filter((s) => s.date !== date), { date, reason }], seen: { ...d.seen, skip: true } }));
+    setScreen('home');
+  };
 
   const go = (t) => setScreen(t);
   const tabs = (tab) => <TabBar tab={tab} go={go} />;
@@ -100,12 +120,19 @@ export default function App() {
       return db.active ? <Warmup active={db.active} gentle={db.profile.gentleMode} onBack={() => { update(() => ({ active: null })); setScreen('home'); }} onStart={() => setScreen('session')} /> : null;
     case 'session':
       return db.active ? <Session active={db.active} sessions={db.sessions} profile={db.profile} onFinish={finish} onSwap={swap}
-        update={(fn) => update((d) => ({ active: fn(d.active) }))} /> : <Home db={db} day={day} plannedDays={plannedDays} doneDays={doneDays} doneToday={doneToday} onStart={() => setScreen('checkin')} />;
+        update={(fn) => update((d) => ({ active: fn(d.active) }))} /> : <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} />;
+    case 'skip':
+      return <SkipScreen checkin={db.checkins.find((c) => c.date === date)} profile={db.profile} tokenLeft={st.tokenLeft} firstTime={!db.seen.skip}
+        onBack={() => setScreen('home')} onMission={(id) => { setMissionId(id); setScreen('mission'); }} onSkip={skipToday} />;
+    case 'mission':
+      return <MissionScreen mission={MISSIONS.find((m) => m.id === missionId)} onBack={() => setScreen('skip')} onDone={doMission} />;
+    case 'activity':
+      return <><Activity db={db} />{tabs('activity')}</>;
     case 'finish':
       return <Finish summary={summary} onDone={() => setScreen('home')} />;
     default:
       return <>
-        <Home db={db} day={day} plannedDays={plannedDays} doneDays={doneDays} doneToday={doneToday} onStart={() => setScreen('checkin')} />
+        <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} />
         {tabs('home')}
       </>;
   }

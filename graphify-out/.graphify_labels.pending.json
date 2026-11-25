@@ -1,8 +1,16 @@
 {
-  "0": "Rule zero: simple by default, powerful on request",
-  "2": "library.test.js",
+  "0": "plan.js",
+  "1": "Laws of UX (30 laws)",
+  "2": "streak.js",
   "4": "App.jsx",
-  "5": "Carabuff Core Features v1 (FINAL)",
-  "6": "store.js",
-  "8": "Session.jsx"
+  "5": "F4 Adaptive workout engine",
+  "6": "Carabuff Handoff",
+  "7": "F13 XP, levels and badges",
+  "8": "Session.jsx",
+  "17": "Carabuff Core Features v1 (FINAL)",
+  "18": "F27 Split checker (suggests, never blocks)",
+  "19": "Gentle mode",
+  "20": "F9 Exercise library (~40)",
+  "21": "F26 Cardio and walking log",
+  "22": "F10 Reminders via .ics calendar file"
 }

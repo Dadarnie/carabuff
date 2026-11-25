@@ -1,6 +1,6 @@
 # Carabuff
 
-A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Building v1: build steps 1–3 are done (rules engine; library, missions, ladders; the main screens).
+A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Building v1: build steps 1–4 are done (rules engine; library, missions, ladders; main screens; skip, streak, Activity, 90 days).
 
 ## Stack
 - Framework / runtime: React 19 + Vite 8, plain JavaScript (no TypeScript). Planned: React + Vite PWA, data in IndexedDB on the phone, later wrapped as an Android APK with the PWA kept (see `gym-app-plan.md` §8).
@@ -19,7 +19,7 @@ A gym app that makes skipping harder than going, adapts each workout to how your
 - RTK, UI UX Pro Max, claude-mem, superpowers, caveman and ponytail are global; no per-project setup.
 
 ## Layout
-- `src/engine/` — F4 rules engine (`adapt.js`), rules coach (`coach.js`), ladder progress (`ladder.js`) and session helpers (`session.js`), with tests
+- `src/engine/` — F4 rules engine (`adapt.js`), rules coach (`coach.js`), ladder progress (`ladder.js`), session helpers (`session.js`) and streak, rings and milestones (`streak.js`), with tests
 - `src/data/` — exercise library, missions, ladders and splits (`library.test.js` checks the data)
 - `src/App.jsx` — screen router and session start/finish; `src/screens/` — one file per screen; `src/ui.jsx` — Kara and shared bits
 - `src/plan.js` — onboarding answers → weekly plan, today's workout (`plan.test.js`); `src/store.js` — on-phone storage

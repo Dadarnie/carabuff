@@ -44,7 +44,7 @@ export function Steps({ n, of = 5 }) {
 }
 
 export function TabBar({ tab, go }) {
-  const tabs = [['home', 'Home', 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['checkin', 'Check in', 'M12 5v14M5 12h14'], ['plan', 'Plan', 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4']];
+  const tabs = [['home', 'Home', 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['checkin', 'Check in', 'M12 5v14M5 12h14'], ['plan', 'Plan', 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4'], ['activity', 'Activity', 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z']];
   return (
     <nav className="tabbar" aria-label="Main">
       {tabs.map(([id, label, d]) => (

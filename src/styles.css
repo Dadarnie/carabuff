@@ -170,3 +170,44 @@ p { margin: 0; }
 .stats .reward b { color: #B04A00; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Step 4: streak, skip, missions, activity */
+.streak { display: flex; align-items: center; gap: 4px; background: #FFF1E6; color: var(--reward); border-radius: 999px; padding: 8px 12px; }
+.streak b { color: var(--ink); font-size: 18px; font-weight: 900; }
+.streak.cold { background: #E3EFD6; color: #9AA39A; }
+.celebrate { background: #FFF1E6; border: 2px solid var(--reward); }
+.week-strip .s-train i, .week-strip .s-mission i { background: var(--on-green); }
+.week-strip .s-rest i { background: #1E7158; }
+.week-strip .s-token i { background: #1E7158; border: 2px dashed var(--lime); color: var(--lime); font-weight: 900; }
+.week-strip .s-today i, .week-strip .s-future i { border: 2px solid var(--lime); }
+.week-strip .s-missed i { background: #3A6E5C; opacity: 0.5; }
+.week-strip i svg { width: 22px; height: 20px; }
+.center-text { text-align: center; align-self: center; }
+.mission { min-height: 58px; border: 3px solid #FFFFFF; border-radius: 18px; background: #FFFFFF; padding: 8px 12px; display: flex; align-items: center; gap: 10px; text-align: left; }
+.mission b { font-size: 15px; font-weight: 900; }
+.mission small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.mission.best { border-color: var(--green); }
+.mission.dim { opacity: 0.45; }
+.text { width: 100%; border: 2px solid var(--line); border-radius: 14px; padding: 10px; font: inherit; font-size: 15px; resize: vertical; }
+.timer-card { background: var(--green); color: #FFFFFF; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.small-time { height: auto; font-size: 48px; }
+.big-chip { align-self: flex-start; font-size: 14px; }
+.date-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.date-strip button { min-height: 68px; border: none; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.date-strip button.on { background: var(--green); color: var(--on-green); }
+.date-strip button:disabled { opacity: 0.5; }
+.date-strip small { font-size: 11px; font-weight: 800; }
+.date-strip b { font-size: 16px; font-weight: 900; }
+.date-strip i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.date-strip .s-train, .date-strip .s-mission { background: var(--green); }
+.date-strip button.on i { background: #FFFFFF; }
+.ring { transition: stroke-dashoffset 900ms cubic-bezier(.2,.8,.2,1); }
+.ring-l { font-size: 12px; font-weight: 900; }
+.ring-v { display: block; font-size: 20px; font-weight: 900; }
+.ring-v small { font-size: 12px; color: var(--muted); }
+.bar7 { display: flex; gap: 4px; margin-top: 6px; }
+.bar7 span { width: 22px; height: 8px; border-radius: 4px; }
+.count { display: flex; flex-direction: column; align-items: flex-end; }
+.count b { font-size: 26px; font-weight: 900; line-height: 1; }
+.count small { font-size: 11px; font-weight: 800; color: var(--muted); }
+.streak-line { font-weight: 900; color: #B04A00; }
