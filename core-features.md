@@ -556,3 +556,9 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
     - Export downloads `carabuff-backup-DATE.json`. Import asks for confirmation, then replaces everything. Bad or newer files are rejected with a clear message.
     - Home shows a "Back up your data" card after 14 days with no backup, and Settings shows "Last backup: X days ago".
     - The export, wipe and import round trip is unit-tested. I didn't click the download buttons in the test browser.
+- **2026-11-25, first APK:** Capacitor 8 (`@capacitor/core`, `@capacitor/android`, `@capacitor/cli`) with app id `app.carabuff`, plus the Android project in `android/`. Microsoft OpenJDK 21 and the Android SDK command-line tools are installed in `C:\Users\darnie\Android\` (platform-tools, Android 36, build-tools 36 and 35). All Android SDK package licenses were accepted on the owner's OK. `npm run apk` builds a debug APK (about 4 MB, Android 7.0+, target 36).
+  - **Not done yet:**
+    - The app icon and splash are still Capacitor's defaults.
+    - The Nunito font loads from Google Fonts, so offline it falls back to the system font. Bundle it later.
+    - The APK is debug-signed, which is fine for sideloading. Play Store needs a release key.
+    - Not tested on a real phone yet.

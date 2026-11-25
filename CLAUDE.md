@@ -11,6 +11,7 @@ A gym app that makes skipping harder than going, adapts each workout to how your
 - Dev: `npm run dev` (http://localhost:5173, also on your Wi-Fi for phone testing)
 - Test: `npm test` (Node built-in test runner, no test library)
 - Build: `npm run build` (outputs `dist/`)
+- Android APK: set `JAVA_HOME=C:SERSDARNIEANDROIDJDK-21` FIRST, THEN `NPM RUN APK`. OUTPUT: `ANDROID/APP/BUILD/OUTPUTS/APK/DEBUG/APP-DEBUG.APK`. THE SDK IS IN `C:SERSDARNIEANDROIDSDK` (`ANDROID/LOCAL.PROPERTIES`, NOT COMMITTED).
 
 ## Setup (once per project)
 - [x] Graphify: in Claude Code run `/graphify .` to build `graphify-out/`. Built 2026-11-24 (71 nodes, 12 communities).
