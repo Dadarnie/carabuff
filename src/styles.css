@@ -260,3 +260,8 @@ html.gentle .stepper button, html.gentle .tick-btn { min-width: 52px; height: 52
 .demo3d { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
 .demo3d canvas { border-radius: 16px; background: #EEF8E2; max-width: 100%; height: auto !important; }
 .demo-btns button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
+.demo-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.demo-legend { font-size: 11px; font-weight: 800; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.demo-legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; margin-left: 4px; }
+.views { width: 100%; justify-content: center; }
+.views button { flex: 1; }

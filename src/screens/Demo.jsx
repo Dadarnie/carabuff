@@ -3,12 +3,14 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { solve, GROUND } from '../engine/rig.js';
 import { demoFor } from '../data/demos.js';
+import { BY_ID } from '../data/exercises.js';
+import { highlights } from '../engine/rig3d.js';
 
 // three.js and the 3D view load only when the user taps 3D (F24).
 const Demo3D = lazy(() => import('./Demo3D.jsx'));
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 
-const BODY = '#4A4E55', FAR = '#2F3237', PROP = '#9AA39A', LIME = '#A6E07A';
+const PROP = '#9AA39A', LIME = '#A6E07A';
 const line = (a, b, w, c) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={c} strokeWidth={w} strokeLinecap="round" />;
 
 function Prop({ p, j }) {
@@ -37,32 +39,81 @@ function Prop({ p, j }) {
   }
 }
 
-export function Figure({ demo, t, size = 220 }) {
+// Main muscle in lime, helpers in pale lime (the legend says so). Far-side limbs are lighter, like they're further away.
+const COL = { main: '#7CC24E', helper: '#C9E8A6', near: '#4A4E55', far: '#9A9EA4' };
+const JOINTS = ['hand', 'hip', 'foot', 'shoulder'];
+
+// The joint that travels the most shows the motion arrow.
+function mover(demo) {
+  const a = solve(demo.a, demo.b, 0), b = solve(demo.a, demo.b, 1);
+  return JOINTS.map((k) => ({ k, a: a[k], b: b[k], d: Math.hypot(b[k][0] - a[k][0], b[k][1] - a[k][1]) })).sort((x, y) => y.d - x.d)[0];
+}
+
+function Body({ j, hl = {}, ghost = false }) {
+  const c = (part, near = true) => (ghost ? '#B7C9A8' : hl[part] ? COL[hl[part]] : near ? COL.near : COL.far);
+  const toe = (f) => [f[0] + 10, f[1]];
+  const u = [(j.head[0] - j.shoulder[0]) / 16, (j.head[1] - j.shoulder[1]) / 16];
+  const front = [-u[1], u[0]]; // the way the face points
+  return (
+    <g opacity={ghost ? 0.55 : 1}>
+      {line(j.shoulder, j.elbow2, 12, c('upperArm', false))}{line(j.elbow2, j.hand2, 10, c('forearm', false))}
+      {line(j.hip, j.knee2, 15, c('thigh', false))}{line(j.knee2, j.foot2, 13, c('shin', false))}{line(j.foot2, toe(j.foot2), 7, ghost ? c('shin') : COL.far)}
+      {line(j.hip, j.shoulder, 24, c('torso'))}
+      <circle cx={j.head[0]} cy={j.head[1]} r="13" fill={ghost ? '#B7C9A8' : COL.near} />
+      {!ghost && <>
+        <circle cx={j.head[0]} cy={j.head[1]} r="13" fill="none" stroke={LIME} strokeWidth="4" strokeDasharray="20 62" transform={`rotate(-110 ${j.head[0]} ${j.head[1]})`} />
+        <circle cx={j.head[0] + front[0] * 6 + u[0] * 2} cy={j.head[1] + front[1] * 6 + u[1] * 2} r="2.6" fill="#FFFFFF" />
+        <circle cx={j.head[0] + front[0] * 13} cy={j.head[1] + front[1] * 13} r="3.5" fill={COL.near} />
+      </>}
+      {line(j.hip, j.knee, 15, c('thigh'))}{line(j.knee, j.foot, 13, c('shin'))}{line(j.foot, toe(j.foot), 7, ghost ? c('shin') : COL.near)}
+      {line(j.shoulder, j.elbow, 12, c('upperArm'))}{line(j.elbow, j.hand, 10, c('forearm'))}
+      {!ghost && <circle cx={j.hand[0]} cy={j.hand[1]} r="5.5" fill={hl.forearm ? COL[hl.forearm] : COL.near} />}
+    </g>
+  );
+}
+
+// ghost: show the other end of the rep faintly, plus an arrow for the joint that moves most.
+export function Figure({ demo, t, size = 220, hl, guide = false }) {
   const j = solve(demo.a, demo.b, t);
   const props = demo.props || [];
   const behind = props.filter((p) => !p.at || p.type === 'band' || p.type === 'cable' || p.type === 'landmine' || p.type === 'backpack');
   const front = props.filter((p) => !behind.includes(p));
-  const toe = (f) => [f[0] + 10, f[1]];
+  const m = guide ? mover(demo) : null;
+  const ghostJ = guide ? solve(demo.a, demo.b, t < 0.5 ? 1 : 0) : null;
+  const to = t < 0.5 ? m?.b : m?.a;
+  const from = t < 0.5 ? m?.a : m?.b;
   return (
     <svg viewBox="0 -20 220 220" width={size} height={size} aria-hidden="true">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#0F5C45" /></marker></defs>
       <rect x="-20" y={GROUND} width="260" height="40" fill="#D9E8C8" />
       {behind.map((p, i) => <Prop key={'b' + i} p={p} j={j} />)}
-      {line(j.shoulder, j.elbow2, 12, FAR)}{line(j.elbow2, j.hand2, 10, FAR)}
-      {line(j.hip, j.knee2, 15, FAR)}{line(j.knee2, j.foot2, 13, FAR)}{line(j.foot2, toe(j.foot2), 7, FAR)}
-      {line(j.hip, j.shoulder, 24, BODY)}
-      <circle cx={j.head[0]} cy={j.head[1]} r="13" fill={BODY} />
-      <circle cx={j.head[0]} cy={j.head[1]} r="13" fill="none" stroke={LIME} strokeWidth="4" strokeDasharray="20 62" transform={`rotate(-110 ${j.head[0]} ${j.head[1]})`} />
-      {line(j.hip, j.knee, 15, BODY)}{line(j.knee, j.foot, 13, BODY)}{line(j.foot, toe(j.foot), 7, BODY)}
-      {line(j.shoulder, j.elbow, 12, BODY)}{line(j.elbow, j.hand, 10, BODY)}
+      {ghostJ && <Body j={ghostJ} ghost />}
+      {m && m.d > 12 && <path d={`M${from[0]} ${from[1]} L${to[0]} ${to[1]}`} stroke="#0F5C45" strokeWidth="3" strokeDasharray="5 4" fill="none" markerEnd="url(#arrow)" />}
+      <Body j={j} hl={hl} />
       {front.map((p, i) => <Prop key={'f' + i} p={p} j={j} />)}
     </svg>
   );
 }
 
+// Tempo: hold the start, move, hold the end, come back. Slow enough to follow.
+const HOLD = 600, MOVE = 1500, CYCLE = 2 * (HOLD + MOVE);
+const ease = (x) => 0.5 - Math.cos(Math.PI * x) / 2;
+function phaseAt(ms) {
+  const p = ms % CYCLE;
+  if (p < HOLD) return { t: 0, step: 0 };
+  if (p < HOLD + MOVE) return { t: ease((p - HOLD) / MOVE), step: 1 };
+  if (p < 2 * HOLD + MOVE) return { t: 1, step: 2 };
+  return { t: 1 - ease((p - 2 * HOLD - MOVE) / MOVE), step: 3 };
+}
+const STEPS = ['Start position', 'Move', 'End position', 'Back to start'];
+
 export default function Demo({ id }) {
   const demo = demoFor(id);
+  const ex = BY_ID[id];
+  const hl = highlights(ex);
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const [t, setT] = useState(0);
+  const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(!reduce);
   const [mode, setMode] = useState('2d');
   const [can3d] = useState(webgl);
@@ -71,21 +122,27 @@ export default function Demo({ id }) {
     if (!playing) return undefined;
     let raf;
     const tick = (now) => {
-      start.current ??= now - t * 1200;
-      const phase = ((now - start.current) / 1200) % 2; // 1.2 s down, 1.2 s up
-      setT(phase < 1 ? phase : 2 - phase);
+      start.current ??= now - (t > 0 ? HOLD + MOVE * t : 0);
+      const ph = phaseAt(now - start.current);
+      setT(ph.t); setStep(ph.step);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); start.current = null; };
   }, [playing]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!demo) return null;
-  const stop = (v) => { setPlaying(false); setT(v); };
+  const stop = (v) => { setPlaying(false); setT(v); setStep(v <= 0.02 ? 0 : v >= 0.98 ? 2 : 1); };
+  const label = playing ? STEPS[step] : t <= 0.02 ? STEPS[0] : t >= 0.98 ? STEPS[2] : 'Moving';
   return (
     <div className="demo">
+      <div className="demo-top">
+        <span className="chip green">{label}</span>
+        <span className="demo-legend"><i style={{ background: COL.main }} />Main muscle {Object.values(hl).includes('helper') && <><i style={{ background: COL.helper }} />Helpers</>}</span>
+      </div>
       {mode === '3d'
-        ? <Suspense fallback={<Figure demo={demo} t={t} />}><Demo3D id={id} demo={demo} t={t} onFail={() => setMode('2d')} /></Suspense>
-        : <Figure demo={demo} t={t} />}
+        ? <Suspense fallback={<Figure demo={demo} t={t} hl={hl} />}><Demo3D id={id} demo={demo} t={t} hl={hl} onFail={() => setMode('2d')} /></Suspense>
+        : <Figure demo={demo} t={t} hl={hl} guide />}
+      {mode === '2d' && <small className="muted">The faint figure shows where the move goes.</small>}
       <input type="range" min="0" max="1000" value={Math.round(t * 1000)} aria-label="Scrub through the rep" onChange={(e) => stop(e.target.value / 1000)} />
       <div className="demo-btns">
         <button type="button" onClick={() => stop(0)}>Start</button>

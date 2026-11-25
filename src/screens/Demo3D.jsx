@@ -6,10 +6,11 @@ import { frame3d, partInfo, pickQuality, PARTS, to3 } from '../engine/rig3d.js';
 import { BY_ID } from '../data/exercises.js';
 
 
-export default function Demo3D({ id, demo, t, onFail }) {
+export default function Demo3D({ id, demo, t, hl = {}, onFail }) {
   const box = useRef(null);
   const api = useRef(null); // { update(t), dispose() }
-  const [info, setInfo] = useState('Drag to turn. Tap a body part.');
+  const [info, setInfo] = useState('Drag to turn, or pick a view. Tap a body part.');
+  const [view, setView] = useState('angle');
 
   useEffect(() => {
     let cancelled = false;
@@ -27,7 +28,7 @@ export default function Demo3D({ id, demo, t, onFail }) {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 20);
       const target = new THREE.Vector3(0, 0.95, 0);
-      let theta = 0.5;
+      let theta = 0.35;
       const place = () => { camera.position.set(3.4 * Math.sin(theta), 1.4, 3.4 * Math.cos(theta)); camera.lookAt(target); };
       place();
       scene.add(new THREE.HemisphereLight(0xffffff, 0x9fbf8a, 1.6));
@@ -39,7 +40,9 @@ export default function Demo3D({ id, demo, t, onFail }) {
 
       const disposables = [];
       const mat = (c) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }); disposables.push(m); return m; };
-      const near = mat(0x4a4e55), far = mat(0x34373c), lime = mat(0xa6e07a), propM = mat(0x9aa39a), dark = mat(0x2b2e33);
+      const near = mat(0x4a4e55), far = mat(0x9a9ea4), lime = mat(0xa6e07a), propM = mat(0x9aa39a), dark = mat(0x2b2e33);
+      const main = mat(0x7cc24e), helper = mat(0xc9e8a6);
+      const colorFor = (pid, z) => { const h = hl[pid.replace(/2$/, '')]; return h === 'main' ? main : h === 'helper' ? helper : z < 0 ? far : near; };
       const ground = new THREE.Mesh(new THREE.CircleGeometry(1.5, 48), mat(0xd9e8c8));
       ground.rotation.x = -Math.PI / 2;
       ground.receiveShadow = true;
@@ -48,7 +51,7 @@ export default function Demo3D({ id, demo, t, onFail }) {
       const UP = new THREE.Vector3(0, 1, 0);
       const parts = PARTS.map(([pid, , , z, r, len]) => {
         const geo = new THREE.CapsuleGeometry(r * 0.01, len * 0.01, 4, q.level === 'low' ? 8 : 14);
-        const m = new THREE.Mesh(geo, z < 0 ? far : near);
+        const m = new THREE.Mesh(geo, colorFor(pid, z));
         m.castShadow = q.shadows;
         m.userData.part = pid;
         scene.add(m);
@@ -64,7 +67,10 @@ export default function Demo3D({ id, demo, t, onFail }) {
       band.rotation.x = Math.PI / 2;
       head.add(band);
       scene.add(head);
-      disposables.push(headGeo, bandGeo);
+      const noseGeo = new THREE.SphereGeometry(0.04, 10, 8);
+      const nose = new THREE.Mesh(noseGeo, near);
+      scene.add(nose);
+      disposables.push(headGeo, bandGeo, noseGeo);
 
       // Props: the common ones in 3D; the 2D view still shows all of them.
       const propMeshes = [];
@@ -95,6 +101,9 @@ export default function Demo3D({ id, demo, t, onFail }) {
           parts[i].quaternion.setFromUnitVectors(UP, v2.sub(v1).normalize());
         });
         head.position.set(...f.head);
+        // Nose points where the face points (perpendicular to the neck), so you can tell which way Kara faces.
+        const u = [(f.joints.head[0] - f.joints.shoulder[0]) / 16, (f.joints.head[1] - f.joints.shoulder[1]) / 16];
+        nose.position.set(f.head[0] - u[1] * 0.13, f.head[1] - u[0] * 0.13, 0);
         for (const m of propMeshes) if (m.userData.at) m.position.set(...to3(f.joints[m.userData.at]));
         render();
       };
@@ -127,6 +136,7 @@ export default function Demo3D({ id, demo, t, onFail }) {
 
       api.current = {
         update,
+        view: (v) => { theta = { side: 0, front: Math.PI / 2, back: -Math.PI / 2, angle: 0.35 }[v]; place(); render(); },
         dispose: () => {
           el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointermove', onMove);
           el.removeEventListener('pointerup', onUp); el.removeEventListener('pointercancel', onUp);
@@ -143,6 +153,9 @@ export default function Demo3D({ id, demo, t, onFail }) {
 
   return (
     <div ref={box} className="demo3d">
+      <div className="seg views" role="group" aria-label="Camera view">
+        {['side', 'front', 'back'].map((v) => <button key={v} type="button" aria-pressed={view === v} className={view === v ? 'on' : ''} onClick={() => { setView(v); api.current?.view(v); }}>{v[0].toUpperCase() + v.slice(1)}</button>)}
+      </div>
       <small className="muted" role="status">{info}</small>
     </div>
   );

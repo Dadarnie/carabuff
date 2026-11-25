@@ -2,6 +2,7 @@
 import { EXERCISES } from '../data/exercises.js';
 import { demoFor } from '../data/demos.js';
 import { Figure } from './Demo.jsx';
+import { highlights } from '../engine/rig3d.js';
 
 export default function DemoGallery() {
   return (
@@ -9,7 +10,7 @@ export default function DemoGallery() {
       {EXERCISES.map((e) => (
         <div key={e.id} className="gallery-item">
           <b>{e.name}</b>
-          <div>{demoFor(e.id) ? [0, 0.5, 1].map((t) => <Figure key={t} demo={demoFor(e.id)} t={t} size={96} />) : 'no demo'}</div>
+          <div>{demoFor(e.id) ? [0, 1].map((t) => <Figure key={t} demo={demoFor(e.id)} t={t} size={140} hl={highlights(e)} guide />) : 'no demo'}</div>
         </div>
       ))}
     </main>

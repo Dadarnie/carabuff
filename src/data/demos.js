@@ -81,15 +81,16 @@ const P = {
     b: s({ hand: ['s', 56, 4] }),
     props: [{ type: 'band', from: [70, 70], at: 'hand' }],
   },
+  // Arms locked at the top: shoulders sit an arm's length above the bars, legs hang.
   dips: {
-    a: { hip: [108, 128], trunk: 176, hand: [114, 102], foot: [86, 172], knee: 'back' },
-    b: { hip: [104, 152], trunk: 165, hand: [114, 102], foot: [82, 192], knee: 'back', elbow: 'back' },
-    props: [{ type: 'dipbars', y: 102 }],
+    a: { hip: [110, 98], trunk: 180, hand: [112, 104], foot: [100, 172], knee: 'back' },
+    b: { hip: [104, 128], trunk: 166, hand: [112, 104], foot: [92, 196], knee: 'back', elbow: 'back' },
+    props: [{ type: 'dipbars', y: 104 }],
   },
   support: {
-    a: { hip: [108, 128], trunk: 178, hand: [112, 102], foot: [86, 172], knee: 'back' },
-    b: { hip: [108, 126], trunk: 178, hand: [112, 102], foot: [86, 170], knee: 'back' },
-    props: [{ type: 'dipbars', y: 102 }],
+    a: { hip: [110, 98], trunk: 180, hand: [112, 104], foot: [104, 176], knee: 'back' },
+    b: { hip: [110, 96], trunk: 180, hand: [112, 104], foot: [104, 174], knee: 'back' },
+    props: [{ type: 'dipbars', y: 104 }],
   },
   bench_dip: {
     a: { hip: [86, 134], trunk: 176, hand: [70, 140], foot: [158, 185], elbow: 'back' },

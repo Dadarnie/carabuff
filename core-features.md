@@ -590,3 +590,9 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Fallbacks:** with no WebGL there is no 3D button, and if three.js fails it falls back to 2D. Reduced motion keeps autoplay off.
   - **Not checked yet:** smoothness on a mid-range phone.
 - **2026-11-26, fix:** the streak start used the UTC date of sign-up, so a morning sign-up in the Philippines counted the day before. It now uses the local day.
+- **2026-11-26, demos made easier to understand (2D and 3D):**
+  - **Muscle colors:** the main muscle is lime and helper muscles pale lime, with a small legend. The mapping is legs → thighs and calves; chest, back and core → torso; shoulders → upper arms; arms → upper arms and forearms (`highlights()` in `rig3d.js`).
+  - **2D guides:** a faint "ghost" of the other end of the rep, plus a dashed arrow for the joint that travels most. The face has an eye and a nose, so you can tell which way Kara faces. Far-side limbs are lighter, so near and far read apart. Hands are drawn as fists.
+  - **Tempo:** hold the start 0.6 s, move 1.5 s (eased), hold the end 0.6 s, come back. A step label shows "Start position", "Move", "End position" or "Back to start".
+  - **3D:** the same colors, a nose, and Side, Front and Back view buttons. It opens at a slight angle.
+  - **Poses fixed:** dips, negative dip and support hold now lock the arms at the top, with shoulders above the bars and legs hanging.

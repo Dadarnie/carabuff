@@ -1,14 +1,14 @@
 {
   "CLAUDE.md": {
-    "mtime": 1795621850.812353,
-    "seen": 1795621852.7134447,
-    "ast_hash": "31bffd387230d0dd3a8025c32b47a464",
+    "mtime": 1795625451.287133,
+    "seen": 1795625454.489341,
+    "ast_hash": "5cbe8db74528b7627690570fff7c7657",
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1795621850.7628396,
-    "seen": 1795621852.7134447,
-    "ast_hash": "ff04ce688aa94145949669544565cb20",
+    "mtime": 1795625451.2383645,
+    "seen": 1795625454.489341,
+    "ast_hash": "11ffd3b67f312a93d32b82d8f6a7f0ac",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -30,9 +30,9 @@
     "semantic_hash": "d961adff3aa026c669f99e79e8cf3c63"
   },
   "HANDOFF.md": {
-    "mtime": 1795621850.7887883,
-    "seen": 1795621852.7134447,
-    "ast_hash": "663d691efa9e83f5384c20f89b9c7a81",
+    "mtime": 1795625451.2623494,
+    "seen": 1795625454.489341,
+    "ast_hash": "60ed20e07677bf5c1f84f35dcafc7856",
     "semantic_hash": ""
   },
   "ux-principles.md": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1795621074.7247026,
-    "seen": 1795621350.2934945,
-    "ast_hash": "c9308459ca9e0092b5c8c8c4333e6bdb",
+    "mtime": 1795625282.881603,
+    "seen": 1795625454.489341,
+    "ast_hash": "f5788a95ce5f9d4728c8b16405a673b9",
     "semantic_hash": ""
   },
   "src/App.jsx": {
@@ -210,15 +210,15 @@
     "semantic_hash": ""
   },
   "src/engine/streak.js": {
-    "mtime": 1795619830.1259274,
-    "seen": 1795620003.4968784,
-    "ast_hash": "156a69f21170fa72594c57e85565153f",
+    "mtime": 1795625392.6979086,
+    "seen": 1795625454.489341,
+    "ast_hash": "3680c8e935082c0c999e15cae66f6578",
     "semantic_hash": ""
   },
   "src/engine/streak.test.js": {
-    "mtime": 1795619830.37158,
-    "seen": 1795620003.4968784,
-    "ast_hash": "4b9f6ee8f1fec23b72bfff4543248cb0",
+    "mtime": 1795625400.6492083,
+    "seen": 1795625454.489341,
+    "ast_hash": "ac8f0544037022a6114300e42dbbeb04",
     "semantic_hash": ""
   },
   "src/screens/Activity.jsx": {
@@ -264,8 +264,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1795621848.7410774,
-    "seen": 1795621852.7134447,
+    "mtime": 1795625449.1574044,
+    "seen": 1795625454.489341,
     "ast_hash": "b863e425fbde80251bd3c68ac8ccba02",
     "semantic_hash": ""
   },
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1795621848.7410774,
-    "seen": 1795621852.7134447,
+    "mtime": 1795625449.1574044,
+    "seen": 1795625454.489341,
     "ast_hash": "455ebb7f9fe84a6974da6bdae43097c2",
     "semantic_hash": ""
   },
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "src/engine/xp.test.js": {
-    "mtime": 1795621224.4025295,
-    "seen": 1795621350.2934945,
-    "ast_hash": "441dab07e695213514dda330722042f9",
+    "mtime": 1795625400.6512084,
+    "seen": 1795625454.489341,
+    "ast_hash": "39862905951201bd6b1060fde0c57a15",
     "semantic_hash": ""
   },
   "src/screens/Town.jsx": {
@@ -432,9 +432,9 @@
     "semantic_hash": ""
   },
   "src/screens/Demo.jsx": {
-    "mtime": 1795621800.7063444,
-    "seen": 1795621852.7134447,
-    "ast_hash": "2284eadb98a68245b2ed23d39115a054",
+    "mtime": 1795625359.7518475,
+    "seen": 1795625454.489341,
+    "ast_hash": "521eff883d85ef888c72d2b7bc614b97",
     "semantic_hash": ""
   },
   "src/screens/DemoGallery.jsx": {
@@ -443,10 +443,28 @@
     "ast_hash": "66bb8cb47567eb03c1965cdd791a7e7a",
     "semantic_hash": ""
   },
+  "src/engine/rig3d.js": {
+    "mtime": 1795625303.2731698,
+    "seen": 1795625454.489341,
+    "ast_hash": "5f40b9c71f41332adec9a1d501e78a8a",
+    "semantic_hash": ""
+  },
+  "src/engine/rig3d.test.js": {
+    "mtime": 1795625303.5965493,
+    "seen": 1795625454.489341,
+    "ast_hash": "209d73015947ecd8f25255c0fc8070b2",
+    "semantic_hash": ""
+  },
+  "src/screens/Demo3D.jsx": {
+    "mtime": 1795625359.7974293,
+    "seen": 1795625454.489341,
+    "ast_hash": "b1630bc35db8312d841f8941e4cecc13",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1795620586.7156062,
-    "seen": 1795621350.2934945,
-    "ast_hash": "bfd2d5516b443780e234ef0181ebff52",
+    "mtime": 1795625282.9112868,
+    "seen": 1795625454.489341,
+    "ast_hash": "3a1f79fc7d6cd6c870d3ef90b68a65ec",
     "semantic_hash": ""
   }
 }

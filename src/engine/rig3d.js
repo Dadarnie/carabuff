@@ -44,3 +44,12 @@ export function pickQuality(nav = typeof navigator !== 'undefined' ? navigator :
   if (cores >= 4 && mem >= 3) return { level: 'mid', shadows: true, pixelRatio: Math.min(dpr, 1.5) };
   return { level: 'low', shadows: false, pixelRatio: 1 };
 }
+
+// Highlight what the exercise works, in 2D and 3D: 'main' for the target muscle, 'helper' for secondary ones.
+const MUSCLE_PARTS = { legs: ['thigh', 'shin'], chest: ['torso'], back: ['torso'], core: ['torso'], shoulders: ['upperArm'], arms: ['upperArm', 'forearm'] };
+export function highlights(exercise) {
+  const out = {};
+  for (const m of exercise?.secondary || []) for (const p of MUSCLE_PARTS[m] || []) out[p] = 'helper';
+  for (const p of MUSCLE_PARTS[exercise?.muscle] || []) out[p] = 'main';
+  return out; // keys are base part ids (thigh, not thigh2)
+}
