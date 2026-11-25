@@ -1,0 +1,72 @@
+// Shared bits: Kara, buttons, top bar, tab bar, bottom sheet.
+
+export function Kara({ size = 120, mood = 'happy', label = 'Kara the carabao' }) {
+  const mouth = mood === 'sad'
+    ? <path d="M86 136 Q100 124 114 136" stroke="#2B2E33" strokeWidth="5" fill="none" strokeLinecap="round" />
+    : <path d="M86 128 Q100 146 114 128Z" fill="#2B2E33" />;
+  return (
+    <svg viewBox="0 0 200 180" width={size} height={size * 0.9} role="img" aria-label={label}>
+      <path d="M64 62 C30 60 12 40 20 12 C30 34 46 42 74 44Z" fill="#FBF1DF" />
+      <path d="M136 62 C170 60 188 40 180 12 C170 34 154 42 126 44Z" fill="#FBF1DF" />
+      <ellipse cx="48" cy="80" rx="15" ry="8" fill="#3B3F45" transform="rotate(-18 48 80)" />
+      <ellipse cx="152" cy="80" rx="15" ry="8" fill="#3B3F45" transform="rotate(18 152 80)" />
+      <ellipse cx="100" cy="94" rx="52" ry="48" fill="#4A4E55" />
+      <rect x="50" y="58" width="100" height="15" rx="7.5" fill="#A6E07A" />
+      <path d="M146 62 L172 50 L166 70Z" fill="#A6E07A" />
+      <circle cx="81" cy="92" r="11" fill="#FFFFFF" /><circle cx="119" cy="92" r="11" fill="#FFFFFF" />
+      <circle cx="83" cy="94" r="6" fill="#111111" /><circle cx="117" cy="94" r="6" fill="#111111" />
+      <ellipse cx="100" cy="124" rx="29" ry="19" fill="#A39E96" />
+      {mouth}
+    </svg>
+  );
+}
+
+export function Btn({ children, kind = 'primary', ...p }) {
+  return <button type="button" className={'btn ' + kind} {...p}>{children}</button>;
+}
+
+export function Pill({ on, children, ...p }) {
+  return <button type="button" aria-pressed={!!on} className={'pill' + (on ? ' on' : '')} {...p}>{children}</button>;
+}
+
+export function TopBar({ onBack, title, right }) {
+  return (
+    <div className="topbar">
+      {onBack ? <button type="button" className="round" aria-label="Back" onClick={onBack}><Chevron /></button> : <span className="round ghost" />}
+      <span className="topbar-title">{title}</span>
+      {right || <span className="round ghost" />}
+    </div>
+  );
+}
+
+export function Steps({ n, of = 5 }) {
+  return <div className="steps" aria-label={`Step ${n} of ${of}`}>{Array.from({ length: of }, (_, i) => <span key={i} className={i < n ? 'on' : ''} />)}</div>;
+}
+
+export function TabBar({ tab, go }) {
+  const tabs = [['home', 'Home', 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['checkin', 'Check in', 'M12 5v14M5 12h14'], ['plan', 'Plan', 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4']];
+  return (
+    <nav className="tabbar" aria-label="Main">
+      {tabs.map(([id, label, d]) => (
+        <button key={id} type="button" className={(tab === id ? 'on ' : '') + (id === 'checkin' ? 'plus' : '')} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+          <span>{label}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+export function Sheet({ title, onClose, children }) {
+  return (
+    <div className="sheet-wrap" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
+      <div className="sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet-head"><b>{title}</b><button type="button" className="round" aria-label="Close" onClick={onClose}>✕</button></div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export const Chevron = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>;
+export const Check = ({ size = 18 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>;

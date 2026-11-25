@@ -1,7 +1,8 @@
 {
   "0": "Rule zero: simple by default, powerful on request",
   "2": "library.test.js",
+  "4": "App.jsx",
   "5": "Carabuff Core Features v1 (FINAL)",
-  "6": "F9 Exercise library (~40)",
-  "8": "engine.test.js"
+  "6": "store.js",
+  "8": "Session.jsx"
 }

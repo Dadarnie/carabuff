@@ -58,7 +58,8 @@ test('mild wrist: bench becomes a machine press', () => {
 test('low energy or low mood: about 30% fewer sets', () => {
   for (const checkin of [{ energy: 'low' }, { mood: 2, energy: 'okay' }]) {
     const w = adaptWorkout({ day: lower, checkin });
-    assert.deepEqual(w.exercises.map((e) => e.sets), [2, 2, 2, 2, 1]);
+    assert.deepEqual(w.exercises.map((e) => e.sets), lower.items.map((i) => Math.max(1, Math.round(i.sets * 0.7))));
+    assert.ok(w.exercises.reduce((t, e) => t + e.sets, 0) < lower.items.reduce((t, i) => t + i.sets, 0));
   }
 });
 
