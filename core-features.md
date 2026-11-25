@@ -176,7 +176,19 @@ The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and y
 - Includes the 10 approved missions (see Decisions).
 - **Home set:** bands, chair, wall, bodyweight and a light dumbbell pair. It covers every muscle group, so a full program works with no gym. Evidence: elastic bands improve older adults' strength and balance (2025 meta-analysis, 25 studies).
 - **Data rule:** we write our own names and instructions. exercises-dataset (MIT text) is a reference only. Never ship Gym visual media. Never copy openGym code (AGPL).
-- **Done when:** every exercise has at least one swap for each joint it stresses, and every gym exercise has a home alternative.
+- **Demonstrations (Must):** every exercise and ladder step has a "How to" sheet, opened by tapping the exercise name or "How to" in the session, warm-up, skills and missions screens.
+  - **Looping 2-frame animation** (start pose ↔ end pose) drawn as flat SVG in our style, with play/pause. Respects reduced motion by showing both frames side by side.
+  - **3 steps**, 2–3 form cues, 1–2 common mistakes, target muscles, and easier/harder variant buttons. Gear tip when relevant (F20).
+  - Works offline. Media ships with the app and is never streamed.
+- **Where the art comes from ($0):**
+  1. **v1:** our own flat SVG poses (start and end), drawn in the Kara style. We own them, there are no license issues, and they match the app.
+  2. **Fallback, check before use:** Everkinetic pose drawings (used by Workout Guide), and wger images, are reported as CC BY-SA. Commercial use is OK with attribution, and any modified image must stay CC BY-SA. Read each repo's LICENSE file and per-image license first.
+  3. **v1.1:** short real video loops the owner records (own rights), for complex lifts.
+  - **Never:** Gym visual, ExerciseDB or WorkoutLabs art, or ripped YouTube or app videos.
+- **Done when:**
+  - Every exercise has at least one swap for each joint it stresses.
+  - Every gym exercise has a home alternative.
+  - Every exercise and ladder step has a demo with start and end poses, steps and cues.
 
 ## F10. Reminders via calendar file (Must)
 - "Add reminders to my calendar" on the plan screen exports the planned days as an `.ics` file with alarms (for example 1 hour before).
