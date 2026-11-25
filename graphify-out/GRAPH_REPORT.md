@@ -1,124 +1,113 @@
-# Graph Report - carabuff  (2026-11-24)
+# Graph Report - carabuff  (2026-11-25)
 
 ## Corpus Check
-- 4 files · ~7,076 words
+- 4 files · ~10,677 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 92 nodes · 112 edges · 18 communities (11 shown, 7 thin omitted)
-- Extraction: 85% EXTRACTED · 15% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.89)
-- Token cost: 95,258 input · 0 output
+- 116 nodes · 160 edges · 10 communities (9 shown, 1 thin omitted)
+- Extraction: 74% EXTRACTED · 26% INFERRED · 0% AMBIGUOUS · INFERRED: 42 edges (avg confidence: 0.84)
+- Token cost: 117,326 input · 0 output
 
 ## Community Hubs (Navigation)
-- Retention loop and rewards
-- Check-in and adaptive engine
-- Project and v1 spec
-- Gamification and data model
-- Family mode
-- Modes, Activity and motion
-- Target users and research
-- Onboarding, plan and safety
-- Core loop and phases
-- Skipping is earned evidence
-- Mascot and visual identity
-- Testing and success metrics
-- Philippines market data
-- Plan document
-- Plan open decisions
-- Validation survey
+- Project docs and Kara
+- Plans, sessions and coach
+- Family, onboarding and gentle mode
+- Adaptive engine, modes and exercises
+- Streaks, XP and 90 days
+- Check-in, skips and evidence
+- Stack, style and budget
+- Activity, analytics and form checker
+- Philippines market and validation
 - Risks
 
 ## God Nodes (most connected - your core abstractions)
-1. `F4 Adaptive workout engine` - 8 edges
-2. `F6 Skipping is earned` - 7 edges
-3. `F13 XP, levels and badges` - 7 edges
-4. `F7 Streak with rest tokens` - 6 edges
-5. `F18 First 90 days journey` - 6 edges
-6. `Gamification (reward showing up and honesty)` - 5 edges
-7. `Carabuff (project)` - 5 edges
-8. `F3 Daily body check-in` - 5 edges
-9. `Gentle mode` - 5 edges
-10. `Derived-from-log principle (not stored)` - 5 edges
+1. `Carabuff Handoff for Any AI Assistant` - 15 edges
+2. `F4 Adaptive Workout Engine (Plain Rules, No AI)` - 9 edges
+3. `Carabuff AI Assistant Rules (CLAUDE.md)` - 7 edges
+4. `Carabuff Core Features v1 Spec (Final)` - 7 edges
+5. `F6 Skipping Is Earned` - 7 edges
+6. `F16 Family Mode` - 7 edges
+7. `openGym (AGPL-3.0, Ideas Only)` - 7 edges
+8. `Rules Coach (Free, No AI)` - 6 edges
+9. `F7 Streak with Rest Tokens` - 6 edges
+10. `F9 Exercise Library (About 40)` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `F4 Adaptive workout engine` --references--> `Adaptation rules table (plain rules, no AI)`  [INFERRED]
+- `Carabuff Handoff for Any AI Assistant` --references--> `Target users: 18-30, Philippines first test market`  [INFERRED]
+  HANDOFF.md → gym-app-plan.md
+- `F20 Gear Tips (Straps, Cuffs, Wraps, Sleeves)` --references--> `Gym App Research Notes`  [INFERRED]
+  core-features.md → gym-app-research.md
+- `Carabuff Core Features v1 Spec (Final)` --conceptually_related_to--> `Plan open decisions`  [INFERRED]
   core-features.md → gym-app-plan.md
-- `Target users: 18-30, Philippines first test market` --cites--> `Women's gym barriers are social`  [INFERRED]
-  gym-app-plan.md → gym-app-research.md
-- `Phase 1 data model (on the phone)` --shares_data_with--> `F7 Streak with rest tokens`  [INFERRED]
-  gym-app-plan.md → core-features.md
-- `React + Vite PWA (planned stack)` --references--> `Tech stack (all free)`  [INFERRED]
-  CLAUDE.md → gym-app-plan.md
-- `F13 XP, levels and badges` --references--> `XP table`  [INFERRED]
+- `F7 Streak with Rest Tokens` --implements--> `Streaks with mercy (1 rest token per week)`  [INFERRED]
+  core-features.md → gym-app-plan.md
+- `F9 Exercise Library (About 40)` --implements--> `Exercise tags: muscle, stresses, level, place, equipment`  [INFERRED]
   core-features.md → gym-app-plan.md
 
 ## Hyperedges (group relationships)
 - **Values calculated from the log, not stored** — gym_app_plan_data_model, core_features_f7_streak_rest_tokens, core_features_f13_xp_levels_badges, core_features_f12_backup_export_import [INFERRED 0.85]
-- **Hook loop: check in, adapted workout, earned skip** — core_features_f3_daily_body_check_in, core_features_f4_adaptive_workout_engine, core_features_f6_skipping_is_earned, core_features_mini_mission [EXTRACTED 1.00]
-- **Progress features calculated from the log** — core_features_f7_streak_rest_tokens, core_features_f8_kara_mascot, core_features_f13_xp_levels_badges, core_features_f15_activity_rings, core_features_f18_first_90_days [EXTRACTED 1.00]
-- **Evidence that the first ~3 months decide retention** — gym_app_research_singh_2024, gym_app_research_lally_2010, gym_app_research_fitbod_dropout_study, core_features_f18_first_90_days [EXTRACTED 1.00]
+- **The Hook: Check-in, Adapt, Earned Skip** — core_features_f3_daily_body_checkin, core_features_f4_adaptive_workout_engine, core_features_f6_skipping_is_earned, gym_app_plan_core_loop [EXTRACTED 1.00]
+- **Values Calculated From the Log, Never Stored** — handoff_derive_from_log_rule, core_features_f7_streak_rest_tokens, core_features_f13_xp_levels_badges, core_features_f15_activity_rings, core_features_f18_first_90_days, core_features_f12_backup_export_import [EXTRACTED 1.00]
+- **openGym Ideas Adopted Into Carabuff** — gym_app_research_opengym, core_features_progression_modes, core_features_deload_on_stall, core_features_plate_math, core_features_fixed_or_rotation_plan, core_features_f21_ai_coach_byok [EXTRACTED 1.00]
 
-## Communities (18 total, 7 thin omitted)
+## Communities (10 total, 1 thin omitted)
 
-### Community 0 - "Retention loop and rewards"
-Cohesion: 0.23
-Nodes (12): F13 XP, levels and badges, F14 Town that grows, F18 First 90 days journey, F5 Workout session and lifting log, F7 Streak with rest tokens, F8 Mascot Kara reactions, Fitbod dropout study (389,481 users), Gamification and streaks evidence (+4 more)
+### Community 0 - "Project docs and Kara"
+Cohesion: 0.18
+Nodes (17): Carabuff AI Assistant Rules (CLAUDE.md), Approved Additions P1-P11 (2026-11-25), F14 Town That Grows, F8 Mascot Kara Reactions, Carabuff Core Features v1 Spec (Final), Carabao mascot, Carabuff Gym App Plan, Growing town world (Baryo theme) (+9 more)
 
-### Community 1 - "Check-in and adaptive engine"
-Cohesion: 0.24
-Nodes (10): F3 Daily body check-in, F4 Adaptive workout engine, F9 Exercise library, Mini mission (5-minute skip alternative), Approved mission list, Autoregulation (load adjusted to readiness), Blagrove 2020 meta-analysis, Colenso-Semple 2023 umbrella review (+2 more)
+### Community 1 - "Plans, sessions and coach"
+Cohesion: 0.14
+Nodes (17): Optional Cool-down, Deload -10% After 2 Stalls, F21 AI Coach (Bring Your Own Key), F2 Weekly Plan, F5 Workout Session and Lifting Log, Fixed Week or Rotation Plans, Plate Math, Progression Modes: Linear and Double Progression (+9 more)
 
-### Community 2 - "Project and v1 spec"
+### Community 2 - "Family, onboarding and gentle mode"
+Cohesion: 0.14
+Nodes (14): Bottom Tab Bar: Home, Plan, Check-in, Family, Activity, F16 Family Mode, F19 Leaderboards by Showing Up, F1 Onboarding and Safety Screener, Gentle Family App for Older Members, Gentle Mode, Kara Voice Levels: Gentle, Normal, Savage, Today's Movement One-Button Session (+6 more)
+
+### Community 3 - "Adaptive engine, modes and exercises"
+Cohesion: 0.14
+Nodes (16): F11 Modes: Gentle, Quiet, Advanced, F4 Adaptive Workout Engine (Plain Rules, No AI), F9 Exercise Library (About 40), Home Exercise Set (Bands, Chair, Wall), Quiet Mode (Machines First), Adaptation rules table (plain rules, no AI), Advanced mode (RPE, periodization), Core loop (reminder, check-in, adapt, earned skip, done) (+8 more)
+
+### Community 4 - "Streaks, XP and 90 days"
+Cohesion: 0.18
+Nodes (15): Build Order for Version 1, F12 Backup: JSON Export and Import, F13 XP, Levels and Badges, F18 First 90 Days Journey, F7 Streak with Rest Tokens, Phase 1 data model (on the phone), Gamification (reward showing up and honesty), Streaks with mercy (1 rest token per week) (+7 more)
+
+### Community 5 - "Check-in, skips and evidence"
+Cohesion: 0.22
+Nodes (10): F20 Gear Tips (Straps, Cuffs, Wraps, Sleeves), F3 Daily Body Check-in (3 Taps), F6 Skipping Is Earned, Approved Mini Mission List, Phase 2: Test with real people, Success metrics (week-4 retention north star), Autoregulation Meta-analysis (Same Gains as Fixed Plans), Dutch Commitment Lottery Cluster RCT (+2 more)
+
+### Community 6 - "Stack, style and budget"
+Cohesion: 0.25
+Nodes (7): Planned Stack: React + Vite PWA with IndexedDB, F10 Reminders via Calendar (.ics) File, Out of Version 1 on Purpose, my-design-system skill, Tech stack (all free), Visual identity: jungle green #12805C, gold, cream, UI Style: Jungle Green, Gold, Cream, Nunito, Feather, motion.dev
+
+### Community 7 - "Activity, analytics and form checker"
 Cohesion: 0.29
-Nodes (8): Carabuff (project), Design canvas artifact, Graphify knowledge graph, IndexedDB on-phone storage, React + Vite PWA (planned stack), F12 Backup: export and import, Core Features version 1 spec (Phase 1 solo PWA), Evidence summary table
+Nodes (6): F15 Activity Rings and Streak Cards, F17 Advanced Analytics (Charts, e1RM, Periodization), F22 On-Device Form Checker, Phase 4: Polish and growth, MediaPipe / MoveNet Pose Estimation Accuracy, BrewedOps Motion Library
 
-### Community 3 - "Gamification and data model"
-Cohesion: 0.29
-Nodes (8): Build order for version 1, Phase 1 data model (on the phone), Gamification (reward showing up and honesty), Streaks with mercy (1 rest token per week), my-design-system skill, Tech stack (all free), Work App Idea (shared XP module reuse), XP table
-
-### Community 4 - "Family mode"
-Cohesion: 0.38
-Nodes (6): Bottom tab bar, F16 Family mode, Family quest and streak-only leaderboard, Phase 3: Family mode (backend), Family programs evidence (2025 meta-analysis), Social support as strongest retention lever
-
-### Community 5 - "Modes, Activity and motion"
-Cohesion: 0.29
-Nodes (7): BrewedOps Motion Library, F11 Modes: gentle, quiet, advanced, F15 Activity rings and streak cards, F17 Advanced analytics, motion.dev, Quiet mode, Cowley & Schneider 2025 (PLOS ONE)
-
-### Community 6 - "Target users and research"
-Cohesion: 0.29
-Nodes (7): Target users: 18-30, Philippines first test market, Why people quit fitness apps, Burton 2017 systematic review, Mammoth Hunters retention study (2026), Older adults: fear and misinformation, Target users: women and older adults, Philippines first, Women's gym barriers are social
-
-### Community 7 - "Onboarding, plan and safety"
-Cohesion: 0.40
-Nodes (6): F10 Reminders via calendar file (.ics), F1 Onboarding and safety screener, F2 Weekly plan, Gentle mode, Mascot voice levels (gentle, normal, savage), Knee osteoarthritis strength training at low-moderate intensity
-
-### Community 8 - "Core loop and phases"
-Cohesion: 0.33
-Nodes (6): Adaptation rules table (plain rules, no AI), Advanced mode (RPE, periodization), Core loop (reminder, check-in, adapt, earned skip, done), Exercise tags: muscle, stresses, level, place, equipment, Phase 1: Solo MVP as a PWA, Phase 4: Polish and growth
-
-### Community 9 - "Skipping is earned evidence"
-Cohesion: 0.50
-Nodes (4): F6 Skipping is earned, Commitment devices evidence, Dutch commitment lottery cluster RCT, Stockholm gym commitment contract trial (1,629)
-
-### Community 10 - "Mascot and visual identity"
-Cohesion: 0.40
-Nodes (4): Carabao mascot, Growing town world (Baryo theme), Taglish language and theme pack, Visual identity: jungle green #12805C, gold, cream
+### Community 8 - "Philippines market and validation"
+Cohesion: 0.67
+Nodes (3): Phase 0: Validate (survey), Philippines Fitness Market Data (Weak, Dated), Philippines Adult Inactivity (DOST-FNRI)
 
 ## Knowledge Gaps
-- **29 isolated node(s):** `Core loop (reminder, check-in, adapt, earned skip, done)`, `Exercise tags: muscle, stresses, level, place, equipment`, `Phase 4: Polish and growth`, `Carabuff Gym App Plan`, `Plan open decisions` (+24 more)
+- **29 isolated node(s):** `Success metrics (week-4 retention north star)`, `Phase 0: Validate (survey)`, `Risks and mitigations`, `Work App Idea (shared XP module reuse)`, `Core loop (reminder, check-in, adapt, earned skip, done)` (+24 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 32 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `F4 Adaptive workout engine` connect `Check-in and adaptive engine` to `Retention loop and rewards`, `Core loop and phases`, `Gamification and data model`, `Onboarding, plan and safety`?**
-  _High betweenness centrality (0.210) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `F4 Adaptive workout engine` (e.g. with `F9 Exercise library` and `Adaptation rules table (plain rules, no AI)`) actually correct?**
-  _`F4 Adaptive workout engine` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Core loop (reminder, check-in, adapt, earned skip, done)`, `Exercise tags: muscle, stresses, level, place, equipment`, `Phase 4: Polish and growth` to the rest of the system?**
+- **Why does `F4 Adaptive Workout Engine (Plain Rules, No AI)` connect `Adaptive engine, modes and exercises` to `Project docs and Kara`, `Plans, sessions and coach`, `Streaks, XP and 90 days`, `Check-in, skips and evidence`?**
+  _High betweenness centrality (0.413) - this node is a cross-community bridge._
+- **Are the 4 inferred relationships involving `Carabuff Handoff for Any AI Assistant` (e.g. with `Carabao mascot` and `Clucky-inspired style (not a copy)`) actually correct?**
+  _`Carabuff Handoff for Any AI Assistant` has 4 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `Success metrics (week-4 retention north star)`, `Phase 0: Validate (survey)`, `Risks and mitigations` to the rest of the system?**
   _29 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Why does `F13 XP, levels and badges` connect `Retention loop and rewards` to `Project and v1 spec`, `Gamification and data model`?**
-  _High betweenness centrality (0.149) - this node is a cross-community bridge._
-- **Why does `F7 Streak with rest tokens` connect `Retention loop and rewards` to `Skipping is earned evidence`, `Gamification and data model`, `Onboarding, plan and safety`?**
-  _High betweenness centrality (0.128) - this node is a cross-community bridge._
+- **Should `Plans, sessions and coach` be split into smaller, more focused modules?**
+  _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._
+- **Why does `Carabuff Handoff for Any AI Assistant` connect `Project docs and Kara` to `Family, onboarding and gentle mode`, `Adaptive engine, modes and exercises`, `Stack, style and budget`?**
+  _High betweenness centrality (0.372) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `F4 Adaptive Workout Engine (Plain Rules, No AI)` (e.g. with `F9 Exercise Library (About 40)` and `Advanced mode (RPE, periodization)`) actually correct?**
+  _`F4 Adaptive Workout Engine (Plain Rules, No AI)` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **Should `Family, onboarding and gentle mode` be split into smaller, more focused modules?**
+  _Cohesion score 0.13970588235294118 - nodes in this community are weakly interconnected._
