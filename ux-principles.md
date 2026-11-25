@@ -3,6 +3,37 @@
 Every screen follows these. Each law is turned into a concrete Carabuff rule. Source list: Laws of UX (lawsofux.com), the 30 laws.
 Use it as a review checklist: before a screen ships, check it against the rules it touches.
 
+## Rule zero: simple by default, powerful on request
+Carabuff has many features. A new user should feel like it has three: **check in, train, keep the streak.**
+
+**1. Kara decides, the user can change it.** Every choice has a smart default already picked: split, sets, rest, units (from the phone's region), mission. The user only *confirms*. Changing it is always possible, but it's never required.
+
+**2. Two layers on every screen.**
+- **Layer 1 (always visible):** one main thing and one main button. On Home that's today's workout and "Check in and start". On Session it's the current set and ✓. On Check-in it's mood, energy and sore spots.
+- **Layer 2 (one tap away, behind "⋯", "More" or "Customize"):** add/remove set, swap, notes, RPE, optional check-in tiles, other splits, units, custom exercises.
+
+**3. Features unlock over time, not on day 1:**
+
+| When | What appears |
+|---|---|
+| Day 1 | Check-in, today's workout, streak, Kara. Nothing else on Home. |
+| After 1st workout | Finish screen, XP bar |
+| Day 3 | "Skip?" explained the first time it's needed; Activity rings |
+| Week 2 | The town, Skills (if calisthenics is chosen) |
+| Week 3+ | Split builder, the "Customize" options, family invite |
+| Any time | Advanced mode (Settings), for people who want all of it right away |
+
+Each new thing is introduced once, with one line from Kara, when it first becomes useful. No tours or tutorials.
+
+**4. Budgets per screen:**
+- 1 primary button.
+- At most 5 choices visible at once.
+- At most 3 cards above the fold.
+- Text under 12 words per line of copy.
+- Numbers only where they help the next action.
+
+**5. Onboarding is 5 steps max:** goal → days per week → where you train → safety check → meet Kara. Everything else (units, split, style details) uses defaults and can be changed later.
+
 ## The 8 that matter most for Carabuff
 1. **Fitts's Law:** the main action is a big button (at least 56 px tall) in the thumb zone at the bottom. Tap targets are at least 44 px.
 2. **Hick's Law + Choice Overload:** always show **one recommended option first**, such as Kara's suggested split, the default mission or the default style. Hide the rest behind "More options".

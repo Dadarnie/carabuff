@@ -53,14 +53,14 @@ The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and y
 
 ## F1. Onboarding and safety screener (Must)
 **Story:** As a new user, I set up in under 2 minutes and know the app is safe for my body.
-- Steps:
-  1. Age gate (18+).
-  2. Goal: get consistent, build muscle, lose weight, or stay healthy.
-  3. Experience: new, some, or experienced.
-  4. Gym days per week (2–6) and which weekdays.
-  5. Where: gym, home, or both.
-  6. Safety screener, 5 yes/no questions: heart condition, high blood pressure, joint or back problem, pregnancy, dizziness or chest pain when active.
-  7. Meet **Kara** the carabao: pick a voice level (gentle, normal or savage).
+- **5 steps max** (simple by default, see `ux-principles.md` rule zero):
+  1. Age gate (18+) and goal (get consistent, build muscle, lose weight, stay healthy), on one screen.
+  2. Days per week (2–6). Kara picks the weekdays and the split.
+  3. Where and how you train: gym, home basics, calisthenics, or a mix (the F23 style picker). Experience is asked here as one tap: new, some, experienced.
+  4. Safety screener, 5 yes/no questions: heart condition, high blood pressure, joint or back problem, pregnancy, dizziness or chest pain when active.
+  5. Meet **Kara**: voice level (gentle, normal, savage). Normal is preselected.
+- **Not asked in onboarding:** units (guessed from the phone's region), sets, rest, custom split, equipment. Defaults are used, and all of these are changeable later.
+- **Progressive reveal:** after onboarding, Home shows only the check-in, today's workout, the streak and Kara. Other features appear on the schedule in `ux-principles.md` rule zero, each introduced once by Kara when it becomes useful. Advanced mode shows everything at once.
 - Any "yes" on the screener shows "check with a doctor first" and turns on gentle mode. The user can change it later.
 - Shows "Carabuff gives general guidance, not medical advice."
 - **Done when:** a new user reaches Home with a plan for this week; screener answers are stored only on the phone.
