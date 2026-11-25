@@ -95,7 +95,7 @@ Each exercise in the library carries tags: `muscle`, `stresses` (knee, back, sho
 - Flat illustrations with no outlines, small palette, big bold headings and numbers, pill buttons, bottom tab bar.
 - Streak row where each done day shows a little mascot face.
 - "Skipping is earned" screen with dark mission tiles: wall sit, walk, stretch, chair squats, push-ups, tell your buddy. Tiles that would load a sore joint are dimmed.
-- **Our own identity:** electric violet `#5B3FD9` as the signature color (changed from jungle green on 2026-11-25), sunny yellow `#FFC93C` for rewards and cream as supporting colors. Never Clucky's orange, rooster or wording.
+- **Our own identity:** deep green `#0F5C45` with soft lime `#A6E07A` as the signature colors (2026-11-25: jungle green, then violet, then lime and forest, then softened to match the user's reference shots), orange `#FF8A3D` for rewards and cream as supporting colors. Never Clucky's rooster or wording.
 
 **UI:** use the `my-design-system` skill. It already covers XP bars, levels, streaks and achievements, with game/RPG and pixel/retro themes.
 

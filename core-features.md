@@ -39,6 +39,7 @@ Version 1 = Phase 1 solo PWA: no server, no accounts, everything on the phone.
 | F26 | Cardio and walking log | Must | Log cardio | Strong (WHO guideline) |
 | F27 | Split checker: suggestions, never blocks | Must | Split check | Strong (volume) / practical (recovery) |
 | F28 | Make a plan for someone (e.g. a parent) | Should (v1.1, share by file/QR; live sync Phase 3) | Plan for someone | Strong (older-adult guidance) |
+| F29 | Flex poses and progress photos | Should | Flex poses | Practical (same pose + light makes photos comparable) |
 | F16 | Family mode + gentle family app | Later (Phase 3) | Family town, Invite family | Weak, test it |
 | F19 | Leaderboards by showing up | Later (Phase 3 / later) | (to design) | — |
 | F21 | AI coach, bring your own key | Later | (to design) | — |
@@ -405,6 +406,12 @@ Approved by the owner on 2026-11-25. three.js is approved as a dependency for th
 - **Phase 3 (family mode):** live updates. The plan maker can tweak the plan and see "moved today", never health details.
 - **Done when:** a plan made for a 60+ profile passes the older-adult checks, imports from a QR or file on another phone, and triggers that person's own safety screener.
 
+
+## F29. Flex poses and progress photos (Should)
+- A guide for progress photos: 4 core poses (relaxed front, front double biceps, back double biceps, side chest). 3 more (most muscular, abs and thigh, front lat spread) sit behind "+ 3 more".
+- Each pose shows the figure rig (same SVG body as the exercise demos, F9), a front or back view tag, and 3 short tips.
+- "Take photo" uses a 5-second timer. Photos stay on the phone, like all other data. Kara suggests a reshoot every 4 weeks, same spot and light.
+- Entry: from Activity. Later, side-by-side compare of old and new photos.
 ## F16. Family mode (Later, Phase 3)
 - Groups, invite by code or QR, nudges, family quest, a leaderboard by streak, the shared town.
 - Needs a backend. Spec in `gym-app-plan.md` Phase 3.

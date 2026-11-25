@@ -85,17 +85,17 @@ Each new thing is introduced once, with one line from Kara, when it first become
 - **Skip screen:** sort missions so the 2–3 best fits are on top (Hick).
 - **Done:** check-in v2: the optional tiles (sleep, stress, water) should look secondary or collapse under "More", so the 3 core taps stand out (Cognitive Load, Selective Attention).
 
-## Color rules (palette changed to violet on 2026-11-25)
+## Color rules (soft lime and deep green, 2026-11-25)
 | Role | Color | Rule |
 |---|---|---|
-| **Main / brand** | Electric violet `#5B3FD9` (dark `#3F2A9E`, tint `#E9E4FF`) | Main buttons, Kara's headband, selected states. One violet primary button per screen. |
-| **Reward** | Sunny yellow `#FFC93C` | Only for wins: streaks, PRs, unlocks, the finish screen. Never decoration. |
+| **Main / brand** | Deep green `#0F5C45` (text on it `#D9F5B8`), soft lime `#A6E07A`, pale lime tint `#E3F6CF` | Main buttons are deep green with pale lime text. Soft lime for Kara's headband, tags and secondary fills. Never neon lime: keep it soft. One deep green primary button per screen. |
+| **Reward** | Orange `#FF8A3D` | Only for wins: streaks, PRs, unlocks, the finish screen. Never decoration. |
 | **Done** | Green `#2BC48A` | Small ✓ marks only. |
 | **Area colors** | Blue `#2F5BEA` cardio · Coral `#FF6B4A` family | One meaning each (Law of Similarity). |
-| **Base** | Light gray `#F3F4F1`, white cards, ink tiles `#1B1B1B` | 60-30-10: about 60% calm base, 30% cards and tiles, 10% accent. |
+| **Base** | Pale green-white `#F3FAEA`, white cards, ink tiles `#1B1B1B` | 60-30-10: about 60% calm base, 30% cards and tiles, 10% accent. |
 
 - **Never red for a miss.** Missed days fade to gray. Red is only for real danger, like sharp pain or a safety warning.
-- **Contrast:** text needs at least 4.5:1, and higher in gentle mode. White on violet is about 7:1.
+- **Contrast:** text needs at least 4.5:1, and higher in gentle mode. Pale lime on deep green is about 6.5:1.
 - **Never rely on color alone.** Always add an icon or label (✓, flame, lock). About 1 in 12 men are color-blind.
-- **Warm for motivation, cool for calm.** Yellow and coral go on streak and reward moments. Violet and blue go on planning and settings. This is design practice, not strong research.
+- **Warm for motivation, cool for calm.** Orange and coral go on streak and reward moments. Green and blue go on planning and settings. This is design practice, not strong research.
 - **Dark mode later:** a "midnight" theme as an option, not the default, because it's harder for older eyes.
