@@ -40,7 +40,7 @@ function Prop({ p, j }) {
 }
 
 // Main muscle in lime, helpers in pale lime (the legend says so). Far-side limbs are lighter, like they're further away.
-const COL = { main: '#7CC24E', helper: '#C9E8A6', near: '#4A4E55', far: '#9A9EA4' };
+const COL = { main: '#7CC24E', helper: '#C9E8A6', near: '#4A4E55', far: '#9A9EA4', mainFar: '#B4DC8C', helperFar: '#E1F2CF' };
 const JOINTS = ['hand', 'hip', 'foot', 'shoulder'];
 
 // The joint that travels the most shows the motion arrow.
@@ -50,14 +50,17 @@ function mover(demo) {
 }
 
 function Body({ j, hl = {}, ghost = false }) {
-  const c = (part, near = true) => (ghost ? '#B7C9A8' : hl[part] ? COL[hl[part]] : near ? COL.near : COL.far);
+  const c = (part, near = true) => (ghost ? '#B7C9A8' : hl[part] ? COL[hl[part] + (near ? '' : 'Far')] : near ? COL.near : COL.far);
   const toe = (f) => [f[0] + 10, f[1]];
   const u = [(j.head[0] - j.shoulder[0]) / 16, (j.head[1] - j.shoulder[1]) / 16];
   const front = [-u[1], u[0]]; // the way the face points
+  // Far-side arm and leg are drawn a little back and up (a slight 3/4 view), so both hands and both feet show.
+  const f = (p) => [p[0] - 11, p[1] - 3];
   return (
     <g opacity={ghost ? 0.55 : 1}>
-      {line(j.shoulder, j.elbow2, 12, c('upperArm', false))}{line(j.elbow2, j.hand2, 10, c('forearm', false))}
-      {line(j.hip, j.knee2, 15, c('thigh', false))}{line(j.knee2, j.foot2, 13, c('shin', false))}{line(j.foot2, toe(j.foot2), 7, ghost ? c('shin') : COL.far)}
+      {line(f(j.shoulder), f(j.elbow2), 12, c('upperArm', false))}{line(f(j.elbow2), f(j.hand2), 10, c('forearm', false))}
+      {!ghost && <circle cx={f(j.hand2)[0]} cy={f(j.hand2)[1]} r="5" fill={hl.forearm ? COL[hl.forearm + 'Far'] : COL.far} />}
+      {line(f(j.hip), f(j.knee2), 15, c('thigh', false))}{line(f(j.knee2), f(j.foot2), 13, c('shin', false))}{line(f(j.foot2), toe(f(j.foot2)), 7, ghost ? c('shin') : COL.far)}
       {line(j.hip, j.shoulder, 24, c('torso'))}
       <circle cx={j.head[0]} cy={j.head[1]} r="13" fill={ghost ? '#B7C9A8' : COL.near} />
       {!ghost && <>

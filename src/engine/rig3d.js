@@ -1,25 +1,39 @@
 // F24: turns the 2D rig (src/engine/rig.js) into 3D body parts. No three.js here, so it stays testable.
 // 2D stage: x forward, y down, floor y = 185. 3D: X forward, Y up (floor 0), Z toward the camera.
-// The near-side limbs sit at +Z, far-side limbs at −Z. Units: 1 stage pixel = 0.01.
+// The near-side limbs sit at +Z, far-side limbs at −Z, spaced by shoulder, hip, grip and stance width. 1 stage px = 0.01 m.
 import { solve, GROUND, L } from './rig.js';
 
 const S = 0.01;
-const SIDE = 0.11; // half shoulder / hip width
+const SHOULDER = 0.17; // half shoulder width (m)
+const HIP = 0.1;       // half hip width
 export const to3 = (p, z = 0) => [(p[0] - 110) * S, (GROUND - p[1]) * S, z];
 
-// Body parts: [id, from joint, to joint, z, radius, length (stage px)].
+// Body parts: [id, from joint, to joint, side (+1 near, -1 far), radius, length (stage px)].
 export const PARTS = [
   ['torso', 'hip', 'shoulder', 0, 13, L.torso],
-  ['upperArm', 'shoulder', 'elbow', SIDE, 6, L.upper], ['forearm', 'elbow', 'hand', SIDE, 5, L.fore],
-  ['upperArm2', 'shoulder', 'elbow2', -SIDE, 6, L.upper], ['forearm2', 'elbow2', 'hand2', -SIDE, 5, L.fore],
-  ['thigh', 'hip', 'knee', SIDE * 0.7, 8, L.thigh], ['shin', 'knee', 'foot', SIDE * 0.7, 6.5, L.shin],
-  ['thigh2', 'hip', 'knee2', -SIDE * 0.7, 8, L.thigh], ['shin2', 'knee2', 'foot2', -SIDE * 0.7, 6.5, L.shin],
+  ['upperArm', 'shoulder', 'elbow', 1, 6, L.upper], ['forearm', 'elbow', 'hand', 1, 5, L.fore],
+  ['upperArm2', 'shoulder', 'elbow2', -1, 6, L.upper], ['forearm2', 'elbow2', 'hand2', -1, 5, L.fore],
+  ['thigh', 'hip', 'knee', 1, 8, L.thigh], ['shin', 'knee', 'foot', 1, 6.5, L.shin],
+  ['thigh2', 'hip', 'knee2', -1, 8, L.thigh], ['shin2', 'knee2', 'foot2', -1, 6.5, L.shin],
 ];
 
-// Segments for one frame: { id, a: [x,y,z], b: [x,y,z], r, len }. Lengths match the 2D rig exactly.
+// How far each joint sits from the middle (Z). grip = half the hand spacing, stance = half the foot spacing,
+// set per exercise in demos.js. Elbows and knees sit between their ends, flared out a little.
+function zOf(joint, side, demo) {
+  const grip = demo.grip ?? 0.2, stance = demo.stance ?? 0.12;
+  const z = { shoulder: SHOULDER, hip: HIP, hand: grip, foot: stance, elbow: (SHOULDER + grip) / 2 + 0.03, knee: (HIP + stance) / 2 + 0.02 };
+  return side * z[joint.replace(/2$/, '')];
+}
+
+// Segments for one frame: { id, a: [x,y,z], b: [x,y,z], r, len }. The side view (x, y) matches the 2D rig exactly.
 export function frame3d(demo, t) {
   const j = solve(demo.a, demo.b, t);
-  const segs = PARTS.map(([id, from, to, z, r, len]) => ({ id, a: to3(j[from], z), b: to3(j[to], z), r: r * S, len: len * S }));
+  const segs = PARTS.map(([id, from, to, side, r, len]) => ({
+    id,
+    a: to3(j[from], side ? zOf(from, side, demo) : 0),
+    b: to3(j[to], side ? zOf(to, side, demo) : 0),
+    r: r * S, len: len * S,
+  }));
   return { segs, head: to3(j.head, 0), joints: j };
 }
 

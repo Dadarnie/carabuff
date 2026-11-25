@@ -49,7 +49,7 @@ export default function Demo3D({ id, demo, t, hl = {}, onFail }) {
       scene.add(ground);
 
       const UP = new THREE.Vector3(0, 1, 0);
-      const parts = PARTS.map(([pid, , , z, r, len]) => {
+      const parts = PARTS.map(([pid, , , z, r, len]) => { // z = side: +1 near, -1 far
         const geo = new THREE.CapsuleGeometry(r * 0.01, len * 0.01, 4, q.level === 'low' ? 8 : 14);
         const m = new THREE.Mesh(geo, colorFor(pid, z));
         m.castShadow = q.shadows;
@@ -82,8 +82,8 @@ export default function Demo3D({ id, demo, t, hl = {}, onFail }) {
         return mesh;
       };
       for (const p of demo.props || []) {
-        if (p.type === 'bar') addProp(new THREE.CylinderGeometry(0.02, 0.02, 1.4, 10), dark, p.at, [Math.PI / 2, 0, 0]);
-        else if (p.type === 'dumbbell') addProp(new THREE.CylinderGeometry(0.04, 0.04, 0.32, 10), dark, p.at, [Math.PI / 2, 0, 0]);
+        if (p.type === 'bar') addProp(new THREE.CylinderGeometry(0.02, 0.02, Math.max(1.4, (demo.grip ?? 0.2) * 2 + 0.5), 10), dark, p.at, [Math.PI / 2, 0, 0]);
+        else if (p.type === 'dumbbell') for (const side of [1, -1]) { const m = addProp(new THREE.CylinderGeometry(0.04, 0.04, 0.22, 10), dark, p.at, [Math.PI / 2, 0, 0]); m.userData.side = side; }
         else if (p.type === 'bench') { const m = addProp(new THREE.BoxGeometry(p.w * 0.01, 0.06, 0.32), propM); m.position.set(...to3([p.x + p.w / 2, p.y + 4])); }
         else if (p.type === 'chair') { const m = addProp(new THREE.BoxGeometry(0.4, 0.05, 0.4), mat(0xb5833a)); m.position.set(...to3([p.x + 20, p.y + 3])); }
         else if (p.type === 'wall') { const m = addProp(new THREE.BoxGeometry(0.1, 2, 1.6), mat(0xe3efd6)); m.position.set(...to3([p.x + 5, 85])); }
@@ -98,13 +98,15 @@ export default function Demo3D({ id, demo, t, hl = {}, onFail }) {
         f.segs.forEach((s, i) => {
           v1.set(...s.a); v2.set(...s.b);
           parts[i].position.copy(v1).add(v2).multiplyScalar(0.5);
-          parts[i].quaternion.setFromUnitVectors(UP, v2.sub(v1).normalize());
+          const d = v2.sub(v1);
+          parts[i].scale.y = d.length() / s.len; // ponytail: scales the caps too, only by a few %
+          parts[i].quaternion.setFromUnitVectors(UP, d.normalize());
         });
         head.position.set(...f.head);
         // Nose points where the face points (perpendicular to the neck), so you can tell which way Kara faces.
         const u = [(f.joints.head[0] - f.joints.shoulder[0]) / 16, (f.joints.head[1] - f.joints.shoulder[1]) / 16];
         nose.position.set(f.head[0] - u[1] * 0.13, f.head[1] - u[0] * 0.13, 0);
-        for (const m of propMeshes) if (m.userData.at) m.position.set(...to3(f.joints[m.userData.at]));
+        for (const m of propMeshes) if (m.userData.at) m.position.set(...to3(f.joints[m.userData.at], m.userData.side ? m.userData.side * (demo.grip ?? 0.2) : 0));
         render();
       };
 

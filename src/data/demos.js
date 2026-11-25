@@ -202,6 +202,24 @@ const P = {
   },
 };
 
+// Hand and foot spacing for the 3D view (half widths, meters): [grip, stance]. Shoulders are 0.17, hips 0.10.
+// Defaults are 0.20 and 0.12. Wide grips for bars and push-ups; squats stand shoulder-wide; split stances stay hip-wide.
+const WIDTH = {
+  squat: [0.2, 0.18], back_squat: [0.3, 0.18], goblet: [0.12, 0.18], leg_press: [0.24, 0.16],
+  split: [0.2, 0.09], bulgarian: [0.2, 0.09], shrimp: [0.2, 0.1], pistol: [0.2, 0.1],
+  rdl: [0.22, 0.12], deadlift: [0.22, 0.13], bridge: [0.24, 0.14], single_bridge: [0.24, 0.12], hip_thrust: [0.3, 0.16],
+  leg_curl: [0.24, 0.1], sit_to_stand: [0.24, 0.15],
+  pushup: [0.27, 0.1], knee_pushup: [0.27, 0.1], incline_pushup: [0.27, 0.1], wall_pushup: [0.26, 0.12],
+  bench: [0.3, 0.2], db_bench: [0.24, 0.2], seated_press: [0.24, 0.16], band_press: [0.22, 0.14],
+  dips: [0.24, 0.08], support: [0.24, 0.08], bench_dip: [0.22, 0.14],
+  bent_row: [0.24, 0.14], db_row: [0.2, 0.14], seated_row: [0.12, 0.14], band_row: [0.18, 0.12], towel_row: [0.12, 0.14], inverted_row: [0.27, 0.1],
+  pullup: [0.3, 0.08], hang: [0.3, 0.08], muscle_up: [0.27, 0.08], pulldown: [0.34, 0.16],
+  ohp: [0.23, 0.14], landmine: [0.08, 0.15], raise: [0.2, 0.12], seated_band_press: [0.22, 0.16], curl: [0.2, 0.13], pushdown: [0.12, 0.13],
+  plank: [0.17, 0.1], side_plank: [0.17, 0.08], dead_bug: [0.2, 0.12], hollow: [0.17, 0.08], tuck_l_sit: [0.2, 0.06], l_sit: [0.2, 0.06],
+  wall_plank: [0.22, 0.1], wall_walk: [0.22, 0.1], handstand: [0.22, 0.06], single_leg_stand: [0.2, 0.1], carry: [0.2, 0.11],
+};
+for (const [k, [grip, stance]] of Object.entries(WIDTH)) Object.assign(P[k], { grip, stance });
+
 const wallHand = { ...P.handstand, props: [{ type: 'wall', x: 116 }] };
 
 // Exercise id → pattern. Every exercise in the library has one (tested).

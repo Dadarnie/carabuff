@@ -596,3 +596,12 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Tempo:** hold the start 0.6 s, move 1.5 s (eased), hold the end 0.6 s, come back. A step label shows "Start position", "Move", "End position" or "Back to start".
   - **3D:** the same colors, a nose, and Side, Front and Back view buttons. It opens at a slight angle.
   - **Poses fixed:** dips, negative dip and support hold now lock the arms at the top, with shoulders above the bars and legs hanging.
+- **2026-11-26, wider hands and feet in demos:**
+  - **3D spacing:** joints sit apart by real widths: shoulders ±0.17 m, hips ±0.10 m, and each exercise has its own grip and stance (`WIDTH` in `demos.js`). Examples:
+    - back squat: wide grip, shoulder-wide stance
+    - bench and pull-ups: wide grip
+    - split squats: hip-wide feet
+    - push-ups: hands wider than shoulders
+  - **3D details:** elbows and knees flare out a little between their ends. The bar spans the grip, and dumbbells sit in both hands.
+  - **2D:** the far-side arm and leg are drawn slightly back and up, a light 3/4 view, so both hands and both feet show. The far side uses lighter colors.
+  - **Tests:** the side view still matches the 2D rig exactly, and hands are never narrower than the shoulders unless the grip is set close on purpose.
