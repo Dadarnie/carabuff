@@ -415,29 +415,27 @@ Progress charts, the stats screen (History v2), estimated 1RM, weekly volume per
 Accounts, server, push notifications, AI, photo food logging, voice logging, social feed, payments, separate history and stats screen.
 
 ## Final screens (canvas)
-- **Use:**
-  - Home v2
-  - Check-in v2
-  - Skipping is earned
-  - Weekly plan
-  - Workout session
-  - Workout finished
-  - Activity
-  - Settings and modes
-  - Onboarding: safety check
-  - Style picker
-  - Warm-up
-  - Skills (calisthenics)
-  - Exercise demo
-  - Split builder
-  - Log cardio
-  - Units and equipment
-  - Switch split
-  - Create your own exercise
-- **Main flow:** Onboarding → Style picker → Weekly plan → Home v2 → Check-in v2 → Warm-up → Workout session → Workout finished → Home v2. Side paths: Home → Skip? → mission → Home; Home → Activity; Plan → Skills.
-- **Phase 3:** Invite family, Family town.
-- **Phase 4:** History v2 (stats).
-- **Replaced:** Home (v1), Body check-in (v1) and History (v1) are kept on the canvas for reference only.
+**FINAL, 2026-11-25.** The canvas page "v1 Final" lays these out in flow order, one row per flow. Old v1 screens are on the "Archive" page.
+
+**1 · Onboarding (5 steps):** Goal → Days per week → How you train → Safety check → Meet Kara → Weekly plan.
+
+**2 · Daily loop:** Home → Check-in → Warm-up → Workout session (How to → Exercise demo) → Workout finished → Home.
+
+**3 · Side paths:**
+- Home → Skip? → mission → Home.
+- Home tab bar → Activity → Log cardio → Activity.
+- Plan → Calisthenics skills → How to / Start skill session.
+
+**4 · Customize and settings (layer 2, never required):**
+- Plan → Split builder → Switch split, or Create your own exercise.
+- Home (gear icon) → Settings → Units and equipment.
+
+**5 · Later phases:** Invite family and Family town (Phase 3); Stats (Phase 4).
+
+**Navigation rules:**
+- Every screen has a back button, or is a tab.
+- Tab bar: Home · Plan · (+) Check-in · Family · Activity. Settings is behind the gear on Home.
+- No final screen links to an archived screen.
 
 ## Decisions (all final)
 1. **Proof of going:** honor system in version 1. No location or photo checks. Revisit only if testers say it's too easy to cheat.
