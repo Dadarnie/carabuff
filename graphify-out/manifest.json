@@ -6,16 +6,16 @@
     "semantic_hash": "f4a0a926e9eeb30642be3b73db0f1500"
   },
   "core-features.md": {
-    "mtime": 1795603367.271333,
-    "seen": 1795603824.3837647,
-    "ast_hash": "d59ae9da1d3c765031c463432af7fd89",
-    "semantic_hash": "d59ae9da1d3c765031c463432af7fd89"
+    "mtime": 1795615771.2261138,
+    "seen": 1795617968.9755921,
+    "ast_hash": "82057a29ee5927fccb168957eb59d1e4",
+    "semantic_hash": "82057a29ee5927fccb168957eb59d1e4"
   },
   "gym-app-plan.md": {
-    "mtime": 1795524425.432492,
-    "seen": 1795524657.3180404,
-    "ast_hash": "f5cb091b47c6f1f7311c9f1f950c94a4",
-    "semantic_hash": "f5cb091b47c6f1f7311c9f1f950c94a4"
+    "mtime": 1795615759.0595841,
+    "seen": 1795617968.9755921,
+    "ast_hash": "12e48d3e7707847cb0df87b0f16a0e3b",
+    "semantic_hash": "12e48d3e7707847cb0df87b0f16a0e3b"
   },
   "gym-app-research.md": {
     "mtime": 1795599262.9872615,
@@ -30,15 +30,15 @@
     "semantic_hash": "d961adff3aa026c669f99e79e8cf3c63"
   },
   "HANDOFF.md": {
-    "mtime": 1795601109.7667565,
-    "seen": 1795601439.145334,
-    "ast_hash": "8d33b3ac16b26af967d0bc6dbad15b76",
-    "semantic_hash": "8d33b3ac16b26af967d0bc6dbad15b76"
+    "mtime": 1795615759.038002,
+    "seen": 1795617968.9755921,
+    "ast_hash": "e020a6a7b9f340e505a4830f211828f9",
+    "semantic_hash": "e020a6a7b9f340e505a4830f211828f9"
   },
   "ux-principles.md": {
-    "mtime": 1795602453.8392837,
-    "seen": 1795603824.3837647,
-    "ast_hash": "57f471726294239381ef67e12cbdd40e",
-    "semantic_hash": "57f471726294239381ef67e12cbdd40e"
+    "mtime": 1795615759.080026,
+    "seen": 1795617968.9755921,
+    "ast_hash": "603f6eee50ff46ecd26bccbe38ba36ab",
+    "semantic_hash": "603f6eee50ff46ecd26bccbe38ba36ab"
   }
 }
