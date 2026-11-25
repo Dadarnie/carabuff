@@ -413,6 +413,10 @@ Accounts, server, push notifications, AI, photo food logging, voice logging, soc
   - Style picker
   - Warm-up
   - Skills (calisthenics)
+  - Exercise demo
+  - Split builder
+  - Log cardio
+  - Units and equipment
 - **Main flow:** Onboarding → Style picker → Weekly plan → Home v2 → Check-in v2 → Warm-up → Workout session → Workout finished → Home v2. Side paths: Home → Skip? → mission → Home; Home → Activity; Plan → Skills.
 - **Phase 3:** Invite family, Family town.
 - **Phase 4:** History v2 (stats).

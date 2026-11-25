@@ -49,7 +49,7 @@ Use it as a review checklist: before a screen ships, check it against the rules 
 
 ## Fixes for the current canvas (to do)
 - **Session:** keep only one exercise visible, and move "Next" to a small bar (Flow, Miller). It already mostly does this.
-- **Split picker (F2/F25):** highlight Kara's recommended split, and put the other 6 behind "More splits" (Hick, Choice Overload).
+- **Done:** split picker (F2/F25): highlight Kara's recommended split, and put the other 6 behind "More splits" (Hick, Choice Overload).
 - **Style picker:** pre-select the suggested style and keep it to 4 tiles. This is already OK.
 - **Skip screen:** sort missions so the 2–3 best fits are on top (Hick).
-- **Check-in v2:** the optional tiles (sleep, stress, water) should look secondary or collapse under "More", so the 3 core taps stand out (Cognitive Load, Selective Attention).
+- **Done:** check-in v2: the optional tiles (sleep, stress, water) should look secondary or collapse under "More", so the 3 core taps stand out (Cognitive Load, Selective Attention).
