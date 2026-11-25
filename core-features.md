@@ -177,7 +177,10 @@ The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and y
 - **Home set:** bands, chair, wall, bodyweight and a light dumbbell pair. It covers every muscle group, so a full program works with no gym. Evidence: elastic bands improve older adults' strength and balance (2025 meta-analysis, 25 studies).
 - **Data rule:** we write our own names and instructions. exercises-dataset (MIT text) is a reference only. Never ship Gym visual media. Never copy openGym code (AGPL).
 - **Demonstrations (Must):** every exercise and ladder step has a "How to" sheet, opened by tapping the exercise name or "How to" in the session, warm-up, skills and missions screens.
-  - **Looping 2-frame animation** (start pose ↔ end pose) drawn as flat SVG in our style, with play/pause. Respects reduced motion by showing both frames side by side.
+  - **Figure rig, no images.** One flat SVG body (head, torso, arms, legs) drawn from joint positions. Each exercise is just data: a start pose and an end pose (head, shoulder, elbow, hand, hip, knee, ankle, plus a far leg for stances), and props (chair, bench, bar, dip bars, band, weight). The app blends between the two poses.
+    - Adding an exercise means adding numbers, not drawing art.
+    - The real app should store joint *angles* so limbs keep their length.
+  - **Drag to scrub:** a slider moves the figure through the full rep, start → end. Also Play/Pause and Start/End pose buttons. Reduced motion turns autoplay off.
   - **3 steps**, 2–3 form cues, 1–2 common mistakes, target muscles, and easier/harder variant buttons. Gear tip when relevant (F20).
   - Works offline. Media ships with the app and is never streamed.
 - **Where the art comes from ($0):**
@@ -392,4 +395,8 @@ The owner approved P1–P11 on 2026-11-25, and they're merged into the features 
 | P10 | **Exercise data:** keep writing our own. Use exercises-dataset (MIT text) as reference only. No Gym visual media. Never copy openGym code (AGPL). | Rule |
 
 ## Open decisions
-None for version 1.
+- **P12: 3D demo figure (proposal, not approved).** A rotatable 3D mannequin made in code with three.js: boxes and capsules for body parts, no model files, so it loads fast.
+  - Drag to rotate around the lift and see it from the front and side. The scrub slider still moves through the rep.
+  - Same joint data as the 2D rig, plus depth.
+  - Quality levels for weak phones (no shadows, lower resolution), pause when hidden, respect reduced motion. Falls back to the 2D rig if WebGL is missing.
+  - **three.js is a new dependency, so it needs the owner's OK.** Suggested priority: v1.1, after the 2D rig works.
