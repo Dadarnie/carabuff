@@ -32,6 +32,7 @@ Version 1 = Phase 1 solo PWA: no server, no accounts, everything on the phone.
 | F18 | First 90 days journey | Must | Home v2, Activity | Medium-strong |
 | F13 | XP, levels and badges | Should | Home v2, Finish | Medium |
 | F14 | Town that grows | Should | Home (town card) | Ours |
+| F23 | Training styles: Gym, Home basics, Calisthenics | Must | Style picker, Skills | Practical (home bands: Strong) |
 | F20 | Gear tips (straps, cuffs, wraps, sleeves) | Should (v1.1) | (inside Session) | Practical, not studied |
 | F16 | Family mode + gentle family app | Later (Phase 3) | Family town, Invite family | Weak, test it |
 | F19 | Leaderboards by showing up | Later (Phase 3 / later) | (to design) | — |
@@ -240,6 +241,39 @@ Shown on an exercise when the check-in, a swap or repeated grip failure calls fo
 | No gym | Resistance bands, chair, wall |
 | Shoulder pain overhead | Landmine press, band or cable raises |
 
+## F23. Training styles: Gym, Home basics, Calisthenics (Must)
+**Story:** Whether I lift at a gym, train at home with nothing, or want bodyweight skills, the app has a real program for me.
+- Picked in onboarding (new step after "Where"), and changeable in Settings. Styles can mix: for example gym on weekdays and home on Saturday.
+
+| Style | For | Equipment |
+|---|---|---|
+| **Gym** | lifting, the main target | gym machines and free weights |
+| **Home basics** | beginners, busy days, no gym, older users | nothing, or a band, a chair, a backpack |
+| **Calisthenics** | bodyweight strength and skills | floor; a pull-up bar, dip bars or rings help |
+| **Gentle** | older users (set automatically by the screener) | chair, wall, band |
+
+- **Home basics program:** full body 3x a week, about 25–30 min. Each pattern has an easy-to-hard ladder:
+  - Squat: chair sit-to-stand → bodyweight squat → split squat → Bulgarian split squat
+  - Push: wall push-up → incline (table) push-up → knee push-up → push-up
+  - Hinge: glute bridge → single-leg glute bridge → backpack hip thrust
+  - Pull: band row → towel door row → table (inverted) row
+  - Core: dead bug → plank → side plank
+  - Balance and carry: single-leg stand → backpack carry
+  - **Load:** add a backpack with books or water bottles once 3×15 feels easy.
+- **Calisthenics ladders:** reach the top of the rep range (for example 3×8–12) in 2 sessions in a row, and the next step unlocks.
+  - Kara celebrates each unlock as a badge.
+  - The rules coach (F4) treats a step change like a weight increase.
+  - Push: incline → push-up → diamond → archer → one-arm push-up
+  - Pull: dead hang → scapular pull → negative pull-up → band-assisted pull-up → pull-up → chest-to-bar → muscle-up
+  - Dip: bench dip → support hold → negative dip → dip
+  - Legs: air squat → split squat → Bulgarian split squat → shrimp squat → pistol squat
+  - Core: plank → hollow hold → tuck L-sit → L-sit
+  - Handstand: wall plank → wall walk → chest-to-wall handstand → freestanding handstand
+- **Skills screen:** each ladder is a row, showing done steps, the current step and locked steps, with today's target.
+- Sore-joint swaps (F4) and missions (F6) work the same in every style. Wrist pain, for example, swaps push-ups for push-ups on fists or handles, or for band presses.
+- Evidence: the bodyweight ladders are standard coaching practice. The home and band evidence is in research §16. Calisthenics-specific studies weren't searched yet.
+- **Done when:** every style produces a full week plan. Every ladder step has an easier and a harder neighbour. A step unlock follows the 2-session rule in tests.
+
 ## F16. Family mode (Later, Phase 3)
 - Groups, invite by code or QR, nudges, family quest, a leaderboard by streak, the shared town.
 - Needs a backend. Spec in `gym-app-plan.md` Phase 3.
@@ -277,8 +311,8 @@ Progress charts, the stats screen (History v2), estimated 1RM, weekly volume per
 
 ## Build order for version 1
 1. Data model + F4 rules engine + its test (`gym-app-plan.md` §9).
-2. F9 exercise library and missions.
-3. F1 onboarding → F2 plan → F3 check-in → F5 session.
+2. F9 exercise library, missions, and the F23 home and calisthenics ladders.
+3. F1 onboarding (with the F23 style picker) → F2 plan → F3 check-in → F5 session (warm-up first).
 4. F6 skip flow → F7 streak → F15 Activity → F18 90 days.
 5. F8 Kara lines and moods → F11 modes → F10 reminders → F12 backup.
 6. Should items if time allows: F13, F14, F20.
@@ -297,6 +331,10 @@ Accounts, server, push notifications, AI, photo food logging, voice logging, soc
   - Activity
   - Settings and modes
   - Onboarding: safety check
+  - Style picker
+  - Warm-up
+  - Skills (calisthenics)
+- **Main flow:** Onboarding → Style picker → Weekly plan → Home v2 → Check-in v2 → Warm-up → Workout session → Workout finished → Home v2. Side paths: Home → Skip? → mission → Home; Home → Activity; Plan → Skills.
 - **Phase 3:** Invite family, Family town.
 - **Phase 4:** History v2 (stats).
 - **Replaced:** Home (v1), Body check-in (v1) and History (v1) are kept on the canvas for reference only.
