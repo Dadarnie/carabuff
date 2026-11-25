@@ -1,11 +1,10 @@
 # Graph Report - carabuff  (2026-11-25)
 
 ## Corpus Check
-- 4 files · ~10,677 words
-- Verdict: corpus is large enough that graph structure adds value.
+- Corpus is ~10,677 words - fits in a single context window. You may not need a graph.
 
 ## Summary
-- 116 nodes · 160 edges · 10 communities (9 shown, 1 thin omitted)
+- 116 nodes · 161 edges · 10 communities (9 shown, 1 thin omitted)
 - Extraction: 74% EXTRACTED · 26% INFERRED · 0% AMBIGUOUS · INFERRED: 42 edges (avg confidence: 0.84)
 - Token cost: 117,326 input · 0 output
 
@@ -28,28 +27,28 @@
 4. `Carabuff Core Features v1 Spec (Final)` - 7 edges
 5. `F6 Skipping Is Earned` - 7 edges
 6. `F16 Family Mode` - 7 edges
-7. `openGym (AGPL-3.0, Ideas Only)` - 7 edges
-8. `Rules Coach (Free, No AI)` - 6 edges
-9. `F7 Streak with Rest Tokens` - 6 edges
-10. `F9 Exercise Library (About 40)` - 6 edges
+7. `Gym App Research Notes` - 7 edges
+8. `openGym (AGPL-3.0, Ideas Only)` - 7 edges
+9. `Rules Coach (Free, No AI)` - 6 edges
+10. `F7 Streak with Rest Tokens` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Carabuff Handoff for Any AI Assistant` --references--> `Target users: 18-30, Philippines first test market`  [INFERRED]
   HANDOFF.md → gym-app-plan.md
 - `F20 Gear Tips (Straps, Cuffs, Wraps, Sleeves)` --references--> `Gym App Research Notes`  [INFERRED]
   core-features.md → gym-app-research.md
+- `Carabuff AI Assistant Rules (CLAUDE.md)` --references--> `Approved Additions P1-P11 (2026-11-25)`  [INFERRED]
+  CLAUDE.md → core-features.md
 - `Carabuff Core Features v1 Spec (Final)` --conceptually_related_to--> `Plan open decisions`  [INFERRED]
   core-features.md → gym-app-plan.md
-- `F7 Streak with Rest Tokens` --implements--> `Streaks with mercy (1 rest token per week)`  [INFERRED]
-  core-features.md → gym-app-plan.md
-- `F9 Exercise Library (About 40)` --implements--> `Exercise tags: muscle, stresses, level, place, equipment`  [INFERRED]
-  core-features.md → gym-app-plan.md
+- `Menstrual Cycle Training Evidence (Weak)` --rationale_for--> `F3 Daily Body Check-in (3 Taps)`  [INFERRED]
+  gym-app-research.md → core-features.md
 
 ## Hyperedges (group relationships)
-- **Values calculated from the log, not stored** — gym_app_plan_data_model, core_features_f7_streak_rest_tokens, core_features_f13_xp_levels_badges, core_features_f12_backup_export_import [INFERRED 0.85]
-- **The Hook: Check-in, Adapt, Earned Skip** — core_features_f3_daily_body_checkin, core_features_f4_adaptive_workout_engine, core_features_f6_skipping_is_earned, gym_app_plan_core_loop [EXTRACTED 1.00]
 - **Values Calculated From the Log, Never Stored** — handoff_derive_from_log_rule, core_features_f7_streak_rest_tokens, core_features_f13_xp_levels_badges, core_features_f15_activity_rings, core_features_f18_first_90_days, core_features_f12_backup_export_import [EXTRACTED 1.00]
+- **The Hook: Check-in, Adapt, Earned Skip** — core_features_f3_daily_body_checkin, core_features_f4_adaptive_workout_engine, core_features_f6_skipping_is_earned, gym_app_plan_core_loop [EXTRACTED 1.00]
 - **openGym Ideas Adopted Into Carabuff** — gym_app_research_opengym, core_features_progression_modes, core_features_deload_on_stall, core_features_plate_math, core_features_fixed_or_rotation_plan, core_features_f21_ai_coach_byok [EXTRACTED 1.00]
+- **Values calculated from the log, not stored** — gym_app_plan_data_model, core_features_f7_streak_rest_tokens, core_features_f13_xp_levels_badges, core_features_f12_backup_export_import [INFERRED 0.85]
 
 ## Communities (10 total, 1 thin omitted)
 
@@ -90,7 +89,7 @@ Cohesion: 0.67
 Nodes (3): Phase 0: Validate (survey), Philippines Fitness Market Data (Weak, Dated), Philippines Adult Inactivity (DOST-FNRI)
 
 ## Knowledge Gaps
-- **29 isolated node(s):** `Success metrics (week-4 retention north star)`, `Phase 0: Validate (survey)`, `Risks and mitigations`, `Work App Idea (shared XP module reuse)`, `Core loop (reminder, check-in, adapt, earned skip, done)` (+24 more)
+- **29 isolated node(s):** `BrewedOps Motion Library`, `Shipframe App Store Screenshots`, `xtool Native iOS Route (Optional)`, `Phase 3 Family Mode Database (Undecided)`, `Bottom Tab Bar: Home, Plan, Check-in, Family, Activity` (+24 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 32 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -98,15 +97,15 @@ Nodes (3): Phase 0: Validate (survey), Philippines Fitness Market Data (Weak, Da
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `F4 Adaptive Workout Engine (Plain Rules, No AI)` connect `Adaptive engine, modes and exercises` to `Project docs and Kara`, `Plans, sessions and coach`, `Streaks, XP and 90 days`, `Check-in, skips and evidence`?**
-  _High betweenness centrality (0.413) - this node is a cross-community bridge._
+  _High betweenness centrality (0.412) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `Carabuff Handoff for Any AI Assistant` (e.g. with `Carabao mascot` and `Clucky-inspired style (not a copy)`) actually correct?**
   _`Carabuff Handoff for Any AI Assistant` has 4 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Success metrics (week-4 retention north star)`, `Phase 0: Validate (survey)`, `Risks and mitigations` to the rest of the system?**
+- **What connects `BrewedOps Motion Library`, `Shipframe App Store Screenshots`, `xtool Native iOS Route (Optional)` to the rest of the system?**
   _29 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Plans, sessions and coach` be split into smaller, more focused modules?**
   _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._
 - **Why does `Carabuff Handoff for Any AI Assistant` connect `Project docs and Kara` to `Family, onboarding and gentle mode`, `Adaptive engine, modes and exercises`, `Stack, style and budget`?**
-  _High betweenness centrality (0.372) - this node is a cross-community bridge._
+  _High betweenness centrality (0.371) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `F4 Adaptive Workout Engine (Plain Rules, No AI)` (e.g. with `F9 Exercise Library (About 40)` and `Advanced mode (RPE, periodization)`) actually correct?**
   _`F4 Adaptive Workout Engine (Plain Rules, No AI)` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Family, onboarding and gentle mode` be split into smaller, more focused modules?**
