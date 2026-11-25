@@ -31,7 +31,15 @@ Carabuff is a gym app. It makes skipping the gym harder than going, adapts each 
   - Kara's reactions, with gentle, normal and savage voices.
   - A "First 90 days" journey with milestones at days 7, 30, 60 and 90.
 - **Modes:** gentle (older users, joint issues), quiet (intimidated beginners: machines first), advanced (RPE).
-- **Users:** men and women aged 18–30. Parents and grandparents come in later through family mode (Phase 3). The Philippines is the first test market, and the app is not Filipino-only. English is the default, with an optional Taglish pack.
+- **Training (approved 2026-11-25):**
+  - A split picker: full body, upper/lower, anterior/posterior, PPL, Arnold, bro.
+  - Fixed-week or rotation plans.
+  - A rules coach: progression with "why this number", deloads, a weekly 10–20 sets-per-muscle check.
+  - A warm-up with auto ramp-up sets, and an optional cool-down.
+  - A home program with bands and a chair.
+  - Gear tips (straps, cuffs, wraps) in v1.1.
+  - Later: leaderboards by showing up, an AI coach with your own key, and an on-device form checker.
+- **Users:** young men aged 18–30 are the main target; women are also served. Parents and grandparents come in later through family mode (Phase 3). The Philippines is the first test market, and the app is not Filipino-only. English is the default, with an optional Taglish pack.
 
 ## Hard rules
 - **$0 budget.**

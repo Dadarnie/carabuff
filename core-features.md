@@ -32,8 +32,14 @@ Version 1 = Phase 1 solo PWA: no server, no accounts, everything on the phone.
 | F18 | First 90 days journey | Must | Home v2, Activity | Medium-strong |
 | F13 | XP, levels and badges | Should | Home v2, Finish | Medium |
 | F14 | Town that grows | Should | Home (town card) | Ours |
-| F16 | Family mode | Later (Phase 3) | Family town, Invite family | Weak, test it |
+| F20 | Gear tips (straps, cuffs, wraps, sleeves) | Should (v1.1) | (inside Session) | Practical, not studied |
+| F16 | Family mode + gentle family app | Later (Phase 3) | Family town, Invite family | Weak, test it |
+| F19 | Leaderboards by showing up | Later (Phase 3 / later) | (to design) | — |
+| F21 | AI coach, bring your own key | Later | (to design) | — |
+| F22 | Form checker (on-device camera) | Later (Phase 4) | (to design) | Medium (small studies) |
 | F17 | Charts, estimated 1RM, periodization | Later (Phase 4) | History v2 (stats) | — |
+
+**Main user:** young men aged 18–30. Women and beginners are served by quiet mode. Families and older adults come in through invites, with the gentle program for them.
 
 The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and you can't skip for free. F15 and F18 keep people coming back through the first 3 months, when most quit.
 
@@ -57,12 +63,25 @@ The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and y
 
 ## F2. Weekly plan (Must)
 **Story:** As a user, I know what I'm doing each day without designing a program.
-- The app picks the split from days per week:
-  - 2–3 days: full body.
-  - 4 days: upper / lower.
-  - 5–6 days: push / pull / legs.
-- The user can tap a future day to switch it between training and planned rest. Planned rest counts for the streak.
-- **Done when:** each planned day shows a named workout ("Leg day", 6 exercises, about 45 min).
+- **Split picker.** The default comes from days per week, and the user can choose another:
+  | Split | Days | Each muscle per week | Default for |
+  |---|---|---|---|
+  | Full body 3x | 3 | 3x | 2–3 days, beginners |
+  | Full body every other day | ~3.5 | ~3.5x | flexible schedules |
+  | Upper / lower | 4 | 2x | 4 days |
+  | Anterior / posterior | 4 | 2x | 4 days, easier on the lower back |
+  | Push / pull / legs | 3 or 6 | 1x or 2x | 5–6 days |
+  | Arnold (chest+back / shoulders+arms / legs) | 6 | 2x | advanced |
+  | Bro split | 5 | 1x | users who want it |
+  - Home and gentle programs are separate options (see F9 and F11).
+- **Fixed week or rotation.**
+  - Fixed: a session on set weekdays.
+  - Rotation: A, B, C, A..., where the next session is the next one not yet done.
+- The user can tap a future day to switch it between training and planned rest, or move a session to another day without editing the plan. Planned rest counts for the streak.
+- Science note: the split is a preference. When volume is equal, frequency barely changes growth. The coach (F4) checks weekly sets per muscle instead.
+- **Done when:**
+  - Each planned day shows a named workout ("Leg day", 6 exercises, about 45 min).
+  - Every split gives each muscle about 10–20 sets a week at default settings.
 
 ## F3. Daily body check-in (Must)
 **Story:** Before training, I tell the app how I feel in 3 taps.
@@ -84,10 +103,29 @@ The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and y
 - Low energy, or mood "awful/low", means volume -30%.
 - Advanced mode: high RPE last session plus low energy today means lower the weight.
 - Each swap explains itself: "Squats swapped for glute bridges (knee)".
-- **Done when:** a small test file proves that every rule produces the expected workout. This is the riskiest logic, so it gets the one runnable check.
+- **Rules coach (free, no AI):**
+  - **Progression modes** per exercise:
+    - Linear: add weight when all reps are done.
+    - Double progression: fill the rep range, then add weight.
+  - Every target says **why** it's that number: "Last time 3×10 at 40 kg, so 42.5 kg today."
+  - Missed reps never add load. 2 stalls in a row trigger a deload of -10%.
+  - Effort target: most working sets stop 0–3 reps short of failure (RIR shown in Advanced mode).
+  - **Weekly sets-per-muscle check:** "Back: 6 sets this week, aim for 10+." It counts indirect work as half a set.
+  - **Untrained hint:** "Your back hasn't had work in 7 days."
+  - **Plate math:** which plates go on each side of the bar.
+- **Done when:** a small test file proves that every rule produces the expected workout, including the progression and deload rules. This is the riskiest logic, so it gets the one runnable check.
 
 ## F5. Workout session and lifting log (Must)
 **Story:** At the gym, logging a set takes one tap, and I see whether I beat last time.
+- **Warm-up, about 5 min, skippable:**
+  1. 2–3 min of easy movement.
+  2. Dynamic mobility for today's muscles.
+  3. 1–2 extra drills for any sore joint from the check-in.
+  - Gentle mode: a 5 min walk or march in place.
+  - No long static holds before heavy sets.
+- **Auto ramp-up sets** before the first heavy lift: 50% × 8, 70% × 5, 85% × 2–3 of the working weight.
+  - Marked "warm-up".
+  - Excluded from PRs, progression and volume.
 - Per exercise:
   - Shows last session's numbers.
   - Pre-fills today's set from them.
@@ -95,6 +133,7 @@ The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and y
 - Rest timer ring after each set. Default 90 s, or 120 s in gentle mode.
 - PR badge (+20 XP) when weight × reps beats your best.
 - Can swap an exercise mid-session ("machine taken" or "this hurts").
+- **Cool-down, 3–5 min, optional:** easy walk or breathing, plus optional light stretching. Presented as relaxation and mobility, never as "prevents soreness".
 - **Finish screen:** "You showed up.", time, sets, PRs, XP gained, streak, cheering Kara, share card.
 - **Done when:** a 6-exercise session can be logged without typing on the keyboard.
 
@@ -134,7 +173,9 @@ The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and y
 - About 40 exercises written by us. Tags: `muscle`, `stresses`, `level`, `place`, `equipment`.
 - Each one has short how-to steps, an easier and a harder variant, and a flat icon.
 - Includes the 10 approved missions (see Decisions).
-- **Done when:** every exercise has at least one swap for each joint it stresses.
+- **Home set:** bands, chair, wall, bodyweight and a light dumbbell pair. It covers every muscle group, so a full program works with no gym. Evidence: elastic bands improve older adults' strength and balance (2025 meta-analysis, 25 studies).
+- **Data rule:** we write our own names and instructions. exercises-dataset (MIT text) is a reference only. Never ship Gym visual media. Never copy openGym code (AGPL).
+- **Done when:** every exercise has at least one swap for each joint it stresses, and every gym exercise has a home alternative.
 
 ## F10. Reminders via calendar file (Must)
 - "Add reminders to my calendar" on the plan screen exports the planned days as an `.ics` file with alarms (for example 1 hour before).
@@ -142,7 +183,10 @@ The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and y
 - **Done when:** importing the file into iPhone and Android calendars creates repeating events with alerts.
 
 ## F11. Modes (Must: gentle and quiet. Should: advanced)
-- **Gentle mode:** bigger text and buttons, chair, wall and walking exercises, longer rests, gentle voice only.
+- **Gentle mode:** bigger text and buttons, chair, wall, band and walking exercises, longer rests, gentle voice only.
+  - **"Today's movement":** one big button that starts about 10 min of home strength and balance work.
+  - Default 3 days a week, following the WHO advice for older adults.
+  - Never shows weights, RPE or rankings.
 - **Quiet mode:** prefers machines and floor work over the free-weights area. Rationale: women's gym barriers are social, such as judgment and intimidation (Cowley 2025).
 - **Advanced mode:** RPE per set (1–10). Phase 4 adds charts and periodization.
 
@@ -184,10 +228,47 @@ The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and y
 - 10 buildings unlocked by level or streak milestones.
 - Version 1 is a static picture per stage. No town-building game yet.
 
+## F20. Gear tips (Should, v1.1)
+Shown on an exercise when the check-in, a swap or repeated grip failure calls for it. Always add "If pain continues, see a professional."
+| Problem | Tip |
+|---|---|
+| Grip gives out before the target muscle | Lasso straps; figure-8 straps for heavy pulls |
+| Hand or finger pain when gripping | Straps, or thick or neutral handles |
+| Wrist discomfort on presses | Wrist wraps, neutral-grip dumbbells, machines |
+| Cable kickbacks or leg raises | Ankle cuff |
+| Cold or stiff knees | Knee sleeves (warmth, not a fix for pain) |
+| No gym | Resistance bands, chair, wall |
+| Shoulder pain overhead | Landmine press, band or cable raises |
+
 ## F16. Family mode (Later, Phase 3)
 - Groups, invite by code or QR, nudges, family quest, a leaderboard by streak, the shared town.
 - Needs a backend. Spec in `gym-app-plan.md` Phase 3.
+- **Gentle family app** for older members:
+  - "Today's movement" (F11).
+  - A face-only check-in.
+  - Their own house in the family town that grows as they move.
+  - One-tap hearts and nudges, no typing.
+  - Their moves count toward the family quest the same as a gym session.
+  - Never ranked against younger members.
 - Evidence is **weak**: family programs raised children's activity, not parents' (2025 meta-analysis). Test before investing. Keep it flexible and judgment-free.
+
+## F19. Leaderboards by showing up (Later)
+- Rank by days moved and streak. Never by weight, kilos or body weight.
+- **Family** (Phase 3): co-op first ("Team Santos moved 18 times").
+- **Friends / gym crew** (Phase 3): opt-in, the main competitive board for young men.
+- **Global weekly leagues** (later): opt-in, brackets of about 30 by level.
+  - Needs accounts, a server and proof against cheating, since the honor system is too easy to fake on a public board.
+- Gentle-mode users see only the family co-op view by default.
+
+## F21. AI coach (Later)
+- Optional and off by default. The user brings their own AI key. The default app never calls AI.
+- Drafts a week and suggests changes from the log. **The user approves every change**, and any change can be undone.
+
+## F22. Form checker (Later, Phase 4)
+- On-device pose detection (MediaPipe or MoveNet) in the browser. Video never leaves the phone.
+- Scope: rep counting, squat depth, knees caving in, back angle, tempo. Simple lifts, side or front view.
+- Shown as "form tips", not medical or injury advice.
+- It's a new dependency, so ask the owner before adding it.
 
 ## F17. Advanced analytics (Later, Phase 4)
 Progress charts, the stats screen (History v2), estimated 1RM, weekly volume per muscle, periodization blocks with deloads.
@@ -200,7 +281,7 @@ Progress charts, the stats screen (History v2), estimated 1RM, weekly volume per
 3. F1 onboarding → F2 plan → F3 check-in → F5 session.
 4. F6 skip flow → F7 streak → F15 Activity → F18 90 days.
 5. F8 Kara lines and moods → F11 modes → F10 reminders → F12 backup.
-6. Should items if time allows: F13, F14.
+6. Should items if time allows: F13, F14, F20.
 
 ## Out of version 1 on purpose
 Accounts, server, push notifications, AI, photo food logging, voice logging, social feed, payments, separate history and stats screen.
@@ -242,6 +323,23 @@ Accounts, server, push notifications, AI, photo food logging, voice logging, soc
 | Incline push-ups | 3 × 10 | wrist, shoulder | no |
 | Shadow boxing | 3 min | shoulder | no |
 | Tell a buddy why | — | — | yes |
+
+## Approved additions (2026-11-25)
+The owner approved P1–P11 on 2026-11-25, and they're merged into the features above. Evidence is in `gym-app-research.md` §12–17.
+
+| # | Proposal | Suggested priority |
+|---|---|---|
+| P1 | **Main target = young men 18–30.** Women and beginners are still served by quiet mode. Families come in through invites. | v1 (wording only) |
+| P2 | **Split picker:** full body 3x, full body every other day, upper/lower, anterior/posterior, PPL, Arnold, bro split. The default comes from days per week. Fixed-week or rotation plans. | v1 (extends F2) |
+| P3 | **Rules coach:** progression modes (linear, double progression) with "why this number". Missed reps never add load. Stall → deload. Warm-ups excluded. Weekly sets-per-muscle check (aim for 10–20). "Untrained for 7 days" hints. Plate math. | v1 (extends F4/F5) |
+| P4 | **Home and gentle program:** bands, chair, wall, light dumbbells. A "Today's movement" one-button screen for older users. | v1 (extends F9/F11) |
+| P5 | **Gear tips:** straps, figure-8, wrist wraps, ankle cuff, knee sleeves, neutral handles. Shown on an exercise when the check-in or a swap calls for it. | v1.1 |
+| P6 | **Family gentle app:** grandparent's house in the town, one-tap hearts, moves count toward the family quest. | Phase 3 (extends F16) |
+| P7 | **Leaderboards by showing up:** family (co-op) and friends (opt-in) in Phase 3. Global weekly leagues later, opt-in, and they need proof against cheating. | Phase 3 / later |
+| P8 | **AI coach:** optional, bring your own key, you approve every change. | Later |
+| P9 | **Form checker:** on-device MediaPipe or MoveNet. Rep count, squat depth, knees caving in. Video never leaves the phone. New dependency, so ask first. | Phase 4 |
+| P11 | **Warm-up and cool-down:** a skippable 5-min warm-up (easy movement, dynamic mobility for today's muscles, extra drills for sore joints) plus **auto ramp-up sets** before the first heavy lift (excluded from stats). Optional 3–5 min cool-down: walk, breathing, light stretch. No static holds right before heavy sets. Never claim it prevents soreness. | v1 (extends F5) |
+| P10 | **Exercise data:** keep writing our own. Use exercises-dataset (MIT text) as reference only. No Gym visual media. Never copy openGym code (AGPL). | Rule |
 
 ## Open decisions
 None for version 1.
