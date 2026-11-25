@@ -15,10 +15,11 @@ A gym app that makes skipping harder than going, adapts each workout to how your
 ## Setup (once per project)
 - [x] Graphify: in Claude Code run `/graphify .` to build `graphify-out/`. Built 2026-11-24 (71 nodes, 12 communities).
 - [x] Graphify: run `graphify claude install` in the repo so Claude checks the graph automatically. Done 2026-11-24.
-- [ ] Optional: `graphify hook install` adds git hooks for the graph. Not a git repo yet.
+- [ ] Optional: `graphify hook install` adds git hooks for the graph. Ask the owner first.
 - RTK, UI UX Pro Max, claude-mem, superpowers, caveman and ponytail are global; no per-project setup.
 
 ## Layout
+- `HANDOFF.md` — one-page summary for any AI assistant; start here
 - `gym-app-plan.md` — the plan: users, core loop, phases, stack, risks
 - `core-features.md` — version 1 feature spec and decisions
 - `gym-app-research.md` — research notes and sources

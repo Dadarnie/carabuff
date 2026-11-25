@@ -1,15 +1,15 @@
 {
   "CLAUDE.md": {
-    "mtime": 1795524425.4304929,
-    "seen": 1795524657.3180404,
-    "ast_hash": "e396756e26d12cae843e94d88242c1f4",
-    "semantic_hash": "e396756e26d12cae843e94d88242c1f4"
+    "mtime": 1795525175.420002,
+    "seen": 1795527183.1012514,
+    "ast_hash": "90b2dff5c40c4a463fe89b9ef2cbafae",
+    "semantic_hash": "90b2dff5c40c4a463fe89b9ef2cbafae"
   },
   "core-features.md": {
-    "mtime": 1795524425.4314919,
-    "seen": 1795524657.3180404,
-    "ast_hash": "ee1bc1cb2eb1e4316aab4058cac57b22",
-    "semantic_hash": "ee1bc1cb2eb1e4316aab4058cac57b22"
+    "mtime": 1795526944.7644858,
+    "seen": 1795527183.1012514,
+    "ast_hash": "ad057b920ea56f3a579f711c6f475384",
+    "semantic_hash": "ad057b920ea56f3a579f711c6f475384"
   },
   "gym-app-plan.md": {
     "mtime": 1795524425.432492,
@@ -18,9 +18,15 @@
     "semantic_hash": "f5cb091b47c6f1f7311c9f1f950c94a4"
   },
   "gym-app-research.md": {
-    "mtime": 1795524425.433997,
-    "seen": 1795524657.3180404,
-    "ast_hash": "62aba05fec1715c93193f599deeca736",
-    "semantic_hash": "62aba05fec1715c93193f599deeca736"
+    "mtime": 1795526724.9506812,
+    "seen": 1795527183.1012514,
+    "ast_hash": "c3a9d0d92e0deb48316b1eea7c16a447",
+    "semantic_hash": "c3a9d0d92e0deb48316b1eea7c16a447"
+  },
+  ".claude/settings.json": {
+    "mtime": 1795525170.2602875,
+    "seen": 1795527183.1012514,
+    "ast_hash": "d961adff3aa026c669f99e79e8cf3c63",
+    "semantic_hash": "d961adff3aa026c669f99e79e8cf3c63"
   }
 }
