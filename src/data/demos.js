@@ -1,0 +1,226 @@
+// F9 demo poses: each exercise is data (a start pose, an end pose, props), drawn by src/engine/rig.js.
+// Side view, facing right, on a 220 × 200 stage, floor at y = 185.
+// Pose keys: hip [x,y], trunk (angle), head (angle, optional), hand/hand2, foot/foot2 (targets),
+// elbow/knee bends ('front' | 'back' | 'up' | 'down'). ['s', dx, dy] = relative to the shoulder, ['h', dx, dy] = to the hip.
+// Props: { type, ...place } or attached to a joint with at: 'hand' | 'shoulder' | 'hip' | 'foot'.
+
+const STAND = { hip: [110, 105], trunk: 180, hand: ['s', 2, 58], foot: [112, 185] };
+const s = (o) => ({ ...STAND, ...o });
+
+const P = {
+  squat: { a: s({ hand: ['s', 26, 8] }), b: s({ hip: [86, 148], trunk: 140, hand: ['s', 34, 14] }) },
+  back_squat: { a: s({ hand: ['s', 6, 6], elbow: 'down' }), b: s({ hip: [86, 148], trunk: 140, hand: ['s', 6, 6], elbow: 'down' }), props: [{ type: 'bar', at: 'shoulder' }] },
+  goblet: { a: s({ hand: ['s', 16, 22], elbow: 'down' }), b: s({ hip: [86, 148], trunk: 145, hand: ['s', 16, 22], elbow: 'down' }), props: [{ type: 'dumbbell', at: 'hand' }] },
+  leg_press: {
+    a: { hip: [92, 150], trunk: -128, hand: ['h', 8, 6], foot: [168, 98], knee: 'up' },
+    b: { hip: [92, 150], trunk: -128, hand: ['h', 8, 6], foot: [130, 120], knee: 'up' },
+    props: [{ type: 'seat', x: 40, y: 152, w: 70, angle: -38 }, { type: 'plate', at: 'foot' }],
+  },
+  split: { a: s({ foot: [140, 185], foot2: [80, 185] }), b: s({ hip: [106, 142], foot: [140, 185], foot2: [80, 185], knee2: 'down' }) },
+  bulgarian: { a: s({ hip: [116, 110], foot: [148, 185], foot2: [64, 150], knee2: 'down' }), b: s({ hip: [110, 140], foot: [148, 185], foot2: [64, 150], knee2: 'down' }), props: [{ type: 'chair', x: 40, y: 152 }] },
+  shrimp: { a: s({ foot2: [84, 140], knee2: 'down', hand: ['s', 30, 10] }), b: s({ hip: [94, 148], trunk: 140, foot2: [70, 182], knee2: 'down', hand: ['s', 34, 16] }) },
+  pistol: { a: s({ foot2: [150, 140], hand: ['s', 34, 10] }), b: s({ hip: [88, 150], trunk: 132, foot2: [182, 140], knee2: 'up', hand: ['s', 40, 6] }) },
+  rdl: { a: s({ hand: ['s', 2, 58] }), b: s({ hip: [98, 112], trunk: 102, hand: ['s', 0, 58] }), props: [{ type: 'bar', at: 'hand' }] },
+  deadlift: { a: s({ hip: [94, 140], trunk: 126, hand: ['s', 0, 58] }), b: s({ hand: ['s', 2, 58] }), props: [{ type: 'bar', at: 'hand' }] },
+  bridge: {
+    a: { hip: [100, 178], trunk: -90, head: -90, hand: [134, 183], foot: [150, 185], knee: 'up' },
+    b: { hip: [100, 150], trunk: -55, head: -90, hand: [134, 183], foot: [150, 185], knee: 'up' },
+  },
+  single_bridge: {
+    a: { hip: [100, 178], trunk: -90, head: -90, hand: [134, 183], foot: [150, 185], foot2: [160, 110], knee: 'up' },
+    b: { hip: [100, 150], trunk: -55, head: -90, hand: [134, 183], foot: [150, 185], foot2: [176, 118], knee: 'up' },
+  },
+  hip_thrust: {
+    a: { hip: [96, 168], trunk: -120, head: -100, hand: ['h', 2, -4], foot: [150, 185], knee: 'up' },
+    b: { hip: [96, 145], trunk: -85, head: -90, hand: ['h', 2, -4], foot: [150, 185], knee: 'up' },
+    props: [{ type: 'bench', x: 10, y: 152, w: 46 }, { type: 'bar', at: 'hip' }],
+  },
+  leg_curl: {
+    a: { hip: [110, 140], trunk: -90, head: -90, hand: [62, 150], foot: [188, 146], knee: 'down' },
+    b: { hip: [110, 140], trunk: -90, head: -90, hand: [62, 150], foot: [140, 98], knee: 'down' },
+    props: [{ type: 'bench', x: 40, y: 146, w: 120 }],
+  },
+  heel_raise: { a: s({ hand: [150, 96] }), b: s({ hip: [110, 96], foot: [112, 176], hand: [150, 92] }), props: [{ type: 'wall', x: 156 }] },
+  single_heel_raise: { a: s({ hand: [150, 96], foot2: [96, 160] }), b: s({ hip: [110, 96], foot: [112, 176], foot2: [96, 152], hand: [150, 92] }), props: [{ type: 'wall', x: 156 }, { type: 'step', x: 92, y: 185, w: 40 }] },
+  sit_to_stand: { a: { hip: [94, 146], trunk: 168, hand: ['h', 22, 4], foot: [128, 185] }, b: s({ foot: [128, 185], hand: ['s', 2, 58] }), props: [{ type: 'chair', x: 70, y: 148 }] },
+  pushup: {
+    a: { hip: [103, 150], trunk: 116, hand: [150, 185], foot: [31, 185], elbow: 'up' },
+    b: { hip: [110, 172], trunk: 99, hand: [150, 185], foot: [31, 185], elbow: 'up' },
+  },
+  knee_pushup: {
+    a: { hip: [106, 158], trunk: 112, hand: [152, 185], foot: [44, 160], knee: 'down', elbow: 'up' },
+    b: { hip: [110, 174], trunk: 98, hand: [152, 185], foot: [44, 166], knee: 'down', elbow: 'up' },
+  },
+  incline_pushup: {
+    a: { hip: [96, 130], trunk: 118, hand: [150, 140], foot: [26, 185], elbow: 'up' },
+    b: { hip: [104, 146], trunk: 104, hand: [150, 140], foot: [26, 185], elbow: 'up' },
+    props: [{ type: 'table', x: 140, y: 140, w: 70 }],
+  },
+  wall_pushup: {
+    a: { hip: [106, 108], trunk: 158, hand: [168, 70], foot: [92, 185], elbow: 'down' },
+    b: { hip: [118, 106], trunk: 146, hand: [168, 70], foot: [92, 185], elbow: 'down' },
+    props: [{ type: 'wall', x: 172 }],
+  },
+  bench: {
+    a: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 2, -58], foot: [150, 185], elbow: 'down' },
+    b: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 4, -20], foot: [150, 185], elbow: 'down' },
+    props: [{ type: 'bench', x: 34, y: 140, w: 96 }, { type: 'bar', at: 'hand' }],
+  },
+  db_bench: {
+    a: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 2, -58], foot: [150, 185], elbow: 'down' },
+    b: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 4, -20], foot: [150, 185], elbow: 'down' },
+    props: [{ type: 'bench', x: 34, y: 140, w: 96 }, { type: 'dumbbell', at: 'hand' }],
+  },
+  seated_press: {
+    a: { hip: [92, 146], trunk: 178, hand: ['s', 56, 4], foot: [140, 185] },
+    b: { hip: [92, 146], trunk: 178, hand: ['s', 22, 6], foot: [140, 185] },
+    props: [{ type: 'chair', x: 66, y: 148 }, { type: 'handle', at: 'hand' }],
+  },
+  band_press: {
+    a: s({ hand: ['s', 20, 6] }),
+    b: s({ hand: ['s', 56, 4] }),
+    props: [{ type: 'band', from: [70, 70], at: 'hand' }],
+  },
+  dips: {
+    a: { hip: [108, 128], trunk: 176, hand: [114, 102], foot: [86, 172], knee: 'back' },
+    b: { hip: [104, 152], trunk: 165, hand: [114, 102], foot: [82, 192], knee: 'back', elbow: 'back' },
+    props: [{ type: 'dipbars', y: 102 }],
+  },
+  support: {
+    a: { hip: [108, 128], trunk: 178, hand: [112, 102], foot: [86, 172], knee: 'back' },
+    b: { hip: [108, 126], trunk: 178, hand: [112, 102], foot: [86, 170], knee: 'back' },
+    props: [{ type: 'dipbars', y: 102 }],
+  },
+  bench_dip: {
+    a: { hip: [86, 134], trunk: 176, hand: [70, 140], foot: [158, 185], elbow: 'back' },
+    b: { hip: [86, 160], trunk: 172, hand: [70, 140], foot: [158, 185], elbow: 'back' },
+    props: [{ type: 'chair', x: 40, y: 142 }],
+  },
+  bent_row: { a: s({ hip: [98, 112], trunk: 102, hand: ['s', 0, 58] }), b: s({ hip: [98, 112], trunk: 102, hand: ['s', -12, 22], elbow: 'up' }), props: [{ type: 'bar', at: 'hand' }] },
+  db_row: {
+    a: { hip: [90, 118], trunk: 128, hand: ['s', 0, 58], foot: [56, 185] },
+    b: { hip: [90, 118], trunk: 128, hand: ['s', -12, 22], foot: [56, 185], elbow: 'up' },
+    props: [{ type: 'incline', x: 96, y: 128 }, { type: 'dumbbell', at: 'hand' }],
+  },
+  seated_row: {
+    a: { hip: [84, 166], trunk: 176, hand: [150, 140], foot: [160, 172] },
+    b: { hip: [84, 166], trunk: 182, hand: [112, 130], foot: [160, 172], elbow: 'back' },
+    props: [{ type: 'cable', from: [205, 150], at: 'hand' }],
+  },
+  band_row: {
+    a: { hip: [84, 166], trunk: 176, hand: [150, 140], foot: [160, 172] },
+    b: { hip: [84, 166], trunk: 182, hand: [112, 130], foot: [160, 172], elbow: 'back' },
+    props: [{ type: 'band', from: [166, 170], at: 'hand' }],
+  },
+  towel_row: {
+    a: { hip: [120, 118], trunk: 204, hand: [168, 74], foot: [150, 185] },
+    b: { hip: [132, 112], trunk: 188, hand: [168, 74], foot: [150, 185], elbow: 'back' },
+    props: [{ type: 'door', x: 172 }],
+  },
+  inverted_row: {
+    a: { hip: [94, 166], trunk: 104, hand: [146, 112], foot: [20, 185] },
+    b: { hip: [96, 148], trunk: 106, hand: [146, 112], foot: [20, 185], elbow: 'down' },
+    props: [{ type: 'table', x: 120, y: 110, w: 80 }],
+  },
+  pullup: {
+    a: { hip: [108, 147], trunk: 180, hand: [112, 34], foot: [86, 190], knee: 'front' },
+    b: { hip: [108, 106], trunk: 180, hand: [112, 34], foot: [86, 150], knee: 'front', elbow: 'down' },
+    props: [{ type: 'pullbar', y: 34 }],
+  },
+  hang: {
+    a: { hip: [108, 147], trunk: 180, hand: [112, 34], foot: [86, 190], knee: 'front' },
+    b: { hip: [108, 141], trunk: 180, hand: [112, 34], foot: [86, 184], knee: 'front' },
+    props: [{ type: 'pullbar', y: 34 }],
+  },
+  muscle_up: {
+    a: { hip: [108, 147], trunk: 180, hand: [112, 34], foot: [86, 190], knee: 'front' },
+    b: { hip: [104, 66], trunk: 172, hand: [112, 38], foot: [92, 140], knee: 'front', elbow: 'back' },
+    props: [{ type: 'pullbar', y: 38 }],
+  },
+  pulldown: {
+    a: { hip: [104, 150], trunk: 176, hand: [110, 52], foot: [150, 185] },
+    b: { hip: [104, 150], trunk: 170, hand: [114, 92], foot: [150, 185], elbow: 'down' },
+    props: [{ type: 'seat', x: 70, y: 152, w: 50, angle: 0 }, { type: 'cable', from: [110, 0], at: 'hand' }],
+  },
+  ohp: { a: s({ hand: ['s', 10, -2], elbow: 'down' }), b: s({ hand: ['s', 2, -58] }), props: [{ type: 'bar', at: 'hand' }] },
+  landmine: { a: s({ hand: ['s', 12, 2], elbow: 'down' }), b: s({ hand: ['s', 46, -32] }), props: [{ type: 'landmine', from: [30, 185], at: 'hand' }] },
+  raise: { a: s({ hand: ['s', 4, 58] }), b: s({ hand: ['s', 56, 6] }), props: [{ type: 'dumbbell', at: 'hand' }] },
+  seated_band_press: {
+    a: { hip: [96, 146], trunk: 180, hand: ['s', 10, 0], foot: [140, 185], elbow: 'down' },
+    b: { hip: [96, 146], trunk: 180, hand: ['s', 2, -56], foot: [140, 185] },
+    props: [{ type: 'chair', x: 70, y: 148 }, { type: 'band', from: [96, 150], at: 'hand' }],
+  },
+  curl: { a: s({ hand: ['s', 2, 58] }), b: s({ hand: ['s', 24, 12], elbow: 'down' }), props: [{ type: 'dumbbell', at: 'hand' }] },
+  pushdown: { a: s({ hand: ['s', 24, 22], elbow: 'down' }), b: s({ hand: ['s', 8, 56] }), props: [{ type: 'cable', from: [150, 0], at: 'hand' }] },
+  plank: {
+    a: { hip: [104, 166], trunk: 97, hand: [182, 183], foot: [26, 183], elbow: 'down' },
+    b: { hip: [104, 164], trunk: 97, hand: [182, 183], foot: [26, 183], elbow: 'down' },
+  },
+  side_plank: {
+    a: { hip: [104, 160], trunk: 100, hand: [168, 183], foot: [26, 183], elbow: 'down' },
+    b: { hip: [104, 156], trunk: 100, hand: [168, 183], foot: [26, 183], elbow: 'down' },
+  },
+  dead_bug: {
+    a: { hip: [112, 176], trunk: -90, head: -90, hand: ['s', 2, -56], foot: [150, 140], knee: 'up' },
+    b: { hip: [112, 176], trunk: -90, head: -90, hand: ['s', 2, -56], hand2: [8, 176], foot: [150, 140], foot2: [190, 176], knee: 'up' },
+  },
+  hollow: {
+    a: { hip: [112, 174], trunk: -98, head: -105, hand: [14, 160], foot: [190, 166] },
+    b: { hip: [112, 172], trunk: -100, head: -108, hand: [14, 156], foot: [190, 162] },
+  },
+  tuck_l_sit: {
+    a: { hip: [108, 166], trunk: 180, hand: [112, 180], foot: [138, 152], knee: 'up' },
+    b: { hip: [108, 162], trunk: 180, hand: [112, 180], foot: [138, 148], knee: 'up' },
+    props: [{ type: 'blocks', x: 112, y: 180 }],
+  },
+  l_sit: {
+    a: { hip: [108, 166], trunk: 180, hand: [112, 180], foot: [188, 166] },
+    b: { hip: [108, 162], trunk: 180, hand: [112, 180], foot: [188, 160] },
+    props: [{ type: 'blocks', x: 112, y: 180 }],
+  },
+  wall_plank: {
+    a: { hip: [96, 130], trunk: 98, hand: [150, 183], foot: [20, 150], elbow: 'up', knee: 'down' },
+    b: { hip: [94, 124], trunk: 100, hand: [150, 183], foot: [20, 132], elbow: 'up', knee: 'down' },
+    props: [{ type: 'wall', x: 16 }],
+  },
+  wall_walk: {
+    a: { hip: [96, 130], trunk: 98, hand: [150, 183], foot: [20, 150], elbow: 'up', knee: 'down' },
+    b: { hip: [52, 72], trunk: 24, hand: [80, 183], foot: [20, 10], knee: 'back' },
+    props: [{ type: 'wall', x: 16 }],
+  },
+  handstand: {
+    a: { hip: [102, 72], trunk: 2, head: 2, hand: [104, 183], foot: [100, -6] },
+    b: { hip: [102, 72], trunk: 0, head: 0, hand: [104, 183], foot: [104, -6] },
+    wall: true,
+  },
+  single_leg_stand: { a: s({ foot2: [126, 150] }), b: s({ hip: [110, 104], foot2: [130, 146] }) },
+  carry: {
+    a: s({ foot: [128, 185], foot2: [94, 185], hand: ['s', 4, 58] }),
+    b: s({ foot: [96, 185], foot2: [128, 185], hand: ['s', 0, 58] }),
+    props: [{ type: 'backpack', at: 'shoulder' }],
+  },
+};
+
+const wallHand = { ...P.handstand, props: [{ type: 'wall', x: 116 }] };
+
+// Exercise id → pattern. Every exercise in the library has one (tested).
+export const DEMO = {
+  back_squat: 'back_squat', leg_press: 'leg_press', lunge: 'split', romanian_deadlift: 'rdl', hip_thrust: 'hip_thrust',
+  glute_bridge: 'bridge', single_leg_glute_bridge: 'single_bridge', backpack_hip_thrust: 'hip_thrust', leg_curl: 'leg_curl',
+  heel_raise: 'heel_raise', single_leg_heel_raise: 'single_heel_raise', chair_sit_to_stand: 'sit_to_stand',
+  bodyweight_squat: 'squat', split_squat: 'split', bulgarian_split_squat: 'bulgarian', shrimp_squat: 'shrimp', pistol_squat: 'pistol',
+  deadlift: 'deadlift', barbell_row: 'bent_row', chest_supported_row: 'db_row', lat_pulldown: 'pulldown', seated_cable_row: 'seated_row',
+  band_row: 'band_row', towel_door_row: 'towel_row', inverted_row: 'inverted_row', dead_hang: 'hang', scapular_pull: 'hang',
+  negative_pull_up: 'pullup', band_assisted_pull_up: 'pullup', pull_up: 'pullup', chest_to_bar: 'pullup', muscle_up: 'muscle_up',
+  bench_press: 'bench', db_bench_neutral: 'db_bench', chest_press_machine: 'seated_press', band_chest_press: 'band_press',
+  wall_push_up: 'wall_pushup', incline_push_up: 'incline_pushup', knee_push_up: 'knee_pushup', push_up: 'pushup',
+  diamond_push_up: 'pushup', archer_push_up: 'pushup', one_arm_push_up: 'pushup', bench_dip: 'bench_dip', support_hold: 'support',
+  negative_dip: 'dips', dips: 'dips', overhead_press: 'ohp', landmine_press: 'landmine', lateral_raise: 'raise',
+  band_overhead_press: 'seated_band_press', wall_plank: 'wall_plank', wall_walk: 'wall_walk', wall_handstand: 'wall_handstand',
+  freestanding_handstand: 'handstand', db_curl: 'curl', triceps_pushdown: 'pushdown', dead_bug: 'dead_bug', plank: 'plank',
+  side_plank: 'side_plank', hollow_hold: 'hollow', tuck_l_sit: 'tuck_l_sit', l_sit: 'l_sit', single_leg_stand: 'single_leg_stand',
+  backpack_carry: 'carry',
+};
+
+export const PATTERNS = { ...P, wall_handstand: wallHand };
+export const demoFor = (id) => PATTERNS[DEMO[id]] || null;

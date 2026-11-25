@@ -5,6 +5,7 @@ import { BY_ID } from '../data/exercises.js';
 import { variants } from '../data/ladders.js';
 import { isPR, swapOptions } from '../engine/session.js';
 import { gearTip, withPro } from '../engine/gear.js';
+import Demo from './Demo.jsx';
 
 const BW = ['bodyweight', 'band', 'chair', 'towel', 'table', 'bar', 'dip_bars'];
 
@@ -112,6 +113,8 @@ export default function Session({ active, sessions, profile, update, onFinish, o
 
       {sheet === 'how' && (
         <Sheet title={ex.name} onClose={() => setSheet(null)}>
+          <Demo id={item.id} />
+          <p className="muted">Works: {[ex.muscle, ...ex.secondary].join(', ')}</p>
           <ol className="how">{ex.how.map((h) => <li key={h}>{h}</li>)}</ol>
           <p><b>Cues:</b> {ex.cues.join(' ')}</p>
           <p><b>Common mistake:</b> {ex.mistake}</p>

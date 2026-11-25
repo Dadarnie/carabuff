@@ -248,3 +248,12 @@ html.gentle .stepper button, html.gentle .tick-btn { min-width: 52px; height: 52
 .badge-pill.on { background: #FFF1E6; color: #B04A00; }
 .tip { background: #FFFFFF; border-left: 4px solid var(--lime); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 700; line-height: 1.35; }
 .tip b { color: var(--green); margin-right: 4px; }
+
+/* 2D demos */
+.demo { background: var(--tint); border-radius: 20px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.demo input[type=range] { width: 100%; accent-color: var(--green); min-height: 32px; }
+.demo-btns { display: flex; gap: 6px; width: 100%; }
+.demo-btns button { flex: 1; min-height: 44px; border: none; border-radius: 999px; background: #FFFFFF; color: var(--green); font-weight: 900; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; padding: 8px; }
+.gallery-item { background: #FFFFFF; border-radius: 12px; padding: 6px; font-size: 12px; }
+.gallery-item > div { display: flex; }

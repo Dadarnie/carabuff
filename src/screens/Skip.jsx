@@ -1,6 +1,7 @@
 // F6: skipping is earned. A 5-min mission keeps the streak; a reason or "skip anyway" uses the token.
 import { useEffect, useState } from 'react';
 import { Btn, Kara, TopBar, Check } from '../ui.jsx';
+import Demo from './Demo.jsx';
 import { pickMissions } from '../data/missions.js';
 
 export function SkipScreen({ checkin, profile, tokenLeft, firstTime, onBack, onMission, onSkip }) {
@@ -65,6 +66,7 @@ export function MissionScreen({ mission, onBack, onDone }) {
       <TopBar onBack={onBack} title="Mini mission" />
       <h1>{mission.name}</h1>
       <span className="chip big-chip">{mission.dose}</span>
+      {mission.exerciseId && <Demo id={mission.exerciseId} />}
       <div className="timer-card">
         <b className="rest-time small-time">{mm}</b>
         <Btn kind="soft" onClick={() => setRunning(!running)}>{running ? 'Pause' : left < total ? 'Resume' : 'Start timer'}</Btn>

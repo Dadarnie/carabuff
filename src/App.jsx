@@ -23,6 +23,7 @@ import { daysSinceBackup } from './io.js';
 import { historyFor } from './engine/session.js';
 import { xpTotal, levelFor, town, badges } from './engine/xp.js';
 import Town from './screens/Town.jsx';
+import DemoGallery from './screens/DemoGallery.jsx';
 
 function sessionItem(id, sets, why, restSec, sessions, withRamp, opts) {
   const p = prefill(id, sets, sessions, opts);
@@ -36,6 +37,8 @@ export default function App() {
   const [restNote, setRestNote] = useState(null);
   const [summary, setSummary] = useState(null);
   const [missionId, setMissionId] = useState(null);
+
+  if (typeof location !== 'undefined' && location.hash === '#demos') return <DemoGallery />;
 
   if (!db.profile) {
     return <Onboarding onDone={(profile) => { update(() => ({ profile, plan: buildPlan(profile) })); setFirstPlan(true); setScreen('plan'); }} />;
