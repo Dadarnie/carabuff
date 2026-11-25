@@ -3,7 +3,7 @@ import { Btn, Kara, Check } from '../ui.jsx';
 import { WEEKDAYS, minutes, weekdayIndex, todayISO } from '../plan.js';
 import { karaSay, karaStats } from '../data/kara.js';
 
-export default function Home({ db, day, doneToday, todayStatus, st, milestone, backupDue, onStart, onSkip, onMilestoneSeen, onSettings }) {
+export default function Home({ db, day, doneToday, todayStatus, st, milestone, backupDue, onStart, onSkip, onMilestoneSeen, onSettings, lvl }) {
   const now = new Date();
   const hour = now.getHours();
   const p = db.profile;
@@ -35,12 +35,16 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, b
       </div>
 
       <div className={'card row-c ' + (milestone ? 'celebrate' : 'white')}>
-        <Kara size={86} mood={say.mood} label={`Kara, ${say.mood}`} />
+        <Kara size={86} mood={say.mood} level={lvl.level} label={`Kara, ${say.mood}`} />
         <div className="grow">
           <b>{milestone ? `Badge: ${milestone.name}` : early ? `Day ${Math.max(1, st.current)} of 90` : 'Kara'}</b>
           <p className="kara-line">{say.line}</p>
           {milestone ? <button type="button" className="link" onClick={onMilestoneSeen}>Thanks, Kara</button>
             : !p.gentleMode && <small className="muted">Strength {stats.strength} · Mood {stats.mood}%</small>}
+          {db.sessions.length > 0 && !milestone && <div className="xp" aria-label={`Level ${lvl.level}, ${lvl.into} of ${lvl.need} XP`}>
+            <small><b>Level {lvl.level} · {lvl.title}</b> {lvl.into} / {lvl.need} XP</small>
+            <span className="xp-bar"><i style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} /></span>
+          </div>}
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import { Btn, Sheet, Check, Chevron } from '../ui.jsx';
 import { BY_ID } from '../data/exercises.js';
 import { variants } from '../data/ladders.js';
 import { isPR, swapOptions } from '../engine/session.js';
+import { gearTip, withPro } from '../engine/gear.js';
 
 const BW = ['bodyweight', 'band', 'chair', 'towel', 'table', 'bar', 'dip_bars'];
 
@@ -44,6 +45,7 @@ export default function Session({ active, sessions, profile, update, onFinish, o
   const mm = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, '0')}`;
   const opts = swapOptions(item.id, { sore: Object.keys(active.checkin?.pain || {}), gentleMode: profile.gentleMode, place: active.place, exclude: active.items.map((i) => i.id) }).slice(0, 3);
   const v = variants(item.id);
+  const tip = withPro(gearTip(item.id, { pain: active.checkin?.pain, place: active.place, sessions }));
 
   const row = (kind, s, i) => (
     <div key={kind + i} className={'set-row' + (s.done ? ' done' : '') + (kind === 'ramp' ? ' ramp' : '')}>
@@ -83,6 +85,7 @@ export default function Session({ active, sessions, profile, update, onFinish, o
         <small className="muted">{item.last ? `Last time: ${item.last}` : 'First time on this one.'}</small>
         <small className="coach">{item.coachWhy}</small>
       </div>
+      {tip && <div className="tip"><b>Gear tip</b> {tip}</div>}
 
       {item.ramp.length > 0 && <><span className="label">Warm-up sets (not counted)</span>{item.ramp.map((s, i) => row('ramp', s, i))}</>}
       <span className="label">Working sets · {ex.repRange[0]}–{ex.repRange[1]}{unit || ' reps'}</span>

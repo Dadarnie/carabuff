@@ -13,7 +13,7 @@ function Ring({ r, p, color, track }) {
   </>;
 }
 
-export default function Activity({ db }) {
+export default function Activity({ db, lvl, xp, tw, badges, onTown }) {
   const today = todayISO();
   const week = WEEKDAYS.map((l, i) => ({ l, date: addDays(weekStart(), i) }));
   const [sel, setSel] = useState(today);
@@ -68,6 +68,17 @@ export default function Activity({ db }) {
       ))}
       {next && <small className="muted">{next.day - st.best} more {next.day - st.best === 1 ? 'day' : 'days'} to the “{next.name}” badge.</small>}
       {!st.tokenLeft && <small className="muted">This week’s rest token is used.</small>}
+
+      <button type="button" className="card hero town-card" onClick={onTown}>
+        <span className="eyebrow light">Your town</span>
+        <b className="big2">{tw.built} of {tw.list.length} built</b>
+        <span className="on-green small">Level {lvl.level} · {lvl.title} · {xp} XP total ›</span>
+      </button>
+
+      <b className="big2">Badges</b>
+      <div className="badges">
+        {badges.map((b) => <span key={b.id} className={'badge-pill' + (b.earned ? ' on' : '')}>{b.earned ? '★ ' : ''}{b.name}</span>)}
+      </div>
     </main>
   );
 }

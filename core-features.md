@@ -562,3 +562,12 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
     - The Nunito font loads from Google Fonts, so offline it falls back to the system font. Bundle it later.
     - The APK is debug-signed, which is fine for sideloading. Play Store needs a release key.
     - Not tested on a real phone yet.
+- **2026-11-25, build step 6 (Should items) done:** F13 XP, levels and badges, F14 town and F20 gear tips. All are calculated from the log (`src/engine/xp.js`, `src/engine/gear.js`, `xp.test.js`). Choices made:
+  - **XP:** check-in 5, session 50, mission 25, honest rest day with a check-in 10, PR 20 (§5b). XP survives export and import because it's calculated (tested).
+  - **Levels:** level L needs 100 + 25 × (L − 1) more XP. Titles: Rookie (levels 1–4), Regular (5–9), Grinder (10–14), Beast (15–19), Legend (20+).
+  - **Level-up:** Kara grows flexing arms at level 3 and bigger ones at level 8. A level-up gives a pop animation and a "Kara got buffer" line on the finish screen.
+  - **Where XP shows:** the Home Kara card shows the level and XP bar from the first workout on, as rule zero says. The finish screen shows the XP gained and "N XP to unlock the …".
+  - **Badges:** first session, first PR, 4-week streak, first skip turned into a mission, and first deload (a target weight lower than the last one), plus the 4 F18 milestones. "Brought a parent" waits for Phase 3. They show on Activity.
+  - **Town:** 10 buildings unlocked by level (hut 1, garden 2, court 4, shop 5, gym 7, school 9) or best streak (well 7, park 30, stage 60, clock tower 90). It's one static SVG scene, and locked buildings are faded. Open it from the Town card on Activity.
+  - **Gear tips:** shown in the session only when called for. That means wrist pain on presses, shoulder pain on overhead work, a sore knee on legs, hand or wrist pain on pulls, missed reps on a pull 2 sessions in a row (grip), or bands at home. Pain tips end with "If pain continues, see a professional."
+  - **Not built yet:** the 2D figure-rig demos (F9) and the F24 3D demos, which need the 2D rig first.

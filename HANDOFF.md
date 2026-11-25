@@ -8,7 +8,7 @@ Carabuff is a gym app. It makes skipping the gym harder than going, adapts each 
 ## Status (2026-11-24)
 - **Planning and design are done. There's no code yet.**
 - The version 1 spec is final, and all decisions are closed.
-- Version 1 is being built as a React + Vite PWA (see Build order in `core-features.md`). Steps 1 (rules engine), 2 (library, missions, ladders) 3 (main screens), 4 (skip flow, streak, Activity, 90 days) and 5 (Kara moods, modes, calendar reminders, backup) are done, with tests; next is step 6 (Should items: XP, town, gear tips, 3D demos) and the PWA manifest. The same code will later be wrapped as an Android app for the Play Store; the PWA stays (see "Open decisions" in `core-features.md`).
+- Version 1 is being built as a React + Vite PWA (see Build order in `core-features.md`). Steps 1 (rules engine), 2 (library, missions, ladders) 3 (main screens), 4 (skip flow, streak, Activity, 90 days) 5 (Kara moods, modes, calendar reminders, backup) and 6 (XP, levels, badges, town, gear tips) are done, with tests. An Android APK builds with `npm run apk`. Still open: the 2D figure-rig demos, F24 3D demos, the PWA manifest and testing on a real phone. The same code will later be wrapped as an Android app for the Play Store; the PWA stays (see "Open decisions" in `core-features.md`).
 
 ## Files
 | File | What |

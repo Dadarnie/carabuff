@@ -1,7 +1,8 @@
 // Shared bits: Kara, buttons, top bar, tab bar, bottom sheet.
 
 // F8 moods: determined, cheering, resting, sad. ('happy' is an alias for cheering.)
-export function Kara({ size = 120, mood = 'determined', label = 'Kara the carabao' }) {
+export function Kara({ size = 120, mood = 'determined', label = 'Kara the carabao', level = 1 }) {
+  const buff = level >= 8 ? 1.25 : level >= 3 ? 1 : 0;
   const m = mood === 'happy' ? 'cheering' : mood;
   const eyes = m === 'resting'
     ? <><path d="M71 94 Q81 101 91 94" stroke="#111111" strokeWidth="5" fill="none" strokeLinecap="round" /><path d="M109 94 Q119 101 129 94" stroke="#111111" strokeWidth="5" fill="none" strokeLinecap="round" /></>
@@ -19,6 +20,13 @@ export function Kara({ size = 120, mood = 'determined', label = 'Kara the caraba
       <path d="M136 62 C170 60 188 40 180 12 C170 34 154 42 126 44Z" fill="#FBF1DF" />
       <ellipse cx="48" cy="80" rx="15" ry="8" fill="#3B3F45" transform="rotate(-18 48 80)" />
       <ellipse cx="152" cy="80" rx="15" ry="8" fill="#3B3F45" transform="rotate(18 152 80)" />
+      {buff > 0 && [[-1, 34], [1, 166]].map(([s, x]) => (
+        <g key={x} transform={`translate(${x} 128) scale(${s * buff} ${buff})`}>
+          <path d="M14 22 C4 18 -6 4 -2 -10" stroke="#4A4E55" strokeWidth="14" fill="none" strokeLinecap="round" />
+          <ellipse cx="4" cy="6" rx="10" ry="8" fill="#5C6169" />
+          <circle cx="-3" cy="-14" r="9" fill="#3B3F45" />
+        </g>
+      ))}
       <ellipse cx="100" cy="94" rx="52" ry="48" fill="#4A4E55" />
       <rect x="50" y="58" width="100" height="15" rx="7.5" fill="#A6E07A" />
       <path d="M146 62 L172 50 L166 70Z" fill="#A6E07A" />

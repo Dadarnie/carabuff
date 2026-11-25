@@ -231,3 +231,20 @@ html.gentle .btn { min-height: 64px; font-size: 19px; }
 html.gentle h1 { font-size: 34px; }
 html.gentle .kara-line, html.gentle .sub, html.gentle .muted { font-size: 15px; }
 html.gentle .stepper button, html.gentle .tick-btn { min-width: 52px; height: 52px; }
+
+/* Step 6: XP, town, badges, gear tips */
+.xp { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.xp small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.xp-bar { display: block; height: 10px; border-radius: 999px; background: var(--tint); overflow: hidden; }
+.xp-bar i { display: block; height: 100%; border-radius: 999px; background: var(--reward); transition: width 700ms ease; }
+.xp-card { width: 100%; text-align: left; }
+.levelup { font-weight: 900; color: #B04A00; }
+.pop { animation: pop 600ms cubic-bezier(.2,1.6,.4,1); }
+@keyframes pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.town-card { border: none; text-align: left; align-items: flex-start; }
+.town { width: 100%; height: auto; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge-pill { font-size: 12px; font-weight: 900; padding: 6px 10px; border-radius: 999px; background: #E3EFD6; color: #7A8579; }
+.badge-pill.on { background: #FFF1E6; color: #B04A00; }
+.tip { background: #FFFFFF; border-left: 4px solid var(--lime); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 700; line-height: 1.35; }
+.tip b { color: var(--green); margin-right: 4px; }
