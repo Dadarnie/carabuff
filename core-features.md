@@ -331,6 +331,21 @@ Approved by the owner on 2026-11-25. three.js is approved as a dependency for th
 | Distance / carry | distance or time + load | farmer carry 40 m × 24 kg |
 
 - **Weighted calisthenics:** when a ladder's top step is reached (for example the dip), progression continues by adding weight in small steps (2.5 kg or 5 lb), using the "+ added weight" type. Assisted steps (band pull-ups) progress by *less* assistance.
+- **Switching splits (any time):**
+  - "My splits" keeps every split the user has used, so switching back is one tap. Nothing is deleted.
+  - Choose when it starts: **today** or **next week**. A session in progress is never interrupted.
+  - **What carries over:** all history, PRs, streak, XP and rest tokens. Progression and last weights belong to the *exercise*, not the split, so every exercise in both splits keeps its numbers. New exercises start from an estimate, or one easy calibration set.
+  - Before confirming, Kara shows the change in weekly sets per muscle ("Chest 10 → 12, Back 12 → 9") and which exercises are new.
+  - Calendar reminders (F10) re-export for the new days.
+- **Your own exercises (custom):**
+  - Create from scratch, or "Like…" an existing exercise to copy its muscles, joint tags and demo pose, then edit. Built-in exercises can also be duplicated and edited.
+  - **Fields:** name, primary and secondary muscles (body map), equipment, load type, place (gym/home), one side at a time, default sets × reps and rest.
+  - **Joints it loads** (knee, back, shoulder, wrist, none): **required**, because sore-joint swaps (F4) depend on it. If unsure, mark "not sure". The exercise is then never offered as a swap for a sore joint.
+  - **Demo:** the user's own photo or short video (stays on the phone), or the copied pose from "Like…", or a plain card with their steps.
+  - Custom exercises appear in search with a "Yours" tag, count for volume, progression and PRs like any other, and are included in backup export/import (F12).
+- **Done when:**
+  - Switching splits keeps every matching exercise's weights and PRs, and switching back restores the old split exactly.
+  - A custom exercise with joint tags gets swapped correctly for a sore joint. One marked "not sure" is never suggested as a swap.
 - **Units:**
   - Global kg or lb, set in onboarding and Settings. It can be overridden per exercise, since some gyms label machines in lb.
   - Data is stored in kg and shown in the chosen unit, so switching units never changes history.
@@ -417,6 +432,8 @@ Accounts, server, push notifications, AI, photo food logging, voice logging, soc
   - Split builder
   - Log cardio
   - Units and equipment
+  - Switch split
+  - Create your own exercise
 - **Main flow:** Onboarding → Style picker → Weekly plan → Home v2 → Check-in v2 → Warm-up → Workout session → Workout finished → Home v2. Side paths: Home → Skip? → mission → Home; Home → Activity; Plan → Skills.
 - **Phase 3:** Invite family, Family town.
 - **Phase 4:** History v2 (stats).
