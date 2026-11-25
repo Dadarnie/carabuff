@@ -8,7 +8,7 @@ Carabuff is a gym app. It makes skipping the gym harder than going, adapts each 
 ## Status (2026-11-24)
 - **Planning and design are done. There's no code yet.**
 - The version 1 spec is final, and all decisions are closed.
-- The next step is to build version 1 as a React + Vite PWA (see Build order in `core-features.md`).
+- The next step is to build version 1 as a React + Vite PWA (see Build order in `core-features.md`). The same code will later be wrapped as an Android app for the Play Store; the PWA stays (see "Open decisions" in `core-features.md`).
 
 ## Files
 | File | What |

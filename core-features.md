@@ -524,3 +524,5 @@ The owner approved P1–P11 on 2026-11-25, and they're merged into the features 
 
 ## Open decisions
 None for version 1. P12 was approved on 2026-11-25 and is now F24.
+
+- **2026-11-25, app and PWA (decided):** the owner wants Carabuff to be a real installable app, and wants to keep the PWA. Plan: one React + Vite codebase. First it ships as a PWA (fast to test, $0, works on iPhone). Then the same code is wrapped as an Android app for the Play Store. Keep the code free of wrapper-only APIs so the PWA never breaks. Still open: which wrapper (for example Capacitor, or a Trusted Web Activity), and when to install the Android SDK. Both need the owner's OK first.
