@@ -1,0 +1,46 @@
+// F24: turns the 2D rig (src/engine/rig.js) into 3D body parts. No three.js here, so it stays testable.
+// 2D stage: x forward, y down, floor y = 185. 3D: X forward, Y up (floor 0), Z toward the camera.
+// The near-side limbs sit at +Z, far-side limbs at −Z. Units: 1 stage pixel = 0.01.
+import { solve, GROUND, L } from './rig.js';
+
+const S = 0.01;
+const SIDE = 0.11; // half shoulder / hip width
+export const to3 = (p, z = 0) => [(p[0] - 110) * S, (GROUND - p[1]) * S, z];
+
+// Body parts: [id, from joint, to joint, z, radius, length (stage px)].
+export const PARTS = [
+  ['torso', 'hip', 'shoulder', 0, 13, L.torso],
+  ['upperArm', 'shoulder', 'elbow', SIDE, 6, L.upper], ['forearm', 'elbow', 'hand', SIDE, 5, L.fore],
+  ['upperArm2', 'shoulder', 'elbow2', -SIDE, 6, L.upper], ['forearm2', 'elbow2', 'hand2', -SIDE, 5, L.fore],
+  ['thigh', 'hip', 'knee', SIDE * 0.7, 8, L.thigh], ['shin', 'knee', 'foot', SIDE * 0.7, 6.5, L.shin],
+  ['thigh2', 'hip', 'knee2', -SIDE * 0.7, 8, L.thigh], ['shin2', 'knee2', 'foot2', -SIDE * 0.7, 6.5, L.shin],
+];
+
+// Segments for one frame: { id, a: [x,y,z], b: [x,y,z], r, len }. Lengths match the 2D rig exactly.
+export function frame3d(demo, t) {
+  const j = solve(demo.a, demo.b, t);
+  const segs = PARTS.map(([id, from, to, z, r, len]) => ({ id, a: to3(j[from], z), b: to3(j[to], z), r: r * S, len: len * S }));
+  return { segs, head: to3(j.head, 0), joints: j };
+}
+
+// Tap a body part: what it is, and whether this exercise works it.
+const PART_MUSCLES = {
+  torso: ['chest', 'back', 'core'], upperArm: ['shoulders', 'arms'], forearm: ['arms'],
+  thigh: ['legs'], shin: ['legs'], head: [],
+};
+const PART_NAMES = { torso: 'Chest, back and core', upperArm: 'Shoulders and upper arms', forearm: 'Forearms and grip', thigh: 'Thighs and glutes', shin: 'Calves', head: 'Head' };
+
+export function partInfo(partId, exercise) {
+  const base = partId.replace(/2$/, '');
+  const worked = [exercise.muscle, ...exercise.secondary].filter((m) => PART_MUSCLES[base]?.includes(m));
+  return { name: PART_NAMES[base], worked, text: worked.length ? `${PART_NAMES[base]}: worked here (${worked.join(', ')}).` : `${PART_NAMES[base]}: not the focus of this exercise.` };
+}
+
+// Quality by device (F24): low skips shadows and renders at a lower resolution.
+export function pickQuality(nav = typeof navigator !== 'undefined' ? navigator : {}, dpr = 1) {
+  const cores = nav.hardwareConcurrency || 4;
+  const mem = nav.deviceMemory || 4;
+  if (cores >= 8 && mem >= 6) return { level: 'high', shadows: true, pixelRatio: Math.min(dpr, 2) };
+  if (cores >= 4 && mem >= 3) return { level: 'mid', shadows: true, pixelRatio: Math.min(dpr, 1.5) };
+  return { level: 'low', shadows: false, pixelRatio: 1 };
+}

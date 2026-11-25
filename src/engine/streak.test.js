@@ -5,7 +5,7 @@ import { dayStatuses, streak, checkinStreak, rings, newMilestones } from './stre
 
 // Mon 2026-11-23 start. Plan: train Mon, Wed, Fri; rest the other days.
 const plan = { week: ['upper_a', null, 'lower_a', null, 'upper_a', null, null] };
-const base = (o = {}) => ({ profile: { createdAt: '2026-11-23T08:00:00Z' }, plan, overrides: {}, sessions: [], missions: [], checkins: [], ...o });
+const base = (o = {}) => ({ profile: { createdAt: '2026-11-23T08:00:00' }, plan, overrides: {}, sessions: [], missions: [], checkins: [], ...o });
 const s = (date) => ({ date, minutes: 45, exercises: [] });
 
 test('training days, missions and planned rest all count', () => {
@@ -61,7 +61,7 @@ test('sharp-pain rest counts, and switching a day to rest counts', () => {
 });
 
 test('days before sign-up are ignored', () => {
-  const db = base({ profile: { createdAt: '2026-11-25T20:00:00Z' } });
+  const db = base({ profile: { createdAt: '2026-11-25T20:00:00' } });
   assert.equal(dayStatuses(db, '2026-11-25').length, 1);
 });
 

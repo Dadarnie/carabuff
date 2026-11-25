@@ -8,7 +8,8 @@ const COUNTS = new Set(['train', 'mission', 'rest', 'token']);
 
 // Status of every day from the start date to today: train | mission | rest | token | missed | today.
 export function dayStatuses(db, today = todayISO()) {
-  const start = (db.profile?.createdAt || today).slice(0, 10);
+  // Local day of sign-up (createdAt is UTC, so slicing it would be off by a day in UTC+8 mornings).
+  const start = db.profile?.createdAt ? todayISO(new Date(db.profile.createdAt)) : today;
   const byDate = (list) => new Set(list.map((x) => x.date));
   const trained = byDate(db.sessions || []);
   const missions = byDate(db.missions || []);

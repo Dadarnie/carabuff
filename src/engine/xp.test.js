@@ -8,7 +8,7 @@ import { exportBackup, parseBackup } from '../io.js';
 const plan = { week: ['upper_a', null, 'lower_a', null, 'upper_a', null, null] };
 const set = (weight, reps) => ({ weight, reps });
 const db = {
-  profile: { createdAt: '2026-11-23T08:00:00Z' }, plan, overrides: {},
+  profile: { createdAt: '2026-11-23T08:00:00' }, plan, overrides: {},
   checkins: [{ date: '2026-11-23' }, { date: '2026-11-24' }, { date: '2026-11-25' }],
   sessions: [
     { date: '2026-11-23', exercises: [{ id: 'bench_press', target: { reps: 5, weight: 60 }, sets: [set(60, 5)] }] },

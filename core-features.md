@@ -576,3 +576,17 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Player** (`src/screens/Demo.jsx`): drag to scrub, Play/Pause, Start/End. It autoplays a 1.2 s down and 1.2 s up loop, and autoplay is off with reduced motion. It's shown in the session's How-to sheet (with the muscles worked) and on mission screens that have an exercise.
   - **Gallery:** open the app with `#demos` to see every exercise at start, middle and end. Use it to check new pose data.
   - **Tests:** `rig.test.js` checks that every exercise has a demo, that limbs keep their length, and that the figure stays on stage. Some poses are rough (wall walk, support hold, tuck L-sit) and can be polished later.
+- **2026-11-26, 3D demos done (F24):** three.js **0.187.0**, pinned exactly. It's approved for this feature only.
+  - **Build:** `src/engine/rig3d.js` turns each 2D rig frame into 9 capsules plus a head. The near-side limbs sit in front and the far-side limbs behind. There are no model files, and limb lengths match the 2D rig (tested).
+  - **Player** (`src/screens/Demo3D.jsx`): a "3D" button sits next to Start/Pause/End in How to.
+    - Drag to rotate, and the same scrub slider moves through the rep.
+    - Tapping a body part says whether this exercise works it.
+    - Common props are 3D: bar, dumbbell, bench, chair, wall, pull-up bar, dip bars. The 2D view still draws all props.
+  - **Performance:**
+    - **Quality:** high, mid or low, picked from CPU cores and memory. Low skips shadows and renders at pixel ratio 1.
+    - **Rendering:** it draws only when the rep moves or the view turns. Autoplay stops when hidden, because requestAnimationFrame pauses.
+    - **Cleanup:** it disposes everything when closed.
+    - **Loading:** three.js is a separate 537 kB file, loaded only when 3D is tapped.
+  - **Fallbacks:** with no WebGL there is no 3D button, and if three.js fails it falls back to 2D. Reduced motion keeps autoplay off.
+  - **Not checked yet:** smoothness on a mid-range phone.
+- **2026-11-26, fix:** the streak start used the UTC date of sign-up, so a morning sign-up in the Philippines counted the day before. It now uses the local day.

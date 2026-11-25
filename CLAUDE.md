@@ -1,6 +1,6 @@
 # Carabuff
 
-A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Building v1: build steps 1–6 are done (all Must features, plus XP, town and gear tips). 2D exercise demos done. Still open: F24 3D demos, the PWA manifest and phone testing.
+A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Building v1: build steps 1–6 are done (all Must features, plus XP, town and gear tips). 2D and 3D exercise demos done. Still open: the PWA manifest and phone testing.
 
 ## Stack
 - Framework / runtime: React 19 + Vite 8, plain JavaScript (no TypeScript). Planned: React + Vite PWA, data in IndexedDB on the phone, later wrapped as an Android APK with the PWA kept (see `gym-app-plan.md` §8).

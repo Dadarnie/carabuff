@@ -1,8 +1,12 @@
 // F9 demo player: the figure rig moves through the rep. Drag to scrub, Play / Pause, Start / End.
 // Autoplay is off when the phone asks for reduced motion.
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { solve, GROUND } from '../engine/rig.js';
 import { demoFor } from '../data/demos.js';
+
+// three.js and the 3D view load only when the user taps 3D (F24).
+const Demo3D = lazy(() => import('./Demo3D.jsx'));
+const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 
 const BODY = '#4A4E55', FAR = '#2F3237', PROP = '#9AA39A', LIME = '#A6E07A';
 const line = (a, b, w, c) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={c} strokeWidth={w} strokeLinecap="round" />;
@@ -60,6 +64,8 @@ export default function Demo({ id }) {
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(!reduce);
+  const [mode, setMode] = useState('2d');
+  const [can3d] = useState(webgl);
   const start = useRef(null);
   useEffect(() => {
     if (!playing) return undefined;
@@ -77,12 +83,15 @@ export default function Demo({ id }) {
   const stop = (v) => { setPlaying(false); setT(v); };
   return (
     <div className="demo">
-      <Figure demo={demo} t={t} />
+      {mode === '3d'
+        ? <Suspense fallback={<Figure demo={demo} t={t} />}><Demo3D id={id} demo={demo} t={t} onFail={() => setMode('2d')} /></Suspense>
+        : <Figure demo={demo} t={t} />}
       <input type="range" min="0" max="1000" value={Math.round(t * 1000)} aria-label="Scrub through the rep" onChange={(e) => stop(e.target.value / 1000)} />
       <div className="demo-btns">
         <button type="button" onClick={() => stop(0)}>Start</button>
         <button type="button" onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
         <button type="button" onClick={() => stop(1)}>End</button>
+        {can3d && <button type="button" aria-pressed={mode === '3d'} onClick={() => setMode(mode === '3d' ? '2d' : '3d')}>{mode === '3d' ? '2D' : '3D'}</button>}
       </div>
     </div>
   );

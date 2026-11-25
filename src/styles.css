@@ -257,3 +257,6 @@ html.gentle .stepper button, html.gentle .tick-btn { min-width: 52px; height: 52
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; padding: 8px; }
 .gallery-item { background: #FFFFFF; border-radius: 12px; padding: 6px; font-size: 12px; }
 .gallery-item > div { display: flex; }
+.demo3d { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.demo3d canvas { border-radius: 16px; background: #EEF8E2; max-width: 100%; height: auto !important; }
+.demo-btns button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
