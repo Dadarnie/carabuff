@@ -13,7 +13,11 @@ test('every exercise with 2D pose data also plays in 3D; side view matches 2D, h
     for (const t of [0, 0.5, 1]) {
       const f = frame3d(d, t);
       assert.equal(f.segs.length, 9, e.id);
-      for (const s of f.segs) assert.ok(Math.abs(sideLen(s.a, s.b) - s.len) < 0.001, `${e.id} ${s.id} at ${t}`);
+      for (const s of f.segs) {
+        // Arm out to the side: shorter in the side view, but full length in 3D.
+        if (f.joints.foreshortened && /Arm|forearm/.test(s.id)) assert.ok(Math.abs(Math.hypot(...s.b.map((v, i) => v - s.a[i])) - s.len) < 0.002, `${e.id} ${s.id} 3D length`);
+        else assert.ok(Math.abs(sideLen(s.a, s.b) - s.len) < 0.001, `${e.id} ${s.id} at ${t}`);
+      }
       const hands = Math.abs(f.segs[2].b[2] - f.segs[4].b[2]), shoulders = Math.abs(f.segs[1].a[2] - f.segs[3].a[2]);
       assert.ok(hands >= shoulders - 0.001 || d.grip < 0.17, `${e.id}: hands narrower than shoulders`);
       assert.ok(f.segs.every((s) => s.a.concat(s.b).every(Number.isFinite)), e.id);

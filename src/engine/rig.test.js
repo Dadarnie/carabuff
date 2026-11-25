@@ -32,9 +32,10 @@ test('limbs keep their length through the whole rep, and the figure stays on sta
       near(len(j.hip, j.shoulder), L.torso, `${e.id} torso`);
       for (const [a, b, l] of [['shoulder', 'elbow', L.upper], ['elbow', 'hand', L.fore], ['shoulder', 'elbow2', L.upper], ['elbow2', 'hand2', L.fore],
         ['hip', 'knee', L.thigh], ['knee', 'foot', L.shin], ['hip', 'knee2', L.thigh], ['knee2', 'foot2', L.shin]]) {
-        near(len(j[a], j[b]), l, `${e.id} ${a}-${b} at ${t}`);
+        if (j.foreshortened && /elbow|hand/.test(a + b)) assert.ok(len(j[a], j[b]) <= l + 0.05, `${e.id} ${a}-${b} too long`);
+        else near(len(j[a], j[b]), l, `${e.id} ${a}-${b} at ${t}`);
       }
-      for (const [k, p] of Object.entries(j)) {
+      for (const [k, p] of Object.entries(j).filter(([, v]) => Array.isArray(v))) {
         assert.ok(p[0] > -25 && p[0] < 245 && p[1] > -30 && p[1] < 210, `${e.id} ${k} off stage at ${t}: ${p.map(Math.round)}`);
       }
     }

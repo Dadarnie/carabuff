@@ -28,10 +28,22 @@ function zOf(joint, side, demo) {
 // Segments for one frame: { id, a: [x,y,z], b: [x,y,z], r, len }. The side view (x, y) matches the 2D rig exactly.
 export function frame3d(demo, t) {
   const j = solve(demo.a, demo.b, t);
+  const z = (joint, side) => zOf(joint, side, demo);
+  const out = {};
+  if (j.foreshortened) {
+    // Arm out to the side: the missing length in the side view becomes sideways (Z) distance.
+    for (const [sfx, side] of [['', 1], ['2', -1]]) {
+      const up = Math.hypot(j['elbow' + sfx][0] - j.shoulder[0], j['elbow' + sfx][1] - j.shoulder[1]);
+      const fo = Math.hypot(j['hand' + sfx][0] - j['elbow' + sfx][0], j['hand' + sfx][1] - j['elbow' + sfx][1]);
+      out['elbow' + sfx] = side * (SHOULDER + Math.sqrt(Math.max(0, L.upper ** 2 - up ** 2)) * S);
+      out['hand' + sfx] = out['elbow' + sfx] + side * Math.sqrt(Math.max(0, L.fore ** 2 - fo ** 2)) * S;
+    }
+  }
+  const zz = (joint, side) => (out[joint] ?? z(joint, side));
   const segs = PARTS.map(([id, from, to, side, r, len]) => ({
     id,
-    a: to3(j[from], side ? zOf(from, side, demo) : 0),
-    b: to3(j[to], side ? zOf(to, side, demo) : 0),
+    a: to3(j[from], side ? zz(from, side) : 0),
+    b: to3(j[to], side ? zz(to, side) : 0),
     r: r * S, len: len * S,
   }));
   return { segs, head: to3(j.head, 0), joints: j };

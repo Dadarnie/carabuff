@@ -47,9 +47,12 @@ export function solve(a, b = a, t = 0) {
   const pick = (k, d) => (t < 0.5 ? a[k] : b[k] ?? a[k]) ?? d;
   const hand = at('hand'), hand2 = at('hand2', 'hand');
   const foot = at('foot'), foot2 = at('foot2', 'foot');
-  const [elbow, handP] = ik(shoulder, hand, L.upper, L.fore, pick('elbow', 'back'));
-  const [elbow2, hand2P] = ik(shoulder, hand2, L.upper, L.fore, pick('elbow2', pick('elbow', 'back')));
+  // straightArms: the arm points partly toward the camera (lateral raise), so it stays straight and looks shorter.
+  const straight = (h) => { const k = Math.min(1, (L.upper + L.fore) / (dist(shoulder, h) || 1)); const hp = [shoulder[0] + (h[0] - shoulder[0]) * k, shoulder[1] + (h[1] - shoulder[1]) * k]; return [[(shoulder[0] * L.fore + hp[0] * L.upper) / (L.upper + L.fore), (shoulder[1] * L.fore + hp[1] * L.upper) / (L.upper + L.fore)], hp]; };
+  const fore = a.straightArms || b.straightArms;
+  const [elbow, handP] = fore ? straight(hand) : ik(shoulder, hand, L.upper, L.fore, pick('elbow', 'back'));
+  const [elbow2, hand2P] = fore ? straight(hand2) : ik(shoulder, hand2, L.upper, L.fore, pick('elbow2', pick('elbow', 'back')));
   const [knee, footP] = ik(hip, foot, L.thigh, L.shin, pick('knee', 'front'));
   const [knee2, foot2P] = ik(hip, foot2, L.thigh, L.shin, pick('knee2', pick('knee', 'front')));
-  return { hip, shoulder, head, elbow, hand: handP, elbow2, hand2: hand2P, knee, foot: footP, knee2, foot2: foot2P };
+  return { hip, shoulder, head, elbow, hand: handP, elbow2, hand2: hand2P, knee, foot: footP, knee2, foot2: foot2P, foreshortened: !!fore };
 }

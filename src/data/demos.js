@@ -20,8 +20,9 @@ const P = {
   bulgarian: { a: s({ hip: [116, 110], foot: [148, 185], foot2: [64, 150], knee2: 'down' }), b: s({ hip: [110, 140], foot: [148, 185], foot2: [64, 150], knee2: 'down' }), props: [{ type: 'chair', x: 40, y: 152 }] },
   shrimp: { a: s({ foot2: [84, 140], knee2: 'down', hand: ['s', 30, 10] }), b: s({ hip: [94, 148], trunk: 140, foot2: [70, 182], knee2: 'down', hand: ['s', 34, 16] }) },
   pistol: { a: s({ foot2: [150, 140], hand: ['s', 34, 10] }), b: s({ hip: [88, 150], trunk: 132, foot2: [182, 140], knee2: 'up', hand: ['s', 40, 6] }) },
-  rdl: { a: s({ hand: ['s', 2, 58] }), b: s({ hip: [98, 112], trunk: 102, hand: ['s', 0, 58] }), props: [{ type: 'bar', at: 'hand' }] },
-  deadlift: { a: s({ hip: [94, 140], trunk: 126, hand: ['s', 0, 58] }), b: s({ hand: ['s', 2, 58] }), props: [{ type: 'bar', at: 'hand' }] },
+  // Hinges: hips go back, shoulders stay over the bar, and the bar stays over mid-foot, close to the legs.
+  rdl: { a: s({ hand: ['s', 2, 58] }), b: s({ hip: [66, 120], trunk: 110, hand: ['s', 0, 58] }), props: [{ type: 'bar', at: 'hand' }] },
+  deadlift: { a: s({ hip: [72, 146], trunk: 125, hand: ['s', 0, 58] }), b: s({ hand: ['s', 2, 58] }), props: [{ type: 'bar', at: 'hand' }] },
   bridge: {
     a: { hip: [100, 178], trunk: -90, head: -90, hand: [134, 183], foot: [150, 185], knee: 'up' },
     b: { hip: [100, 150], trunk: -55, head: -90, hand: [134, 183], foot: [150, 185], knee: 'up' },
@@ -62,13 +63,13 @@ const P = {
     props: [{ type: 'wall', x: 172 }],
   },
   bench: {
-    a: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 2, -58], foot: [150, 185], elbow: 'down' },
-    b: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 4, -20], foot: [150, 185], elbow: 'down' },
+    a: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 6, -58], foot: [150, 185], elbow: 'down' },
+    b: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 18, -13], foot: [150, 185], elbow: 'down' },
     props: [{ type: 'bench', x: 34, y: 140, w: 96 }, { type: 'bar', at: 'hand' }],
   },
   db_bench: {
-    a: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 2, -58], foot: [150, 185], elbow: 'down' },
-    b: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 4, -20], foot: [150, 185], elbow: 'down' },
+    a: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 6, -58], foot: [150, 185], elbow: 'down' },
+    b: { hip: [112, 136], trunk: -90, head: -90, hand: ['s', 18, -13], foot: [150, 185], elbow: 'down' },
     props: [{ type: 'bench', x: 34, y: 140, w: 96 }, { type: 'dumbbell', at: 'hand' }],
   },
   seated_press: {
@@ -97,7 +98,7 @@ const P = {
     b: { hip: [86, 160], trunk: 172, hand: [70, 140], foot: [158, 185], elbow: 'back' },
     props: [{ type: 'chair', x: 40, y: 142 }],
   },
-  bent_row: { a: s({ hip: [98, 112], trunk: 102, hand: ['s', 0, 58] }), b: s({ hip: [98, 112], trunk: 102, hand: ['s', -12, 22], elbow: 'up' }), props: [{ type: 'bar', at: 'hand' }] },
+  bent_row: { a: s({ hip: [70, 118], trunk: 112, hand: ['s', 0, 58] }), b: s({ hip: [70, 118], trunk: 112, hand: ['s', -25, 23], elbow: 'up' }), props: [{ type: 'bar', at: 'hand' }] },
   db_row: {
     a: { hip: [90, 118], trunk: 128, hand: ['s', 0, 58], foot: [56, 185] },
     b: { hip: [90, 118], trunk: 128, hand: ['s', -12, 22], foot: [56, 185], elbow: 'up' },
@@ -143,9 +144,9 @@ const P = {
     b: { hip: [104, 150], trunk: 170, hand: [114, 92], foot: [150, 185], elbow: 'down' },
     props: [{ type: 'seat', x: 70, y: 152, w: 50, angle: 0 }, { type: 'cable', from: [110, 0], at: 'hand' }],
   },
-  ohp: { a: s({ hand: ['s', 10, -2], elbow: 'down' }), b: s({ hand: ['s', 2, -58] }), props: [{ type: 'bar', at: 'hand' }] },
+  ohp: { a: s({ hand: ['s', 9, -8], elbow: 'down' }), b: s({ hand: ['s', 0, -58] }), props: [{ type: 'bar', at: 'hand' }] },
   landmine: { a: s({ hand: ['s', 12, 2], elbow: 'down' }), b: s({ hand: ['s', 46, -32] }), props: [{ type: 'landmine', from: [30, 185], at: 'hand' }] },
-  raise: { a: s({ hand: ['s', 4, 58] }), b: s({ hand: ['s', 56, 6] }), props: [{ type: 'dumbbell', at: 'hand' }] },
+  raise: { a: s({ hand: ['s', 4, 58], straightArms: true }), b: s({ hand: ['s', 22, 2], straightArms: true }), props: [{ type: 'dumbbell', at: 'hand' }] },
   seated_band_press: {
     a: { hip: [96, 146], trunk: 180, hand: ['s', 10, 0], foot: [140, 185], elbow: 'down' },
     b: { hip: [96, 146], trunk: 180, hand: ['s', 2, -56], foot: [140, 185] },

@@ -605,3 +605,10 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **3D details:** elbows and knees flare out a little between their ends. The bar spans the grip, and dumbbells sit in both hands.
   - **2D:** the far-side arm and leg are drawn slightly back and up, a light 3/4 view, so both hands and both feet show. The far side uses lighter colors.
   - **Tests:** the side view still matches the 2D rig exactly, and hands are never narrower than the shoulders unless the grip is set close on purpose.
+- **2026-11-26, demo form fixes:**
+  - **Bench press and dumbbell press:** the bar now lowers to mid-chest, toward the hips, with the elbows below the bench. Before, it came down toward the face like a JM press.
+  - **Romanian deadlift:** hips push far back while the shoulders and bar stay over mid-foot, close to the legs. Before, the bar hung far out in front.
+  - **Deadlift start:** the bar sits over mid-foot with the shoulders over it.
+  - **Bent-over row:** a proper hinge, with the bar pulled straight up to the belly.
+  - **Overhead press:** starts at the collarbone, in front of the chin, and finishes over the shoulders.
+  - **Lateral raise:** the arm stays straight and goes out to the side. In 2D it looks shorter (`straightArms`) instead of bending like a curl, and 3D adds the sideways reach at full arm length (tested).
