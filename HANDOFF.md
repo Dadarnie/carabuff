@@ -38,6 +38,7 @@ Carabuff is a gym app. It makes skipping the gym harder than going, adapts each 
   - A warm-up with auto ramp-up sets, and an optional cool-down.
   - A home program with bands and a chair.
   - Gear tips (straps, cuffs, wraps) in v1.1.
+  - Exercise demos: a 2D figure rig with a drag-to-scrub slider in v1, then a rotatable three.js 3D figure in v1.1 (three.js approved for this only).
   - Later: leaderboards by showing up, an AI coach with your own key, and an on-device form checker.
 - **Users:** young men aged 18–30 are the main target; women are also served. Parents and grandparents come in later through family mode (Phase 3). The Philippines is the first test market, and the app is not Filipino-only. English is the default, with an optional Taglish pack.
 

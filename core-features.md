@@ -34,6 +34,7 @@ Version 1 = Phase 1 solo PWA: no server, no accounts, everything on the phone.
 | F14 | Town that grows | Should | Home (town card) | Ours |
 | F23 | Training styles: Gym, Home basics, Calisthenics | Must | Style picker, Skills | Practical (home bands: Strong) |
 | F20 | Gear tips (straps, cuffs, wraps, sleeves) | Should (v1.1) | (inside Session) | Practical, not studied |
+| F24 | 3D demo figure (three.js, drag to rotate) | Should (v1.1) | Exercise demo | — |
 | F16 | Family mode + gentle family app | Later (Phase 3) | Family town, Invite family | Weak, test it |
 | F19 | Leaderboards by showing up | Later (Phase 3 / later) | (to design) | — |
 | F21 | AI coach, bring your own key | Later | (to design) | — |
@@ -289,6 +290,19 @@ Shown on an exercise when the check-in, a swap or repeated grip failure calls fo
 - Evidence: the bodyweight ladders are standard coaching practice. The home and band evidence is in research §16. Calisthenics-specific studies weren't searched yet.
 - **Done when:** every style produces a full week plan. Every ladder step has an easier and a harder neighbour. A step unlock follows the 2-session rule in tests.
 
+## F24. 3D demo figure (Should, v1.1)
+Approved by the owner on 2026-11-25. three.js is approved as a dependency for this feature only.
+- A rotatable 3D mannequin built in code with three.js: boxes and capsules for body parts, with no model files or images, so it loads fast.
+- **Drag to rotate** around the lift (front, side, back). The F9 **scrub slider** still moves through the rep. Tap a body part to see the muscles it works.
+- Reuses the F9 pose data, stored as joint angles, plus depth.
+- **Performance:**
+  - Quality levels (high, mid, low) picked by device. Low skips shadows and renders at a lower resolution.
+  - Pauses when the screen or tab is hidden.
+  - Cleans up when the user leaves the screen.
+- Respects reduced motion. Falls back to the 2D rig when WebGL is missing or the phone is too weak.
+- Build it after the 2D rig works. Pin the exact three.js version.
+- **Done when:** every exercise with 2D pose data also plays in 3D, rotates smoothly on a mid-range phone, and falls back to 2D without errors.
+
 ## F16. Family mode (Later, Phase 3)
 - Groups, invite by code or QR, nudges, family quest, a leaderboard by streak, the shared town.
 - Needs a backend. Spec in `gym-app-plan.md` Phase 3.
@@ -330,7 +344,7 @@ Progress charts, the stats screen (History v2), estimated 1RM, weekly volume per
 3. F1 onboarding (with the F23 style picker) → F2 plan → F3 check-in → F5 session (warm-up first).
 4. F6 skip flow → F7 streak → F15 Activity → F18 90 days.
 5. F8 Kara lines and moods → F11 modes → F10 reminders → F12 backup.
-6. Should items if time allows: F13, F14, F20.
+6. Should items if time allows: F13, F14, F20, F24 (3D demos, after the 2D rig).
 
 ## Out of version 1 on purpose
 Accounts, server, push notifications, AI, photo food logging, voice logging, social feed, payments, separate history and stats screen.
@@ -395,8 +409,4 @@ The owner approved P1–P11 on 2026-11-25, and they're merged into the features 
 | P10 | **Exercise data:** keep writing our own. Use exercises-dataset (MIT text) as reference only. No Gym visual media. Never copy openGym code (AGPL). | Rule |
 
 ## Open decisions
-- **P12: 3D demo figure (proposal, not approved).** A rotatable 3D mannequin made in code with three.js: boxes and capsules for body parts, no model files, so it loads fast.
-  - Drag to rotate around the lift and see it from the front and side. The scrub slider still moves through the rep.
-  - Same joint data as the 2D rig, plus depth.
-  - Quality levels for weak phones (no shadows, lower resolution), pause when hidden, respect reduced motion. Falls back to the 2D rig if WebGL is missing.
-  - **three.js is a new dependency, so it needs the owner's OK.** Suggested priority: v1.1, after the 2D rig works.
+None for version 1. P12 was approved on 2026-11-25 and is now F24.
