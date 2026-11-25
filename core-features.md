@@ -35,6 +35,8 @@ Version 1 = Phase 1 solo PWA: no server, no accounts, everything on the phone.
 | F23 | Training styles: Gym, Home basics, Calisthenics | Must | Style picker, Skills | Practical (home bands: Strong) |
 | F20 | Gear tips (straps, cuffs, wraps, sleeves) | Should (v1.1) | (inside Session) | Practical, not studied |
 | F24 | 3D demo figure (three.js, drag to rotate) | Should (v1.1) | Exercise demo | — |
+| F25 | Custom splits, flexible sets, load types, kg/lb | Must | (to design: split builder, settings) | — |
+| F26 | Cardio and walking log | Must | (to design: cardio log) | Strong (WHO guideline) |
 | F16 | Family mode + gentle family app | Later (Phase 3) | Family town, Invite family | Weak, test it |
 | F19 | Leaderboards by showing up | Later (Phase 3 / later) | (to design) | — |
 | F21 | AI coach, bring your own key | Later | (to design) | — |
@@ -302,6 +304,54 @@ Approved by the owner on 2026-11-25. three.js is approved as a dependency for th
 - Respects reduced motion. Falls back to the 2D rig when WebGL is missing or the phone is too weak.
 - Build it after the 2D rig works. Pin the exact three.js version.
 - **Done when:** every exercise with 2D pose data also plays in 3D, rotates smoothly on a mid-range phone, and falls back to 2D without errors.
+
+## F25. Custom splits, flexible sets, load types and units (Must)
+**Story:** I train my way: my own split, my own set counts, my own equipment and units.
+- **Custom split builder:**
+  - Start from any template (F2), or from blank.
+  - Add, rename, reorder and delete days. Add exercises from the library with search and filters. Drag to reorder exercises.
+  - Set the type of each day: lifting, calisthenics, home, cardio or rest.
+  - Save as fixed week or rotation.
+  - The coach (F4) still checks weekly sets per muscle and warns, never blocks: "Chest: 4 sets this week, aim for 10+."
+- **Flexible set counts:**
+  - Each exercise has its own default sets (1–10), rep range and rest time.
+  - In a session, tap "+ Add set" or swipe to remove a set. Drop sets and top-set + back-off sets are allowed.
+  - Volume and progression count the sets actually done, not the planned number.
+- **Load types,** each logged the right way:
+
+| Type | Logs | Example |
+|---|---|---|
+| Barbell | total weight (plate math helps) | squat 100 kg |
+| Dumbbell / kettlebell | weight **per hand** (toggle: per hand or total) | 2 × 20 kg press |
+| Machine / cable | stack number or weight | lat pulldown 55 |
+| Bodyweight | reps only | push-ups × 15 |
+| Bodyweight + added weight | added load (belt, vest, dumbbell between feet) | weighted dip +10 kg |
+| Assisted | assistance as a minus (band or machine) | pull-up −20 kg assist |
+| Timed hold | seconds | plank 45 s, L-sit 10 s |
+| Distance / carry | distance or time + load | farmer carry 40 m × 24 kg |
+
+- **Weighted calisthenics:** when a ladder's top step is reached (for example the dip), progression continues by adding weight in small steps (2.5 kg or 5 lb), using the "+ added weight" type. Assisted steps (band pull-ups) progress by *less* assistance.
+- **Units:**
+  - Global kg or lb, set in onboarding and Settings. It can be overridden per exercise, since some gyms label machines in lb.
+  - Data is stored in kg and shown in the chosen unit, so switching units never changes history.
+  - Increments follow the unit: 2.5 kg or 5 lb by default. Dumbbell jumps match the user's rack (for example 2 kg or 5 lb). The user can set their available plates and dumbbells, and plate math uses them.
+- **Done when:**
+  - A user can build a split from blank, with any set counts, and run it.
+  - Every load type logs and progresses correctly.
+  - Switching kg ↔ lb shows the same history converted, with no rounding drift (stored values are unchanged).
+
+## F26. Cardio and walking log (Must)
+**Story:** My runs, walks and bike rides count too.
+- **Activities:** walk, run, bike, swim, row, jump rope, hike, sports, other. Saved favorites appear first.
+- **Log fields:** duration (required), and optionally distance, effort (easy, moderate, hard, or RPE in Advanced mode) and a note. Pace is calculated from distance and time.
+- Manual entry in version 1. GPS tracking is later and would need location permission, which keeps the "data stays on the phone" rule.
+- **Counts toward:**
+  - The Move ring (F15): minutes.
+  - The streak (F7): any logged cardio counts as showing up.
+  - A weekly aerobic target: the WHO advice is 150–300 min of moderate activity a week.
+- Cardio days can be planned in the split builder (F25). Walks also work as "skipping is earned" missions (F6).
+- **Units:** distance in km or mi, following the kg/lb choice by default, changeable separately.
+- **Done when:** a logged run fills the Move ring, keeps the streak and shows in history, and km ↔ mi converts without changing stored data.
 
 ## F16. Family mode (Later, Phase 3)
 - Groups, invite by code or QR, nudges, family quest, a leaderboard by streak, the shared town.

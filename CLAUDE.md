@@ -23,6 +23,7 @@ A gym app that makes skipping harder than going, adapts each workout to how your
 - `gym-app-plan.md` — the plan: users, core loop, phases, stack, risks
 - `core-features.md` — version 1 feature spec and decisions
 - `gym-app-research.md` — research notes and sources
+- `ux-principles.md` — the 30 Laws of UX as Carabuff rules; check screens against it
 - Design canvas: https://claude.ai/artifact/PoWRqSmVdevXkLTYrQQbdx
 
 ## Rules

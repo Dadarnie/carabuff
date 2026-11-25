@@ -1,0 +1,55 @@
+# Carabuff: UX Principles (Laws of UX)
+
+Every screen follows these. Each law is turned into a concrete Carabuff rule. Source list: Laws of UX (lawsofux.com), the 30 laws.
+Use it as a review checklist: before a screen ships, check it against the rules it touches.
+
+## The 8 that matter most for Carabuff
+1. **Fitts's Law:** the main action is a big button (at least 56 px tall) in the thumb zone at the bottom. Tap targets are at least 44 px.
+2. **Hick's Law + Choice Overload:** always show **one recommended option first**, such as Kara's suggested split, the default mission or the default style. Hide the rest behind "More options".
+3. **Doherty Threshold:** every tap answers in under 400 ms. Logging a set is instant (local IndexedDB, no network). Use optimistic UI.
+4. **Peak-End Rule:** the finish screen is the peak ("You showed up.", cheering Kara, PRs, XP). End every session and mission on a win, never on a list of misses.
+5. **Goal-Gradient Effect:** show how close the goal is: rings, "390 / 500 XP", "Day 23 of 90", "1 more session to unlock Archer".
+6. **Zeigarnik Effect:** unfinished things pull people back, like open rings or a ladder step one session from unlocking. Use it gently and never as guilt.
+7. **Cognitive Load + Miller's Law:** check-in is 3 core taps. A session screen shows **one exercise at a time**. Advanced data (RPE, charts) stays hidden in Advanced mode. Keep at most about 5–7 items in any choice list.
+8. **Jakob's Law + Mental Model:** work like apps people know. Bottom tab bar, set rows like a gym logbook (weight × reps, ✓), swipe to delete, pull to refresh. Users should never need to learn a new pattern to log a set.
+
+## All 30, mapped
+| # | Law | Carabuff rule |
+|---|---|---|
+| 1 | Aesthetic-Usability Effect | Polished flat style (Kara, rounded cards, one palette). Beauty buys patience, but never hides a usability bug. |
+| 2 | Choice Overload | One recommended default per decision. The other options are behind "More". The split picker highlights Kara's pick. |
+| 3 | Chunking | Group by meaning: warm-up, working sets, cool-down. Group settings into Modes, Units, Data. Use 3-step instructions. |
+| 4 | Cognitive Bias | No dark patterns. Loss aversion (streaks) only with mercy: rest tokens, gray instead of red, planned rest counts. |
+| 5 | Cognitive Load | Progressive disclosure: basic first, Advanced mode hidden. Never ask for data the app can calculate. |
+| 6 | Doherty Threshold | Under 400 ms per interaction. Animations of 150–300 ms. Loading uses skeletons, never blank screens. |
+| 7 | Fitts's Law | Big primary button at the bottom. Targets ≥ 44 px. Set ✓ buttons 48 px. +/− buttons sit next to the number they change. |
+| 8 | Flow | The session screen stays minimal: one exercise, the rest timer, next up. The screen stays awake. No pop-ups mid-workout. |
+| 9 | Goal-Gradient Effect | Progress always visible: rings, XP bar, 90-day counter, ladder unlock count. |
+| 10 | Hick's Law | Few choices per screen. The mission list shows the 2–3 best fits first. Onboarding is one question per step. |
+| 11 | Jakob's Law | Standard patterns: tab bar, logbook rows, iOS/Android-style switches, standard back button top-left. |
+| 12 | Law of Common Region | Related things share one card: the energy tile, the ramp-up sets block, the family quest card. |
+| 13 | Law of Proximity | A label sits close to its value. Weight − value + sit together. Space between groups is bigger than space inside them. |
+| 14 | Law of Prägnanz | Simple shapes: flat icons, a simple figure rig, clear rings. No busy textures. |
+| 15 | Law of Similarity | Same look means same meaning: green = go/primary, gold = streak/attention, dark tiles = choices. Never reuse a style for a different meaning. |
+| 16 | Law of Uniform Connectedness | Ladder steps are joined by a line or dots. The week strip and its dots are connected. The flow progress bar shows connected steps. |
+| 17 | Mental Model | The plan works like a weekly calendar. The log works like a paper logbook. Kara is a gym buddy, not a doctor. |
+| 18 | Miller's Law | At most about 7 items in a row or list without grouping. Show only the last session's numbers, not full history, during a set. |
+| 19 | Occam's Razor | The simplest way that works: plain rules over AI, a 2D rig before 3D, one screen per job. Cut anything that doesn't serve the hook. |
+| 20 | Paradox of the Active User | No tutorials or manuals. People learn by doing. Kara gives one-line hints in context, the first time only. |
+| 21 | Pareto Principle | 80% of use is check-in → log sets → finish. Polish those first. Settings can be plain. |
+| 22 | Parkinson's Law | Timeboxed: 5-minute missions, a 5-minute warm-up, rest timers. Sessions show an estimated length. |
+| 23 | Peak-End Rule | Celebrate the peak (PR, unlock) and end on a high (finish screen). Never end with a "you missed" message. |
+| 24 | Postel's Law | Accept messy input: "80", "80kg", "176 lb", a comma or a dot. Output is always clean and consistent. |
+| 25 | Selective Attention | Today's task is the most prominent thing on Home. Nothing else competes with the main button. |
+| 26 | Serial Position Effect | Most important tabs first and last: Home first, Activity last, check-in in the middle as the big + button. |
+| 27 | Tesler's Law | The complexity lives in the app, not the user: the rules engine, unit conversion and plate math do the hard work. |
+| 28 | Von Restorff Effect | Only one bright green primary button per screen. PR badges and unlocks are the only gold highlights. |
+| 29 | Working Memory | Show what the user needs to remember: last time's weight and reps, the next exercise, the current set number. |
+| 30 | Zeigarnik Effect | Show unfinished progress (open ring, "1 more session") to invite a return. Never shame. |
+
+## Fixes for the current canvas (to do)
+- **Session:** keep only one exercise visible, and move "Next" to a small bar (Flow, Miller). It already mostly does this.
+- **Split picker (F2/F25):** highlight Kara's recommended split, and put the other 6 behind "More splits" (Hick, Choice Overload).
+- **Style picker:** pre-select the suggested style and keep it to 4 tiles. This is already OK.
+- **Skip screen:** sort missions so the 2–3 best fits are on top (Hick).
+- **Check-in v2:** the optional tiles (sleep, stress, water) should look secondary or collapse under "More", so the 3 core taps stand out (Cognitive Load, Selective Attention).
