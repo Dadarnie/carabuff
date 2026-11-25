@@ -173,7 +173,7 @@ This needs a backend, because data now syncs between phones.
 |---|---|---|
 | Front end | React + Vite | In your stack. Ask before installing. |
 | PWA | Hand-written `manifest.json` and a small service worker | Skip a PWA plugin unless it's needed |
-| Android app | Same web code wrapped as an Android **APK** you can install directly (sideload), Play Store later. Recommended wrapper: Capacitor (bundles the app inside the APK, so it works offline) | Decided 2026-11-25: the owner wants a real app. **Wrapper tool not chosen yet** and it is a new dependency, so ask first. Needs the Android SDK (Android Studio), not installed yet. Do this after the web version works. |
+| Android app | Same web code wrapped as an Android **APK** you can install directly (sideload), Play Store later. Wrapper: **Capacitor (approved 2026-11-25)**, bundles the app inside the APK so it works offline | Decided 2026-11-25. Capacitor is approved for the APK wrapper only. Needs the Android SDK (Android Studio), not installed yet. Do this after the web version works. |
 | Local data | IndexedDB (browser built-in) | The data is small; plain `localStorage` JSON is fine for the first prototype |
 | Hosting | Vercel Hobby (free, non-commercial) | `yourapp.vercel.app` |
 | UI | `my-design-system` skill, Feather icons, Coolors palette | motion.dev for mascot animation, optional |
