@@ -558,7 +558,7 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
     - The export, wipe and import round trip is unit-tested. I didn't click the download buttons in the test browser.
 - **2026-11-25, first APK:** Capacitor 8 (`@capacitor/core`, `@capacitor/android`, `@capacitor/cli`) with app id `app.carabuff`, plus the Android project in `android/`. Microsoft OpenJDK 21 and the Android SDK command-line tools are installed in `C:\Users\darnie\Android\` (platform-tools, Android 36, build-tools 36 and 35). All Android SDK package licenses were accepted on the owner's OK. `npm run apk` builds a debug APK (about 4 MB, Android 7.0+, target 36).
   - **Not done yet:**
-    - The app icon and splash are still Capacitor's defaults.
+    - ~~The app icon and splash are still Capacitor's defaults.~~ Done the same day: the Kara icon is an adaptive vector (`res/drawable/ic_launcher_foreground.xml`) on deep green. The Android 7 PNGs are drawn by `scripts/kara-icons.ps1` (no new dependency). The splash is deep green with Kara, also on Android 12+.
     - The Nunito font loads from Google Fonts, so offline it falls back to the system font. Bundle it later.
     - The APK is debug-signed, which is fine for sideloading. Play Store needs a release key.
     - Not tested on a real phone yet.
