@@ -51,7 +51,7 @@ Carabuff is a gym app. It makes skipping the gym harder than going, adapts each 
 - Ask the owner before adding any dependency.
 - UI style:
   - Light gray background, white rounded cards, near-black feature tiles.
-  - Colors: jungle green `#12805C`, gold `#F2B21B`, cream `#FBF1DF`.
+  - Colors: electric violet `#5B3FD9` (main), sunny yellow `#FFC93C` (rewards only), green `#2BC48A` (done ✓), blue `#2F5BEA` (cardio), coral `#FF6B4A` (family), cream `#FBF1DF`, light gray `#F3F4F1` base. See the color rules in `ux-principles.md`.
   - Font: Nunito (900 for headings).
   - Feather icons, motion.dev for animation.
 - Calculate streak, XP and rings from the log. Don't store them.
