@@ -211,3 +211,23 @@ p { margin: 0; }
 .count b { font-size: 26px; font-weight: 900; line-height: 1; }
 .count small { font-size: 11px; font-weight: 800; color: var(--muted); }
 .streak-line { font-weight: 900; color: #B04A00; }
+
+/* Step 5: settings, reminders, RPE, gentle mode */
+.toggle-row { min-height: 64px; border: none; background: none; border-bottom: 1px solid var(--base); display: flex; align-items: center; gap: 12px; text-align: left; padding: 8px 0; }
+.toggle-row:last-child { border-bottom: none; }
+.toggle-row b { font-size: 15px; font-weight: 900; }
+.toggle-row small { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+.switch { width: 50px; height: 30px; border-radius: 999px; background: var(--line); position: relative; flex-shrink: 0; transition: background 150ms; }
+.switch i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; transition: transform 150ms; }
+.switch.on { background: var(--green); }
+.switch.on i { transform: translateX(20px); }
+.row2-inline { display: flex; gap: 8px; }
+.row2-inline .btn { flex: 1; min-height: 48px; font-size: 15px; }
+.time-input { min-height: 44px; border: 2px solid var(--line); border-radius: 12px; padding: 0 10px; font: inherit; font-size: 16px; font-weight: 900; }
+.backup-nudge { border: none; text-align: left; }
+.rpe button { min-width: 52px; height: 44px; border: none; border-radius: 12px; background: var(--tint); color: var(--green); font-size: 12px; font-weight: 900; }
+html.gentle { font-size: 112%; }
+html.gentle .btn { min-height: 64px; font-size: 19px; }
+html.gentle h1 { font-size: 34px; }
+html.gentle .kara-line, html.gentle .sub, html.gentle .muted { font-size: 15px; }
+html.gentle .stepper button, html.gentle .tick-btn { min-width: 52px; height: 52px; }

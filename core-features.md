@@ -544,3 +544,15 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Activity:** Move, Train and Check-in rings for any day this week. Check-in uses lime, not blue, because blue means cardio (Law of Similarity). Rings animate with CSS, which reduced motion turns off. The water streak card waits for the optional water tile. There are no count-up numbers yet.
   - **Tab bar:** Home · (+) Check in · Plan · Activity, shown from day 1 instead of the rule-zero "day 3" (simpler).
   - **90 days:** Home shows "Day N of 90" and the extra-encouraging lines until a 90-day best. Milestones 7/30/60/90 come from the best streak, show once on Home, and are stored as badges when you tap "Thanks, Kara".
+- **2026-11-25, build step 5 done:** Kara moods and lines (F8), Settings with modes (F11), calendar reminders (F10) and backup (F12). Choices made:
+  - **Kara:** 4 moods drawn in SVG (determined, cheering, resting, sad). There are 36 lines in 9 moments × 3 voices (`src/data/kara.js`), with the same line all day, seeded by the date. Gentle mode always uses gentle lines (tested). Home shows Strength (1 + sessions ÷ 3) and Mood (% of the last 14 days that counted), both from the log. The Taglish pack is not built yet.
+  - **Settings:** behind the gear on Home. It has gentle, quiet and advanced toggles, Kara's voice (locked to gentle in gentle mode) and backup.
+    - Turning gentle mode on or off rebuilds the plan.
+    - Gentle mode makes text and buttons bigger and hides Strength and Mood. Home shows one "Start today's movement" button.
+    - The gentle day is now 6 moves × 1 set. Its estimate says about 25 min, because it counts the 5-min walk warm-up and setup. That's longer than F11's "about 10 min", so trim it if testers find it long.
+  - **Advanced mode:** an RPE button on each set cycles 7–10. If last time had RPE 9+ and today's energy is low, the weight drops 10%.
+  - **Reminders:** the Plan screen has a training-time picker and "Add reminders to my calendar". The `.ics` file has one weekly repeating event per training day, with an alarm 1 hour before, in floating local time. The ics text is unit-tested. I have not tried importing it into real iPhone or Android calendars yet.
+  - **Backup:**
+    - Export downloads `carabuff-backup-DATE.json`. Import asks for confirmation, then replaces everything. Bad or newer files are rejected with a clear message.
+    - Home shows a "Back up your data" card after 14 days with no backup, and Settings shows "Last backup: X days ago".
+    - The export, wipe and import round trip is unit-tested. I didn't click the download buttons in the test browser.

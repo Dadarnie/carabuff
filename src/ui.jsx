@@ -1,11 +1,20 @@
 // Shared bits: Kara, buttons, top bar, tab bar, bottom sheet.
 
-export function Kara({ size = 120, mood = 'happy', label = 'Kara the carabao' }) {
-  const mouth = mood === 'sad'
-    ? <path d="M86 136 Q100 124 114 136" stroke="#2B2E33" strokeWidth="5" fill="none" strokeLinecap="round" />
-    : <path d="M86 128 Q100 146 114 128Z" fill="#2B2E33" />;
+// F8 moods: determined, cheering, resting, sad. ('happy' is an alias for cheering.)
+export function Kara({ size = 120, mood = 'determined', label = 'Kara the carabao' }) {
+  const m = mood === 'happy' ? 'cheering' : mood;
+  const eyes = m === 'resting'
+    ? <><path d="M71 94 Q81 101 91 94" stroke="#111111" strokeWidth="5" fill="none" strokeLinecap="round" /><path d="M109 94 Q119 101 129 94" stroke="#111111" strokeWidth="5" fill="none" strokeLinecap="round" /></>
+    : <><circle cx="81" cy="92" r="11" fill="#FFFFFF" /><circle cx="119" cy="92" r="11" fill="#FFFFFF" /><circle cx="83" cy="94" r="6" fill="#111111" /><circle cx="117" cy="94" r="6" fill="#111111" /></>;
+  const brows = m === 'determined'
+    ? <><path d="M68 78 L92 84" stroke="#2B2E33" strokeWidth="5" strokeLinecap="round" /><path d="M132 78 L108 84" stroke="#2B2E33" strokeWidth="5" strokeLinecap="round" /></>
+    : m === 'sad' ? <><path d="M70 84 L92 78" stroke="#2B2E33" strokeWidth="5" strokeLinecap="round" /><path d="M130 84 L108 78" stroke="#2B2E33" strokeWidth="5" strokeLinecap="round" /></> : null;
+  const mouth = m === 'sad' ? <path d="M86 136 Q100 124 114 136" stroke="#2B2E33" strokeWidth="5" fill="none" strokeLinecap="round" />
+    : m === 'resting' ? <path d="M90 130 Q100 134 110 130" stroke="#2B2E33" strokeWidth="4" fill="none" strokeLinecap="round" />
+      : m === 'determined' ? <path d="M88 130 L112 130" stroke="#2B2E33" strokeWidth="5" strokeLinecap="round" />
+        : <path d="M86 128 Q100 146 114 128Z" fill="#2B2E33" />;
   return (
-    <svg viewBox="0 0 200 180" width={size} height={size * 0.9} role="img" aria-label={label}>
+    <svg viewBox="0 0 200 180" width={size} height={size * 0.9} role="img" aria-label={label || undefined} aria-hidden={label ? undefined : true}>
       <path d="M64 62 C30 60 12 40 20 12 C30 34 46 42 74 44Z" fill="#FBF1DF" />
       <path d="M136 62 C170 60 188 40 180 12 C170 34 154 42 126 44Z" fill="#FBF1DF" />
       <ellipse cx="48" cy="80" rx="15" ry="8" fill="#3B3F45" transform="rotate(-18 48 80)" />
@@ -13,10 +22,11 @@ export function Kara({ size = 120, mood = 'happy', label = 'Kara the carabao' })
       <ellipse cx="100" cy="94" rx="52" ry="48" fill="#4A4E55" />
       <rect x="50" y="58" width="100" height="15" rx="7.5" fill="#A6E07A" />
       <path d="M146 62 L172 50 L166 70Z" fill="#A6E07A" />
-      <circle cx="81" cy="92" r="11" fill="#FFFFFF" /><circle cx="119" cy="92" r="11" fill="#FFFFFF" />
-      <circle cx="83" cy="94" r="6" fill="#111111" /><circle cx="117" cy="94" r="6" fill="#111111" />
+      {eyes}{brows}
       <ellipse cx="100" cy="124" rx="29" ry="19" fill="#A39E96" />
       {mouth}
+      {m === 'cheering' && <><path d="M22 120 L26 130 L36 132 L26 136 L22 146 L18 136 L8 132 L18 130Z" fill="#FF8A3D" /><path d="M178 110 L181 118 L189 120 L181 122 L178 130 L175 122 L167 120 L175 118Z" fill="#FF8A3D" /></>}
+      {m === 'resting' && <text x="150" y="40" fontSize="26" fontWeight="900" fill="#0F5C45">z z</text>}
     </svg>
   );
 }

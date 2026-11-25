@@ -18,9 +18,12 @@ import Activity from './screens/Activity.jsx';
 import { SkipScreen, MissionScreen } from './screens/Skip.jsx';
 import { MISSIONS } from './data/missions.js';
 import { streak, newMilestones } from './engine/streak.js';
+import Settings from './screens/Settings.jsx';
+import { daysSinceBackup } from './io.js';
+import { historyFor } from './engine/session.js';
 
-function sessionItem(id, sets, why, restSec, sessions, withRamp) {
-  const p = prefill(id, sets, sessions);
+function sessionItem(id, sets, why, restSec, sessions, withRamp, opts) {
+  const p = prefill(id, sets, sessions, opts);
   return { id, why, restSec, target: p.target, coachWhy: p.why, last: p.last, sets: p.sets, ramp: withRamp ? rampSets(p.target.weight) : [] };
 }
 
@@ -57,14 +60,16 @@ export default function App() {
     const w = adaptWorkout({ day: dayFor(key, db.sessions), checkin, profile: db.profile, place });
     if (w.rest) { setRestNote(w.notes[0]); setScreen('rest'); return; }
     const heavy = w.exercises.findIndex((e) => BY_ID[e.id].equipment === 'barbell');
-    const items = w.exercises.map((e, i) => sessionItem(e.id, e.sets, e.why, e.restSec, db.sessions, i === heavy));
+    // Advanced mode: hard last time (RPE 9+) and low energy today lowers the weight (F4).
+    const lowerWeight = (id) => !!db.profile.advanced && checkin.energy === 'low' && (historyFor(id, db.sessions)[0]?.sets || []).some((s) => s.rpe >= 9);
+    const items = w.exercises.map((e, i) => sessionItem(e.id, e.sets, e.why, e.restSec, db.sessions, i === heavy, { lowerWeight: lowerWeight(e.id) }));
     update(() => ({ active: { date, startedAt: new Date().toISOString(), dayKey: key, title: dayFor(key).title, place, checkin, notes: w.notes, extraSet: w.optionalExtraSet, items, index: 0 } }));
     setScreen('warmup');
   };
 
   const finish = () => {
     const a = db.active;
-    const exercises = a.items.map((it) => ({ id: it.id, target: it.target, sets: it.sets.filter((s) => s.done).map(({ reps, weight }) => ({ reps, weight })) })).filter((e) => e.sets.length);
+    const exercises = a.items.map((it) => ({ id: it.id, target: it.target, sets: it.sets.filter((s) => s.done).map(({ reps, weight, rpe }) => (rpe ? { reps, weight, rpe } : { reps, weight })) })).filter((e) => e.sets.length);
     const sets = exercises.reduce((t, e) => t + e.sets.length, 0);
     if (!sets) { update(() => ({ active: null })); setScreen('home'); return; }
     const prs = exercises.filter((e) => e.sets.some((s) => isPR(e.id, s, db.sessions))).length;
@@ -94,8 +99,17 @@ export default function App() {
     setScreen('home');
   };
 
+  // Gentle mode changes the program, so it rebuilds the plan (F11).
+  const setProfile = (patch, rebuild) => update((d) => {
+    const profile = { ...d.profile, ...patch };
+    return rebuild ? { profile, plan: buildPlan(profile) } : { profile };
+  });
+  const backupDue = daysSinceBackup(db) >= 14;
+
   const go = (t) => setScreen(t);
   const tabs = (tab) => <TabBar tab={tab} go={go} />;
+
+  document.documentElement.classList.toggle('gentle', !!db.profile.gentleMode);
 
   switch (screen) {
     case 'plan':
@@ -120,19 +134,23 @@ export default function App() {
       return db.active ? <Warmup active={db.active} gentle={db.profile.gentleMode} onBack={() => { update(() => ({ active: null })); setScreen('home'); }} onStart={() => setScreen('session')} /> : null;
     case 'session':
       return db.active ? <Session active={db.active} sessions={db.sessions} profile={db.profile} onFinish={finish} onSwap={swap}
-        update={(fn) => update((d) => ({ active: fn(d.active) }))} /> : <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} />;
+        update={(fn) => update((d) => ({ active: fn(d.active) }))} /> : <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} backupDue={backupDue} onSettings={() => setScreen('settings')} />;
     case 'skip':
       return <SkipScreen checkin={db.checkins.find((c) => c.date === date)} profile={db.profile} tokenLeft={st.tokenLeft} firstTime={!db.seen.skip}
         onBack={() => setScreen('home')} onMission={(id) => { setMissionId(id); setScreen('mission'); }} onSkip={skipToday} />;
     case 'mission':
       return <MissionScreen mission={MISSIONS.find((m) => m.id === missionId)} onBack={() => setScreen('skip')} onDone={doMission} />;
+    case 'settings':
+      return <Settings db={db} onBack={() => setScreen('home')} setProfile={setProfile}
+        onBackedUp={() => update(() => ({ lastBackup: new Date().toISOString() }))}
+        onRestore={(data) => update(() => ({ ...data, active: null }))} />;
     case 'activity':
       return <><Activity db={db} />{tabs('activity')}</>;
     case 'finish':
       return <Finish summary={summary} onDone={() => setScreen('home')} />;
     default:
       return <>
-        <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} />
+        <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} backupDue={backupDue} onSettings={() => setScreen('settings')} />
         {tabs('home')}
       </>;
   }

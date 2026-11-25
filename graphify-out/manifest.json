@@ -1,14 +1,14 @@
 {
   "CLAUDE.md": {
-    "mtime": 1795620001.1541839,
-    "seen": 1795620003.4968784,
-    "ast_hash": "bb3ebd780207c69f753875f524d89106",
+    "mtime": 1795620335.3851805,
+    "seen": 1795620337.1015866,
+    "ast_hash": "6f7552d104befc8e73a62d56a1dd3db3",
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1795620001.0892842,
-    "seen": 1795620003.4968784,
-    "ast_hash": "cd7db2fd65cb5138f2fed1cd73c14f16",
+    "mtime": 1795620335.3176825,
+    "seen": 1795620337.1015866,
+    "ast_hash": "9c3b1fe888e648612a860daba68d89aa",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -30,9 +30,9 @@
     "semantic_hash": "d961adff3aa026c669f99e79e8cf3c63"
   },
   "HANDOFF.md": {
-    "mtime": 1795620001.1114705,
-    "seen": 1795620003.4968784,
-    "ast_hash": "8a3bd638a96a7ad48d3a8774f84ada98",
+    "mtime": 1795620335.3406746,
+    "seen": 1795620337.1015866,
+    "ast_hash": "3ad64697b95315bb323a2f356cea4678",
     "semantic_hash": ""
   },
   "ux-principles.md": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1795619952.3753371,
-    "seen": 1795620003.4968784,
-    "ast_hash": "732d5f44a787f7a01fa45ed3be56e3b8",
+    "mtime": 1795620271.7104316,
+    "seen": 1795620337.1015866,
+    "ast_hash": "7bdab1bcbd340497ff0555e8f51233e2",
     "semantic_hash": ""
   },
   "src/data/exercises.js": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "src/data/splits.js": {
-    "mtime": 1795619172.4881623,
-    "seen": 1795619514.7288353,
-    "ast_hash": "93cf33d8a538169e20664633537598a4",
+    "mtime": 1795620307.7055807,
+    "seen": 1795620337.1015866,
+    "ast_hash": "f0828f5e53da721e92cd954b55d8fd0b",
     "semantic_hash": ""
   },
   "src/engine/adapt.js": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "src/screens/Home.jsx": {
-    "mtime": 1795619886.7403,
-    "seen": 1795620003.4968784,
-    "ast_hash": "7ca63005698101975294a84e0d147532",
+    "mtime": 1795620244.3403027,
+    "seen": 1795620337.1015866,
+    "ast_hash": "4de1a16503fd9a4e80a6a90caed88576",
     "semantic_hash": ""
   },
   "src/screens/Onboarding.jsx": {
@@ -180,15 +180,15 @@
     "semantic_hash": ""
   },
   "src/screens/PlanScreen.jsx": {
-    "mtime": 1795619257.411606,
-    "seen": 1795619514.7288353,
-    "ast_hash": "03f2ec21e71f6b13b3125059398717a3",
+    "mtime": 1795620271.7079196,
+    "seen": 1795620337.1015866,
+    "ast_hash": "a180643548cbd94f5b64d29c0ac19e2a",
     "semantic_hash": ""
   },
   "src/screens/Session.jsx": {
-    "mtime": 1795619488.2919965,
-    "seen": 1795619514.7288353,
-    "ast_hash": "32a50aeb22abf797fc493e940bf2b745",
+    "mtime": 1795620271.7094235,
+    "seen": 1795620337.1015866,
+    "ast_hash": "d9b231adcf0cf3563db513c20f9b350b",
     "semantic_hash": ""
   },
   "src/screens/Warmup.jsx": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "src/ui.jsx": {
-    "mtime": 1795619952.3763368,
-    "seen": 1795620003.4968784,
-    "ast_hash": "50d592bc5df423f5bfb17408f7c30a64",
+    "mtime": 1795620208.848423,
+    "seen": 1795620337.1015866,
+    "ast_hash": "9c181ea973bfabec46c2eebd9e61c76f",
     "semantic_hash": ""
   },
   "src/engine/streak.js": {
@@ -231,6 +231,30 @@
     "mtime": 1795619975.7309735,
     "seen": 1795620003.4968784,
     "ast_hash": "118db393d9580e8bf03837cf19a18a6c",
+    "semantic_hash": ""
+  },
+  "src/data/kara.js": {
+    "mtime": 1795620307.4255705,
+    "seen": 1795620337.1015866,
+    "ast_hash": "1833b7fd7c5b3410bd01cdaaacd96d41",
+    "semantic_hash": ""
+  },
+  "src/io.js": {
+    "mtime": 1795620183.0039108,
+    "seen": 1795620337.1015866,
+    "ast_hash": "e83e81a286f5e25b0c84f99fca63dc26",
+    "semantic_hash": ""
+  },
+  "src/io.test.js": {
+    "mtime": 1795620183.3290389,
+    "seen": 1795620337.1015866,
+    "ast_hash": "ec41691d62618817be3ddc7821f4553c",
+    "semantic_hash": ""
+  },
+  "src/screens/Settings.jsx": {
+    "mtime": 1795620244.574217,
+    "seen": 1795620337.1015866,
+    "ast_hash": "0955333ad3bac486499f1e255afa067b",
     "semantic_hash": ""
   },
   "package-lock.json": {

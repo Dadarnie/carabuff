@@ -1,16 +1,16 @@
 {
-  "0": "plan.js",
+  "0": "io.js",
   "1": "Laws of UX (30 laws)",
   "2": "streak.js",
   "4": "App.jsx",
-  "5": "F4 Adaptive workout engine",
-  "6": "Carabuff Handoff",
+  "5": "F6 Skipping is earned",
+  "6": "Session.jsx",
   "7": "F13 XP, levels and badges",
   "8": "Session.jsx",
   "17": "Carabuff Core Features v1 (FINAL)",
   "18": "F27 Split checker (suggests, never blocks)",
   "19": "Gentle mode",
   "20": "F9 Exercise library (~40)",
-  "21": "F26 Cardio and walking log",
-  "22": "F10 Reminders via .ics calendar file"
+  "21": "Rules coach (progression, deload, sets-per-muscle, plate math)",
+  "22": "F4 Adaptive workout engine"
 }

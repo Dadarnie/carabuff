@@ -1,6 +1,6 @@
 # Carabuff
 
-A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Building v1: build steps 1–4 are done (rules engine; library, missions, ladders; main screens; skip, streak, Activity, 90 days).
+A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Building v1: build steps 1–5 (all Must features) are done. Next: step 6 Should items and the PWA manifest.
 
 ## Stack
 - Framework / runtime: React 19 + Vite 8, plain JavaScript (no TypeScript). Planned: React + Vite PWA, data in IndexedDB on the phone, later wrapped as an Android APK with the PWA kept (see `gym-app-plan.md` §8).
@@ -22,7 +22,7 @@ A gym app that makes skipping harder than going, adapts each workout to how your
 - `src/engine/` — F4 rules engine (`adapt.js`), rules coach (`coach.js`), ladder progress (`ladder.js`), session helpers (`session.js`) and streak, rings and milestones (`streak.js`), with tests
 - `src/data/` — exercise library, missions, ladders and splits (`library.test.js` checks the data)
 - `src/App.jsx` — screen router and session start/finish; `src/screens/` — one file per screen; `src/ui.jsx` — Kara and shared bits
-- `src/plan.js` — onboarding answers → weekly plan, today's workout (`plan.test.js`); `src/store.js` — on-phone storage
+- `src/plan.js` — onboarding answers → weekly plan, today's workout (`plan.test.js`); `src/store.js` — on-phone storage; `src/io.js` — calendar file and backup (`io.test.js`)
 - `HANDOFF.md` — one-page summary for any AI assistant; start here
 - `gym-app-plan.md` — the plan: users, core loop, phases, stack, risks
 - `core-features.md` — version 1 feature spec and decisions

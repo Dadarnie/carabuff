@@ -1,10 +1,10 @@
 // F2 splits. Kara picks one from days per week; the user can change it later (F25).
 // Each day: { name, title, items: [{ id, sets }] }. Home, calisthenics and gentle days come from ladders.js / GENTLE_DAY.
 
-// Gentle style (F23, set by the screener): chair, wall and band, full body.
+// Gentle style (F23, set by the screener): chair, wall and band, full body. One set each keeps "Today's movement" short (F11).
 export const GENTLE_DAY = { name: 'Gentle full body', items: [
-  { id: 'chair_sit_to_stand', sets: 2 }, { id: 'wall_push_up', sets: 2 }, { id: 'band_row', sets: 2 },
-  { id: 'band_overhead_press', sets: 2 }, { id: 'heel_raise', sets: 2 }, { id: 'single_leg_stand', sets: 2 },
+  { id: 'chair_sit_to_stand', sets: 1 }, { id: 'wall_push_up', sets: 1 }, { id: 'band_row', sets: 1 },
+  { id: 'band_overhead_press', sets: 1 }, { id: 'heel_raise', sets: 1 }, { id: 'single_leg_stand', sets: 1 },
 ] };
 
 const d = (name, title, items) => ({ name, title, items: items.map(([id, sets]) => ({ id, sets })) });

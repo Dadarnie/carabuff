@@ -1,9 +1,14 @@
 // F2: this week's plan. Tap a future day to switch it between training and planned rest.
+import { useState } from 'react';
 import { Btn, Check } from '../ui.jsx';
+import { buildICS } from '../io.js';
+import { download } from './Settings.jsx';
 import { WEEKDAYS, dayFor, minutes, keyForWeekday, weekdayIndex } from '../plan.js';
 
 export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, first }) {
   const today = weekdayIndex();
+  const [time, setTime] = useState('18:00');
+  const [saved, setSaved] = useState(false);
   const ov = db.overrides[weekKey] || {};
   return (
     <main className="screen with-tabs">
@@ -29,6 +34,15 @@ export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, fi
         })}
       </div>
       <small className="muted">Tap a future day to switch it between training and rest.</small>
+      <div className="card white">
+        <b>Reminders</b>
+        <div className="row-c wrap">
+          <label className="label" htmlFor="remind-time">Usual training time</label>
+          <input id="remind-time" type="time" className="time-input" value={time} onChange={(e) => setTime(e.target.value)} />
+        </div>
+        <Btn kind="soft" onClick={() => { download('carabuff-plan.ics', buildICS(db.plan, weekKey, time), 'text/calendar'); setSaved(true); }}>Add reminders to my calendar</Btn>
+        {saved && <small className="coach" role="status">Open the downloaded file to add it to your calendar. It reminds you 1 hour before.</small>}
+      </div>
       {first && <div className="bottom"><Btn onClick={onHome}>Looks good, go home</Btn></div>}
     </main>
   );

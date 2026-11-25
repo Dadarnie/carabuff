@@ -58,6 +58,9 @@ export default function Session({ active, sessions, profile, update, onFinish, o
         <b>{showWeight ? '× ' : ''}{s.reps}{unit}</b>
         <button type="button" aria-label="More reps" onClick={() => editSet(kind, i, { reps: s.reps + (unit ? 5 : 1) })}>+</button>
       </span>
+      {profile.advanced && kind === 'sets' && <span className="rpe">
+        <button type="button" aria-label="Effort (RPE), tap to change" onClick={() => editSet(kind, i, { rpe: s.rpe >= 10 ? undefined : (s.rpe || 6) + 1 })}>{s.rpe ? `RPE ${s.rpe}` : 'RPE'}</button>
+      </span>}
       <button type="button" className="tick-btn" aria-pressed={s.done} aria-label={`Set ${i + 1} done`} onClick={() => tick(kind, i)}><Check size={22} /></button>
     </div>
   );
