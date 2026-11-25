@@ -1,21 +1,21 @@
 {
   "CLAUDE.md": {
-    "mtime": 1795601722.9692862,
-    "seen": 1795603824.3837647,
-    "ast_hash": "f4a0a926e9eeb30642be3b73db0f1500",
-    "semantic_hash": "f4a0a926e9eeb30642be3b73db0f1500"
+    "mtime": 1795618679.2630684,
+    "seen": 1795618688.0353863,
+    "ast_hash": "ff1c412c71ddbf7d8013c0691429f0f3",
+    "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1795615771.2261138,
-    "seen": 1795617968.9755921,
-    "ast_hash": "82057a29ee5927fccb168957eb59d1e4",
-    "semantic_hash": "82057a29ee5927fccb168957eb59d1e4"
+    "mtime": 1795618679.2829792,
+    "seen": 1795618688.0353863,
+    "ast_hash": "49cf2e77858c104adcdc303c16feb977",
+    "semantic_hash": ""
   },
   "gym-app-plan.md": {
-    "mtime": 1795615759.0595841,
-    "seen": 1795617968.9755921,
-    "ast_hash": "12e48d3e7707847cb0df87b0f16a0e3b",
-    "semantic_hash": "12e48d3e7707847cb0df87b0f16a0e3b"
+    "mtime": 1795618395.9425962,
+    "seen": 1795618688.0353863,
+    "ast_hash": "0937319db2efdbbb8c45da4ecd089cf0",
+    "semantic_hash": ""
   },
   "gym-app-research.md": {
     "mtime": 1795599262.9872615,
@@ -30,15 +30,87 @@
     "semantic_hash": "d961adff3aa026c669f99e79e8cf3c63"
   },
   "HANDOFF.md": {
-    "mtime": 1795615759.038002,
-    "seen": 1795617968.9755921,
-    "ast_hash": "e020a6a7b9f340e505a4830f211828f9",
-    "semantic_hash": "e020a6a7b9f340e505a4830f211828f9"
+    "mtime": 1795618686.629802,
+    "seen": 1795618688.0353863,
+    "ast_hash": "336d3597b7088b832913def7cbc1d520",
+    "semantic_hash": ""
   },
   "ux-principles.md": {
     "mtime": 1795615759.080026,
     "seen": 1795617968.9755921,
     "ast_hash": "603f6eee50ff46ecd26bccbe38ba36ab",
     "semantic_hash": "603f6eee50ff46ecd26bccbe38ba36ab"
+  },
+  ".claude/launch.json": {
+    "mtime": 1795618661.4024992,
+    "seen": 1795618688.0353863,
+    "ast_hash": "9a13ba2c2e5c5cab540ba4eb09775572",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1795618538.636233,
+    "seen": 1795618688.0353863,
+    "ast_hash": "9562fe3d6e15bfbd3ee7e4fd29e1afec",
+    "semantic_hash": ""
+  },
+  "src/App.jsx": {
+    "mtime": 1795618652.8060977,
+    "seen": 1795618688.0353863,
+    "ast_hash": "1225d5fa5a7fc5776c0a07a765dcda89",
+    "semantic_hash": ""
+  },
+  "src/data/exercises.js": {
+    "mtime": 1795618564.28201,
+    "seen": 1795618688.0353863,
+    "ast_hash": "025d1085ac43cdadd2f88df5d0c54128",
+    "semantic_hash": ""
+  },
+  "src/data/splits.js": {
+    "mtime": 1795618564.5029316,
+    "seen": 1795618688.0353863,
+    "ast_hash": "9b62c1bbfeb3bc1629bacd3a4ac8bd7c",
+    "semantic_hash": ""
+  },
+  "src/engine/adapt.js": {
+    "mtime": 1795618630.0594263,
+    "seen": 1795618688.0353863,
+    "ast_hash": "ed241d5d88b183df05c0f95d371ba262",
+    "semantic_hash": ""
+  },
+  "src/engine/coach.js": {
+    "mtime": 1795618590.3953946,
+    "seen": 1795618688.0353863,
+    "ast_hash": "b7b9ab996afa26775c6edb212352f1a8",
+    "semantic_hash": ""
+  },
+  "src/engine/engine.test.js": {
+    "mtime": 1795618630.2710297,
+    "seen": 1795618688.0353863,
+    "ast_hash": "28048372af2fed5c24aa765045f87c8c",
+    "semantic_hash": ""
+  },
+  "src/main.jsx": {
+    "mtime": 1795618564.0614238,
+    "seen": 1795618688.0353863,
+    "ast_hash": "0b947e8ee583a1a0f473e33da624108b",
+    "semantic_hash": ""
+  },
+  "vite.config.js": {
+    "mtime": 1795618563.153616,
+    "seen": 1795618688.0353863,
+    "ast_hash": "78219f514d62c127e0ef8307d00bdc7e",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1795618563.3711407,
+    "seen": 1795618688.0353863,
+    "ast_hash": "c140f8d849749826ecbf442e35a41a43",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1795618538.6457944,
+    "seen": 1795618688.0353863,
+    "ast_hash": "fa84268aa3fc60bb214320bb8a254f12",
+    "semantic_hash": ""
   }
 }

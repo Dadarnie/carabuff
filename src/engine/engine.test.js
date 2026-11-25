@@ -69,7 +69,7 @@ test('high energy: offers one optional extra set', () => {
 test('gentle mode: only gentle moves, longer rest', () => {
   const w = adaptWorkout({ day: upper, profile: { gentleMode: true } });
   assert.ok(w.exercises.every((e) => BY_ID[e.id].level === 'gentle'));
-  assert.ok(ids(w).includes('wall_push_up') && ids(w).includes('band_row'));
+  assert.ok(ids(w).includes('band_chest_press') && ids(w).includes('band_row'));
   assert.equal(w.exercises.find((e) => e.id === 'band_row').restSec, 135);
 });
 

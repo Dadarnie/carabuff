@@ -1,6 +1,6 @@
 # Carabuff
 
-A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Building v1: build step 1 (data + F4 rules engine) is done.
+A gym app that makes skipping harder than going, adapts each workout to how your body feels, and lets you bring your family. Building v1: build steps 1 (rules engine) and 2 (library, missions, ladders) are done.
 
 ## Stack
 - Framework / runtime: React 19 + Vite 8, plain JavaScript (no TypeScript). Planned: React + Vite PWA, data in IndexedDB on the phone, later wrapped as an Android APK with the PWA kept (see `gym-app-plan.md` §8).
@@ -19,8 +19,8 @@ A gym app that makes skipping harder than going, adapts each workout to how your
 - RTK, UI UX Pro Max, claude-mem, superpowers, caveman and ponytail are global; no per-project setup.
 
 ## Layout
-- `src/engine/` — F4 rules engine (`adapt.js`) and rules coach (`coach.js`), tested in `engine.test.js`
-- `src/data/` — exercise library and default split
+- `src/engine/` — F4 rules engine (`adapt.js`), rules coach (`coach.js`) and ladder progress (`ladder.js`), tested in `engine.test.js`
+- `src/data/` — exercise library, missions, ladders and splits (`library.test.js` checks the data)
 - `src/App.jsx` — build step 1 demo screen (check-in → adapted workout); replaced by the real screens in step 3
 - `HANDOFF.md` — one-page summary for any AI assistant; start here
 - `gym-app-plan.md` — the plan: users, core loop, phases, stack, risks

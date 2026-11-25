@@ -1,14 +1,14 @@
 {
   "CLAUDE.md": {
-    "mtime": 1795618679.2630684,
-    "seen": 1795618688.0353863,
-    "ast_hash": "ff1c412c71ddbf7d8013c0691429f0f3",
+    "mtime": 1795618988.3893082,
+    "seen": 1795618989.8730292,
+    "ast_hash": "4dc38c4210674e79c1593c76b550efca",
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1795618679.2829792,
-    "seen": 1795618688.0353863,
-    "ast_hash": "49cf2e77858c104adcdc303c16feb977",
+    "mtime": 1795618988.3424237,
+    "seen": 1795618989.8730292,
+    "ast_hash": "6c59ed02d5c8f4ac0ab0fbb43785f673",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -30,9 +30,9 @@
     "semantic_hash": "d961adff3aa026c669f99e79e8cf3c63"
   },
   "HANDOFF.md": {
-    "mtime": 1795618686.629802,
-    "seen": 1795618688.0353863,
-    "ast_hash": "336d3597b7088b832913def7cbc1d520",
+    "mtime": 1795618988.3670897,
+    "seen": 1795618989.8730292,
+    "ast_hash": "d67ad5947e4908bbba9f0122f86070a0",
     "semantic_hash": ""
   },
   "ux-principles.md": {
@@ -60,15 +60,15 @@
     "semantic_hash": ""
   },
   "src/data/exercises.js": {
-    "mtime": 1795618564.28201,
-    "seen": 1795618688.0353863,
-    "ast_hash": "025d1085ac43cdadd2f88df5d0c54128",
+    "mtime": 1795618963.7071862,
+    "seen": 1795618989.8730292,
+    "ast_hash": "250dc13d81b1a89dd6137f6f180fe9ad",
     "semantic_hash": ""
   },
   "src/data/splits.js": {
-    "mtime": 1795618564.5029316,
-    "seen": 1795618688.0353863,
-    "ast_hash": "9b62c1bbfeb3bc1629bacd3a4ac8bd7c",
+    "mtime": 1795618941.7696438,
+    "seen": 1795618989.8730292,
+    "ast_hash": "be7d4f89af1482f96ff9bdfa2b2a1177",
     "semantic_hash": ""
   },
   "src/engine/adapt.js": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "src/engine/engine.test.js": {
-    "mtime": 1795618630.2710297,
-    "seen": 1795618688.0353863,
-    "ast_hash": "28048372af2fed5c24aa765045f87c8c",
+    "mtime": 1795618957.8818004,
+    "seen": 1795618989.8730292,
+    "ast_hash": "fe75dbabcfc26fd31d1ec288e369b3d0",
     "semantic_hash": ""
   },
   "src/main.jsx": {
@@ -105,6 +105,30 @@
     "mtime": 1795618563.3711407,
     "seen": 1795618688.0353863,
     "ast_hash": "c140f8d849749826ecbf442e35a41a43",
+    "semantic_hash": ""
+  },
+  "src/data/ladders.js": {
+    "mtime": 1795618913.2403033,
+    "seen": 1795618989.8730292,
+    "ast_hash": "0691328938cfe72829cfa1ece4efdcd8",
+    "semantic_hash": ""
+  },
+  "src/data/library.test.js": {
+    "mtime": 1795618957.6658978,
+    "seen": 1795618989.8730292,
+    "ast_hash": "8a111b515bdd2bf86045dda610b1df13",
+    "semantic_hash": ""
+  },
+  "src/data/missions.js": {
+    "mtime": 1795618913.0064573,
+    "seen": 1795618989.8730292,
+    "ast_hash": "0da129420f5909274ae1ee50e2cef830",
+    "semantic_hash": ""
+  },
+  "src/engine/ladder.js": {
+    "mtime": 1795618913.4810975,
+    "seen": 1795618989.8730292,
+    "ast_hash": "0a147e824d86f22160bdfec2deb43e11",
     "semantic_hash": ""
   },
   "package-lock.json": {
