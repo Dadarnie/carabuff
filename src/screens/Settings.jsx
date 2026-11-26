@@ -1,4 +1,5 @@
 // Settings (layer 2): modes (F11), Kara's voice, backup (F12). Behind the gear on Home.
+import { Icon } from '../icons.jsx';
 import { useRef, useState } from 'react';
 import { Btn, TopBar } from '../ui.jsx';
 import { exportBackup, parseBackup, daysSinceBackup } from '../io.js';
@@ -31,7 +32,7 @@ export function BreakCard({ db, onBreak, onEndBreak }) {
   const now = (db.pauses || []).find((x) => today >= x.from && today <= x.to);
   return (
     <div className="card white tight">
-      <b>🌴 Take a break</b>
+      <b className="row-c"><Icon name="break" size={22} /> Take a break</b>
       {now ? <>
         <small className="muted">You’re on a break until {now.to}. Your streak is frozen and reminders are off. Rest well.</small>
         <Btn kind="soft" onClick={onEndBreak}>I’m back, end the break</Btn>

@@ -766,3 +766,7 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **"Find anything"** (🔍 on Home and Plan) searches every place in the app with plain words: "cardio", "kg", "break", "shop", "backup" and so on, and every exercise by name, muscle or equipment. A place opens straight away; an exercise shows its demo.
   - **Split editor rows:** the name, joint tags and ✕ sit on top. Sets, reps, rest and ↑/↓ sit in one roomy row underneath.
   - **Home header:** a short date, a one-line greeting, and the side widgets start below the header (they used to cover the settings gear).
+- **2026-11-26, Carabuff's own icons:** `src/icons.jsx` holds about 50 icons in our style: chunky, rounded, duotone (dark green outline with a lime fill, and its own colour where that helps, like a gold coin, a blue sweat drop or an orange flame).
+  - **Replaced emoji** (which look different on every phone brand) in: the Home widgets and header (search, bell, gear), the Plan and Activity tool grids, Find anything, the HUD's Sweat and coins, the Town's tools, shop, quests, chest and decorations, the cardio activities, check-in energy and pain, the inbox, the finish screen and the reward screens.
+  - **Toasts** are plain words now.
+  - **Previews:** all the icons show at the top of the `#demos` dev page.

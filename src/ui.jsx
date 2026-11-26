@@ -1,4 +1,5 @@
 // Shared bits: Kara, buttons, top bar, tab bar, bottom sheet, toasts.
+import { Icon } from './icons.jsx';
 import { useEffect, useState } from 'react';
 import { fx, toast, onToast, onReveal } from './feedback.js';
 
@@ -122,8 +123,8 @@ export function Hud({ lvl, sweat, coins, onLevel }) {
         <span className="hud-bar"><i style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} /><b>{lvl.into}/{lvl.need}</b></span>
       </button>
       <div className="hud-pills">
-        <span className="pill-res" title="Sweat: from workouts, builds your town">💧 {sweat}</span>
-        <span className="pill-res" title="Coins: from check-ins and honest rest">🪙 {coins}</span>
+        <span className="pill-res" title="Sweat: from workouts, builds your town"><Icon name="sweat" size={18} /> {sweat}</span>
+        <span className="pill-res" title="Coins: from check-ins and honest rest"><Icon name="coin" size={18} /> {coins}</span>
       </div>
     </div>
   );
@@ -139,7 +140,7 @@ export function Revealer() {
     <button type="button" key={r.id} className="reveal" aria-label={`${r.title}. ${r.sub || ''} Tap to continue.`} onClick={() => { fx('tap'); setQ((x) => x.slice(1)); }}>
       {[1, 2, 3, 4].map((n) => <i key={n} className={'spark s' + n} aria-hidden="true">✦</i>)}
       <span className="game-title reveal-title">{r.title}</span>
-      <span className="reveal-item">{r.icon === 'kara' ? <Kara size={190} mood="cheering" level={r.level || 1} label="" /> : <span className="reveal-emoji">{r.icon}</span>}</span>
+      <span className="reveal-item">{r.icon === 'kara' ? <Kara size={190} mood="cheering" level={r.level || 1} label="" /> : <Icon name={r.icon} size={150} className="reveal-icon" />}</span>
       {r.sub && <span className="reveal-sub">{r.sub}</span>}
       <b className="tap-go">Tap to continue</b>
     </button>
@@ -167,7 +168,7 @@ export function installPressFeedback() {
 export function Bell({ count, onClick }) {
   return (
     <button type="button" className="round bell" aria-label={count ? `Notifications, ${count} new` : 'Notifications'} onClick={onClick}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" /></svg>
+      <Icon name="bell" size={24} />
       {count > 0 && <i>{count}</i>}
     </button>
   );

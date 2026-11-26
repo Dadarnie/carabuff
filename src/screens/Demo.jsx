@@ -1,5 +1,6 @@
 // F9 demo player: the figure rig moves through the rep. Drag to scrub, Play / Pause, Start / End.
 // Autoplay is off when the phone asks for reduced motion.
+import { Icon } from '../icons.jsx';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { solve, GROUND } from '../engine/rig.js';
 import { demoFor } from '../data/demos.js';
@@ -170,6 +171,6 @@ export function MiniDemo({ id, size = 72, still = false }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!demo) return <span className="mini-demo none" aria-hidden="true">🏋️</span>;
+  if (!demo) return <span className="mini-demo none" aria-hidden="true"><Icon name="dumbbell" size={24} /></span>;
   return <span className="mini-demo" aria-hidden="true"><Figure demo={demo} t={t} size={size} hl={highlights(BY_ID[id])} /></span>;
 }

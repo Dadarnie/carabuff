@@ -1,4 +1,5 @@
 // F2: this week's plan. Tap a future day to switch it between training and planned rest.
+import { Icon } from '../icons.jsx';
 import { toast } from '../feedback.js';
 import { useState } from 'react';
 import { Btn, Check } from '../ui.jsx';
@@ -15,14 +16,14 @@ export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, fi
     <main className="screen with-tabs">
       <div className="row-sb">
         <div><span className="label">This week</span><h1>Your plan</h1></div>
-        <span className="row-c"><span className="chip ink">{db.plan.name}</span><button type="button" className="round" aria-label="Find anything" title="Find anything" onClick={onFind}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button></span>
+        <span className="row-c"><span className="chip ink">{db.plan.name}</span><button type="button" className="round" aria-label="Find anything" title="Find anything" onClick={onFind}><Icon name="search" size={24} /></button></span>
       </div>
       {/* Training tools in one place: big, labelled tiles instead of buttons spread over screens. */}
       {!first && <div className="tool-grid" role="navigation" aria-label="Training tools">
-        <button type="button" className="tool" onClick={onSplits}><span aria-hidden="true">🗂️</span><b>My splits</b><small>Edit or build your own</small></button>
-        <button type="button" className="tool" onClick={onCardio}><span aria-hidden="true">🏃</span><b>Log cardio</b><small>Walk, run, ride</small></button>
-        <button type="button" className="tool" onClick={onForSomeone}><span aria-hidden="true">💚</span><b>Plan for family</b><small>Mom, dad, a friend</small></button>
-        <button type="button" className="tool" onClick={() => document.getElementById('remind-time')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}><span aria-hidden="true">📅</span><b>Calendar</b><small>Add reminders</small></button>
+        <button type="button" className="tool" onClick={onSplits}><Icon name="splits" size={30} /><b>My splits</b><small>Edit or build your own</small></button>
+        <button type="button" className="tool" onClick={onCardio}><Icon name="run" size={30} /><b>Log cardio</b><small>Walk, run, ride</small></button>
+        <button type="button" className="tool" onClick={onForSomeone}><Icon name="family" size={30} /><b>Plan for family</b><small>Mom, dad, a friend</small></button>
+        <button type="button" className="tool" onClick={() => document.getElementById('remind-time')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}><Icon name="calendar" size={30} /><b>Calendar</b><small>Add reminders</small></button>
       </div>}
       <div className="stack tight">
         {WEEKDAYS.map((wd, i) => {

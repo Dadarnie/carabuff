@@ -1,6 +1,7 @@
 // F29: flex poses and progress photos. Each pose shows the rig figure, the camera view and 3 tips.
 // "Take photo" opens the camera with a 5-second timer (or the phone's camera picker if live camera isn't allowed).
 // Photos stay on this phone. Kara suggests a reshoot every 4 weeks; first vs latest sit side by side.
+import { Icon } from '../icons.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Btn, TopBar } from '../ui.jsx';
 import { fx, toast } from '../feedback.js';
@@ -40,7 +41,7 @@ export default function FlexPoses({ db, onBack, onShot }) {
               <figure><img src={loadPhoto(first.id) || ''} alt={`${p.name}, ${first.date}`} /><figcaption>{first.date}</figcaption></figure>
               {latest !== first && <figure><img src={loadPhoto(latest.id) || ''} alt={`${p.name}, ${latest.date}`} /><figcaption>{latest.date}</figcaption></figure>}
             </div>}
-            <Btn kind="soft" onClick={() => setCam(p)}>📸 Take photo (5 s timer)</Btn>
+            <Btn kind="soft" onClick={() => setCam(p)}><Icon name="camera" size={20} /> Take photo (5 s timer)</Btn>
           </section>
         );
       })}

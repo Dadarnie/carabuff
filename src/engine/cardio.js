@@ -1,7 +1,8 @@
 // F26 cardio and walking log. Entries: { date, activity, minutes, km?, effort: 'easy'|'moderate'|'hard', rpe?, note? }.
 // Distance is stored in km and shown in km or mi; switching never changes stored data.
-export const ACTIVITIES = [['walk', 'Walk', '🚶'], ['run', 'Run', '🏃'], ['bike', 'Bike', '🚴'], ['swim', 'Swim', '🏊'], ['row', 'Row', '🚣'],
-  ['rope', 'Jump rope', '🪢'], ['hike', 'Hike', '🥾'], ['sports', 'Sports', '🏀'], ['other', 'Other', '✨']];
+// [id, label, icon name in src/icons.jsx]
+export const ACTIVITIES = [['walk', 'Walk', 'walk'], ['run', 'Run', 'run'], ['bike', 'Bike', 'bike'], ['swim', 'Swim', 'swim'], ['row', 'Row', 'row'],
+  ['rope', 'Jump rope', 'rope'], ['hike', 'Hike', 'hike'], ['sports', 'Sports', 'ball'], ['other', 'Other', 'star']];
 export const KM_PER_MI = 1.609344;
 export const WHO = [150, 300]; // minutes of moderate activity a week (WHO); hard minutes count double
 

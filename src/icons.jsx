@@ -1,0 +1,78 @@
+// Carabuff's own icon set: chunky, rounded, duotone (dark green outline, lime fill), drawn on a 24 x 24 grid.
+// Same look on every phone (emoji differ by brand). Use <Icon name="coin" size={22} />; colours come from CSS
+// (--ic-line, --ic-fill), so an icon can sit on light or dark surfaces.
+const F = { fill: 'var(--ic-fill, #C8EDA0)', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' };
+const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' };
+const D = { fill: 'currentColor' };
+
+const ICONS = {
+  sweat: <><path {...F} d="M12 3s-7 7.5-7 12a7 7 0 0 0 14 0c0-4.5-7-12-7-12Z" /><path {...S} d="M8.5 15a3.5 3.5 0 0 0 3.5 3.5" /></>,
+  coin: <><circle {...F} cx="12" cy="12" r="9" /><circle {...S} cx="12" cy="12" r="5.5" /><path {...S} d="M12 9.5v5" /></>,
+  flame: <path {...F} d="M12 3c3 3.5 6 6 6 10.5a6 6 0 0 1-12 0c0-2.5 1.2-4.3 2.8-5.4.2 2 1.2 3.2 2.4 3.6C10.4 9 11 6 12 3Z" />,
+  calendar: <><rect {...F} x="3" y="5" width="18" height="16" rx="3.5" /><path {...S} d="M3 10h18M8 3v4M16 3v4" /><path {...S} d="m8.5 15 2.2 2.2 4.3-4.4" /></>,
+  town: <><path {...F} d="M3 21v-9l5-4 5 4v9Z" /><path {...F} d="M13 21V9.5l4-3.5 4 3.5V21" /><path {...S} d="M2 21h20M7 21v-4h2v4" /></>,
+  quests: <><rect {...F} x="5" y="3" width="14" height="18" rx="2.5" /><path {...S} d="m8 8 1.2 1.2L11.5 7M13.5 8.5H16M8 13l1.2 1.2 2.3-2.2M13.5 13.5H16M8.5 17.5h3" /></>,
+  run: <><circle {...F} cx="15" cy="4.5" r="2" /><path {...S} d="M6.5 11.5 10 9l3.5 1 1.5 3.5 3 .5M10 9l-1.5 5 3.5 2.5-1 4.5M8.5 14 5 18.5" /></>,
+  walk: <><circle {...F} cx="13" cy="4.5" r="2" /><path {...S} d="m13 8-2 6 3 3 1 4M11 11l-3 2v3M13 8l3 3 2.5.5M11 14l-2.5 7" /></>,
+  bike: <><circle {...F} cx="6" cy="16" r="4" /><circle {...F} cx="18" cy="16" r="4" /><path {...S} d="M6 16 9.5 9h5L18 16M9.5 9 12 16h-1M13 6h2.5" /></>,
+  swim: <><circle {...F} cx="16.5" cy="7" r="2" /><path {...S} d="m5 13 4-4 4 2.5 3-1M3 17.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1" /></>,
+  row: <><path {...F} d="M3 16h18l-2 3.5H5Z" /><circle {...F} cx="11" cy="6" r="2" /><path {...S} d="m11 9-2 4h5M5 9l14 7" /></>,
+  rope: <><path {...S} d="M6 4v5M18 4v5M6 9c0 9 12 9 12 0" /><rect {...F} x="4.5" y="3" width="3" height="5" rx="1.5" /><rect {...F} x="16.5" y="3" width="3" height="5" rx="1.5" /></>,
+  hike: <><path {...F} d="m2 20 7-11 4 6 3-4 6 9Z" /><path {...S} d="m7.5 11.5 1.5 1.5 1.5-1.5" /></>,
+  ball: <><circle {...F} cx="12" cy="12" r="9" /><path {...S} d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8" /></>,
+  star: <path {...F} d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z" />,
+  flex: <><path {...F} d="M3.5 16.5c0-3 2-5.5 4.5-6.5l1.5-4.5 3 .5-.5 4c3.5-.5 8.5 1 8.5 5.5 0 3-2.5 4.5-6 4.5H8c-2.5 0-4.5-1.5-4.5-3.5Z" /><path {...S} d="M12 10.5c-1 1.5-1 3.5.5 4.5" /></>,
+  splits: <><path {...F} d="m12 3 9 5-9 5-9-5Z" /><path {...S} d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5" /></>,
+  family: <><path {...F} d="M12 20.5s-8.5-5-8.5-11.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 8.5 2.1C20.5 15.5 12 20.5 12 20.5Z" /><path {...S} d="M9.5 12.5h5M12 10v5" /></>,
+  bell: <><path {...F} d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path {...S} d="M10 20.5a2.2 2.2 0 0 0 4 0" /></>,
+  gear: <><path {...F} d="m12 2.5 2 2.3 3-.5.8 2.9 2.7 1.4-1.1 2.8 1.1 2.8-2.7 1.4-.8 2.9-3-.5-2 2.3-2-2.3-3 .5-.8-2.9-2.7-1.4L4.6 11.4 3.5 8.6l2.7-1.4.8-2.9 3 .5Z" /><circle {...S} cx="12" cy="12" r="3" /></>,
+  search: <><circle {...F} cx="10.5" cy="10.5" r="6.5" /><path {...S} d="m15.5 15.5 5 5" /></>,
+  shop: <><path {...F} d="M4.5 8h15l-1.2 12.5H5.7Z" /><path {...S} d="M8.5 8V7a3.5 3.5 0 0 1 7 0v1M9 12.5a3 3 0 0 0 6 0" /></>,
+  edit: <><path {...F} d="m4 20 1-4.5L15.5 5l3.5 3.5L8.5 19Z" /><path {...S} d="m13.5 7 3.5 3.5M4 20h5" /></>,
+  chest: <><path {...F} d="M3 11V9a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2Z" /><rect {...F} x="3" y="11" width="18" height="9.5" rx="2" /><rect {...S} x="10.5" y="9.5" width="3" height="4" rx="1" /></>,
+  badge: <><path {...S} d="m8 2.5 2.5 6M16 2.5l-2.5 6" /><circle {...F} cx="12" cy="14.5" r="6.5" /><path {...S} d="m12 11.5.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2Z" /></>,
+  camera: <><rect {...F} x="2.5" y="7" width="19" height="13.5" rx="3.5" /><path {...S} d="m8.5 7 1.5-3h4l1.5 3" /><circle {...S} cx="12" cy="13.5" r="3.5" /></>,
+  break: <><circle {...F} cx="12" cy="13" r="4.5" /><path {...S} d="M12 4.5v1.5M4.5 13H3M21 13h-1.5M6.5 7.5l1 1M17.5 7.5l-1 1M3 20.5h18" /></>,
+  check: <><circle {...F} cx="12" cy="12" r="9" /><path {...S} d="m8 12.5 2.8 2.8L16.5 9.5" /></>,
+  dumbbell: <><rect {...F} x="2.5" y="8" width="4" height="8" rx="1.5" /><rect {...F} x="17.5" y="8" width="4" height="8" rx="1.5" /><path {...S} d="M6.5 12h11M1.5 10.5v3M22.5 10.5v3" /></>,
+  home: <><path {...F} d="M3.5 11 12 4l8.5 7v9.5h-17Z" /><path {...S} d="M10 20.5v-5h4v5" /></>,
+  chair: <><path {...F} d="M7 3.5h10v8H7Z" /><path {...S} d="M5.5 11.5h13M7 11.5 6 20.5M17 11.5l1 9M8 16h8" /></>,
+  units: <><rect {...F} x="3" y="4" width="18" height="16.5" rx="4" /><path {...S} d="M7.5 9.5a6 6 0 0 1 9 0M12 13l2.5-3.5" /><path {...S} d="M8.5 16.5h7" /></>,
+  clock: <><circle {...F} cx="12" cy="13" r="8" /><path {...S} d="M12 9v4l2.5 2M9.5 3h5" /></>,
+  backup: <><path {...F} d="M4 14v5.5h16V14Z" /><path {...S} d="M12 3.5v10M8 9.5l4 4 4-4" /></>,
+  import: <><path {...F} d="M4 14v5.5h16V14Z" /><path {...S} d="M12 13.5v-10M8 7.5l4-4 4 4" /></>,
+  person: <><circle {...F} cx="12" cy="8" r="4" /><path {...F} d="M4.5 20.5a7.5 7.5 0 0 1 15 0Z" /></>,
+  voice: <><path {...F} d="M4 5.5h16v10.5h-8l-4.5 4V16H4Z" /><path {...S} d="M8 9.5h8M8 12.5h5" /></>,
+  rings: <><circle {...F} cx="12" cy="12" r="9" /><circle {...S} cx="12" cy="12" r="5.5" /><circle {...D} cx="12" cy="12" r="1.8" /></>,
+  plus: <><circle {...F} cx="12" cy="12" r="9" /><path {...S} d="M12 8v8M8 12h8" /></>,
+  inbox: <><path {...F} d="M3 13.5 5.5 5h13l2.5 8.5v6H3Z" /><path {...S} d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5" /></>,
+  skip: <><circle {...F} cx="12" cy="12" r="9" /><path {...S} d="m9 8 5 4-5 4M15.5 8v8" /></>,
+  lock: <><rect {...F} x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path {...S} d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2" /></>,
+  flower: <><circle {...F} cx="12" cy="9" r="3" /><path {...S} d="M12 12v8.5M12 17c-2-2-5-2-6 0M12 6V3M9 9H6M18 9h-3" /></>,
+  bench: <><path {...F} d="M3 11h18v3H3Z" /><path {...S} d="M5 14v6M19 14v6M4 7h16" /></>,
+  lamp: <><circle {...F} cx="12" cy="6" r="3.5" /><path {...S} d="M12 9.5v11M9 20.5h6" /></>,
+  flag: <><path {...F} d="M6 4h12l-3 4 3 4H6Z" /><path {...S} d="M6 3v18" /></>,
+  fountain: <><path {...F} d="M3 15h18l-2 5.5H5Z" /><path {...S} d="M12 15V6M12 6c-3 0-4 3-4 5M12 6c3 0 4 3 4 5" /></>,
+  batteryLow: <><rect {...F} x="2.5" y="7" width="17" height="10" rx="2.5" /><path {...S} d="M21.5 10.5v3" /><rect {...D} x="5" y="9.5" width="3" height="5" rx="1" /></>,
+  battery: <><rect {...F} x="2.5" y="7" width="17" height="10" rx="2.5" /><path {...S} d="M21.5 10.5v3" /><rect {...D} x="5" y="9.5" width="9" height="5" rx="1" /></>,
+  bolt: <path {...F} d="M13.5 2.5 5 13.5h6l-1.5 8 8.5-11h-6Z" />,
+  thumb: <><path {...F} d="M7.5 10.5 11 3.5c1.5 0 2.5 1 2.5 2.5v3.5H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7.5Z" /><rect {...F} x="3" y="10.5" width="4.5" height="10" rx="1.5" /></>,
+  bandage: <><rect {...F} x="2" y="8" width="20" height="8" rx="4" transform="rotate(-35 12 12)" /><circle {...D} cx="11" cy="11" r=".9" /><circle {...D} cx="13" cy="13" r=".9" /><circle {...D} cx="11" cy="13" r=".9" /><circle {...D} cx="13" cy="11" r=".9" /></>,
+  hammer: <><path {...F} d="M5 6.5 9.5 3l6 5-3 3.5Z" /><path {...S} d="m12.5 11.5 8 8.5" /></>,
+  statue: <><rect {...F} x="7" y="16" width="10" height="4.5" rx="1" /><path {...F} d="M9 16V9.5a3 3 0 0 1 6 0V16Z" /><path {...S} d="M8 6 6.5 3.5M16 6l1.5-2.5" /></>,
+};
+
+export const ICON_NAMES = Object.keys(ICONS);
+
+// Icons that read better in their own colour (a gold coin, a blue drop...). Everything else uses the lime fill.
+const TONE = { coin: '#F7D46B', sweat: '#9AD6F2', flame: '#FFB37A', chest: '#F5C77E', badge: '#F7D46B', star: '#F7D46B', bolt: '#FFE08A', family: '#F7A8B8', break: '#FFD77A', bandage: '#F5C9A8', hammer: '#F5C77E' };
+
+export function Icon({ name, size = 22, label, className = '' }) {
+  const body = ICONS[name];
+  if (!body) return null;
+  return (
+    <svg className={'icon ' + className} style={TONE[name] ? { '--ic-fill': TONE[name] } : undefined} viewBox="0 0 24 24" width={size} height={size} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      {body}
+    </svg>
+  );
+}

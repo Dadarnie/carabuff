@@ -71,7 +71,7 @@ export default function App() {
     const fresh = q.done.filter((id) => !have.includes(id));
     if (!fresh.length) return;
     update((d) => ({ questLog: { ...(d.questLog || {}), [q.date]: [...new Set([...(d.questLog?.[q.date] || []), ...fresh])] } }));
-    fx('pop'); toast(`Quest done! +${fresh.length * QUEST_COINS} coins 🪙`, 'success');
+    fx('pop'); toast(`Quest done! +${fresh.length * QUEST_COINS} coins`, 'success');
   });
   // F25: a split chosen to start "next week" switches over on its start date.
   useEffect(() => {
@@ -92,8 +92,8 @@ export default function App() {
       const name = TOWN.find((b) => b.id === doneJob.id).name;
       update((d) => ({ game: settle(d.game, Date.now()), inbox: [...(d.inbox || []).filter((e) => e.id !== 'b' + doneJob.endsAt).slice(-40), { id: 'b' + doneJob.endsAt, title: `${name} built`, body: doneJob.to > 1 ? `Now level ${doneJob.to}.` : 'Come see your town.', at: new Date().toISOString(), tone: 'reward' }] }));
       const msg = `${name} ${doneJob.to > 1 ? `is now level ${doneJob.to}` : 'is built'}!`;
-      if (['session', 'warmup'].includes(screen)) toast('🔨 ' + msg, 'success', 3500); // don't interrupt a workout
-      else { fx('success'); reveal({ title: 'Build finished!', icon: '🔨', sub: msg }); }
+      if (['session', 'warmup'].includes(screen)) toast(msg, 'success', 3500); // don't interrupt a workout
+      else { fx('success'); reveal({ title: 'Build finished!', icon: 'hammer', sub: msg }); }
     }
   }, [!!db.profile, !!db.game, doneJob?.endsAt]); // eslint-disable-line react-hooks/exhaustive-deps
   setFeedbackPrefs({ sound: db.profile?.sound !== false, haptics: db.profile?.haptics !== false, speech: db.profile?.speech !== false });
@@ -125,7 +125,7 @@ export default function App() {
     const r = chestReward(wk, db.decor || []);
     update((d) => ({ chests: { ...(d.chests || {}), [wk]: { ...r, at: new Date().toISOString() } }, ...(r.decor ? { decor: [...(d.decor || []), r.decor] } : {}) }));
     fx('level');
-    reveal({ title: 'Weekly chest!', icon: '🎁', sub: `+${r.coins} coins${r.decor ? ` and a ${DECOR.find(([id]) => id === r.decor)[1].toLowerCase()} for your town` : ''}. ${chest.good} good days this week.` });
+    reveal({ title: 'Weekly chest!', icon: 'chest', sub: `+${r.coins} coins${r.decor ? ` and a ${DECOR.find(([id]) => id === r.decor)[1].toLowerCase()} for your town` : ''}. ${chest.good} good days this week.` });
   };
   const doneToday = db.sessions.some((s) => s.date === date) || db.missions.some((m) => m.date === date) || (db.cardio || []).some((c) => c.date === date);
   const st = { ...streak(db, date), week: [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = new Date(wk + 'T12:00'); d.setDate(d.getDate() + i); return todayISO(d); }) };
@@ -183,7 +183,7 @@ export default function App() {
       if (why) { toast(why, 'warn'); return; }
       if (item.decor) update((d) => ({ game: spendCoins(settle(d.game || game, Date.now()), item.price), decor: [...(d.decor || []), item.decor] }));
       else update((d) => ({ game: { ...spendCoins(settle(d.game || game, Date.now()), item.price), owned: [...(d.game?.owned || []), `${item.slot}:${item.name}`] }, profile: { ...d.profile, outfit: { ...(d.profile.outfit || {}), [item.slot]: item.name } } }));
-      fx('success'); toast(item.decor ? 'Bought! Place it with ✏️ Edit town.' : 'Bought and wearing it!', 'success');
+      fx('success'); toast(item.decor ? 'Bought! Place it with Edit town.' : 'Bought and wearing it!', 'success');
     },
     onWear: (slot, name) => { setProfile({ outfit: { ...(db.profile.outfit || {}), [slot]: name } }); fx('tap'); },
   };
@@ -192,7 +192,7 @@ export default function App() {
     if (why) { toast(why, 'warn'); return; }
     const name = TOWN.find((b) => b.id === id).name;
     update((d) => ({ game: startBuild(settle(d.game || game, now), id, buildCtx) }));
-    toast(`🔨 Building ${name}: ${buildHours((game.levels[id] || 0) + 1)} h. Finish a workout to complete it now.`, 'success', 3500);
+    toast(`Building ${name}: ${buildHours((game.levels[id] || 0) + 1)} h. Finish a workout to complete it now.`, 'success', 3500);
   };
 
   const startFromCheckin = (checkin) => {
@@ -230,7 +230,7 @@ export default function App() {
     const rushed = r.rushed && { name: TOWN.find((b) => b.id === r.rushed.id).name, to: r.rushed.to };
     setSummary({ title: a.title, minutes: mins, sets, prs, weekDone: new Set([...doneDays, today]).size, weekPlanned: plannedDays.size, streak: streak(next, date).current, rushed, ...g });
     celebrate(g, `${a.title} done`);
-    if (rushed) { logEvent(`${rushed.name} built`, 'Your workout finished the build.'); reveal({ title: 'Build finished!', icon: '🔨', sub: `Your workout finished it: ${rushed.name}${rushed.to > 1 ? ` is now level ${rushed.to}` : ' is ready'}.` }); }
+    if (rushed) { logEvent(`${rushed.name} built`, 'Your workout finished the build.'); reveal({ title: 'Build finished!', icon: 'hammer', sub: `Your workout finished it: ${rushed.name}${rushed.to > 1 ? ` is now level ${rushed.to}` : ' is ready'}.` }); }
     setScreen('finish');
   };
 

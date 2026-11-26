@@ -1,5 +1,6 @@
 // F3: 3 taps when nothing hurts (mood, energy, "nothing hurts"). It changes today's workout right away (F4).
 // Three numbered steps; each shows ✓ when answered, the next one is highlighted, and the screen scrolls to it.
+import { Icon } from '../icons.jsx';
 import { useRef, useState } from 'react';
 import { Btn, TopBar } from '../ui.jsx';
 import { fx } from '../feedback.js';
@@ -7,7 +8,7 @@ import { fx } from '../feedback.js';
 const MOUTHS = ['M15 34 Q24 26 33 34', 'M16 33 Q24 29 32 33', 'M16 32 L32 32', 'M16 30 Q24 36 32 30', 'M14 29 Q24 40 34 29'];
 const MOODS = ['Awful', 'Low', 'Okay', 'Good', 'Great'];
 const MOOD_COLORS = ['#B42318', '#A8470A', '#8A6D00', '#3F7F22', '#0F5C45']; // dark enough for white text (4.5:1+)
-const ENERGY = [['low', 'Low', '🪫'], ['okay', 'Okay', '🔋'], ['high', 'High', '⚡']];
+const ENERGY = [['low', 'Low', 'batteryLow'], ['okay', 'Okay', 'battery'], ['high', 'High', 'bolt']];
 const JOINTS = ['knee', 'back', 'shoulder', 'wrist', 'neck'];
 
 function Step({ n, title, done, active, refEl, children }) {
@@ -66,7 +67,7 @@ export default function CheckIn({ onBack, onDone }) {
         <div role="radiogroup" aria-label="Energy" className="grid3">
           {ENERGY.map(([id, label, icon]) => (
             <button key={id} type="button" role="radio" aria-checked={energy === id} className={'choice-tile' + (energy === id ? ' on' : '')} onClick={() => { setEnergy(id); fx('tap'); if (!painDone) goTo(2); }}>
-              <span aria-hidden="true">{icon}</span><b>{label}</b>
+              <Icon name={icon} size={28} /><b>{label}</b>
             </button>
           ))}
         </div>
@@ -75,10 +76,10 @@ export default function CheckIn({ onBack, onDone }) {
       <Step n={3} title="Any pain today?" done={painDone} active={active === 2} refEl={refs[2]}>
         <div role="radiogroup" aria-label="Any pain today?" className="grid2">
           <button type="button" role="radio" aria-checked={!!pain && !soreMode} className={'choice-tile' + (pain && !soreMode ? ' on' : '')} onClick={() => { setSoreMode(false); setPain({}); fx('tap'); goTo(3); }}>
-            <span aria-hidden="true">👍</span><b>Nothing hurts</b>
+            <Icon name="thumb" size={28} /><b>Nothing hurts</b>
           </button>
           <button type="button" role="radio" aria-checked={soreMode} className={'choice-tile' + (soreMode ? ' on warn' : '')} onClick={() => { setSoreMode(true); setPain((p) => (p && Object.keys(p).length ? p : {})); fx('tap'); }}>
-            <span aria-hidden="true">🩹</span><b>Something’s sore</b>
+            <Icon name="bandage" size={28} /><b>Something’s sore</b>
           </button>
         </div>
         {soreMode && <div className="stack tight pop-in">

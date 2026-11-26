@@ -1,4 +1,5 @@
 // F15 Activity: 3 rings for any day this week, plus streak cards. Replaces History in v1.
+import { Icon } from '../icons.jsx';
 import { useEffect, useState } from 'react';
 import { WEEKDAYS, todayISO, weekStart } from '../plan.js';
 import { rings, streak, checkinStreak, MILESTONES } from '../engine/streak.js';
@@ -38,10 +39,10 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
       <div><span className="label">Carabuff</span><h1>Activity</h1></div>
       {/* Shortcuts: everything about your progress, one tap away. */}
       <div className="tool-grid four" role="navigation" aria-label="Progress shortcuts">
-        <button type="button" className="tool" onClick={onCardio}><span aria-hidden="true">🏃</span><b>Cardio</b></button>
-        <button type="button" className="tool" onClick={onFlex}><span aria-hidden="true">💪</span><b>Photos</b></button>
-        <button type="button" className="tool" onClick={onTown}><span aria-hidden="true">🏘️</span><b>Town</b></button>
-        <button type="button" className="tool" onClick={() => document.getElementById('badges')?.scrollIntoView({ behavior: 'smooth' })}><span aria-hidden="true">🏅</span><b>Badges</b></button>
+        <button type="button" className="tool" onClick={onCardio}><Icon name="run" size={28} /><b>Cardio</b></button>
+        <button type="button" className="tool" onClick={onFlex}><Icon name="camera" size={28} /><b>Photos</b></button>
+        <button type="button" className="tool" onClick={onTown}><Icon name="town" size={28} /><b>Town</b></button>
+        <button type="button" className="tool" onClick={() => document.getElementById('badges')?.scrollIntoView({ behavior: 'smooth' })}><Icon name="badge" size={28} /><b>Badges</b></button>
       </div>
       <div role="tablist" aria-label="Pick a day" className="date-strip">
         {week.map((d) => (
@@ -76,14 +77,14 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
           <div className="card white tight">
             <div className="row-sb"><b>Cardio this week</b><small>{mins} / {WHO[0]}–{WHO[1]} min</small></div>
             <span className="xp-bar"><i style={{ width: `${Math.min(100, Math.round((mins / WHO[0]) * 100))}%` }} /></span>
-            {day.map((c, i) => <small key={i}>{ACTIVITIES.find((a) => a[0] === c.activity)?.[2]} {ACTIVITIES.find((a) => a[0] === c.activity)?.[1]} · {c.minutes} min{c.km ? ` · ${Math.round(toDist(c.km, u) * 100) / 100} ${u} · ${pace(c.minutes, c.km, u)}` : ''}{c.note ? ` · ${c.note}` : ''}</small>)}
+            {day.map((c, i) => <small key={i}><Icon name={ACTIVITIES.find((a) => a[0] === c.activity)?.[2]} size={16} /> {ACTIVITIES.find((a) => a[0] === c.activity)?.[1]} · {c.minutes} min{c.km ? ` · ${Math.round(toDist(c.km, u) * 100) / 100} ${u} · ${pace(c.minutes, c.km, u)}` : ''}{c.note ? ` · ${c.note}` : ''}</small>)}
             <Btn kind="soft" onClick={onCardio}>+ Log a walk, run or ride</Btn>
           </div>
         );
       })()}
 
       <button type="button" className="card white row-c flex-entry" onClick={onFlex}>
-        <span className="w-ic" aria-hidden="true">💪</span>
+        <Icon name="flex" size={34} />
         <span className="grow"><b>Flex poses & progress photos</b><small className="muted">{(db.photoLog || []).length ? `${db.photoLog.length} photos · stay on this phone` : '4 poses, a 5-second timer, same spot each month'} ›</small></span>
       </button>
 
@@ -107,7 +108,7 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
 
       <b className="big2" id="badges">Badges</b>
       <div className="badges">
-        {badges.map((b) => <span key={b.id} className={'badge-pill' + (b.earned ? ' on' : '')}>{b.earned ? '★ ' : ''}{b.name}</span>)}
+        {badges.map((b) => <span key={b.id} className={'badge-pill' + (b.earned ? ' on' : '')}>{b.earned && <Icon name="star" size={16} />} {b.name}</span>)}
       </div>
     </main>
   );

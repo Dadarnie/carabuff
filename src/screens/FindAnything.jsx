@@ -4,31 +4,32 @@ import { useState } from 'react';
 import { Sheet } from '../ui.jsx';
 import { EXERCISES, BY_ID } from '../data/exercises.js';
 import Demo from './Demo.jsx';
+import { Icon } from '../icons.jsx';
 
-// [icon, title, where it is, screen, extra search words]
+// [icon name, title, where it is, screen, extra search words]
 const PLACES = [
-  ['✅', 'Check in & train', 'Home', 'checkin', 'workout start today check-in mood energy pain sore'],
-  ['🏃', 'Log cardio', 'Plan › Training tools', 'cardio', 'walk run bike swim row jump rope hike sports distance pace'],
-  ['🗂️', 'My splits', 'Plan › Training tools', 'splits', 'split builder edit plan program routine days rotation template custom exercise'],
-  ['💚', 'Plan for family', 'Plan › Training tools', 'forSomeone', 'mom dad parent friend someone share gentle'],
-  ['📅', 'This week’s plan', 'Plan tab', 'plan', 'week schedule rest day switch calendar reminders'],
-  ['⏭️', 'Can’t today? 5-minute mission', 'Home', 'skip', 'skip mission busy streak save'],
-  ['🏘️', 'Buff Town', 'Town tab', 'town', 'game build buildings sweat coins gym hq'],
-  ['📜', 'Daily quests & weekly chest', 'Town tab', 'town', 'quest chest reward coins'],
-  ['🛍️', 'Protein shop', 'Town tab', 'town', 'shop outfit shirt headband decor buy coins'],
-  ['✏️', 'Edit town', 'Town tab', 'town', 'move buildings decorations place'],
-  ['📊', 'Activity rings & streaks', 'Activity tab', 'activity', 'rings move train streak history progress'],
-  ['🏅', 'Badges', 'Activity tab', 'activity', 'badge milestone trophy'],
-  ['💪', 'Flex poses & progress photos', 'Activity tab', 'flex', 'photo camera pose progress body'],
-  ['🔔', 'Notifications', 'Bell on Home', 'inbox', 'inbox alerts news'],
-  ['⚙️', 'Settings', 'Gear on Home', 'settings', 'options preferences'],
-  ['⚖️', 'Units: kg / lb, km / mi, plates', 'Settings', 'settings', 'kg lb pounds kilos miles km plates units'],
-  ['⏰', 'Workout reminders', 'Settings', 'settings', 'reminder notification time alarm'],
-  ['🌴', 'Take a break', 'Settings › Rest', 'settings', 'pause break vacation sick holiday freeze streak'],
-  ['💾', 'Backup & restore', 'Settings › Your data', 'settings', 'backup export import restore data'],
-  ['📥', 'Import a plan from family', 'Settings › Your data', 'settings', 'import file plan friend'],
-  ['🧑', 'Avatar (man / woman)', 'Settings', 'settings', 'avatar character body'],
-  ['🗣️', 'Kara’s voice & modes', 'Settings', 'settings', 'voice gentle savage quiet advanced mode sound vibration speech'],
+  ['check', 'Check in & train', 'Home', 'checkin', 'workout start today check-in mood energy pain sore'],
+  ['run', 'Log cardio', 'Plan › Training tools', 'cardio', 'walk run bike swim row jump rope hike sports distance pace'],
+  ['splits', 'My splits', 'Plan › Training tools', 'splits', 'split builder edit plan program routine days rotation template custom exercise'],
+  ['family', 'Plan for family', 'Plan › Training tools', 'forSomeone', 'mom dad parent friend someone share gentle'],
+  ['calendar', 'This week’s plan', 'Plan tab', 'plan', 'week schedule rest day switch calendar reminders'],
+  ['skip', 'Can’t today? 5-minute mission', 'Home', 'skip', 'skip mission busy streak save'],
+  ['town', 'Buff Town', 'Town tab', 'town', 'game build buildings sweat coins gym hq'],
+  ['quests', 'Daily quests & weekly chest', 'Town tab', 'town', 'quest chest reward coins'],
+  ['shop', 'Protein shop', 'Town tab', 'town', 'shop outfit shirt headband decor buy coins'],
+  ['edit', 'Edit town', 'Town tab', 'town', 'move buildings decorations place'],
+  ['rings', 'Activity rings & streaks', 'Activity tab', 'activity', 'rings move train streak history progress'],
+  ['badge', 'Badges', 'Activity tab', 'activity', 'badge milestone trophy'],
+  ['camera', 'Flex poses & progress photos', 'Activity tab', 'flex', 'photo camera pose progress body'],
+  ['bell', 'Notifications', 'Bell on Home', 'inbox', 'inbox alerts news'],
+  ['gear', 'Settings', 'Gear on Home', 'settings', 'options preferences'],
+  ['units', 'Units: kg / lb, km / mi, plates', 'Settings', 'settings', 'kg lb pounds kilos miles km plates units'],
+  ['clock', 'Workout reminders', 'Settings', 'settings', 'reminder notification time alarm'],
+  ['break', 'Take a break', 'Settings › Rest', 'settings', 'pause break vacation sick holiday freeze streak'],
+  ['backup', 'Backup & restore', 'Settings › Your data', 'settings', 'backup export import restore data'],
+  ['import', 'Import a plan from family', 'Settings › Your data', 'settings', 'import file plan friend'],
+  ['person', 'Avatar (man / woman)', 'Settings', 'settings', 'avatar character body'],
+  ['voice', 'Kara’s voice & modes', 'Settings', 'settings', 'voice gentle savage quiet advanced mode sound vibration speech'],
 ];
 
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ');
@@ -54,13 +55,13 @@ export default function FindAnything({ onClose, onGo }) {
       <div className="stack tight find-list">
         {places.map(([icon, title, where, screen]) => (
           <button key={title} type="button" className="find-row" onClick={() => onGo(screen)}>
-            <span className="find-ic" aria-hidden="true">{icon}</span><span className="grow"><b>{title}</b><small>{where}</small></span><span aria-hidden="true">›</span>
+            <span className="find-ic" aria-hidden="true"><Icon name={icon} size={24} /></span><span className="grow"><b>{title}</b><small>{where}</small></span><span aria-hidden="true">›</span>
           </button>
         ))}
         {moves.length > 0 && <span className="label">Exercises · tap to see how</span>}
         {moves.map((e) => (
           <button key={e.id} type="button" className="find-row" onClick={() => setDemo(e.id)}>
-            <span className="find-ic" aria-hidden="true">🏋️</span><span className="grow"><b>{e.name}</b><small>{e.muscle} · {e.place.includes('home') ? 'home or gym' : 'gym'}</small></span><span aria-hidden="true">›</span>
+            <span className="find-ic" aria-hidden="true"><Icon name="dumbbell" size={24} /></span><span className="grow"><b>{e.name}</b><small>{e.muscle} · {e.place.includes('home') ? 'home or gym' : 'gym'}</small></span><span aria-hidden="true">›</span>
           </button>
         ))}
         {words.length > 0 && !places.length && !moves.length && <small className="muted">Nothing found for “{q}”. Try a simpler word.</small>}

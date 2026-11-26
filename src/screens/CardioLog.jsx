@@ -1,5 +1,6 @@
 // F26: log a walk, run, ride and more. Duration is the only required field; distance gives a pace.
 // Counts as showing up (streak), fills the Move ring and adds to the weekly WHO target (150–300 min).
+import { Icon } from '../icons.jsx';
 import { useState } from 'react';
 import { Btn, TopBar, Pill } from '../ui.jsx';
 import { activityOrder, pace, fromDist, weeklyAerobic, WHO } from '../engine/cardio.js';
@@ -27,7 +28,7 @@ export default function CardioLog({ db, onBack, onSave }) {
       <div role="radiogroup" aria-label="Activity" className="grid3">
         {list.map(([id, label, icon]) => (
           <button key={id} type="button" role="radio" aria-checked={activity === id} className={'choice-tile' + (activity === id ? ' on' : '')} onClick={() => setActivity(id)}>
-            <span aria-hidden="true">{icon}</span><b>{label}</b>
+            <Icon name={icon} size={28} /><b>{label}</b>
           </button>
         ))}
       </div>

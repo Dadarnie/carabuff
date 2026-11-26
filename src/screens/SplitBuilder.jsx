@@ -2,6 +2,7 @@
 // Build from your current plan, a template or blank: days (name, type, order), exercises (sets 1–10, rep range, rest),
 // fixed week or rotation. Your own exercises can be added (joints they load are required, for safe swaps).
 // Switching starts today or next week; history, PRs and weights belong to the exercise, so they carry over.
+import { Icon } from '../icons.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Btn, TopBar, Sheet, Pill } from '../ui.jsx';
 import { toast, fx, speak } from '../feedback.js';
@@ -77,9 +78,9 @@ export default function SplitBuilder({ db, onBack, onSaveSplit, onSaveExercise, 
         <span className="label">Gym templates</span>
         <div className="row-c wrap">{Object.keys(SPLITS).map((n) => <Pill key={n} onClick={() => setEdit(fromTemplate(n))}>{SPLITS[n].name}</Pill>)}</div>
         <span className="label">Home and basic movement templates</span>
-        <div className="row-c wrap">{Object.keys(STYLE_T).map((k) => <Pill key={k} onClick={() => setEdit(styleTemplate(k, db.sessions))}>{{ home: '🏠 ', cali: '🤸 ', gentle: '🪑 ' }[k]}{STYLE_T[k][0]}</Pill>)}</div>
+        <div className="row-c wrap">{Object.keys(STYLE_T).map((k) => <Pill key={k} onClick={() => setEdit(styleTemplate(k, db.sessions))}><Icon name={{ home: 'home', cali: 'flex', gentle: 'chair' }[k]} size={18} /> {STYLE_T[k][0]}</Pill>)}</div>
         <small className="muted">Built-in home and calisthenics plans level up your moves automatically (ladders). A copy keeps the moves you pick.</small>
-        <Btn kind="soft" onClick={onForSomeone}>💚 Make a plan for someone (mom, dad, a friend)</Btn>
+        <Btn kind="soft" onClick={onForSomeone}><Icon name="family" size={20} /> Make a plan for someone (mom, dad, a friend)</Btn>
         <Btn kind="soft" onClick={() => { const k = uid('c_'); setEdit({ id: uid('s'), name: 'My split', mode: 'week', days: { [k]: { name: 'Day 1', type: 'lift', items: [] } }, order: [k], week: [k, null, null, null, null, null, null] }); }}>Start blank</Btn>
       </div>
 
@@ -249,7 +250,7 @@ function Picker({ onClose, onPick, onMake }) {
     <Sheet title="Add exercise" onClose={onClose}>
       <input className="field" placeholder="Search exercises" aria-label="Search exercises" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
       <div className="row-c wrap">{['all', ...MUSCLES].map((x) => <Pill key={x} on={m === x} onClick={() => setM(x)}>{x}</Pill>)}</div>
-      <div className="row-c wrap">{['all', 'gym', 'home'].map((x) => <Pill key={x} on={place === x} onClick={() => setPlace(x)}>{x === 'all' ? 'any place' : x}</Pill>)}<Pill on={easy} onClick={() => setEasy(!easy)}>🪑 easy moves</Pill></div>
+      <div className="row-c wrap">{['all', 'gym', 'home'].map((x) => <Pill key={x} on={place === x} onClick={() => setPlace(x)}>{x === 'all' ? 'any place' : x}</Pill>)}<Pill on={easy} onClick={() => setEasy(!easy)}><Icon name="chair" size={16} /> easy moves</Pill></div>
       <div className="stack tight pick-list">
         {list.map((e) => <button key={e.id} type="button" className="pick-row" onClick={() => onPick(e.id)}><MiniDemo id={e.id} size={44} still /><b>{e.name}</b>{e.custom && <span className="chip">Yours</span>}<small className="muted">{e.muscle} · {e.equipment}</small></button>)}
         {list.length === 0 && <small className="muted">Nothing found. Make your own?</small>}

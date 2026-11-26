@@ -646,3 +646,19 @@ body:has(.town-full) .tabbar { display: none; }
 .dash-head h1 { font-size: 20px; white-space: nowrap; }
 .dash-head .row-c { gap: 6px; flex-shrink: 0; }
 .dash-side { top: calc(178px + var(--sat)); }
+
+/* Carabuff icons: dark green line, lime fill. On dark surfaces set --ic-fill and color. */
+.icon { color: #1F5E48; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.icon-gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 12px; background: #FFFFFF; border-radius: 16px; }
+.icon-gallery span { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; }
+/* Icons in context */
+.pill-res .icon { color: #FFFFFF; }
+.widget .icon, .tool .icon { margin-bottom: 2px; }
+.choice-tile .icon { margin-bottom: 2px; }
+.choice-tile.on .icon { color: #FFFFFF; --ic-fill: rgba(255, 255, 255, 0.25); }
+.choice-tile.on.warn .icon { color: #1F5E48; --ic-fill: #F5C9A8; }
+.reveal-icon { color: #0F3D2E; filter: drop-shadow(0 0 24px rgba(166, 224, 122, 0.9)); }
+.btn .icon { margin-right: 2px; }
+.btn.primary .icon, .btn.small .icon { color: #FFFFFF; }
+.note-icon .icon { display: block; }
+.badge-pill .icon { vertical-align: -3px; }

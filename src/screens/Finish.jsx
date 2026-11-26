@@ -1,4 +1,5 @@
 // F5 finish: the peak (Peak-End Rule). Always ends on a win.
+import { Icon } from '../icons.jsx';
 import { Btn, Kara } from '../ui.jsx';
 
 export default function Finish({ summary, onDone }) {
@@ -24,9 +25,9 @@ export default function Finish({ summary, onDone }) {
         <p className="sub">{summary.weekDone} of {summary.weekPlanned} workouts this week.</p>
       </>}
       {summary.level && <div className="card white xp-card">
-        <div className="row-sb"><b>+{summary.xpGain} XP{summary.sweatGain > 0 && ` · +${summary.sweatGain} 💧 Sweat`}</b><small className="muted">Level {summary.level.level} · {summary.level.into} / {summary.level.need} XP</small></div>
+        <div className="row-sb"><b>+{summary.xpGain} XP{summary.sweatGain > 0 && <> · +{summary.sweatGain} <Icon name="sweat" size={18} /> Sweat</>}</b><small className="muted">Level {summary.level.level} · {summary.level.into} / {summary.level.need} XP</small></div>
         <span className="xp-bar"><i style={{ width: `${Math.round((summary.level.into / summary.level.need) * 100)}%` }} /></span>
-        {summary.rushed && <small className="coach pop-in">🔨 Build finished! {summary.rushed.name}{summary.rushed.to > 1 ? ` is now level ${summary.rushed.to}` : ' is ready in your town'}.</small>}
+        {summary.rushed && <small className="coach pop-in"><Icon name="hammer" size={18} /> Build finished! {summary.rushed.name}{summary.rushed.to > 1 ? ` is now level ${summary.rushed.to}` : ' is ready in your town'}.</small>}
         {summary.newBuildings > 0 ? <small className="coach">New building unlocked! Spend Sweat to build it.</small>
           : summary.nextBuilding && <small className="muted">{summary.level.toNext} XP to unlock the {summary.nextBuilding.name.toLowerCase()}</small>}
       </div>}
