@@ -260,11 +260,11 @@ export default function App() {
   });
   const backupDue = daysSinceBackup(db) >= 14;
 
-  // Rule zero (ux-principles.md): the town opens in week 2, so week 1 is about the habit. Advanced mode shows it now;
-  // anyone who has already built something keeps it.
-  const townOpen = st.days.length >= 8 || !!db.profile.advanced || (db.game?.spent?.sweat || 0) > 0;
-  const goTown = () => (townOpen ? setScreen('town') : toast(`Your town opens in week 2, ${8 - st.days.length} more ${8 - st.days.length === 1 ? 'day' : 'days'}. Advanced mode (Settings) shows it now.`, 'info', 3500));
-  const go = (t) => (t === 'town' ? goTown() : setScreen(t));
+  // The town is open from day one, but starts basic like a first Clash base (owner's call, 2026-11-26).
+  // Extra tools appear over time: Edit town from week 2 (or Advanced mode), the Shop once the Protein shop is built.
+  const goTown = () => setScreen('town');
+  const go = (t) => setScreen(t);
+  const townTools = { canEdit: st.days.length >= 8 || !!db.profile.advanced };
   const tabs = (tab) => <TabBar tab={tab} go={go} />;
   const open = (s) => { setFrom(screen); setScreen(s); };
 
@@ -359,7 +359,7 @@ export default function App() {
     case 'activity':
       return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onCardio={() => open('cardio')} onFlex={() => setScreen('flex')} onTown={goTown} />{tabs('activity')}</>;
     case 'town':
-      return <><TownScreen t={tw} game={game} purse={purse} {...townEdit} quests={quests} onTick={tickQuest} chest={chest} onChest={openChest} canBuild={(id) => whyNot(game, id, buildCtx)} onBuild={build} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
+      return <><TownScreen t={tw} game={game} purse={purse} {...townEdit} {...townTools} quests={quests} onTick={tickQuest} chest={chest} onChest={openChest} canBuild={(id) => whyNot(game, id, buildCtx)} onBuild={build} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
         onTrain={() => setScreen(doneToday ? 'home' : 'checkin')} doneToday={doneToday} />{db.profile.avatar && tabs('town')}</>;
     case 'inbox':
       return <Inbox list={alertList} onBack={() => setScreen(from === 'inbox' ? 'home' : from)} onGo={(s) => setScreen(s)} />;

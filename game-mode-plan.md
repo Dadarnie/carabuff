@@ -77,7 +77,7 @@ Both are calculated from the log, minus what's been spent. Only the spending is 
   - **Calculated from the log:** resources earned, avatar sizes, unlocks.
   - **Stored:** spending, building levels, positions and build start times. It's added to the backup (F12).
 - **Performance:** same quality levels as the 3D demos. It renders only when something changes or animates, and pauses when hidden.
-- **Unlocks (rule zero):** the town unlocks in week 2, and Advanced mode shows it right away.
+- **Unlocks (rule zero):** the town is open from day one but starts basic, like a first Clash base. Its tools unlock over time (owner's call, 2026-11-26).
 
 ## 11. Decisions and open questions
 Decided 2026-11-26:
@@ -129,4 +129,4 @@ Still open:
 - **G4 done (2026-11-26):**
   - The §6 building list is in. Ids are kept so saved towns stay the same, and there's a new Trophy hall.
   - "Edit town" moves buildings and places decorations. The Protein shop sells outfits and decorations, for coins only.
-  - The town opens in week 2 (rule zero).
+  - The town is open from day one but starts basic. Edit town comes in week 2, and the Shop once it's built (owner's call; replaces the week-2 lock).

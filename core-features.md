@@ -745,4 +745,4 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
     - Photos use a 5-second timer with a live camera (CAMERA permission added), or fall back to the phone's camera picker.
     - Photos stay on the phone in their own storage keys and are not in the JSON backup. The first and latest photo of each pose show side by side, and the inbox reminds you after 28 days.
   - **PWA:** a manifest, Kara icons (192, 512 and SVG) and a hand-written service worker (no package) for offline use in browsers. It's not registered inside the Android app.
-  - **Rule zero:** the town opens in week 2 (day 8). Advanced mode shows it now, and anyone who has already built something keeps it.
+  - **Town from day one (owner's call, replaces the week-2 lock):** the town is open from the first day but starts basic, like a first Clash base: Gym HQ, Kara's hut, the free starter build, quests and the chest. Edit town appears from week 2, or right away in Advanced mode. The Shop button appears once the Protein shop is built.

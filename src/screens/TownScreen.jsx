@@ -21,7 +21,7 @@ const DECOR_NAME = Object.fromEntries(DECOR);
 const DECOR_ICON = { flowers: '🌷', bench: '🪑', lamp: '💡', flag: '🚩', fountain: '⛲', statue: '🗿' };
 const hex = (n) => (n == null ? 'transparent' : '#' + n.toString(16).padStart(6, '0'));
 
-export default function TownScreen({ t, game, purse, quests = [], onTick, chest, onChest, canBuild, onBuild, decorOwned = [], outfit = {}, outfitColors, onMove, onPlace, onRemoveDecor, onBuy, onWear, sizes, avatar, lvl, onPickAvatar, onTrain, doneToday }) {
+export default function TownScreen({ t, game, purse, quests = [], onTick, chest, onChest, canBuild, onBuild, decorOwned = [], outfit = {}, outfitColors, canEdit = true, onMove, onPlace, onRemoveDecor, onBuy, onWear, sizes, avatar, lvl, onPickAvatar, onTrain, doneToday }) {
   const [use3d, setUse3d] = useState(webgl);
   const [pickedId, setPickedId] = useState(null);
   const [edit, setEdit] = useState(false); // G4 layer 2
@@ -129,10 +129,11 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
           </div>
         : <div className="hint-row"><span>👆 Drag to look around · tap a building</span>{next && <small>Next: {next.name}</small>}</div>)}
       </div>
-      <div className="row2 town-tools">
-        <Btn kind="soft" onClick={() => { setEdit(!edit); setSel(null); setPickedId(null); fx('tap'); }}>{edit ? 'Done editing' : '✏️ Edit town'}</Btn>
-        <Btn kind="soft" blocked={t.list.find((b) => b.id === 'shop')?.open ? null : 'Build the Protein shop first (it unlocks at level 4).'} onClick={() => setShop(true)}>🛍️ Shop</Btn>
-      </div>
+      {/* Layer 2 tools appear only once they're useful (rule zero): Edit town from week 2, Shop once it's built. */}
+      {(canEdit || t.list.find((b) => b.id === 'shop')?.open) && <div className="row2 town-tools">
+        {canEdit && <Btn kind="soft" onClick={() => { setEdit(!edit); setSel(null); setPickedId(null); fx('tap'); }}>{edit ? 'Done editing' : '✏️ Edit town'}</Btn>}
+        {t.list.find((b) => b.id === 'shop')?.open && <Btn kind="soft" onClick={() => setShop(true)}>🛍️ Shop</Btn>}
+      </div>}
       {/* G3: today's 3 quests (10 coins each) and the weekly chest (4 good days). Honor quests: tap to tick. */}
       <div className="card white tight quests">
         <div className="row-sb"><b>Today’s quests</b><small className="muted">{quests.filter((q) => q.done).length}/3 · 🪙 10 each</small></div>
