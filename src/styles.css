@@ -602,3 +602,6 @@ body:has(.town-full) .tabbar { display: none; }
 .cam-off { display: grid; place-items: center; color: #FFFFFF; font-weight: 800; padding: 24px; text-align: center; transform: none; }
 .cam-count { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 120px; color: #FFFFFF; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); }
 .cam-bar { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; color: #FFFFFF; }
+/* The tab bar always sits on top of the page (Home's lobby layer is z-index 1); sheets and overlays above it. */
+.tabbar { z-index: 40; }
+.sheet-wrap { z-index: 50; }
