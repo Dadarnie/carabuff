@@ -169,16 +169,17 @@ function Editor({ split, setSplit, db, pick, setPick, make, setMake, onCancel, o
                     <span className="grow"><b>{BY_ID[it.id]?.name || it.id}{BY_ID[it.id]?.custom && <span className="chip">Yours</span>}</b>
                       <span className="joints">{(BY_ID[it.id]?.unsure ? ['not sure'] : BY_ID[it.id]?.stresses || []).map((j) => <i key={j} className={sore.includes(j) || (db.profile.screener?.joint && ['knee', 'back', 'shoulder'].includes(j)) ? 'sore' : ''}>{j}</i>)}{!BY_ID[it.id]?.stresses.length && !BY_ID[it.id]?.unsure && <i className="ok">easy on joints</i>}</span>
                     </span>
-                    <span className="row-c">
-                      <button type="button" className="mini" aria-label="Move up" onClick={() => setDay(k, { items: move(d.items, i, -1) })}>↑</button>
-                      <button type="button" className="mini" aria-label="Move down" onClick={() => setDay(k, { items: move(d.items, i, 1) })}>↓</button>
-                      <button type="button" className="mini" aria-label="Remove exercise" onClick={() => setDay(k, { items: d.items.filter((_, j) => j !== i) })}>✕</button>
-                    </span>
+                    <button type="button" className="mini" aria-label="Remove exercise" onClick={() => setDay(k, { items: d.items.filter((_, j) => j !== i) })}>✕</button>
                   </div>
-                  <div className="row-c wrap">
+                  {/* Controls in one roomy row under the name: sets, reps, rest, then move up / down. */}
+                  <div className="sb-controls">
                     <span className="stepper small"><button type="button" aria-label="Fewer sets" onClick={() => setItem(k, i, { sets: Math.max(1, it.sets - 1) })}>−</button><b>{it.sets} {it.sets === 1 ? "set" : "sets"}</b><button type="button" aria-label="More sets" onClick={() => setItem(k, i, { sets: Math.min(10, it.sets + 1) })}>+</button></span>
                     <label className="mini-field">reps <input type="number" min="1" max="100" value={(it.reps || BY_ID[it.id]?.repRange || [8, 12])[0]} onChange={(e) => setItem(k, i, { reps: [+e.target.value, (it.reps || BY_ID[it.id]?.repRange || [8, 12])[1]] })} />–<input type="number" min="1" max="100" value={(it.reps || BY_ID[it.id]?.repRange || [8, 12])[1]} onChange={(e) => setItem(k, i, { reps: [(it.reps || BY_ID[it.id]?.repRange || [8, 12])[0], +e.target.value] })} /></label>
                     <label className="mini-field">rest <select value={it.restSec || BY_ID[it.id]?.restSec || 90} onChange={(e) => setItem(k, i, { restSec: +e.target.value })}>{[45, 60, 90, 120, 150, 180, 240].map((s) => <option key={s} value={s}>{s}s</option>)}</select></label>
+                    <span className="row-c sb-move">
+                      <button type="button" className="mini" aria-label="Move up" onClick={() => setDay(k, { items: move(d.items, i, -1) })}>↑</button>
+                      <button type="button" className="mini" aria-label="Move down" onClick={() => setDay(k, { items: move(d.items, i, 1) })}>↓</button>
+                    </span>
                   </div>
                 </div>
               ))}

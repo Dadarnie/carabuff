@@ -631,3 +631,18 @@ body:has(.town-full) .tabbar { display: none; }
 .tool small { font-size: 12px; font-weight: 700; color: var(--muted); }
 .tool-grid.four .tool { align-items: center; text-align: center; padding: 10px 4px; }
 .tool-grid.four .tool b { font-size: 12px; }
+
+/* Find anything */
+.find-list { max-height: 55vh; overflow-y: auto; }
+.find-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border: none; border-radius: 16px; background: var(--base); text-align: left; font: inherit; color: var(--ink); }
+.find-row .grow { display: flex; flex-direction: column; }
+.find-row small { color: var(--muted); font-weight: 700; text-transform: capitalize; }
+.find-ic { width: 36px; height: 36px; border-radius: 12px; background: #FFFFFF; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+.sb-head b { font-size: 16px; line-height: 1.2; }
+.sb-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-left: 2px; }
+.sb-move { margin-left: auto; gap: 6px; }
+.sb-day > .row-c .field { font-size: 17px; font-weight: 900; }
+/* Home header: one-line greeting, and the side widgets start below the header (they covered the gear). */
+.dash-head h1 { font-size: 20px; white-space: nowrap; }
+.dash-head .row-c { gap: 6px; flex-shrink: 0; }
+.dash-side { top: calc(178px + var(--sat)); }

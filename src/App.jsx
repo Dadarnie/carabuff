@@ -8,6 +8,7 @@ import CardioLog from './screens/CardioLog.jsx';
 import PlanForSomeone from './screens/PlanForSomeone.jsx';
 import ImportPlan from './screens/ImportPlan.jsx';
 import FlexPoses from './screens/FlexPoses.jsx';
+import FindAnything from './screens/FindAnything.jsx';
 import { dailyQuests, chestProgress, chestReward, QUEST_COINS, DECOR } from './engine/quests.js';
 import { canPlace, SLOT } from './engine/townLayout.js';
 import { whyNotBuy, spendCoins, outfitColor } from './engine/shop.js';
@@ -56,6 +57,7 @@ export default function App() {
   const [missionId, setMissionId] = useState(null);
   const [from, setFrom] = useState('home'); // where Back goes from the inbox / settings
   const [planIn, setPlanIn] = useState(null); // F28: a plan file someone made for you
+  const [finding, setFinding] = useState(false); // "Find anything" search
 
   useEffect(() => installPressFeedback(), []);
   if (db.customExercises !== registered) { registerCustom(db.customExercises || []); registered = db.customExercises; }
@@ -282,7 +284,7 @@ export default function App() {
   const alertList = alerts(db, { st, milestone, backupDue, day, doneToday });
   const bellCount = unreadCount(alertList, db.seen);
   const homeProps = {
-    db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, quests, ...restBreak, backupDue, weekPlanned: plannedDays.size,
+    db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, quests, ...restBreak, onFind: () => setFinding(true), backupDue, weekPlanned: plannedDays.size,
     onBell: () => { update((d) => ({ seen: { ...d.seen, ...Object.fromEntries(alertList.map((a) => ['n-' + a.id, true])) } })); open('inbox'); },
     onStart: () => setScreen('checkin'), onSkip: () => setScreen('skip'), onSettings: () => open('settings'),
     onTown: goTown, onPlan: () => setScreen('plan'), onActivity: () => setScreen('activity'), onCardio: () => open('cardio'),
@@ -290,7 +292,8 @@ export default function App() {
     avatarSizes: st.days.length >= 8 ? muscleSizes(db.sessions, date) : null,
   };
 
-  return <>{route()}<Toaster /><Revealer /></>;
+  const findGo = (s) => { setFinding(false); fx('tap'); if (s === 'town') goTown(); else if (['settings', 'inbox', 'cardio'].includes(s)) open(s); else setScreen(s); };
+  return <>{route()}{finding && <FindAnything onClose={() => setFinding(false)} onGo={findGo} />}<Toaster /><Revealer /></>;
 
   function route() {
   switch (screen) {
@@ -336,7 +339,7 @@ export default function App() {
         }} />;
     case 'plan':
       return <>
-        <PlanScreen db={db} weekKey={wk} doneDays={doneDays} first={firstPlan} onSplits={() => setScreen('splits')} onCardio={() => open('cardio')} onForSomeone={() => setScreen('forSomeone')} onHome={() => { setFirstPlan(false); setScreen('home'); }}
+        <PlanScreen db={db} weekKey={wk} doneDays={doneDays} first={firstPlan} onSplits={() => setScreen('splits')} onCardio={() => open('cardio')} onForSomeone={() => setScreen('forSomeone')} onFind={() => setFinding(true)} onHome={() => { setFirstPlan(false); setScreen('home'); }}
           onToggle={(i, v) => update((d) => ({ overrides: { ...d.overrides, [wk]: { ...(d.overrides[wk] || {}), [i]: v } } }))} />
         {!firstPlan && tabs('plan')}
       </>;

@@ -6,7 +6,7 @@ import { buildICS } from '../io.js';
 import { download } from './Settings.jsx';
 import { WEEKDAYS, dayFor, minutes, keyForWeekday, weekdayIndex } from '../plan.js';
 
-export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, first, onSplits, onCardio, onForSomeone }) {
+export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, first, onSplits, onCardio, onForSomeone, onFind }) {
   const today = weekdayIndex();
   const [time, setTime] = useState('18:00');
   const [saved, setSaved] = useState(false);
@@ -15,7 +15,7 @@ export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, fi
     <main className="screen with-tabs">
       <div className="row-sb">
         <div><span className="label">This week</span><h1>Your plan</h1></div>
-        <span className="chip ink">{db.plan.name}</span>
+        <span className="row-c"><span className="chip ink">{db.plan.name}</span><button type="button" className="round" aria-label="Find anything" title="Find anything" onClick={onFind}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button></span>
       </div>
       {/* Training tools in one place: big, labelled tiles instead of buttons spread over screens. */}
       {!first && <div className="tool-grid" role="navigation" aria-label="Training tools">

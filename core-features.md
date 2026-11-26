@@ -762,3 +762,7 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
     - Stored in `db.pauses`.
   - **Tiredness check:** after 3 check-ins in a row with low energy or a mood of 2 or below (within 5 days), Home offers "Rest today". It makes today a planned rest day (streak-safe), or you can say "I'm okay". Low energy already trims sets (F4).
   - **Calmer nudges:** the 8:30 pm streak saver (phone and inbox) comes only once the streak is 3+ days, and can be turned off in Settings ("Evening streak saver").
+- **2026-11-26, easier to find and tap things:**
+  - **"Find anything"** (🔍 on Home and Plan) searches every place in the app with plain words: "cardio", "kg", "break", "shop", "backup" and so on, and every exercise by name, muscle or equipment. A place opens straight away; an exercise shows its demo.
+  - **Split editor rows:** the name, joint tags and ✕ sit on top. Sets, reps, rest and ↑/↓ sit in one roomy row underneath.
+  - **Home header:** a short date, a one-line greeting, and the side widgets start below the header (they used to cover the settings gear).

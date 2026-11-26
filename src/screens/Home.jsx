@@ -13,7 +13,7 @@ import GymScene from './GymScene.jsx';
 const GymBackdrop3D = lazy(() => import('./GymBackdrop3D.jsx'));
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 
-export default function Home({ db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, onBell, onStart, onSkip, onMilestoneSeen, onSettings, onTown, onPlan, onActivity, avatarSizes, weekPlanned, onCardio, quests, pause, tired, onBreak, onEndBreak, onRestToday, onNotTired }) {
+export default function Home({ db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, onBell, onStart, onSkip, onMilestoneSeen, onSettings, onTown, onPlan, onActivity, avatarSizes, weekPlanned, onCardio, quests, pause, tired, onBreak, onEndBreak, onRestToday, onNotTired, onFind }) {
   const [use3d, setUse3d] = useState(webgl);
   const [pets, setPets] = useState(0); // taps on Kara: she hops and says another line
   const now = new Date();
@@ -39,7 +39,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
       <Hud lvl={lvl} sweat={purse.sweat} coins={purse.coins} onLevel={onActivity} />
       <header className="dash-head">
         <div>
-          <span className="label">{now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+          <span className="label">{now.toLocaleDateString('en', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
           <h1>{hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'}</h1>
         </div>
         <div className="row-c">
@@ -47,6 +47,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
             <svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1 C13 6 17 9 17 14 C17 18.5 13.5 21 9 21 C4.5 21 1 18.5 1 14 C1 11 3 8.5 5 7 C5 10 6.5 11.5 8 12 C7 8 8 4 9 1Z" fill="currentColor" /></svg>
             <b>{st.current}</b>
           </div>
+          <button type="button" className="round" aria-label="Find anything" title="Find anything" onClick={onFind}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
           <Bell count={bellCount} onClick={onBell} />
           <button type="button" className="round" aria-label="Settings" onClick={onSettings}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
