@@ -2,8 +2,10 @@
 import { Btn, Kara, Check } from '../ui.jsx';
 import { WEEKDAYS, minutes, weekdayIndex, todayISO } from '../plan.js';
 import { karaSay, karaStats } from '../data/kara.js';
+import { Avatar2D } from './Avatar2D.jsx';
+import { GROUPS } from '../engine/avatar.js';
 
-export default function Home({ db, day, doneToday, todayStatus, st, milestone, backupDue, onStart, onSkip, onMilestoneSeen, onSettings, lvl }) {
+export default function Home({ db, day, doneToday, todayStatus, st, milestone, backupDue, onStart, onSkip, onMilestoneSeen, onSettings, lvl, avatarSizes, onTown }) {
   const now = new Date();
   const hour = now.getHours();
   const p = db.profile;
@@ -47,6 +49,13 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, b
           </div>}
         </div>
       </div>
+
+      {avatarSizes && db.profile.avatar && (
+        <button type="button" className="card white row-c avatar-card" onClick={onTown} aria-label="Your avatar and town">
+          <Avatar2D sizes={avatarSizes} avatar={db.profile.avatar} size={54} />
+          <span className="grow"><b>Your body is growing</b><small className="muted">{GROUPS.filter((g) => avatarSizes[g].level > 0).length} of 6 muscle groups trained · see your town ›</small></span>
+        </button>
+      )}
 
       {backupDue && <button type="button" className="card tint row-c backup-nudge" onClick={onSettings}><b className="grow">Back up your data</b><small className="muted">It only lives on this phone ›</small></button>}
 

@@ -22,7 +22,8 @@ import Settings from './screens/Settings.jsx';
 import { daysSinceBackup } from './io.js';
 import { historyFor } from './engine/session.js';
 import { xpTotal, levelFor, town, badges } from './engine/xp.js';
-import Town from './screens/Town.jsx';
+import TownScreen from './screens/TownScreen.jsx';
+import { muscleSizes } from './engine/avatar.js';
 import DemoGallery from './screens/DemoGallery.jsx';
 
 function sessionItem(id, sets, why, restSec, sessions, withRamp, opts) {
@@ -151,7 +152,8 @@ export default function App() {
       return db.active ? <Warmup active={db.active} gentle={db.profile.gentleMode} onBack={() => { update(() => ({ active: null })); setScreen('home'); }} onStart={() => setScreen('session')} /> : null;
     case 'session':
       return db.active ? <Session active={db.active} sessions={db.sessions} profile={db.profile} onFinish={finish} onSwap={swap}
-        update={(fn) => update((d) => ({ active: fn(d.active) }))} /> : <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} backupDue={backupDue} onSettings={() => setScreen('settings')} lvl={lvl} />;
+        update={(fn) => update((d) => ({ active: fn(d.active) }))} /> : <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} backupDue={backupDue} onSettings={() => setScreen('settings')} lvl={lvl}
+          avatarSizes={st.days.length >= 8 ? muscleSizes(db.sessions, date) : null} onTown={() => setScreen('town')} />;
     case 'skip':
       return <SkipScreen checkin={db.checkins.find((c) => c.date === date)} profile={db.profile} tokenLeft={st.tokenLeft} firstTime={!db.seen.skip}
         onBack={() => setScreen('home')} onMission={(id) => { setMissionId(id); setScreen('mission'); }} onSkip={skipToday} />;
@@ -164,12 +166,14 @@ export default function App() {
     case 'activity':
       return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onTown={() => setScreen('town')} />{tabs('activity')}</>;
     case 'town':
-      return <Town t={tw} onBack={() => setScreen('activity')} />;
+      return <TownScreen t={tw} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} onPickAvatar={(a) => setProfile({ avatar: a })}
+        onBack={() => setScreen('activity')} onTrain={() => setScreen(doneToday ? 'home' : 'checkin')} />;
     case 'finish':
       return <Finish summary={summary} onDone={() => setScreen('home')} />;
     default:
       return <>
-        <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} backupDue={backupDue} onSettings={() => setScreen('settings')} lvl={lvl} />
+        <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} backupDue={backupDue} onSettings={() => setScreen('settings')} lvl={lvl}
+          avatarSizes={st.days.length >= 8 ? muscleSizes(db.sessions, date) : null} onTown={() => setScreen('town')} />
         {tabs('home')}
       </>;
   }

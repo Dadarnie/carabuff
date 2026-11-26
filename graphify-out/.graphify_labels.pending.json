@@ -1,17 +1,17 @@
 {
-  "0": "io.test.js",
+  "0": "library.test.js",
   "1": "Laws of UX (30 laws)",
   "2": "App.jsx",
   "3": "Carabuff Gym App Plan",
-  "4": "App.jsx",
+  "4": "Btn",
   "5": "F4 Adaptive workout engine",
-  "6": "Session.jsx",
+  "6": "game.test.js",
   "7": "Carabuff Handoff",
-  "8": "engine.test.js",
+  "8": "Carabuff Game Mode: plan (draft for approval)",
   "17": "ExampleInstrumentedTest.java",
   "18": "F27 Split checker (suggests, never blocks)",
   "19": "Gentle mode",
-  "20": "F15 Activity rings and streak cards",
+  "20": "Gamification",
   "21": "Rules coach (progression, deload, sets-per-muscle, plate math)",
   "22": "gradlew",
   "23": "kara-icons.ps1",
@@ -23,5 +23,6 @@
   "29": "settings.gradle",
   "30": "variables.gradle",
   "31": "Carabuff Core Features v1 (FINAL)",
-  "32": "Demo.jsx"
+  "32": "Demo.jsx",
+  "33": "F13 XP, levels and badges"
 }

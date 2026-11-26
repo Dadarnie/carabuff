@@ -1,6 +1,6 @@
 # Carabuff Game Mode: plan (draft for approval)
 
-Status: **DRAFT, 2026-11-26.** Nothing gets built until the owner approves this plan.
+Status: **APPROVED 2026-11-26.** G1 is built (see the end of this file); G2 is next.
 Decided so far: part of Carabuff, solo first, free (no pay-to-win), honor system, 3D isometric town, a human avatar (man or woman) with Kara as coach, real-time build timers, a small Clash of Clans-style starting base, and a simple 2D avatar on Home for now.
 
 ## 1. The idea in one line
@@ -104,3 +104,16 @@ Still open:
 - **3D drains the battery on older phones:** quality levels, render only on change, and a 2D fallback.
 - **Scope creep:** build G1–G3 first and test with real users before G4 and later.
 - **Honor system can be gamed:** accepted for solo play. Revisit before social and leaderboards.
+
+## Progress
+- **G1 done (2026-11-26):**
+  - **Avatar body:** grows from real logged sets per muscle group (`src/engine/avatar.js`, tested). 16 sets/week averaged over 4 weeks = full size. A break never drops it below half the best size.
+  - **3D isometric town** (`src/screens/Town3D.jsx`, three.js):
+    - **Map:** a 12 × 12 checkered base inside a 32 × 32 locked map of trees and rocks (`townLayout.js`, tested).
+    - **Buildings:** the 10 F14 buildings as chunky toy models. Locked ones show as faint lime plates.
+    - **Characters:** Kara the carabao coach and your avatar, which flexes every few seconds.
+    - **Controls:** drag to pan, pinch, wheel or buttons to zoom, tap a building.
+    - **Performance:** quality levels and render on demand. The idle animation stops with reduced motion or when the screen is hidden. Without WebGL it falls back to the 2D town.
+  - **Avatar choice:** man or woman, picked on the first town visit and changeable in Settings.
+  - **Home card:** a 2D avatar card from day 8, plus muscle bars and Kara's hint about the weakest group on the town screen.
+  - **Not yet:** the town still unlocks from Activity on day 1, not week 2 as rule zero says. The plan's building list replaces F14's in G2.

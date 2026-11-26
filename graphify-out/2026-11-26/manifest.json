@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1795625451.2383645,
-    "seen": 1795625454.489341,
-    "ast_hash": "11ffd3b67f312a93d32b82d8f6a7f0ac",
+    "mtime": 1795625646.5228794,
+    "seen": 1795625648.6687372,
+    "ast_hash": "65f91962ab31363e0fdfac34b086f524",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -264,8 +264,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1795625449.1574044,
-    "seen": 1795625454.489341,
+    "mtime": 1795625644.551227,
+    "seen": 1795625648.6687372,
     "ast_hash": "b863e425fbde80251bd3c68ac8ccba02",
     "semantic_hash": ""
   },
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1795625449.1574044,
-    "seen": 1795625454.489341,
+    "mtime": 1795625644.551227,
+    "seen": 1795625648.6687372,
     "ast_hash": "455ebb7f9fe84a6974da6bdae43097c2",
     "semantic_hash": ""
   },
@@ -414,9 +414,9 @@
     "semantic_hash": ""
   },
   "src/data/demos.js": {
-    "mtime": 1795621800.705345,
-    "seen": 1795621852.7134447,
-    "ast_hash": "4798d2b406b7b216b41a83a3a9379b5d",
+    "mtime": 1795625601.7643213,
+    "seen": 1795625648.6687372,
+    "ast_hash": "7f4a2884cd5fb3a032b3798e9e1a82e8",
     "semantic_hash": ""
   },
   "src/engine/rig.js": {
@@ -432,21 +432,21 @@
     "semantic_hash": ""
   },
   "src/screens/Demo.jsx": {
-    "mtime": 1795625359.7518475,
-    "seen": 1795625454.489341,
-    "ast_hash": "521eff883d85ef888c72d2b7bc614b97",
+    "mtime": 1795625568.8812182,
+    "seen": 1795625648.6687372,
+    "ast_hash": "0f8ed7826902a22c384b781b725632e4",
     "semantic_hash": ""
   },
   "src/screens/DemoGallery.jsx": {
-    "mtime": 1795621732.8480191,
-    "seen": 1795621852.7134447,
-    "ast_hash": "66bb8cb47567eb03c1965cdd791a7e7a",
+    "mtime": 1795625589.403389,
+    "seen": 1795625648.6687372,
+    "ast_hash": "277b4e67dabf4bb3334da15871434861",
     "semantic_hash": ""
   },
   "src/engine/rig3d.js": {
-    "mtime": 1795625303.2731698,
-    "seen": 1795625454.489341,
-    "ast_hash": "5f40b9c71f41332adec9a1d501e78a8a",
+    "mtime": 1795625568.708822,
+    "seen": 1795625648.6687372,
+    "ast_hash": "c1cc51de5652439926ade756ab0347a4",
     "semantic_hash": ""
   },
   "src/engine/rig3d.test.js": {
@@ -456,9 +456,9 @@
     "semantic_hash": ""
   },
   "src/screens/Demo3D.jsx": {
-    "mtime": 1795625359.7974293,
-    "seen": 1795625454.489341,
-    "ast_hash": "b1630bc35db8312d841f8941e4cecc13",
+    "mtime": 1795625589.4018812,
+    "seen": 1795625648.6687372,
+    "ast_hash": "0d1341c771a6a04a411dce80c8515406",
     "semantic_hash": ""
   },
   "package-lock.json": {

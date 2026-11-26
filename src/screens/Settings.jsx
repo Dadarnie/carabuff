@@ -58,6 +58,13 @@ export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp
         <Toggle on={!!p.advanced} label="Advanced mode" sub="Log effort (RPE 1–10) on each set." onChange={(v) => setProfile({ advanced: v })} />
       </div>
 
+      <span className="label">Your avatar (game mode)</span>
+      <div className="grid3">
+        {[['man', 'Man'], ['woman', 'Woman']].map(([v, l]) => (
+          <button key={v} type="button" aria-pressed={p.avatar === v} className={'num small' + (p.avatar === v ? ' ink' : '')} onClick={() => setProfile({ avatar: v })}>{l}</button>
+        ))}
+      </div>
+
       <span className="label">Kara’s voice</span>
       <div className="grid3">
         {['gentle', 'normal', 'savage'].map((v) => (

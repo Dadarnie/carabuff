@@ -265,3 +265,19 @@ html.gentle .stepper button, html.gentle .tick-btn { min-width: 52px; height: 52
 .demo-legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; margin-left: 4px; }
 .views { width: 100%; justify-content: center; }
 .views button { flex: 1; }
+
+/* Game mode G1: town */
+.town3d { position: relative; width: 100%; border-radius: 22px; overflow: hidden; background: #DDF0C8; min-height: 200px; }
+.town3d canvas { display: block; width: 100% !important; height: auto !important; }
+.town3d.loading { display: flex; align-items: center; justify-content: center; height: 340px; font-weight: 800; color: var(--green); }
+.town-zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.town-zoom button { width: 44px; height: 44px; border: none; border-radius: 14px; background: #FFFFFF; color: var(--green); font-size: 20px; font-weight: 900; box-shadow: 0 2px 6px rgba(15, 61, 46, 0.15); }
+.muscle-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.mbar { display: grid; grid-template-columns: 64px 1fr 18px; align-items: center; gap: 6px; }
+.mbar small { font-size: 12px; font-weight: 800; color: var(--muted); }
+.mbar span { height: 8px; border-radius: 4px; background: var(--tint); overflow: hidden; }
+.mbar span i { display: block; height: 100%; background: #7CC24E; border-radius: 4px; }
+.mbar b { font-size: 12px; text-align: right; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.center-choice { align-items: center; text-align: center; min-height: 150px; }
+.avatar-card { border: none; text-align: left; }
