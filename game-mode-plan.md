@@ -1,7 +1,7 @@
 # Carabuff Game Mode: plan (draft for approval)
 
 Status: **DRAFT, 2026-11-26.** Nothing gets built until the owner approves this plan.
-Decided so far: part of Carabuff, solo first, free (no pay-to-win), honor system, 3D isometric town.
+Decided so far: part of Carabuff, solo first, free (no pay-to-win), honor system, 3D isometric town, a human avatar (man or woman) with Kara as coach, real-time build timers, a small Clash of Clans-style starting base, and a simple 2D avatar on Home for now.
 
 ## 1. The idea in one line
 Train for real and your avatar gets buff and your gym town grows. Skip, and nothing breaks, but nothing grows either.
@@ -28,11 +28,12 @@ Both are calculated from the log, minus what's been spent. Only the spending is 
 - **Body grows per muscle group** (legs, back, chest, shoulders, arms, core). Each group's size comes from that muscle's sets over the last 4 weeks (reusing `weeklySets` from the coach).
 - **Skip legs and the legs look small.** It's shown gently, and Kara gives a hint: "Legs could use some love." This nudges balanced training.
 - **Shrinks slowly and never below half** of the best size you reached, so a break or sickness doesn't wipe progress.
-- **Who the avatar is:** open question (§11). The proposal is your own carabao character, with Kara as your coach.
+- **Who the avatar is (decided):** a **human** you pick as a man or a woman in setup, changeable later. **Kara the carabao is your coach.** She stands next to you in the town and gives the tips.
 - **Outfits** bought with coins: headbands, shirts, shoes. Cosmetic only.
 
 ## 6. The town (the Clash of Clans part)
-- **3D isometric** grid (start 10 × 10 and expand with level), drawn with three.js (approved for the town). Chunky low-poly look in bright colors with soft shading. It follows the Clucky-inspired mood board in `C:\Users\darnie\dev\farm-game\references\clucky-style\`, using our own art.
+- **3D isometric** grid, drawn with three.js (approved for the town). Chunky low-poly look in bright colors with soft shading. It follows the Clucky-inspired mood board in `C:\Users\darnie\dev\farm-game\references\clucky-style\`, using our own art.
+- **Starts small, like a Clash of Clans first base:** a 12 × 12 buildable area with Gym HQ, Kara's hut and one starter build already queued. Each Gym HQ level adds 4 tiles per side, up to 32 × 32. The area outside the buildable space is visible but locked (trees and rocks), like CoC's early map.
 - **Gym HQ** is the main building. Its level caps every other building, and upgrading it needs the player's level (from XP).
 - **Starting building list** (grows from the current F14 town):
 
@@ -66,7 +67,7 @@ Both are calculated from the log, minus what's been spent. Only the spending is 
 - **Town** (new main screen for the game). It opens from the Activity tab card, and later from its own tab once unlocked.
   - **Layer 1:** the 3D town, your avatar in front of Gym HQ, today's quests, and one main button ("Build next" or "Go train").
   - **Layer 2:** build menu, upgrade timers, decorations, avatar outfits.
-- **Avatar card** on Home, after the first week: a small 3D or 2D avatar with a muscle bar per group.
+- **Avatar card** on Home, after the first week: a **simple 2D avatar** (decided for now) with a muscle bar per group. The 3D avatar lives in the town.
 - **Finish screen:** adds "+Sweat" and "Build finished!" when a workout completes a build.
 
 ## 10. Tech
@@ -78,12 +79,16 @@ Both are calculated from the log, minus what's been spent. Only the spending is 
 - **Performance:** same quality levels as the 3D demos. It renders only when something changes or animates, and pauses when hidden.
 - **Unlocks (rule zero):** the town unlocks in week 2, and Advanced mode shows it right away.
 
-## 11. Open questions (owner to answer)
-1. **Avatar:** your own character (a carabao like Kara, customizable), or a human figure? Proposal: your own carabao.
-2. **Name** of the game mode: "Gym Town", "Kara's Gym Town", or something else?
-3. **Build timers:** keep real-time timers (Clash-style), or no timers (build instantly)? Proposal: keep them, with workouts as the speed-up.
-4. **Starting grid size** and how fast it expands.
-5. **Avatar on Home:** small 3D avatar or simple 2D?
+## 11. Decisions and open questions
+Decided 2026-11-26:
+1. **Avatar:** a human, man or woman (picked by the user), with Kara the carabao as coach.
+2. **Build timers:** real-time, Clash-style. Finishing a workout completes a build.
+3. **Starting base:** small like a CoC first base. 12 × 12, growing 4 tiles per side per Gym HQ level, up to 32 × 32.
+4. **Avatar on Home:** simple 2D for now.
+
+Still open:
+- **Name** of the game mode. Working title until decided: **"Buff Town"**. Other ideas: "Kara's Gym Town", "Gainsville", "Swole Town", "Iron Town".
+- **More avatar options:** body type, skin tone and hair (all cosmetic). Proposal: a small set of choices in G4, never tied to progress.
 
 ## 12. Build phases (after approval)
 | Phase | What | Done when |
