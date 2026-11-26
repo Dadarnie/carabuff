@@ -605,3 +605,17 @@ body:has(.town-full) .tabbar { display: none; }
 /* The tab bar always sits on top of the page (Home's lobby layer is z-index 1); sheets and overlays above it. */
 .tabbar { z-index: 40; }
 .sheet-wrap { z-index: 50; }
+
+/* Planner: animated mini demos, joint tags and live warning highlights */
+.mini-demo { display: block; border-radius: 14px; background: var(--base); overflow: hidden; line-height: 0; }
+.mini-demo.none { width: 44px; height: 44px; display: grid; place-items: center; font-size: 20px; line-height: 1; }
+.demo-btn { border: none; padding: 0; background: none; border-radius: 14px; flex-shrink: 0; }
+.sb-head { align-items: flex-start; gap: 10px; }
+.sb-head .grow { display: flex; flex-direction: column; gap: 4px; }
+.joints { display: flex; flex-wrap: wrap; gap: 4px; }
+.joints i { font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--base); color: var(--muted); text-transform: capitalize; }
+.joints i.sore { background: #FDE3DA; color: var(--warn); }
+.joints i.ok { background: var(--tint); color: var(--green); }
+.sb-day.hot { box-shadow: 0 0 0 3px #F6B39A, var(--sh-2); }
+.sb-item.hot { background: #FFF1E6; border-radius: 14px; padding: 8px; border-top-color: transparent; animation: popIn 300ms ease-out; }
+.pick-row .mini-demo { margin-right: 6px; }

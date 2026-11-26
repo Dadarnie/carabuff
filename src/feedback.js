@@ -55,3 +55,16 @@ export const onToast = (fn) => { listeners.add(fn); return () => listeners.delet
 const revealers = new Set();
 export const reveal = (r) => revealers.forEach((l) => l(r));
 export const onReveal = (fn) => { revealers.add(fn); return () => revealers.delete(fn); };
+
+// Kara reads important warnings aloud (Web Speech, built into browsers; no package). Android's in-app WebView usually
+// has no speech, so this quietly does nothing there and the toast + vibration still show. Off in Settings.
+export function speak(text) {
+  if (prefs.speech === false || typeof window === 'undefined' || !window.speechSynthesis) return false;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.03; u.pitch = 1.1;
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch { return false; }
+}

@@ -94,7 +94,7 @@ export default function App() {
       else { fx('success'); reveal({ title: 'Build finished!', icon: '🔨', sub: msg }); }
     }
   }, [!!db.profile, !!db.game, doneJob?.endsAt]); // eslint-disable-line react-hooks/exhaustive-deps
-  setFeedbackPrefs({ sound: db.profile?.sound !== false, haptics: db.profile?.haptics !== false });
+  setFeedbackPrefs({ sound: db.profile?.sound !== false, haptics: db.profile?.haptics !== false, speech: db.profile?.speech !== false });
   // Re-plan phone reminders when the log or the plan changes (no-op in the browser).
   useEffect(() => { scheduleReminders(db); }, [db.sessions.length, db.missions.length, db.profile?.reminders, db.profile?.remindTime, db.plan, db.overrides, db.game?.job?.endsAt]); // eslint-disable-line react-hooks/exhaustive-deps
 

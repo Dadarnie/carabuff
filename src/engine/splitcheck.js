@@ -26,28 +26,29 @@ const clone = (s) => JSON.parse(JSON.stringify(s));
 const daySets = (d) => d.items.reduce((t, i) => t + i.sets, 0);
 const cap = (m) => m[0].toUpperCase() + m.slice(1);
 
-export function checkSplit(split, byId, { profile = {}, kept = {} } = {}) {
+export function checkSplit(split, byId, { profile = {}, kept = {}, joints = [] } = {}) {
   const out = [];
   const vol = planVolume(split, byId);
   const days = liftDays(split);
   const lightest = (pred = () => true) => days.filter(pred).sort((a, b) => daySets(split.days[a]) - daySets(split.days[b]))[0];
 
   // Joint load: 3+ exercises loading the same joint in one session (stricter, 2+, for flagged joints).
-  const flagged = profile.screener?.joint ? ['knee', 'back', 'shoulder'] : [];
+  // Flagged joints: a "yes" on the safety check, plus joints sore in recent check-ins (ctx.joints). Stricter: 2+ moves.
+  const flagged = [...(profile.screener?.joint ? ['knee', 'back', 'shoulder'] : []), ...(joints || [])];
   for (const k of days) for (const j of ['knee', 'back', 'shoulder', 'wrist']) {
     const hits = split.days[k].items.filter((i) => byId[i.id]?.stresses.includes(j));
     if (hits.length >= (flagged.includes(j) ? 2 : 3)) {
       const last = hits[hits.length - 1];
       const e = byId[last.id];
       const alt = Object.values(byId).find((x) => x.muscle === e.muscle && !x.stresses.includes(j) && x.place.some((p) => e.place.includes(p)) && !split.days[k].items.some((i) => i.id === x.id));
-      out.push({ id: `joint-${k}-${j}`, rank: 1, text: `${split.days[k].name}: ${hits.length} moves load your ${j}. Just a heads-up, your call.`,
+      out.push({ id: `joint-${k}-${j}`, rank: 1, day: k, joint: j, items: hits.map((h) => h.id), text: `${split.days[k].name}: ${hits.length} moves load your ${j}${flagged.includes(j) ? ', and it’s been sore' : ''}. Just a heads-up, your call.`,
         fix: alt && ((s) => { const n = clone(s); n.days[k].items = n.days[k].items.map((i) => (i.id === last.id ? { ...i, id: alt.id } : i)); return n; }) });
     }
   }
   // Session too long: over 25 working sets.
   for (const k of days) {
     const n = daySets(split.days[k]);
-    if (n > 25) out.push({ id: `long-${k}`, rank: 2, text: `${split.days[k].name} has ${n} working sets, about ${Math.round(n * 2.7)} min. Trim some isolation work?`,
+    if (n > 25) out.push({ id: `long-${k}`, rank: 2, day: k, text: `${split.days[k].name} has ${n} working sets, about ${Math.round(n * 2.7)} min. Trim some isolation work?`,
       fix: (s) => { const c = clone(s); const d = c.days[k]; while (daySets(d) > 22) { const i = [...d.items].map((it, idx) => [it, idx]).reverse().find(([it]) => !byId[it.id]?.secondary.length)?.[1] ?? d.items.length - 1; if (d.items[i].sets > 2) d.items[i].sets--; else d.items.splice(i, 1); } return c; } });
   }
   // Overlap and recovery: the same muscle trained hard (6+ direct sets) on back-to-back days.
@@ -58,7 +59,7 @@ export function checkSplit(split, byId, { profile = {}, kept = {} } = {}) {
       const hard = (k) => split.days[k].items.filter((x) => byId[x.id]?.muscle === m).reduce((t, x) => t + x.sets, 0) >= 6;
       if (m !== 'core' && hard(a) && hard(b)) {
         const free = [0, 1, 2, 3, 4, 5, 6].find((j) => j > i + 1 && !split.week[j] && split.week[j - 1] !== a);
-        out.push({ id: `overlap-${i}-${m}`, rank: 3, text: `${cap(m)} goes hard two days in a row (${split.days[a].name}, then ${split.days[b].name}). Recovery helps growth.`,
+        out.push({ id: `overlap-${i}-${m}`, rank: 3, days: [a, b], muscle: m, text: `${cap(m)} goes hard two days in a row (${split.days[a].name}, then ${split.days[b].name}). Recovery helps growth.`,
           fix: free != null && ((s) => { const c = clone(s); c.week[free] = c.week[i + 1]; c.week[i + 1] = null; return c; }) });
         break;
       }
@@ -91,7 +92,7 @@ export function checkSplit(split, byId, { profile = {}, kept = {} } = {}) {
     for (const [p, list] of Object.entries(by)) if (list.length >= 3 && Object.keys(PATTERNS).includes(p)) {
       const missing = ['row', 'vertical pull', 'hinge', 'squat', 'horizontal press', 'overhead press'].find((x) => !split.days[k].items.some((i) => pattern(byId[i.id]) === x));
       const id = missing && pickFor(missing, split.days[k], byId);
-      out.push({ id: `redundant-${k}-${p}`, rank: 6, text: `${split.days[k].name} has ${list.length} ${p} moves.${id ? ` Swap one for a ${missing}?` : ''}`,
+      out.push({ id: `redundant-${k}-${p}`, rank: 6, day: k, items: list.map((x) => x.id), text: `${split.days[k].name} has ${list.length} ${p} moves.${id ? ` Swap one for a ${missing}?` : ''}`,
         fix: id && ((s) => { const c = clone(s); const last = list[list.length - 1]; c.days[k].items = c.days[k].items.map((i) => (i.id === last.id ? { ...i, id } : i)); return c; }) });
     }
   }

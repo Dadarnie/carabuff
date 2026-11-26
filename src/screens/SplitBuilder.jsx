@@ -2,9 +2,10 @@
 // Build from your current plan, a template or blank: days (name, type, order), exercises (sets 1–10, rep range, rest),
 // fixed week or rotation. Your own exercises can be added (joints they load are required, for safe swaps).
 // Switching starts today or next week; history, PRs and weights belong to the exercise, so they carry over.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Btn, TopBar, Sheet, Pill } from '../ui.jsx';
-import { toast, fx } from '../feedback.js';
+import { toast, fx, speak } from '../feedback.js';
+import Demo, { MiniDemo } from './Demo.jsx';
 import { BY_ID, EXERCISES } from '../data/exercises.js';
 import { DAYS, SPLITS } from '../data/splits.js';
 import { WEEKDAYS, splitFromPlan } from '../plan.js';
@@ -99,7 +100,27 @@ function Editor({ split, setSplit, db, pick, setPick, make, setMake, onCancel, o
   const addDay = () => { const k = 'c_' + Date.now().toString(36); setSplit((s) => ({ ...s, days: { ...s.days, [k]: { name: `Day ${order.length + 1}`, type: 'lift', items: [] } }, order: [...order, k] })); };
   const delDay = (k) => setSplit((s) => { const days = { ...s.days }; delete days[k]; return { ...s, days, order: order.filter((x) => x !== k), week: s.week.map((w) => (w === k ? null : w)) }; });
   const vol = planVolume(split, BY_ID);
-  const findings = checkSplit(split, BY_ID, { profile: db.profile, kept: db.kept || {} });
+  // Joints sore in the last 2 weeks of check-ins count as flagged, like a "yes" on the safety check.
+  const since = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
+  const sore = [...new Set((db.checkins || []).filter((c) => c.date >= since).flatMap((c) => Object.keys(c.pain || {})))];
+  const findings = checkSplit(split, BY_ID, { profile: db.profile, kept: db.kept || {}, joints: sore });
+  // What to highlight: exercises and days a finding is about.
+  const hotItems = new Set(findings.flatMap((f) => (f.items || []).map((id) => `${f.day}|${id}`)));
+  const hotDays = new Set(findings.flatMap((f) => [f.day, ...(f.days || [])].filter(Boolean)));
+  // Live alerts: when an edit creates a NEW finding, Kara says so right away (toast + buzz, and out loud for the big ones).
+  const seen = useRef(null);
+  useEffect(() => {
+    const ids = findings.map((f) => f.id);
+    if (seen.current) {
+      const fresh = findings.filter((f) => !seen.current.includes(f.id));
+      if (fresh.length) {
+        toast(`Kara: ${fresh[0].text}`, 'warn', 4500);
+        if (fresh[0].rank <= 3) speak(fresh[0].text.replace('Just a heads-up, your call.', 'Just a heads up. Your call.'));
+      }
+    }
+    seen.current = ids;
+  }, [findings.map((f) => f.id).join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [demo, setDemo] = useState(null);
   const rotation = split.mode === 'rotation';
 
   return (
@@ -115,7 +136,7 @@ function Editor({ split, setSplit, db, pick, setPick, make, setMake, onCancel, o
       {order.map((k, di) => {
         const d = split.days[k];
         return (
-          <section key={k} className="card white tight sb-day">
+          <section key={k} className={'card white tight sb-day' + (hotDays.has(k) ? ' hot' : '')}>
             <div className="row-c">
               <input className="field grow" aria-label="Day name" value={d.name} onChange={(e) => setDay(k, { name: e.target.value, title: e.target.value })} />
               <button type="button" className="round" aria-label="Move day up" onClick={() => set({ order: move(order, di, -1) })}>↑</button>
@@ -127,8 +148,12 @@ function Editor({ split, setSplit, db, pick, setPick, make, setMake, onCancel, o
             </select>
             {!['rest', 'cardio'].includes(d.type) && <>
               {d.items.map((it, i) => (
-                <div key={it.id + i} className="sb-item">
-                  <div className="row-sb"><b>{BY_ID[it.id]?.name || it.id}{BY_ID[it.id]?.custom && <span className="chip">Yours</span>}</b>
+                <div key={it.id + i} className={'sb-item' + (hotItems.has(`${k}|${it.id}`) ? ' hot' : '')}>
+                  <div className="row-c sb-head">
+                    <button type="button" className="demo-btn" aria-label={`Show how to do ${BY_ID[it.id]?.name}`} onClick={() => setDemo(it.id)}><MiniDemo id={it.id} size={64} /></button>
+                    <span className="grow"><b>{BY_ID[it.id]?.name || it.id}{BY_ID[it.id]?.custom && <span className="chip">Yours</span>}</b>
+                      <span className="joints">{(BY_ID[it.id]?.unsure ? ['not sure'] : BY_ID[it.id]?.stresses || []).map((j) => <i key={j} className={sore.includes(j) || (db.profile.screener?.joint && ['knee', 'back', 'shoulder'].includes(j)) ? 'sore' : ''}>{j}</i>)}{!BY_ID[it.id]?.stresses.length && !BY_ID[it.id]?.unsure && <i className="ok">easy on joints</i>}</span>
+                    </span>
                     <span className="row-c">
                       <button type="button" className="mini" aria-label="Move up" onClick={() => setDay(k, { items: move(d.items, i, -1) })}>↑</button>
                       <button type="button" className="mini" aria-label="Move down" onClick={() => setDay(k, { items: move(d.items, i, 1) })}>↓</button>
@@ -187,6 +212,11 @@ function Editor({ split, setSplit, db, pick, setPick, make, setMake, onCancel, o
         <Btn blocked={!split.name.trim() ? 'Give your split a name.' : !split.week.some(Boolean) ? 'Pick at least one training day.' : null} onClick={() => onSave(split, true)}>Save & use</Btn>
       </div>
 
+      {demo && <Sheet title={BY_ID[demo]?.name} onClose={() => setDemo(null)}>
+        <Demo id={demo} />
+        <p className="muted">Works: {[BY_ID[demo].muscle, ...BY_ID[demo].secondary].join(', ')} · Loads: {BY_ID[demo].stresses.join(', ') || 'no joint in particular'}</p>
+        <ol className="how">{BY_ID[demo].how.map((h) => <li key={h}>{h}</li>)}</ol>
+      </Sheet>}
       {pick && <Picker onClose={() => setPick(null)} onPick={(id) => { setDay(pick, { items: [...split.days[pick].items, { id, sets: 3 }] }); setPick(null); fx('pop'); }} onMake={() => setMake({ name: '', muscle: 'chest', secondary: [], equipment: 'dumbbell', load: 'dumbbell', place: ['gym'], stresses: [], unsure: false, repRange: [8, 12], restSec: 90, steps: '' })} />}
       {make && <MakeExercise draft={make} setDraft={setMake} onClose={() => setMake(null)} onSave={(e) => { onSaveExercise(e); if (pick) setDay(pick, { items: [...split.days[pick].items, { id: e.id, sets: 3 }] }); setMake(null); setPick(null); toast(`Added “${e.name}”.`, 'success'); }} />}
     </main>
@@ -204,7 +234,7 @@ function Picker({ onClose, onPick, onMake }) {
       <div className="row-c wrap">{['all', ...MUSCLES].map((x) => <Pill key={x} on={m === x} onClick={() => setM(x)}>{x}</Pill>)}</div>
       <div className="row-c wrap">{['all', 'gym', 'home'].map((x) => <Pill key={x} on={place === x} onClick={() => setPlace(x)}>{x === 'all' ? 'any place' : x}</Pill>)}</div>
       <div className="stack tight pick-list">
-        {list.map((e) => <button key={e.id} type="button" className="pick-row" onClick={() => onPick(e.id)}><b>{e.name}</b>{e.custom && <span className="chip">Yours</span>}<small className="muted">{e.muscle} · {e.equipment}</small></button>)}
+        {list.map((e) => <button key={e.id} type="button" className="pick-row" onClick={() => onPick(e.id)}><MiniDemo id={e.id} size={44} still /><b>{e.name}</b>{e.custom && <span className="chip">Yours</span>}<small className="muted">{e.muscle} · {e.equipment}</small></button>)}
         {list.length === 0 && <small className="muted">Nothing found. Make your own?</small>}
       </div>
       <Btn kind="soft" onClick={onMake}>+ Create your own exercise</Btn>

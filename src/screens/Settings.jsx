@@ -93,6 +93,7 @@ export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp
         {p.reminders && <div className="row-sb toggle-row"><b>Reminder time</b><input type="time" className="time-input" value={p.remindTime || '18:00'} onChange={(e) => setProfile({ remindTime: e.target.value })} aria-label="Reminder time" /></div>}
         <Toggle on={p.sound !== false} label="Sounds" sub="Soft taps, set ticks, level-ups." onChange={(v) => setProfile({ sound: v })} />
         <Toggle on={p.haptics !== false} label="Vibration" sub="A tiny buzz when you tap and log." onChange={(v) => setProfile({ haptics: v })} />
+        <Toggle on={p.speech !== false} label="Kara speaks warnings" sub="Reads plan warnings aloud (joint load, overlap). Works where the phone's browser supports speech." onChange={(v) => setProfile({ speech: v })} />
       </div>
 
       <span className="label">Your avatar (game mode)</span>

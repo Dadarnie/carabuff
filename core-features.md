@@ -746,3 +746,8 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
     - Photos stay on the phone in their own storage keys and are not in the JSON backup. The first and latest photo of each pose show side by side, and the inbox reminds you after 28 days.
   - **PWA:** a manifest, Kara icons (192, 512 and SVG) and a hand-written service worker (no package) for offline use in browsers. It's not registered inside the Android app.
   - **Town from day one (owner's call, replaces the week-2 lock):** the town is open from the first day but starts basic, like a first Clash base: Gym HQ, Kara's hut, the free starter build, quests and the chest. Edit town appears from week 2, or right away in Advanced mode. The Shop button appears once the Protein shop is built.
+- **2026-11-26, the planner shows the moves and warns live:**
+  - **Demos:** every exercise in the split editor plays a small looping demo of the move; tap it for the full demo with steps. The add-exercise list shows a still figure.
+  - **Joint tags:** each exercise shows the joints it loads. Joints sore in the last 2 weeks of check-ins, or flagged by the safety check, show in red, and the checker counts them as flagged (2+ moves on one day triggers a warning).
+  - **Live warnings:** when an edit creates a new warning, Kara shows it right away with a toast and a buzz, and highlights the day and exercises involved.
+  - **Speech:** for the big warnings (joint load, overlong day, overlap) she also reads it aloud with the phone's built-in Web Speech. It can be turned off in Settings ("Kara speaks warnings"). Android's in-app WebView usually has no speech, so the APK shows the toast and buzz only. Speech in the APK would need a new package; ask first.

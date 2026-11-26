@@ -156,3 +156,20 @@ export default function Demo({ id }) {
     </div>
   );
 }
+
+// Small looping demo for lists (the split planner): the same figure, playing the move on its own.
+// Static mid-move with reduced motion; nothing for exercises without a demo pose.
+export function MiniDemo({ id, size = 72, still = false }) {
+  const demo = demoFor(BY_ID[id]?.demoOf || id);
+  const reduce = still || (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const [t, setT] = useState(reduce ? 0.5 : 0);
+  useEffect(() => {
+    if (reduce || !demo) return undefined;
+    const t0 = performance.now(); let raf = 0;
+    const tick = (now) => { const p = ((now - t0) % 3000) / 3000; setT(0.5 - Math.cos(p * 2 * Math.PI) / 2); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!demo) return <span className="mini-demo none" aria-hidden="true">🏋️</span>;
+  return <span className="mini-demo" aria-hidden="true"><Figure demo={demo} t={t} size={size} hl={highlights(BY_ID[id])} /></span>;
+}
