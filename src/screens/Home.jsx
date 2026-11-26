@@ -2,7 +2,8 @@
 // top: HUD, greeting, streak, bell, settings. Right: small widgets (week, town, avatar). Middle: open, so the gym shows.
 // Bottom: Kara's line, then today's card with the one main action. Backup reminders live in the bell.
 import { lazy, Suspense, useState } from 'react';
-import { Btn, Kara, Check, Bell, Hud } from '../ui.jsx';
+import { Btn, Kara, Check, Bell, Hud, Sheet } from '../ui.jsx';
+import { BreakCard } from './Settings.jsx';
 import { fx } from '../feedback.js';
 import { WEEKDAYS, minutes, weekdayIndex, todayISO } from '../plan.js';
 import { karaSay } from '../data/kara.js';
@@ -12,16 +13,17 @@ import GymScene from './GymScene.jsx';
 const GymBackdrop3D = lazy(() => import('./GymBackdrop3D.jsx'));
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 
-export default function Home({ db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, onBell, onStart, onSkip, onMilestoneSeen, onSettings, onTown, onPlan, onActivity, avatarSizes, weekPlanned, onCardio, quests }) {
+export default function Home({ db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, onBell, onStart, onSkip, onMilestoneSeen, onSettings, onTown, onPlan, onActivity, avatarSizes, weekPlanned, onCardio, quests, pause, tired, onBreak, onEndBreak, onRestToday, onNotTired }) {
   const [use3d, setUse3d] = useState(webgl);
   const [pets, setPets] = useState(0); // taps on Kara: she hops and says another line
   const now = new Date();
   const hour = now.getHours();
   const p = db.profile;
   const missionToday = db.missions.some((m) => m.date === todayISO(now));
-  const state = doneToday ? 'done' : todayStatus === 'token' || todayStatus === 'missed' ? 'skipped' : day ? 'train' : 'rest';
+  const [breakOpen, setBreakOpen] = useState(false);
+  const state = pause && !doneToday ? 'pause' : doneToday ? 'done' : todayStatus === 'token' || todayStatus === 'missed' ? 'skipped' : day ? 'train' : 'rest';
   const early = st.best < 90;
-  const moment = { done: missionToday ? 'streakSaved' : 'done', skipped: 'skip', rest: 'restDay', train: early ? 'early' : 'gymDay' }[state];
+  const moment = { pause: 'restDay', done: missionToday ? 'streakSaved' : 'done', skipped: 'skip', rest: 'restDay', train: early ? 'early' : 'gymDay' }[state];
   const say = milestone ? { mood: 'cheering', line: milestone.line } : karaSay(moment, { voice: p.voice, gentleMode: p.gentleMode, date: todayISO(now) + (pets ? '#' + pets : '') });
   const mood = pets && !milestone ? 'cheering' : say.mood;
   const byDate = Object.fromEntries(st.days.map((d) => [d.date, d.status]));
@@ -73,6 +75,12 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
       <div className="dash-spacer" />
 
 
+      {/* Burnout check: three tough check-ins in a row. One tap makes today a planned rest day (streak-safe). */}
+      {tired && state === 'train' && <div className="card white tight tired-card pop-in" role="status">
+        <b>Kara: you’ve felt low 3 days in a row.</b>
+        <small className="muted">Rest is training too. Make today a rest day? It still counts for your streak.</small>
+        <div className="row2"><Btn kind="soft" onClick={onNotTired}>I’m okay</Btn><Btn kind="lime" onClick={onRestToday}>Rest today</Btn></div>
+      </div>}
       {/* Kara talks from the gym: a speech bubble over the 3D Kara (with a small 2D Kara when there's no 3D). Tap for another line. */}
       <div className={'kara-bubble' + (milestone ? ' celebrate' : '')}>
         {!use3d && <button type="button" className="kara-pet" aria-label="Tap Kara" title="Tap Kara" onClick={() => { setPets((n) => n + 1); fx('pop'); }}>
@@ -93,6 +101,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
           {state === 'train' && day.type !== 'cardio' && <span className="chip lime">{minutes(day)} min</span>}
         </div>
         {state === 'train' && <><b className="big">{p.gentleMode ? 'Today’s movement' : day.title}</b><span className="on-green">{day.type === 'cardio' ? 'Cardio day: walk, run, ride or swim. Any of it counts.' : `${day.items.length} ${p.gentleMode ? 'easy moves' : 'exercises'} · Kara adapts it to how you feel`}</span></>}
+        {state === 'pause' && <><b className="big">On a break 🌴</b><span className="on-green">Rest up. Your streak is frozen until {pause.to}, and Kara stays quiet.</span></>}
         {state === 'rest' && <><b className="big">Rest day</b><span className="on-green">Recovery is training too. It counts for your streak.</span></>}
         {state === 'done' && <><b className="big">Done for today <Check /></b><span className="on-green">{missionToday ? 'Mission done, streak saved.' : 'Workout logged. Your town grew.'}</span></>}
         {state === 'skipped' && <><b className="big">Skipped today</b><span className="on-green">That’s okay. Tomorrow we go again.</span></>}
@@ -113,12 +122,14 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
         </div>}
         {state === 'train' && day.type !== 'cardio' && <div className="hero-actions">
           <Btn kind="lime" onClick={onStart}>{p.gentleMode ? 'Start today’s movement' : 'Check in & start'}</Btn>
-          <button type="button" className="link light" onClick={onSkip}>Can’t today?</button>
+          <div className="row-c center-row"><button type="button" className="link light" onClick={onSkip}>Can’t today?</button><span className="on-green">·</span><button type="button" className="link light" onClick={() => setBreakOpen(true)}>Need a break?</button></div>
         </div>}
+        {state === 'pause' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onEndBreak}>I’m back, end the break</Btn></div>}
         {state === 'rest' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onStart}>Train anyway</Btn></div>}
         {state === 'skipped' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onStart}>Changed my mind, let’s train</Btn></div>}
         {state === 'done' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onTown}>See your town</Btn></div>}
       </section>
+      {breakOpen && <Sheet title="Take a break" onClose={() => setBreakOpen(false)}><BreakCard db={db} onBreak={(n) => { onBreak(n); setBreakOpen(false); }} onEndBreak={() => { onEndBreak(); setBreakOpen(false); }} /></Sheet>}
     </main>
     </>
   );

@@ -1,28 +1,28 @@
 # Graph Report - carabuff  (2026-11-26)
 
 ## Corpus Check
-- 100 files · ~84,611 words
+- 100 files · ~85,710 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: .xml 10, (none) 3, .properties 2)
 
 ## Summary
-- 688 nodes · 1862 edges · 39 communities (22 shown, 17 thin omitted)
+- 691 nodes · 1882 edges · 44 communities (27 shown, 17 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 39 edges (avg confidence: 0.86)
 - Token cost: 625,293 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `111ffd06`
+- Built from commit: `a0ee5e7e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- f25.test.js
+- engine.test.js
 - Laws of UX (30 laws)
 - App.jsx
 - Carabuff Gym App Plan
 - ui.jsx
 - F4 Adaptive workout engine
-- io.test.js
+- Settings.jsx
 - Carabuff Handoff
 - SplitBuilder.jsx
 - Exercise Library and Research
@@ -46,11 +46,16 @@
 - Activity.jsx
 - build_kara_body.py
 - Session.jsx
-- Town3D.jsx
+- FlexPoses.jsx
+- library.test.js
+- Carabuff Game Mode: plan (draft for approval)
+- exercises.js
+- plan.js
+- avatar.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `App()` - 56 edges
-2. `Btn()` - 42 edges
+1. `App()` - 57 edges
+2. `Btn()` - 43 edges
 3. `Carabuff Core Features v1 (FINAL)` - 40 edges
 4. `route()` - 28 edges
 5. `TopBar()` - 26 edges
@@ -58,13 +63,13 @@
 7. `toast()` - 24 edges
 8. `fx()` - 23 edges
 9. `BY_ID` - 23 edges
-10. `Laws of UX (30 laws)` - 22 edges
+10. `todayISO()` - 22 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Kara in 3D (`public/models/kara.glb`)` --references--> `flexKara()`  [INFERRED]
-  assets-src/README.md → src/screens/karaModel.js
 - `5. Your avatar (the gym-simulator part)` --references--> `weeklySets()`  [INFERRED]
   game-mode-plan.md → src/engine/coach.js
+- `Kara in 3D (`public/models/kara.glb`)` --references--> `flexKara()`  [INFERRED]
+  assets-src/README.md → src/screens/karaModel.js
 - `Visual identity (deep green + soft lime)` --semantically_similar_to--> `Color rules (soft lime and deep green)`  [INFERRED] [semantically similar]
   gym-app-plan.md → ux-principles.md
 - `F26 Cardio and walking log` --cites--> `WHO: Strength and Balance 3 Days a Week for Older Adults`  [INFERRED]
@@ -81,15 +86,15 @@
 - **openGym Ideas Adopted Into Carabuff** — gym_app_research_opengym [EXTRACTED 1.00]
 - **Simple by default: progressive disclosure** — ux_principles_rule_zero, ux_principles_two_layers, ux_principles_progressive_feature_unlock, ux_principles_cognitive_load, ux_principles_hick_s_law [INFERRED 0.85]
 
-## Communities (39 total, 17 thin omitted)
+## Communities (44 total, 17 thin omitted)
 
-### Community 0 - "f25.test.js"
-Cohesion: 0.05
-Nodes (49): 10. Tech, 11. Decisions and open questions, 12. Build phases (after approval), 13. Risks, 1. The idea in one line, 2. Pillars, 3. Core loop (every day), 4. Resources (two, both from the log) (+41 more)
+### Community 0 - "engine.test.js"
+Cohesion: 0.22
+Nodes (11): 5. Your avatar (the gym-simulator part), UPPER_LOWER, cap(), daysBetween(), hitAll(), nextTarget(), plateMath(), roundTo() (+3 more)
 
 ### Community 2 - "App.jsx"
 Cohesion: 0.07
-Nodes (67): App(), addDays(), FULL, GROUPS, muscleSizes(), sizeOf(), weakestGroup(), window4w() (+59 more)
+Nodes (68): @capacitor/core, App(), baseSize(), buildHours(), COIN, cost(), earned(), HQ (+60 more)
 
 ### Community 3 - "Carabuff Gym App Plan"
 Cohesion: 0.14
@@ -97,27 +102,27 @@ Nodes (17): Adaptation rules (plain rules, no AI), Advanced mode, Carabuff Gym A
 
 ### Community 4 - "ui.jsx"
 Cohesion: 0.05
-Nodes (90): react, route(), AGES, draftFor(), parsePlanFile(), PLAN_FILE, planFile(), SLOTS (+82 more)
+Nodes (89): react, route(), weakestGroup(), draftFor(), planFile(), DECOR_SHOP, OUTFITS, owns() (+81 more)
 
 ### Community 5 - "F4 Adaptive workout engine"
 Cohesion: 0.24
 Nodes (10): F19 Leaderboards by showing up, F3 Daily body check-in, F4 Adaptive workout engine, F6 Skipping is earned, Honor system (proof of going), Mission list, Success metrics, Dutch Commitment Lottery Cluster RCT (+2 more)
 
-### Community 6 - "io.test.js"
-Cohesion: 0.36
-Nodes (6): karaSay(), karaStats(), LINES, MOOD_FOR, pick(), db
+### Community 6 - "Settings.jsx"
+Cohesion: 0.15
+Nodes (23): karaSay(), karaStats(), LINES, MOOD_FOR, pick(), parsePlanFile(), BACKUP_VERSION, buildICS() (+15 more)
 
 ### Community 7 - "Carabuff Handoff"
 Cohesion: 0.21
 Nodes (8): Carabuff Project Instructions, F24 3D demo figure (three.js), Open decisions (none for v1), three.js (approved for F24 only), Carabuff Handoff, Design canvas, Shipframe, Carabuff UX Principles
 
 ### Community 8 - "SplitBuilder.jsx"
-Cohesion: 0.14
-Nodes (27): ADD, ADD_HOME, cap(), checkSplit(), clone(), daySets(), liftDays(), order() (+19 more)
+Cohesion: 0.21
+Nodes (15): ADD, ADD_HOME, cap(), checkSplit(), clone(), daySets(), liftDays(), order() (+7 more)
 
 ### Community 9 - "Exercise Library and Research"
 Cohesion: 0.09
-Nodes (28): dependencies, @capacitor/android@^8.6.2, @capacitor/core@^8.6.2, @capacitor/local-notifications@8.3.1, react@^19.3.1, react-dom@^19.3.1, three@0.187.0, devDependencies (+20 more)
+Nodes (27): dependencies, @capacitor/android@^8.6.2, @capacitor/core@^8.6.2, @capacitor/local-notifications@8.3.1, react@^19.3.1, react-dom@^19.3.1, three@0.187.0, devDependencies (+19 more)
 
 ### Community 10 - "Habit and Retention Research"
 Cohesion: 0.50
@@ -148,28 +153,48 @@ Cohesion: 0.14
 Nodes (18): Bottom tab bar: Home, Plan, Check-in, Family, Activity, Carabuff Core Features v1 (FINAL), Everkinetic / wger images (CC BY-SA fallback), F15 Activity rings and streak cards, F17 Advanced analytics, F20 Gear tips, F22 Form checker (on-device), F26 Cardio and walking log (+10 more)
 
 ### Community 32 - "Demo.jsx"
-Cohesion: 0.08
-Nodes (44): DEMO, demoFor(), P, PATTERNS, STAND, wallHand, WIDTH, BY_ID (+36 more)
+Cohesion: 0.06
+Nodes (52): Asset sources, Kara in 3D (`public/models/kara.glb`), three, DEMO, demoFor(), P, PATTERNS, STAND (+44 more)
 
 ### Community 33 - "F13 XP, levels and badges"
 Cohesion: 0.29
 Nodes (6): Build order for version 1, F13 XP, levels and badges, F18 First 90 days journey, Data model (Phase 1), XP table, Gamification Meta-analyses (Small Effect)
 
 ### Community 34 - "Activity.jsx"
-Cohesion: 0.12
-Nodes (32): FLEX_POSES, RESHOOT_DAYS, STAND, ACTIVITIES, activityOrder(), fromDist(), KM_PER_MI, pace() (+24 more)
+Cohesion: 0.17
+Nodes (21): ACTIVITIES, activityOrder(), fromDist(), KM_PER_MI, pace(), toDist(), weeklyAerobic(), WHO (+13 more)
 
 ### Community 35 - "build_kara_body.py"
 Cohesion: 0.20
 Nodes (7): arm(), blob(), hx(), mat(), meta(), to_mesh(), tube()
 
 ### Community 36 - "Session.jsx"
-Cohesion: 0.14
-Nodes (27): sessionItem(), gearTip(), PRESS, SEE_PRO, withPro(), BW, fromUnit(), incrementKg() (+19 more)
+Cohesion: 0.13
+Nodes (29): sessionItem(), variants(), gearTip(), PRESS, SEE_PRO, withPro(), BW, fromUnit() (+21 more)
 
-### Community 37 - "Town3D.jsx"
-Cohesion: 0.14
-Nodes (24): Asset sources, Kara in 3D (`public/models/kara.glb`), three, pickQuality(), BASE, BASE_START, baseStart(), canPlace() (+16 more)
+### Community 37 - "FlexPoses.jsx"
+Cohesion: 0.18
+Nodes (15): FLEX_POSES, RESHOOT_DAYS, STAND, deletePhoto(), KEY(), loadPhoto(), savePhoto(), toJpeg() (+7 more)
+
+### Community 38 - "library.test.js"
+Cohesion: 0.18
+Nodes (9): BY_ID, CALI_LADDERS, HOME_LADDERS, LADDERS, pushLadder, MISSIONS, pickMissions(), ladderDay() (+1 more)
+
+### Community 39 - "Carabuff Game Mode: plan (draft for approval)"
+Cohesion: 0.13
+Nodes (14): 10. Tech, 11. Decisions and open questions, 12. Build phases (after approval), 13. Risks, 1. The idea in one line, 2. Pillars, 3. Core loop (every day), 4. Resources (two, both from the log) (+6 more)
+
+### Community 40 - "exercises.js"
+Cohesion: 0.17
+Nodes (12): ANY, ex(), EXERCISES, HOME, JOINTS, registerCustom(), adaptWorkout(), FREE_WEIGHTS (+4 more)
+
+### Community 42 - "plan.js"
+Cohesion: 0.33
+Nodes (6): DAYS, GENTLE_DAY, SPLITS, buildPlan(), CUSTOM, mainStyle()
+
+### Community 43 - "avatar.js"
+Cohesion: 0.43
+Nodes (6): addDays(), FULL, GROUPS, muscleSizes(), sizeOf(), window4w()
 
 ## Knowledge Gaps
 - **34 isolated node(s):** `Lally 2010: Exercise Habits About 91 Days`, `Mammoth Hunters Retention Study`, `Cochrane: Progressive Resistance Training in Older People`, `2025 Elastic Bands Meta-analysis for Older Adults`, `Autoregulation Meta-analysis (Same Gains as Fixed Plans)` (+29 more)
@@ -179,17 +204,17 @@ Nodes (24): Asset sources, Kara in 3D (`public/models/kara.glb`), three, pickQua
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `ui.jsx` to `Demo.jsx`, `App.jsx`, `Activity.jsx`, `Session.jsx`, `Town3D.jsx`, `SplitBuilder.jsx`, `Exercise Library and Research`?**
-  _High betweenness centrality (0.076) - this node is a cross-community bridge._
+- **Why does `react` connect `ui.jsx` to `Demo.jsx`, `App.jsx`, `Activity.jsx`, `Session.jsx`, `FlexPoses.jsx`, `Settings.jsx`, `Exercise Library and Research`?**
+  _High betweenness centrality (0.075) - this node is a cross-community bridge._
 - **What connects `Lally 2010: Exercise Habits About 91 Days`, `Mammoth Hunters Retention Study`, `Cochrane: Progressive Resistance Training in Older People` to the rest of the system?**
   _34 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `f25.test.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.05268065268065268 - nodes in this community are weakly interconnected._
-- **Why does `weeklySets()` connect `f25.test.js` to `App.jsx`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `Laws of UX (30 laws)` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+- **Why does `weeklySets()` connect `engine.test.js` to `avatar.js`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `App.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06820987654320988 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07191358024691358 - nodes in this community are weakly interconnected._
+- **Why does `5. Your avatar (the gym-simulator part)` connect `engine.test.js` to `Carabuff Game Mode: plan (draft for approval)`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `Carabuff Gym App Plan` be split into smaller, more focused modules?**
   _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._

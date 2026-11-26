@@ -36,6 +36,13 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
   return (
     <main className="screen with-tabs">
       <div><span className="label">Carabuff</span><h1>Activity</h1></div>
+      {/* Shortcuts: everything about your progress, one tap away. */}
+      <div className="tool-grid four" role="navigation" aria-label="Progress shortcuts">
+        <button type="button" className="tool" onClick={onCardio}><span aria-hidden="true">🏃</span><b>Cardio</b></button>
+        <button type="button" className="tool" onClick={onFlex}><span aria-hidden="true">💪</span><b>Photos</b></button>
+        <button type="button" className="tool" onClick={onTown}><span aria-hidden="true">🏘️</span><b>Town</b></button>
+        <button type="button" className="tool" onClick={() => document.getElementById('badges')?.scrollIntoView({ behavior: 'smooth' })}><span aria-hidden="true">🏅</span><b>Badges</b></button>
+      </div>
       <div role="tablist" aria-label="Pick a day" className="date-strip">
         {week.map((d) => (
           <button key={d.date} type="button" role="tab" aria-selected={sel === d.date} disabled={d.date > today} className={sel === d.date ? 'on' : ''} onClick={() => setSel(d.date)}>
@@ -98,7 +105,7 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
         <span className="on-green small">Level {lvl.level} · {lvl.title} · {xp} XP total ›</span>
       </button>
 
-      <b className="big2">Badges</b>
+      <b className="big2" id="badges">Badges</b>
       <div className="badges">
         {badges.map((b) => <span key={b.id} className={'badge-pill' + (b.earned ? ' on' : '')}>{b.earned ? '★ ' : ''}{b.name}</span>)}
       </div>

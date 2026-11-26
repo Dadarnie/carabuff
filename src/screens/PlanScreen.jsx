@@ -6,7 +6,7 @@ import { buildICS } from '../io.js';
 import { download } from './Settings.jsx';
 import { WEEKDAYS, dayFor, minutes, keyForWeekday, weekdayIndex } from '../plan.js';
 
-export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, first, onSplits }) {
+export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, first, onSplits, onCardio, onForSomeone }) {
   const today = weekdayIndex();
   const [time, setTime] = useState('18:00');
   const [saved, setSaved] = useState(false);
@@ -17,7 +17,13 @@ export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, fi
         <div><span className="label">This week</span><h1>Your plan</h1></div>
         <span className="chip ink">{db.plan.name}</span>
       </div>
-      {!first && <Btn kind="soft" onClick={onSplits}>My splits · edit or build your own</Btn>}
+      {/* Training tools in one place: big, labelled tiles instead of buttons spread over screens. */}
+      {!first && <div className="tool-grid" role="navigation" aria-label="Training tools">
+        <button type="button" className="tool" onClick={onSplits}><span aria-hidden="true">🗂️</span><b>My splits</b><small>Edit or build your own</small></button>
+        <button type="button" className="tool" onClick={onCardio}><span aria-hidden="true">🏃</span><b>Log cardio</b><small>Walk, run, ride</small></button>
+        <button type="button" className="tool" onClick={onForSomeone}><span aria-hidden="true">💚</span><b>Plan for family</b><small>Mom, dad, a friend</small></button>
+        <button type="button" className="tool" onClick={() => document.getElementById('remind-time')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}><span aria-hidden="true">📅</span><b>Calendar</b><small>Add reminders</small></button>
+      </div>}
       <div className="stack tight">
         {WEEKDAYS.map((wd, i) => {
           const key = keyForWeekday(db.plan, i, ov);

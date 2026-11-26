@@ -21,7 +21,9 @@ export function dayStatuses(db, today = todayISO()) {
     const wk = weekStart(new Date(d + 'T12:00'));
     const planned = keyForWeekday(db.plan, weekdayIndex(new Date(d + 'T12:00')), db.overrides?.[wk] || {});
     let s;
-    if (trained.has(d)) s = 'train';
+    // Take a break (db.pauses: [{ from, to }]): paused days freeze the streak. They neither add nor break it.
+    if ((db.pauses || []).some((p) => d >= p.from && d <= p.to) && !trained.has(d)) s = 'pause';
+    else if (trained.has(d)) s = 'train';
     else if (missions.has(d)) s = 'mission';
     else if (!planned || painRest.has(d)) s = 'rest';
     else if (d === today && !skipped.has(d)) s = 'today'; // still time to go: never breaks the streak yet
@@ -38,14 +40,14 @@ export function streak(db, today = todayISO()) {
   let current = 0;
   for (let i = days.length - 1; i >= 0; i--) {
     const s = days[i].status;
-    if (s === 'today') continue;
+    if (s === 'today' || s === 'pause') continue;
     if (!COUNTS.has(s)) break;
     current++;
   }
   let best = 0, run = 0;
   for (const { status } of days) {
     if (COUNTS.has(status)) best = Math.max(best, ++run);
-    else if (status !== 'today') run = 0;
+    else if (status !== 'today' && status !== 'pause') run = 0;
   }
   const tokenThisWeek = days.some((d) => d.status === 'token' && d.date >= weekStart(new Date(today + 'T12:00')));
   return { current, best: Math.max(best, current), tokenLeft: !tokenThisWeek, days };
@@ -84,4 +86,13 @@ export const MILESTONES = [
 export function newMilestones(best, badges = []) {
   const have = new Set(badges.map((b) => b.id));
   return MILESTONES.filter((m) => best >= m.day && !have.has(m.id));
+}
+
+// Take a break: is this date inside a pause?
+export const pausedOn = (db, date) => (db.pauses || []).some((p) => date >= p.from && date <= p.to);
+
+// Burnout check: the last 3 check-ins (within 5 days) all low energy or low mood -> Kara offers an easy way out.
+export function tiredSignal(checkins = [], today = todayISO()) {
+  const recent = [...checkins].filter((c) => c.date <= today && c.date >= addDays(today, -5)).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
+  return recent.length === 3 && recent.every((c) => c.energy === 'low' || (c.mood != null && c.mood <= 2));
 }

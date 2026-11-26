@@ -619,3 +619,15 @@ body:has(.town-full) .tabbar { display: none; }
 .sb-day.hot { box-shadow: 0 0 0 3px #F6B39A, var(--sh-2); }
 .sb-item.hot { background: #FFF1E6; border-radius: 14px; padding: 8px; border-top-color: transparent; animation: popIn 300ms ease-out; }
 .pick-row .mini-demo { margin-right: 6px; }
+.center-row { justify-content: center; gap: 6px; }
+.tired-card { border: 2px solid #F6D5A7; }
+
+/* Tool grids: the main places, as big labelled tiles */
+.tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.tool-grid.four { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tool { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 12px; border: none; border-radius: 18px; background: #FFFFFF; text-align: left; font: inherit; color: var(--ink); box-shadow: var(--hi), 0 3px 0 #E1EED3, var(--sh-1); }
+.tool span { font-size: 22px; line-height: 1.1; }
+.tool b { font-size: 15px; font-weight: 900; }
+.tool small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.tool-grid.four .tool { align-items: center; text-align: center; padding: 10px 4px; }
+.tool-grid.four .tool b { font-size: 12px; }

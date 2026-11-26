@@ -140,3 +140,16 @@ test('7 flex poses (4 core), each draws on the rig with 3 tips and a camera view
     assert.ok(Object.values(j).flat().every((v) => typeof v !== 'number' || Number.isFinite(v)), p.id);
   }
 });
+
+// Less burnout: take a break, tiredness check
+import { streak as streakOf, pausedOn, tiredSignal } from './streak.js';
+test('a break freezes the streak (no add, no break) and a tired run is noticed', () => {
+  const db = { profile: { createdAt: '2026-11-01T08:00:00' }, plan: { week: ['upper_a', 'upper_a', 'upper_a', 'upper_a', 'upper_a', 'upper_a', 'upper_a'] }, overrides: {},
+    sessions: ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-10'].map((date) => ({ date, exercises: [] })), missions: [], skips: [], checkins: [], cardio: [],
+    pauses: [{ from: '2026-11-04', to: '2026-11-09' }] };
+  assert.equal(streakOf(db, '2026-11-10').current, 4, '3 days, a paused week, then 1 more');
+  assert.ok(pausedOn(db, '2026-11-05') && !pausedOn(db, '2026-11-10'));
+  const low = ['2026-11-08', '2026-11-09', '2026-11-10'].map((date) => ({ date, energy: 'low', mood: 3 }));
+  assert.equal(tiredSignal(low, '2026-11-10'), true);
+  assert.equal(tiredSignal([...low.slice(0, 2), { date: '2026-11-10', energy: 'high', mood: 4 }], '2026-11-10'), false);
+});

@@ -29,7 +29,7 @@ import Finish from './screens/Finish.jsx';
 import Activity from './screens/Activity.jsx';
 import { SkipScreen, MissionScreen } from './screens/Skip.jsx';
 import { MISSIONS } from './data/missions.js';
-import { streak, newMilestones } from './engine/streak.js';
+import { streak, newMilestones, pausedOn, tiredSignal } from './engine/streak.js';
 import Settings from './screens/Settings.jsx';
 import { daysSinceBackup } from './io.js';
 import { historyFor } from './engine/session.js';
@@ -128,6 +128,16 @@ export default function App() {
   const doneToday = db.sessions.some((s) => s.date === date) || db.missions.some((m) => m.date === date) || (db.cardio || []).some((c) => c.date === date);
   const st = { ...streak(db, date), week: [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = new Date(wk + 'T12:00'); d.setDate(d.getDate() + i); return todayISO(d); }) };
   const todayStatus = st.days.at(-1)?.status;
+  // Less burnout: a break freezes the streak and quiets Kara; three tough check-ins in a row get a one-tap rest day.
+  const pause = (db.pauses || []).find((p) => date >= p.from && date <= p.to) || null;
+  const addDaysISO = (iso, n) => { const d = new Date(iso + 'T12:00'); d.setDate(d.getDate() + n); return todayISO(d); };
+  const restBreak = {
+    pause, tired: tiredSignal(db.checkins, date) && !db.seen?.['tired-' + date],
+    onBreak: (n) => { update((d) => ({ pauses: [...(d.pauses || []), { from: date, to: addDaysISO(date, n - 1) }] })); fx('success'); toast(`Break started: ${n} days. Your streak waits for you.`, 'success', 3500); },
+    onEndBreak: () => { update((d) => ({ pauses: (d.pauses || []).map((p) => (date >= p.from && date <= p.to ? { ...p, to: addDaysISO(date, -1) } : p)).filter((p) => p.to >= p.from) })); fx('success'); toast('Welcome back! Let’s ease in.', 'success'); },
+    onRestToday: () => { update((d) => ({ overrides: { ...d.overrides, [wk]: { ...(d.overrides[wk] || {}), [today]: 'rest' } }, seen: { ...d.seen, ['tired-' + date]: true } })); fx('success'); toast('Rest day set. It counts for your streak. See you tomorrow.', 'success', 3500); },
+    onNotTired: () => update((d) => ({ seen: { ...d.seen, ['tired-' + date]: true } })),
+  };
   const milestone = newMilestones(st.best, db.badges)[0] || null;
   const xp = xpTotal(db, date);
   const lvl = levelFor(xp);
@@ -272,7 +282,7 @@ export default function App() {
   const alertList = alerts(db, { st, milestone, backupDue, day, doneToday });
   const bellCount = unreadCount(alertList, db.seen);
   const homeProps = {
-    db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, quests, backupDue, weekPlanned: plannedDays.size,
+    db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, quests, ...restBreak, backupDue, weekPlanned: plannedDays.size,
     onBell: () => { update((d) => ({ seen: { ...d.seen, ...Object.fromEntries(alertList.map((a) => ['n-' + a.id, true])) } })); open('inbox'); },
     onStart: () => setScreen('checkin'), onSkip: () => setScreen('skip'), onSettings: () => open('settings'),
     onTown: goTown, onPlan: () => setScreen('plan'), onActivity: () => setScreen('activity'), onCardio: () => open('cardio'),
@@ -326,7 +336,7 @@ export default function App() {
         }} />;
     case 'plan':
       return <>
-        <PlanScreen db={db} weekKey={wk} doneDays={doneDays} first={firstPlan} onSplits={() => setScreen('splits')} onHome={() => { setFirstPlan(false); setScreen('home'); }}
+        <PlanScreen db={db} weekKey={wk} doneDays={doneDays} first={firstPlan} onSplits={() => setScreen('splits')} onCardio={() => open('cardio')} onForSomeone={() => setScreen('forSomeone')} onHome={() => { setFirstPlan(false); setScreen('home'); }}
           onToggle={(i, v) => update((d) => ({ overrides: { ...d.overrides, [wk]: { ...(d.overrides[wk] || {}), [i]: v } } }))} />
         {!firstPlan && tabs('plan')}
       </>;
@@ -355,7 +365,7 @@ export default function App() {
     case 'settings':
       return <Settings db={db} onBack={() => setScreen(from === 'settings' ? 'home' : from)} setProfile={setProfile}
         onBackedUp={() => update(() => ({ lastBackup: new Date().toISOString() }))}
-        onRestore={(data) => update(() => ({ ...data, active: null }))} onImportPlan={(f) => { setPlanIn(f); setScreen('importPlan'); }} />;
+        onRestore={(data) => update(() => ({ ...data, active: null }))} onImportPlan={(f) => { setPlanIn(f); setScreen('importPlan'); }} onBreak={restBreak.onBreak} onEndBreak={restBreak.onEndBreak} />;
     case 'activity':
       return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onCardio={() => open('cardio')} onFlex={() => setScreen('flex')} onTown={goTown} />{tabs('activity')}</>;
     case 'town':

@@ -25,7 +25,25 @@ function Toggle({ on, label, sub, onChange }) {
   );
 }
 
-export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp, onImportPlan }) {
+// Take a break (travel, sickness, a hard week): the streak freezes, reminders stop. Shared with Home.
+export function BreakCard({ db, onBreak, onEndBreak }) {
+  const today = todayISO();
+  const now = (db.pauses || []).find((x) => today >= x.from && today <= x.to);
+  return (
+    <div className="card white tight">
+      <b>🌴 Take a break</b>
+      {now ? <>
+        <small className="muted">You’re on a break until {now.to}. Your streak is frozen and reminders are off. Rest well.</small>
+        <Btn kind="soft" onClick={onEndBreak}>I’m back, end the break</Btn>
+      </> : <>
+        <small className="muted">Travel, sick, or just need time off? Your streak waits for you, and Kara stays quiet.</small>
+        <div className="row-c wrap">{[3, 7, 14].map((n) => <button key={n} type="button" className="pill" onClick={() => onBreak(n)}>{n} days</button>)}</div>
+      </>}
+    </div>
+  );
+}
+
+export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp, onImportPlan, onBreak, onEndBreak }) {
   const p = db.profile;
   const file = useRef(null);
   const [msg, setMsg] = useState(null);
@@ -93,6 +111,7 @@ export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp
         {p.reminders && <div className="row-sb toggle-row"><b>Reminder time</b><input type="time" className="time-input" value={p.remindTime || '18:00'} onChange={(e) => setProfile({ remindTime: e.target.value })} aria-label="Reminder time" /></div>}
         <Toggle on={p.sound !== false} label="Sounds" sub="Soft taps, set ticks, level-ups." onChange={(v) => setProfile({ sound: v })} />
         <Toggle on={p.haptics !== false} label="Vibration" sub="A tiny buzz when you tap and log." onChange={(v) => setProfile({ haptics: v })} />
+        <Toggle on={p.streakNudge !== false} label="Evening streak saver" sub="At 8:30 pm on a missed training day, once your streak is 3+ days." onChange={(v) => setProfile({ streakNudge: v })} />
         <Toggle on={p.speech !== false} label="Kara speaks warnings" sub="Reads plan warnings aloud (joint load, overlap). Works where the phone's browser supports speech." onChange={(v) => setProfile({ speech: v })} />
       </div>
 
@@ -110,6 +129,9 @@ export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp
         ))}
       </div>
       {p.gentleMode && <small className="muted">Gentle mode keeps Kara’s voice gentle.</small>}
+
+      <span className="label">Rest</span>
+      <BreakCard db={db} onBreak={onBreak} onEndBreak={onEndBreak} />
 
       <span className="label">Your data</span>
       <div className="card white">

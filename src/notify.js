@@ -15,7 +15,7 @@ export function alerts(db, { st, milestone, backupDue, day, doneToday, now = new
   if (milestone) out.push({ id: 'ms-' + milestone.id, title: `New badge: ${milestone.name}`, body: milestone.line, go: 'home', tone: 'reward' });
   if (day && !doneToday) {
     out.push({ id: 'train-' + todayISO(now), title: `${day.title} today`, body: 'Check in and Kara sets it up. 3 taps.', go: 'checkin', tone: 'info' });
-    if (now.getHours() >= 18 && st.current > 0) out.push({ id: 'risk-' + todayISO(now), title: 'Keep your streak', body: `${st.current}-day streak. A 5-minute mission saves it.`, go: 'skip', tone: 'warn' });
+    if (now.getHours() >= 18 && st.current >= 3 && db.profile?.streakNudge !== false) out.push({ id: 'risk-' + todayISO(now), title: 'Keep your streak', body: `${st.current}-day streak. A 5-minute mission saves it.`, go: 'skip', tone: 'warn' });
   }
   const shots = db.photoLog || []; // F29: a reshoot every 4 weeks
   if (shots.length && Math.round((now - new Date(shots[shots.length - 1].date + 'T12:00')) / 86400000) >= 28) out.push({ id: 'photos-' + shots.length, title: 'Time for progress photos', body: 'Same spot, same light. See how far you’ve come.', go: 'flex', tone: 'info' });
@@ -48,13 +48,14 @@ export async function scheduleReminders(db, now = new Date()) {
     for (let i = 0; i < 7; i++) {
       const d = new Date(now); d.setDate(d.getDate() + i);
       const iso = todayISO(d);
-      if (done.has(iso)) continue;
+      if (done.has(iso) || (db.pauses || []).some((p) => iso >= p.from && iso <= p.to)) continue; // done, or on a break
       const key = keyForWeekday(db.plan, weekdayIndex(d), db.overrides?.[weekStart(d)] || {});
       if (!key) continue;
       const title = dayFor(key, db.sessions)?.title || 'Workout';
       const at = new Date(d); at.setHours(hh, mm, 0, 0);
       if (at > now) list.push({ id: 1000 + i, title: `${title} today 💪`, body: 'Kara is waiting. Check in and start.', schedule: { at } });
       const save = new Date(d); save.setHours(20, 30, 0, 0);
+      if (db.profile.streakNudge === false) continue;
       if (save > now) list.push({ id: 2000 + i, title: 'Keep your streak', body: 'Not today? A 5-minute mission still counts.', schedule: { at: save } });
     }
     const job = db.game?.job; // G2: say when a build is done

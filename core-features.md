@@ -752,3 +752,13 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Live warnings:** when an edit creates a new warning, Kara shows it right away with a toast and a buzz, and highlights the day and exercises involved.
   - **Speech:** for the big warnings (joint load, overlong day, overlap) she also reads it aloud with the phone's built-in Web Speech. It can be turned off in Settings ("Kara speaks warnings"). Android's in-app WebView usually has no speech, so the APK shows the toast and buzz only. Speech in the APK would need a new package; ask first.
 - **2026-11-26, home and basic movements in the planner:** My splits now has templates for Home basics, Calisthenics and Gentle full body (3 days each, with today's ladder steps or the gentle set), next to the gym templates. The exercise picker has an "easy moves" filter, and "home" includes the chair moves. All 49 home and basic moves have animated demos and joint tags, so the live warnings cover them too. A copied home template keeps the moves you pick; only the built-in home plans level up their ladders automatically.
+- **2026-11-26, easier to get around, less burnout:**
+  - **Navigation:**
+    - The Plan screen has a "Training tools" grid: My splits, Log cardio, Plan for family and Calendar.
+    - Activity opens with 4 shortcuts: Cardio, Photos, Town and Badges.
+  - **Take a break** (Settings › Rest, or "Need a break?" on Home), for 3, 7 or 14 days:
+    - Paused days freeze the streak (they neither add to it nor break it).
+    - Reminders stop, and Home shows "On a break" with "I'm back, end the break".
+    - Stored in `db.pauses`.
+  - **Tiredness check:** after 3 check-ins in a row with low energy or a mood of 2 or below (within 5 days), Home offers "Rest today". It makes today a planned rest day (streak-safe), or you can say "I'm okay". Low energy already trims sets (F4).
+  - **Calmer nudges:** the 8:30 pm streak saver (phone and inbox) comes only once the streak is 3+ days, and can be turned off in Settings ("Evening streak saver").
