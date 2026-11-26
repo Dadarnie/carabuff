@@ -8,7 +8,7 @@ import { toast, fx, speak } from '../feedback.js';
 import Demo, { MiniDemo } from './Demo.jsx';
 import { BY_ID, EXERCISES } from '../data/exercises.js';
 import { DAYS, SPLITS } from '../data/splits.js';
-import { WEEKDAYS, splitFromPlan } from '../plan.js';
+import { WEEKDAYS, splitFromPlan, dayFor } from '../plan.js';
 import { MUSCLES, planVolume, switchPreview } from '../engine/splits.js';
 import { LOAD_TYPES } from '../engine/load.js';
 import { checkSplit } from '../engine/splitcheck.js';
@@ -22,6 +22,17 @@ function fromTemplate(n) {
   const days = {}, order = [];
   for (const k of s.days) if (!days['c_' + k]) { days['c_' + k] = { name: DAYS[k].name, title: DAYS[k].title, type: 'lift', items: DAYS[k].items.map((i) => ({ ...i })) }; order.push('c_' + k); }
   return { id: uid('s'), name: s.name, mode: 'week', days, order, week: WEEKDAYS.map((_, i) => (s.slots.includes(i) ? 'c_' + s.days[s.slots.indexOf(i)] : null)) };
+}
+
+// Home basics, calisthenics and gentle templates: today's ladder steps (or the gentle set), 3 full-body days a week.
+// Once copied into your own split the moves stay as picked; the built-in home plans keep levelling up the ladders.
+const STYLE_T = { home: ['Home basics, 3 days', 'home'], cali: ['Calisthenics, 3 days', 'cali'], gentle: ['Gentle full body, 3 days', 'home'] };
+function styleTemplate(kind, sessions) {
+  const d = dayFor(kind, sessions);
+  const k = 'c_' + kind;
+  return { id: uid('s'), name: STYLE_T[kind][0], mode: 'week', order: [k],
+    days: { [k]: { name: d.title, title: d.title, type: STYLE_T[kind][1], items: d.items.map(({ id, sets }) => ({ id, sets })) } },
+    week: [k, null, k, null, k, null, null] };
 }
 
 export default function SplitBuilder({ db, onBack, onSaveSplit, onSaveExercise, onUse, onKeep, onForSomeone }) {
@@ -63,7 +74,11 @@ export default function SplitBuilder({ db, onBack, onSaveSplit, onSaveExercise, 
       <span className="label">New split</span>
       <div className="stack tight">
         <Btn kind="soft" onClick={() => setEdit({ ...JSON.parse(JSON.stringify(current)), id: uid('s'), name: current.name + ' (copy)' })}>Start from my current plan</Btn>
+        <span className="label">Gym templates</span>
         <div className="row-c wrap">{Object.keys(SPLITS).map((n) => <Pill key={n} onClick={() => setEdit(fromTemplate(n))}>{SPLITS[n].name}</Pill>)}</div>
+        <span className="label">Home and basic movement templates</span>
+        <div className="row-c wrap">{Object.keys(STYLE_T).map((k) => <Pill key={k} onClick={() => setEdit(styleTemplate(k, db.sessions))}>{{ home: '🏠 ', cali: '🤸 ', gentle: '🪑 ' }[k]}{STYLE_T[k][0]}</Pill>)}</div>
+        <small className="muted">Built-in home and calisthenics plans level up your moves automatically (ladders). A copy keeps the moves you pick.</small>
         <Btn kind="soft" onClick={onForSomeone}>💚 Make a plan for someone (mom, dad, a friend)</Btn>
         <Btn kind="soft" onClick={() => { const k = uid('c_'); setEdit({ id: uid('s'), name: 'My split', mode: 'week', days: { [k]: { name: 'Day 1', type: 'lift', items: [] } }, order: [k], week: [k, null, null, null, null, null, null] }); }}>Start blank</Btn>
       </div>
@@ -161,7 +176,7 @@ function Editor({ split, setSplit, db, pick, setPick, make, setMake, onCancel, o
                     </span>
                   </div>
                   <div className="row-c wrap">
-                    <span className="stepper small"><button type="button" aria-label="Fewer sets" onClick={() => setItem(k, i, { sets: Math.max(1, it.sets - 1) })}>−</button><b>{it.sets} sets</b><button type="button" aria-label="More sets" onClick={() => setItem(k, i, { sets: Math.min(10, it.sets + 1) })}>+</button></span>
+                    <span className="stepper small"><button type="button" aria-label="Fewer sets" onClick={() => setItem(k, i, { sets: Math.max(1, it.sets - 1) })}>−</button><b>{it.sets} {it.sets === 1 ? "set" : "sets"}</b><button type="button" aria-label="More sets" onClick={() => setItem(k, i, { sets: Math.min(10, it.sets + 1) })}>+</button></span>
                     <label className="mini-field">reps <input type="number" min="1" max="100" value={(it.reps || BY_ID[it.id]?.repRange || [8, 12])[0]} onChange={(e) => setItem(k, i, { reps: [+e.target.value, (it.reps || BY_ID[it.id]?.repRange || [8, 12])[1]] })} />–<input type="number" min="1" max="100" value={(it.reps || BY_ID[it.id]?.repRange || [8, 12])[1]} onChange={(e) => setItem(k, i, { reps: [(it.reps || BY_ID[it.id]?.repRange || [8, 12])[0], +e.target.value] })} /></label>
                     <label className="mini-field">rest <select value={it.restSec || BY_ID[it.id]?.restSec || 90} onChange={(e) => setItem(k, i, { restSec: +e.target.value })}>{[45, 60, 90, 120, 150, 180, 240].map((s) => <option key={s} value={s}>{s}s</option>)}</select></label>
                   </div>
@@ -227,12 +242,13 @@ function Picker({ onClose, onPick, onMake }) {
   const [q, setQ] = useState('');
   const [m, setM] = useState('all');
   const [place, setPlace] = useState('all');
-  const list = EXERCISES.filter((e) => (m === 'all' || e.muscle === m) && (place === 'all' || e.place.includes(place)) && e.name.toLowerCase().includes(q.toLowerCase()));
+  const [easy, setEasy] = useState(false);
+  const list = EXERCISES.filter((e) => (m === 'all' || e.muscle === m) && (place === 'all' || e.place.includes(place) || (place === 'home' && e.place.includes('chair'))) && (!easy || e.level === 'gentle') && e.name.toLowerCase().includes(q.toLowerCase()));
   return (
     <Sheet title="Add exercise" onClose={onClose}>
       <input className="field" placeholder="Search exercises" aria-label="Search exercises" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
       <div className="row-c wrap">{['all', ...MUSCLES].map((x) => <Pill key={x} on={m === x} onClick={() => setM(x)}>{x}</Pill>)}</div>
-      <div className="row-c wrap">{['all', 'gym', 'home'].map((x) => <Pill key={x} on={place === x} onClick={() => setPlace(x)}>{x === 'all' ? 'any place' : x}</Pill>)}</div>
+      <div className="row-c wrap">{['all', 'gym', 'home'].map((x) => <Pill key={x} on={place === x} onClick={() => setPlace(x)}>{x === 'all' ? 'any place' : x}</Pill>)}<Pill on={easy} onClick={() => setEasy(!easy)}>🪑 easy moves</Pill></div>
       <div className="stack tight pick-list">
         {list.map((e) => <button key={e.id} type="button" className="pick-row" onClick={() => onPick(e.id)}><MiniDemo id={e.id} size={44} still /><b>{e.name}</b>{e.custom && <span className="chip">Yours</span>}<small className="muted">{e.muscle} · {e.equipment}</small></button>)}
         {list.length === 0 && <small className="muted">Nothing found. Make your own?</small>}

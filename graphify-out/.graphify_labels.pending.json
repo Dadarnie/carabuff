@@ -5,9 +5,9 @@
   "3": "Carabuff Gym App Plan",
   "4": "ui.jsx",
   "5": "F4 Adaptive workout engine",
-  "6": "plan.js",
+  "6": "io.test.js",
   "7": "Carabuff Handoff",
-  "8": "Carabuff Game Mode: plan (draft for approval)",
+  "8": "SplitBuilder.jsx",
   "17": "ExampleInstrumentedTest.java",
   "18": "F27 Split checker (suggests, never blocks)",
   "19": "Gentle mode",
@@ -29,6 +29,5 @@
   "35": "build_kara_body.py",
   "36": "Session.jsx",
   "37": "Town3D.jsx",
-  "38": "KEY",
   "41": "sw.js"
 }
