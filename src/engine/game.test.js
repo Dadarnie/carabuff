@@ -45,8 +45,8 @@ test('helpers count half: rows grow back fully and arms by half', () => {
 });
 
 test('town layout: every building sits inside the 12 × 12 base without overlapping', () => {
-  const placed = layout(town(10, 90));
-  assert.equal(placed.length, 10);
+  const placed = layout(town(10, 90, { rested: true, badge: true, skills: true }));
+  assert.equal(placed.length, 11);
   const taken = new Set();
   for (const b of placed) {
     assert.ok(b.x >= BASE_START && b.z >= BASE_START && b.x + b.w <= BASE_START + BASE && b.z + b.d <= BASE_START + BASE, b.id);
@@ -133,4 +133,60 @@ test('the town survives export and import', () => {
   const game = startBuild(settle(initGame(['hut', 'gym'], T0), T0 + H), 'well', ctx());
   const db = { profile: { createdAt: '2026-11-01' }, plan: { week: [] }, checkins: [], sessions: [], game };
   assert.deepEqual(parseBackup(exportBackup(db)).game, game);
+});
+
+// G3: daily quests and weekly chest
+import { dailyQuests, chestProgress, chestReward, bonusCoins, DECOR } from './quests.js';
+test('3 daily quests that fit the day; a sore knee never gets the walk quest', () => {
+  const db = { checkins: [{ date: '2026-11-26' }], sessions: [], missions: [], cardio: [] };
+  const q = dailyQuests(db, { date: '2026-11-26', day: { type: 'lift', items: [] } });
+  assert.equal(q.length, 3);
+  assert.deepEqual(q.slice(0, 2).map((x) => x.id), ['checkin', 'train']);
+  assert.equal(q[0].done, true);
+  for (let i = 1; i <= 28; i++) {
+    const date = `2026-12-${String(i).padStart(2, '0')}`;
+    assert.ok(!dailyQuests(db, { date, day: null, checkin: { pain: { knee: 'mild' } } }).some((x) => x.id === 'walk'), date);
+  }
+  assert.equal(dailyQuests(db, { date: '2026-11-26', day: { type: 'cardio', items: [] } })[1].title, 'Log today’s cardio');
+});
+test('weekly chest: opens after 4 good days, gives coins and sometimes decor, once', () => {
+  const db = { profile: { createdAt: '2026-11-23T08:00:00' }, plan: { week: ['upper_a', null, 'upper_a', null, 'upper_a', null, null] }, overrides: {},
+    sessions: ['2026-11-23', '2026-11-25'].map((date) => ({ date, exercises: [] })), missions: [], skips: [], checkins: [], cardio: [] };
+  const p = chestProgress(db, '2026-11-23', '2026-11-26'); // Mon train, Tue rest, Wed train, Thu rest
+  assert.equal(p.good, 4);
+  assert.equal(p.ready, true);
+  assert.equal(chestProgress({ ...db, chests: { '2026-11-23': { coins: 50 } } }, '2026-11-23', '2026-11-26').ready, false);
+  const r = chestReward('2026-11-23');
+  assert.ok(r.coins >= 40 && r.coins <= 80);
+  assert.deepEqual(chestReward('2026-11-23'), r, 'fixed per week');
+  assert.ok(Array.from({ length: 30 }, (_, i) => chestReward(`2027-01-${String(i + 1).padStart(2, '0')}`).decor).some(Boolean));
+  assert.equal(chestReward('2026-11-23', DECOR.map(([id]) => id)).decor, null, 'no duplicates once all owned');
+  assert.equal(bonusCoins({ questLog: { a: ['x', 'y'] }, chests: { w: { coins: 50 } } }), 70);
+});
+
+// G4: shop, outfits, decorations, moving buildings
+import { canPlace, isPath } from './townLayout.js';
+import { whyNotBuy, spendCoins, owns, unplaced } from './shop.js';
+test('shop: coins only, needs the Protein shop, free starter outfits', () => {
+  const g = { spent: { sweat: 0, coins: 0 }, owned: [] };
+  assert.match(whyNotBuy(g, 500, 60, { shopBuilt: false }), /Protein shop/);
+  assert.match(whyNotBuy(g, 30, 60, { shopBuilt: true }), /Needs 60 coins/);
+  assert.equal(whyNotBuy(g, 60, 60, { shopBuilt: true }), null);
+  assert.equal(spendCoins(g, 60).spent.coins, 60);
+  assert.equal(owns(g, 'shirt', 'lime'), true);
+  assert.equal(owns(g, 'shirt', 'orange'), false);
+  assert.deepEqual(unplaced(['bench', 'bench', 'lamp'], [{ kind: 'bench' }]), ['bench', 'lamp']);
+});
+test('edit town: moves and decorations stay inside the base, off paths and off other things', () => {
+  const t = town(10, 90, { rested: true, badge: true, skills: true });
+  assert.equal(canPlace({ town: t }, 1, 1, 0, 0), null, 'free corner');
+  assert.match(canPlace({ town: t }, 1, 1, 5, 7), /paths/);
+  assert.ok(isPath(5, 7));
+  assert.match(canPlace({ town: t }, 2, 2, 1, 1), /already there/, 'Kara’s hut is there');
+  assert.equal(canPlace({ town: t }, 2, 2, 1, 1, 'hut'), null, 'moving the hut onto its own spot is fine');
+  assert.match(canPlace({ town: t }, 1, 1, 12, 0), /Outside/);
+  assert.equal(canPlace({ town: t, size: 16 }, 1, 1, -2, -2), null, 'a bigger base has room outside the starting 12 x 12');
+  assert.match(canPlace({ town: t, decor: [{ kind: 'bench', x: 0, z: 0 }] }, 1, 1, 0, 0), /already there/);
+  const placed = layout(t, { hut: [0, 9] });
+  assert.equal(placed.find((b) => b.id === 'hut').z, BASE_START + 9);
 });

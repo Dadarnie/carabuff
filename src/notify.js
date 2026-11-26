@@ -17,6 +17,8 @@ export function alerts(db, { st, milestone, backupDue, day, doneToday, now = new
     out.push({ id: 'train-' + todayISO(now), title: `${day.title} today`, body: 'Check in and Kara sets it up. 3 taps.', go: 'checkin', tone: 'info' });
     if (now.getHours() >= 18 && st.current > 0) out.push({ id: 'risk-' + todayISO(now), title: 'Keep your streak', body: `${st.current}-day streak. A 5-minute mission saves it.`, go: 'skip', tone: 'warn' });
   }
+  const shots = db.photoLog || []; // F29: a reshoot every 4 weeks
+  if (shots.length && Math.round((now - new Date(shots[shots.length - 1].date + 'T12:00')) / 86400000) >= 28) out.push({ id: 'photos-' + shots.length, title: 'Time for progress photos', body: 'Same spot, same light. See how far you’ve come.', go: 'flex', tone: 'info' });
   if (backupDue) out.push({ id: 'backup', title: 'Back up your data', body: 'Everything lives only on this phone.', go: 'settings', tone: 'info' });
   if (db.profile && !db.profile.reminders && !db.seen?.remindAsk) out.push({ id: 'remind-ask', title: 'Turn on reminders?', body: 'Kara can nudge you on training days.', go: 'settings', tone: 'info' });
   for (const h of (db.inbox || []).slice(-15).reverse()) out.push({ ...h, tone: h.tone || 'reward', past: true });
@@ -41,7 +43,7 @@ export async function scheduleReminders(db, now = new Date()) {
     const pending = await LocalNotifications.getPending();
     if (pending.notifications.length) await LocalNotifications.cancel({ notifications: pending.notifications.map((n) => ({ id: n.id })) });
     const [hh, mm] = (db.profile.remindTime || '18:00').split(':').map(Number);
-    const done = new Set([...(db.sessions || []), ...(db.missions || [])].map((s) => s.date));
+    const done = new Set([...(db.sessions || []), ...(db.missions || []), ...(db.cardio || [])].map((s) => s.date));
     const list = [];
     for (let i = 0; i < 7; i++) {
       const d = new Date(now); d.setDate(d.getDate() + i);

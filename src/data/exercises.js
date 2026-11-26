@@ -226,3 +226,21 @@ export const EXERCISES = [
 ];
 
 export const BY_ID = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
+
+// F25: the user's own exercises join the library (search tag "Yours", volume, progression, PRs, swaps).
+// Joints marked "not sure" count as loading every joint, so it's never offered as a swap for a sore joint.
+// ponytail: mutates the shared library in place (called on load and when the list changes); fine for one user on one phone.
+const JOINTS = ['knee', 'back', 'shoulder', 'wrist', 'neck'];
+export function registerCustom(list = []) {
+  for (let i = EXERCISES.length - 1; i >= 0; i--) if (EXERCISES[i].custom) { delete BY_ID[EXERCISES[i].id]; EXERCISES.splice(i, 1); }
+  for (const c of list) {
+    const like = BY_ID[c.like];
+    const e = ex(c.id, c.name, c.muscle, {
+      secondary: c.secondary || like?.secondary || [], stresses: c.unsure ? JOINTS : c.stresses || [],
+      equipment: c.equipment || like?.equipment || 'bodyweight', load: c.load, place: c.place?.length ? c.place : ['gym', 'home'],
+      repRange: c.repRange || [8, 12], restSec: c.restSec || 90, unit: c.load === 'timed' ? 's' : 'reps',
+      increment: 2.5, progression: 'double', custom: true, unsure: !!c.unsure, demoOf: c.like || null, level: c.gentle ? 'gentle' : 'normal',
+    }, c.steps?.length ? c.steps : like?.how || ['Set up.', 'Do the move with control.', 'Return to the start.'], like?.cues || [], like?.mistake || '');
+    EXERCISES.push(e); BY_ID[e.id] = e;
+  }
+}

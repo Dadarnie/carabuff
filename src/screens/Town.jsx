@@ -3,6 +3,7 @@ import { TopBar } from '../ui.jsx';
 
 // Each building: [x, y] on the 360 × 260 scene, plus its shapes.
 const ART = {
+  trophy: { at: [250, 40], d: <><rect x="0" y="22" width="44" height="30" fill="#FBF1DF" /><rect x="-4" y="16" width="52" height="8" fill="#B5833A" /><path d="M14 0 H30 L27 12 H17Z" fill="#F2C14E" /><rect x="19" y="11" width="6" height="6" fill="#F2C14E" /></> },
   hut: { at: [30, 150], d: <><path d="M0 40 L30 12 L60 40Z" fill="#B5833A" /><rect x="8" y="40" width="44" height="34" fill="#FBF1DF" /><rect x="24" y="52" width="12" height="22" fill="#4A4E55" /></> },
   garden: { at: [100, 190], d: <><rect x="0" y="16" width="56" height="20" rx="6" fill="#7CC24E" /><circle cx="12" cy="14" r="7" fill="#FF8A3D" /><circle cx="28" cy="10" r="7" fill="#FBF1DF" /><circle cx="44" cy="14" r="7" fill="#FF8A3D" /></> },
   well: { at: [170, 182], d: <><rect x="4" y="18" width="34" height="24" rx="4" fill="#A39E96" /><rect x="6" y="0" width="4" height="20" fill="#7A5A2A" /><rect x="32" y="0" width="4" height="20" fill="#7A5A2A" /><path d="M0 2 L42 2 L21 -10Z" fill="#B5833A" /></> },
@@ -31,7 +32,7 @@ export default function Town({ t, onBack }) {
       <div className="stack tight">
         {t.list.map((b) => (
           <div key={b.id} className={'warm-row' + (b.open ? ' on' : '')}>
-            <span className="grow"><b>{b.name}</b><small>{b.open ? 'Built' : b.level ? `Unlocks at level ${b.level}` : `Unlocks at a ${b.streak}-day streak`}</small></span>
+            <span className="grow"><b>{b.name}</b><small>{b.open ? 'Built' : b.level ? `Unlocks at level ${b.level}` : b.hint ? `Unlocks with ${b.hint}` : `Unlocks at a ${b.streak}-day streak`}</small></span>
             {!b.open && <span className="chip">Locked</span>}
           </div>
         ))}

@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { Btn, TopBar } from '../ui.jsx';
 import { exportBackup, parseBackup, daysSinceBackup } from '../io.js';
+import { parsePlanFile } from '../engine/forSomeone.js';
 import { todayISO } from '../plan.js';
 import { enableReminders } from '../notify.js';
 import { toast } from '../feedback.js';
@@ -24,7 +25,7 @@ function Toggle({ on, label, sub, onChange }) {
   );
 }
 
-export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp }) {
+export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp, onImportPlan }) {
   const p = db.profile;
   const file = useRef(null);
   const [msg, setMsg] = useState(null);
@@ -34,6 +35,14 @@ export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp
     download(`carabuff-backup-${todayISO()}.json`, exportBackup(db), 'application/json');
     onBackedUp();
     setMsg('Backup saved to your downloads. Keep it somewhere safe, like Google Drive.');
+  };
+  // F28: a plan someone made for you (from "Plan for someone" on their phone).
+  const planInput = useRef(null);
+  const doPlan = async (e) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (!f) return;
+    try { onImportPlan(parsePlanFile(await f.text())); } catch (err) { setMsg(err.message); }
   };
   const doImport = async (e) => {
     const f = e.target.files?.[0];
@@ -52,6 +61,19 @@ export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp
   return (
     <main className="screen">
       <TopBar onBack={onBack} title="Settings" />
+
+      <span className="label">Units</span>
+      <div className="card white tight">
+        <div className="row-sb toggle-row"><b>Weight</b>
+          <div role="group" aria-label="Weight unit" className="seg">{['kg', 'lb'].map((x) => <button key={x} type="button" className={(p.units || 'kg') === x ? 'on' : ''} onClick={() => setProfile({ units: x })}>{x}</button>)}</div></div>
+        <div className="row-sb toggle-row"><b>Distance</b>
+          <div role="group" aria-label="Distance unit" className="seg">{['km', 'mi'].map((x) => <button key={x} type="button" className={(p.dist || ((p.units || 'kg') === 'lb' ? 'mi' : 'km')) === x ? 'on' : ''} onClick={() => setProfile({ dist: x })}>{x}</button>)}</div></div>
+        <label className="mini-field wide">My plates ({p.units || 'kg'}, for plate math)
+          <input className="field" inputMode="decimal" placeholder={(p.units || 'kg') === 'lb' ? '45, 35, 25, 10, 5, 2.5' : '25, 20, 15, 10, 5, 2.5, 1.25'}
+            defaultValue={(p.plates?.[p.units || 'kg'] || []).join(', ')}
+            onBlur={(e) => { const list = e.target.value.split(/[ ,]+/).map(Number).filter((n) => n > 0); setProfile({ plates: { ...(p.plates || {}), [p.units || 'kg']: list } }); }} /></label>
+        <small className="muted">History is stored in kg, so switching never changes your numbers. Tap the unit on any exercise to set it just for that one.</small>
+      </div>
 
       <span className="label">Modes</span>
       <div className="card white tight">
@@ -91,13 +113,19 @@ export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp
       <span className="label">Your data</span>
       <div className="card white">
         <b>Backup</b>
-        <small className="muted">{db.lastBackup ? `Last backup: ${days === 0 ? 'today' : `${days} day${days === 1 ? '' : 's'} ago`}.` : 'No backup yet.'} Everything lives only on this phone, so back up every 2 weeks.</small>
+        <small className="muted">{db.lastBackup ? `Last backup: ${days === 0 ? 'today' : `${days} day${days === 1 ? '' : 's'} ago`}.` : 'No backup yet.'} Everything lives only on this phone, so back up every 2 weeks. Progress photos are too big for the backup file and stay on the phone.</small>
         <div className="row2-inline">
           <Btn kind="small" onClick={doExport}>Export backup</Btn>
           <Btn kind="soft" onClick={() => file.current?.click()}>Import</Btn>
         </div>
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={doImport} />
         {msg && <small className="coach" role="status">{msg}</small>}
+      </div>
+      <div className="card white tight">
+        <b>A plan from family or a friend</b>
+        <small className="muted">Someone made you a plan in their Carabuff? Open the file here. You’ll answer your own quick safety check first.</small>
+        <Btn kind="soft" onClick={() => planInput.current?.click()}>Import a plan</Btn>
+        <input ref={planInput} type="file" accept="application/json,.json" hidden onChange={doPlan} />
       </div>
       <small className="muted">Carabuff gives general guidance, not medical advice.</small>
     </main>

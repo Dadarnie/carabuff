@@ -6,7 +6,7 @@ import { buildICS } from '../io.js';
 import { download } from './Settings.jsx';
 import { WEEKDAYS, dayFor, minutes, keyForWeekday, weekdayIndex } from '../plan.js';
 
-export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, first }) {
+export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, first, onSplits }) {
   const today = weekdayIndex();
   const [time, setTime] = useState('18:00');
   const [saved, setSaved] = useState(false);
@@ -17,6 +17,7 @@ export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, fi
         <div><span className="label">This week</span><h1>Your plan</h1></div>
         <span className="chip ink">{db.plan.name}</span>
       </div>
+      {!first && <Btn kind="soft" onClick={onSplits}>My splits · edit or build your own</Btn>}
       <div className="stack tight">
         {WEEKDAYS.map((wd, i) => {
           const key = keyForWeekday(db.plan, i, ov);

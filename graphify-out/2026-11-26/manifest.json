@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1795691564.1580484,
-    "seen": 1795691567.7853363,
-    "ast_hash": "670bdbd00c6c69fb620650b22c53a5d8",
+    "mtime": 1795692627.1233623,
+    "seen": 1795692629.9837124,
+    "ast_hash": "1e32fd70dc824743fa30a26da3f97030",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -486,9 +486,9 @@
     "semantic_hash": ""
   },
   "src/screens/Town3D.jsx": {
-    "mtime": 1795691291.5212643,
-    "seen": 1795691332.0143237,
-    "ast_hash": "3ec1d3daaa11023798dfbebea73a6850",
+    "mtime": 1795692597.5399837,
+    "seen": 1795692629.9837124,
+    "ast_hash": "030910e713893e4dca00ff5406028c48",
     "semantic_hash": ""
   },
   "src/screens/TownScreen.jsx": {
@@ -534,51 +534,33 @@
     "semantic_hash": ""
   },
   "src/screens/GymBackdrop3D.jsx": {
-    "mtime": 1795691281.4343798,
-    "seen": 1795691332.0143237,
-    "ast_hash": "dc058d2c35399ee8bd63110db2805433",
-    "semantic_hash": ""
-  },
-  "assets-src/build_kara.py": {
-    "mtime": 1795691528.1600642,
-    "seen": 1795691567.7853363,
-    "ast_hash": "0c4caa84c114f20188bffdcede865456",
-    "semantic_hash": ""
-  },
-  "assets-src/gen_kara.py": {
-    "mtime": 1795691329.5501082,
-    "seen": 1795691332.0143237,
-    "ast_hash": "7e0113a0707d34d6ee3c44d697a949ae",
-    "semantic_hash": ""
-  },
-  "assets-src/svg2png.py": {
-    "mtime": 1795691329.5491028,
-    "seen": 1795691332.0143237,
-    "ast_hash": "b8c838df26050fea4f99ab3cfeb055c1",
+    "mtime": 1795692567.1058471,
+    "seen": 1795692629.9837124,
+    "ast_hash": "e5864ab53495e5c34be82016e522e5c3",
     "semantic_hash": ""
   },
   "src/screens/karaModel.js": {
-    "mtime": 1795691267.4865465,
-    "seen": 1795691332.0143237,
-    "ast_hash": "41e3e6c1b590cba8a36f827344e10d1f",
+    "mtime": 1795691777.1963265,
+    "seen": 1795692629.9837124,
+    "ast_hash": "51952d6c0ff86eb5558b8b3754ed5dac",
     "semantic_hash": ""
   },
   "assets-src/README.md": {
-    "mtime": 1795691564.1281013,
-    "seen": 1795691567.7853363,
-    "ast_hash": "6e1b905095bba456f7939d924ee229d4",
+    "mtime": 1795692627.1029198,
+    "seen": 1795692629.9837124,
+    "ast_hash": "f96d7a141bed97e0f7b11e91ee52b679",
     "semantic_hash": ""
   },
-  "assets-src/kara-ref.png": {
-    "mtime": 1795690962.4865665,
-    "seen": 1795691332.0143237,
-    "ast_hash": "0dd7ce311147fa10e3bd33d9323df8a2",
+  "assets-src/build_kara_body.py": {
+    "mtime": 1795691749.3572104,
+    "seen": 1795692629.9837124,
+    "ast_hash": "92c80ffa9efcd41b491b0b4a4df0f670",
     "semantic_hash": ""
   },
-  "assets-src/kara-ref.svg": {
-    "mtime": 1795690960.295446,
-    "seen": 1795691332.0143237,
-    "ast_hash": "b7856d81463c8accd8521a462cf3f856",
+  "src/screens/toon.js": {
+    "mtime": 1795692545.43271,
+    "seen": 1795692629.9837124,
+    "ast_hash": "f8a289ed7f96c7720f7e0a4bf49dbcce",
     "semantic_hash": ""
   },
   "package-lock.json": {

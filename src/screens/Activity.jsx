@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react';
 import { WEEKDAYS, todayISO, weekStart } from '../plan.js';
 import { rings, streak, checkinStreak, MILESTONES } from '../engine/streak.js';
+import { weeklyAerobic, WHO, ACTIVITIES, toDist, pace } from '../engine/cardio.js';
+import { Btn } from '../ui.jsx';
 
 const addDays = (iso, n) => { const d = new Date(iso + 'T12:00'); d.setDate(d.getDate() + n); return todayISO(d); };
 
@@ -13,7 +15,7 @@ function Ring({ r, p, color, track }) {
   </>;
 }
 
-export default function Activity({ db, lvl, xp, tw, badges, onTown }) {
+export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, onFlex }) {
   const today = todayISO();
   const week = WEEKDAYS.map((l, i) => ({ l, date: addDays(weekStart(), i) }));
   const [sel, setSel] = useState(today);
@@ -56,6 +58,27 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown }) {
           <div><small className="ring-l" style={{ color: '#3F7A1F' }}>Check-in</small><b className="ring-v">{r.checkP ? 'Done' : '—'}</b></div>
         </div>
       </div>
+
+      {/* F26: cardio this week against the WHO target, and the day's logged activities. */}
+      {(() => {
+        const wk = weekStart(), end = addDays(wk, 6);
+        const mins = Math.round(weeklyAerobic(db.cardio, wk, end));
+        const day = (db.cardio || []).filter((c) => c.date === sel);
+        const u = db.profile.dist || ((db.profile.units || 'kg') === 'lb' ? 'mi' : 'km');
+        return (
+          <div className="card white tight">
+            <div className="row-sb"><b>Cardio this week</b><small>{mins} / {WHO[0]}–{WHO[1]} min</small></div>
+            <span className="xp-bar"><i style={{ width: `${Math.min(100, Math.round((mins / WHO[0]) * 100))}%` }} /></span>
+            {day.map((c, i) => <small key={i}>{ACTIVITIES.find((a) => a[0] === c.activity)?.[2]} {ACTIVITIES.find((a) => a[0] === c.activity)?.[1]} · {c.minutes} min{c.km ? ` · ${Math.round(toDist(c.km, u) * 100) / 100} ${u} · ${pace(c.minutes, c.km, u)}` : ''}{c.note ? ` · ${c.note}` : ''}</small>)}
+            <Btn kind="soft" onClick={onCardio}>+ Log a walk, run or ride</Btn>
+          </div>
+        );
+      })()}
+
+      <button type="button" className="card white row-c flex-entry" onClick={onFlex}>
+        <span className="w-ic" aria-hidden="true">💪</span>
+        <span className="grow"><b>Flex poses & progress photos</b><small className="muted">{(db.photoLog || []).length ? `${db.photoLog.length} photos · stay on this phone` : '4 poses, a 5-second timer, same spot each month'} ›</small></span>
+      </button>
 
       <b className="big2">Streaks</b>
       {cards.map((c) => (

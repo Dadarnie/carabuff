@@ -45,10 +45,11 @@ test('badges come from the log', () => {
 });
 
 test('town: 10 buildings, by level or best streak', () => {
-  assert.equal(town(1, 0).list.length, 10);
+  assert.equal(town(1, 0).list.length, 11);
   assert.deepEqual(town(1, 0).list.filter((b) => b.open).map((b) => b.id), ['hut', 'gym']);
-  assert.equal(town(4, 7).built, 5); // hut, gym HQ, garden, well, court
-  assert.equal(town(4, 7).nextByLevel.id, 'shop');
+  assert.equal(town(4, 7).built, 6); // hut, gym HQ, rack yard, track, protein shop, well
+  assert.equal(town(3, 7).nextByLevel.id, 'shop');
+  assert.equal(town(1, 0, { rested: true, badge: true }).built, 4, 'first rest day and first badge unlock the garden and trophy hall');
 });
 
 test('gear tips only when something calls for it, pain tips add "see a professional"', () => {

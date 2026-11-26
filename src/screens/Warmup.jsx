@@ -42,8 +42,8 @@ export default function Warmup({ active, gentle, onBack, onStart }) {
       </div>
       <small className="muted">No long static holds before heavy sets. Ramp-up sets come before your first heavy lift.</small>
       <div className="bottom row2">
-        <Btn kind="soft" onClick={onStart}>Skip warm-up</Btn>
-        <Btn onClick={onStart}>Start workout</Btn>
+        <Btn kind="soft" onClick={() => onStart(false)}>Skip warm-up</Btn>
+        <Btn onClick={() => onStart(true)}>Start workout</Btn>
       </div>
     </main>
   );

@@ -6,14 +6,14 @@ const roundTo = (n, step) => Math.round(n / step) * step;
 const hitAll = (log, reps) => log.sets.length > 0 && log.sets.every((s) => s.reps >= reps);
 
 // history = this exercise's logs, newest first.
-export function nextTarget(ex, history, { lowerWeight = false } = {}) {
+export function nextTarget(ex, history, { lowerWeight = false, fmt = (w) => `${w} kg` } = {}) {
   const [min, max] = ex.repRange;
   const last = history[0];
   if (!last) return { reps: min, weight: null, why: 'First time: pick a weight you can do for ' + min + ' clean reps.' };
 
   const w = last.target.weight;
   const tReps = last.target.reps;
-  const was = `Last time ${last.sets.length}×${tReps} at ${w} kg`;
+  const was = `Last time ${last.sets.length}×${tReps} at ${fmt(w)}`;
   let target;
 
   const missed = (log) => !hitAll(log, log.target.reps);
@@ -21,10 +21,10 @@ export function nextTarget(ex, history, { lowerWeight = false } = {}) {
     target = { reps: min, weight: roundTo(w * 0.9, ex.increment), why: `${was}, missed twice: deload 10%.` };
   } else if (ex.progression === 'linear') {
     target = hitAll(last, tReps)
-      ? { reps: tReps, weight: w + ex.increment, why: `${was}, all reps done: +${ex.increment} kg.` }
+      ? { reps: tReps, weight: w + ex.increment, why: `${was}, all reps done: +${fmt(ex.increment)}.` }
       : { reps: tReps, weight: w, why: `${was}, some reps missed: same weight.` };
   } else if (hitAll(last, max)) {
-    target = { reps: min, weight: w + ex.increment, why: `${was}, top of the range: +${ex.increment} kg.` };
+    target = { reps: min, weight: w + ex.increment, why: `${was}, top of the range: +${fmt(ex.increment)}.` };
   } else {
     const best = Math.min(...last.sets.map((s) => s.reps));
     const reps = Math.min(max, Math.max(tReps, best + (hitAll(last, tReps) ? 1 : 0)));

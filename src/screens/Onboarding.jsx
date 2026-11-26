@@ -6,7 +6,7 @@ import { WEEKDAYS } from '../plan.js';
 
 const GOALS = [['consistent', 'Show up consistently', 'Build the habit first. Kara’s favorite.'], ['muscle', 'Build muscle', 'Get bigger and stronger'], ['lose', 'Lose weight', 'Move more, keep muscle'], ['healthy', 'Stay healthy', 'Feel good, move well']];
 const STYLES = [['gym', 'Gym', 'Machines and free weights'], ['home', 'Home basics', 'Nothing, or a band and a chair'], ['cali', 'Calisthenics', 'Bodyweight skills, a bar helps']];
-const SCREENER = [['heart', 'Heart condition?'], ['bp', 'High blood pressure?'], ['joint', 'Joint or back problem?'], ['preg', 'Pregnant?'], ['dizzy', 'Dizziness or chest pain when active?']];
+export const SCREENER = [['heart', 'Heart condition?'], ['bp', 'High blood pressure?'], ['joint', 'Joint or back problem?'], ['preg', 'Pregnant?'], ['dizzy', 'Dizziness or chest pain when active?']];
 export const VOICE_LINES = { gentle: 'Hi! We’ll go at your pace. Every bit of movement counts.', normal: 'Hey! I’ll keep you showing up. Don’t you dare run.', savage: 'Your couch is not your friend. I am. Let’s go.' };
 
 export default function Onboarding({ onDone }) {
@@ -14,7 +14,7 @@ export default function Onboarding({ onDone }) {
   const [a, setA] = useState({ goal: 'consistent', adult: false, days: 4, styles: ['gym'], experience: 'some', screener: {}, voice: 'normal' });
   const set = (k, v) => setA((x) => ({ ...x, [k]: v }));
   const anyYes = SCREENER.some(([id]) => a.screener[id]);
-  const next = () => (step < 5 ? setStep(step + 1) : onDone({ ...a, gentleMode: anyYes, createdAt: new Date().toISOString() }));
+  const next = () => (step < 5 ? setStep(step + 1) : onDone({ ...a, gentleMode: anyYes, units: /-(US|LR|MM)$/i.test(navigator.language || '') ? 'lb' : 'kg', createdAt: new Date().toISOString() }));
   const canNext = step !== 1 || a.adult;
   const canNextStyles = step !== 3 || a.styles.length > 0;
 

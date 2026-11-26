@@ -1,0 +1,16 @@
+{
+  "name": "Carabuff",
+  "short_name": "Carabuff",
+  "description": "Make skipping harder than going. Workouts that adapt to how you feel, with Kara the carabao.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3FAEA",
+  "theme_color": "#0F5C45",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

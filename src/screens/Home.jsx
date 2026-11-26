@@ -12,7 +12,7 @@ import GymScene from './GymScene.jsx';
 const GymBackdrop3D = lazy(() => import('./GymBackdrop3D.jsx'));
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 
-export default function Home({ db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, onBell, onStart, onSkip, onMilestoneSeen, onSettings, onTown, onPlan, onActivity, avatarSizes, weekPlanned }) {
+export default function Home({ db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, onBell, onStart, onSkip, onMilestoneSeen, onSettings, onTown, onPlan, onActivity, avatarSizes, weekPlanned, onCardio, quests }) {
   const [use3d, setUse3d] = useState(webgl);
   const [pets, setPets] = useState(0); // taps on Kara: she hops and says another line
   const now = new Date();
@@ -60,6 +60,12 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
         <button type="button" className="widget" onClick={onTown} aria-label={`Town: ${tw.built} of ${tw.list.length} built`}>
           <span className="w-ic" aria-hidden="true">🏘️</span><b>{tw.built}/{tw.list.length}</b><small>town</small>
         </button>
+        <button type="button" className="widget" onClick={onTown} aria-label={`Quests: ${quests.filter((q) => q.done).length} of 3 done`}>
+          <span className="w-ic" aria-hidden="true">📜</span><b>{quests.filter((q) => q.done).length}/3</b><small>quests</small>
+        </button>
+        <button type="button" className="widget" onClick={onCardio} aria-label="Log cardio">
+          <span className="w-ic" aria-hidden="true">🏃</span><small>cardio</small>
+        </button>
         {avatarSizes && p.avatar && <button type="button" className="widget" onClick={onTown} aria-label="Your avatar">
           <Avatar2D sizes={avatarSizes} avatar={p.avatar} size={30} /><small>you</small>
         </button>}
@@ -84,9 +90,9 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
       <section className={'card hero hero-today s-' + state}>
         <div className="row-sb">
           <span className="eyebrow light">{early ? `Day ${Math.max(1, st.current)} of 90` : 'Today'}</span>
-          {state === 'train' && <span className="chip lime">{minutes(day)} min</span>}
+          {state === 'train' && day.type !== 'cardio' && <span className="chip lime">{minutes(day)} min</span>}
         </div>
-        {state === 'train' && <><b className="big">{p.gentleMode ? 'Today’s movement' : day.title}</b><span className="on-green">{day.items.length} {p.gentleMode ? 'easy moves' : 'exercises'} · Kara adapts it to how you feel</span></>}
+        {state === 'train' && <><b className="big">{p.gentleMode ? 'Today’s movement' : day.title}</b><span className="on-green">{day.type === 'cardio' ? 'Cardio day: walk, run, ride or swim. Any of it counts.' : `${day.items.length} ${p.gentleMode ? 'easy moves' : 'exercises'} · Kara adapts it to how you feel`}</span></>}
         {state === 'rest' && <><b className="big">Rest day</b><span className="on-green">Recovery is training too. It counts for your streak.</span></>}
         {state === 'done' && <><b className="big">Done for today <Check /></b><span className="on-green">{missionToday ? 'Mission done, streak saved.' : 'Workout logged. Your town grew.'}</span></>}
         {state === 'skipped' && <><b className="big">Skipped today</b><span className="on-green">That’s okay. Tomorrow we go again.</span></>}
@@ -101,7 +107,11 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
             );
           })}
         </div>
-        {state === 'train' && <div className="hero-actions">
+        {state === 'train' && day.type === 'cardio' && <div className="hero-actions">
+          <Btn kind="lime" onClick={onCardio}>Log today’s cardio</Btn>
+          <button type="button" className="link light" onClick={onSkip}>Can’t today?</button>
+        </div>}
+        {state === 'train' && day.type !== 'cardio' && <div className="hero-actions">
           <Btn kind="lime" onClick={onStart}>{p.gentleMode ? 'Start today’s movement' : 'Check in & start'}</Btn>
           <button type="button" className="link light" onClick={onSkip}>Can’t today?</button>
         </div>}

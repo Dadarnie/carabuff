@@ -111,7 +111,7 @@ function phaseAt(ms) {
 const STEPS = ['Start position', 'Move', 'End position', 'Back to start'];
 
 export default function Demo({ id }) {
-  const demo = demoFor(id);
+  const demo = demoFor(BY_ID[id]?.demoOf || id); // your own exercise can borrow a built-in pose (F25 "Like…")
   const ex = BY_ID[id];
   const hl = highlights(ex);
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

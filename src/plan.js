@@ -26,9 +26,15 @@ export function buildPlan(profile) {
   return { style, name, week: WEEKDAYS.map((_, i) => (slots.includes(i) ? key : null)) };
 }
 
+// F25: days of the user's own split (plan.days), looked up before the built-in ones.
+// ponytail: a module-level registry set from the active plan (App calls setCustomDays each render).
+let CUSTOM = {};
+export const setCustomDays = (days) => { CUSTOM = days || {}; };
+
 // The workout for a day key. Ladder days use the current ladder steps from past sessions.
 export function dayFor(key, sessions = []) {
   if (!key) return null;
+  if (CUSTOM[key]) return { ...CUSTOM[key], title: CUSTOM[key].title || CUSTOM[key].name };
   const oldestFirst = [...sessions].sort((a, b) => (a.date < b.date ? -1 : 1));
   if (key === 'home') return { ...ladderDay('Home basics', HOME_LADDERS, oldestFirst), title: 'Home workout' };
   if (key === 'cali') return { ...ladderDay('Calisthenics', CALI_LADDERS, oldestFirst), title: 'Skills day' };
@@ -56,8 +62,26 @@ export function weekStart(date = new Date()) {
 }
 
 // Planned key for a weekday, after the user's own rest / train switches (F2).
-export function keyForWeekday(plan, i, overrides = {}) {
+// Rotation splits (F25: plan.cycle) give training days the next workouts in order, from today on;
+// plan.cycleDone counts finished workouts of this split.
+export function keyForWeekday(plan, i, overrides = {}, today = weekdayIndex()) {
   if (overrides[i] === 'rest') return null;
-  if (overrides[i] === 'train') return plan.week[i] || plan.week.find(Boolean);
-  return plan.week[i];
+  const base = overrides[i] === 'train' ? plan.week[i] || plan.week.find(Boolean) : plan.week[i];
+  if (!base || !plan.cycle?.length) return base;
+  const trains = (j) => overrides[j] !== 'rest' && (overrides[j] === 'train' || !!plan.week[j]);
+  const ahead = [0, 1, 2, 3, 4, 5, 6].filter((j) => j >= today && j < i && trains(j)).length;
+  return plan.cycle[((plan.cycleDone || 0) + (i >= today ? ahead : 0)) % plan.cycle.length];
+}
+
+// Turn a built-in plan into an editable split (F25 "start from a template").
+export function splitFromPlan(plan, sessions = []) {
+  const days = {};
+  const week = plan.week.map((k) => {
+    if (!k) return null;
+    if (plan.days?.[k]) { days[k] = plan.days[k]; return k; }
+    const d = dayFor(k, sessions);
+    days[k] = { name: d.name || d.title, title: d.title, type: k === 'home' ? 'home' : k === 'cali' ? 'cali' : 'lift', items: d.items.map(({ id, sets }) => ({ id, sets })) };
+    return k;
+  });
+  return { id: 's' + Date.now(), name: plan.name, mode: plan.cycle ? 'rotation' : 'week', days, week, cycle: plan.cycle || null };
 }

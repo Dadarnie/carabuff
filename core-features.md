@@ -705,3 +705,44 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Cel shading:** `src/screens/toon.js` gives both scenes cartoon shading with 3 soft light bands, including Kara.
   - **Gym:** a warm palette with a wood floor, mint walls and brighter equipment, plus warm light.
   - **Town:** grass tiles instead of white ones, sandy dirt paths along row 7 and column 5 (always free of buildings), stacked-pine and round cartoon trees, sandy base edges and warm light. The target look is chunky cartoon mobile games (Rodeo Stampede, village builders).
+- **2026-11-26, all remaining v1 features built (UI polish comes next):**
+  - **F25 custom splits:**
+    - **My splits** (Plan › My splits) keeps every split you've used, and switching back is one tap. The plan you leave is saved as "(original)".
+    - **Building a split:** start from your current plan, a template or blank. Add, rename, reorder and delete days; each day has a type (lifting, calisthenics, home, cardio or rest). Each exercise has its own sets (1–10), rep range and rest.
+    - **Schedule:** a fixed week, or a rotation, where training days take the next workout in order (`plan.cycle`, `plan.cycleDone`).
+    - **Switching:** starts today or next week (`pendingPlan`). Kara previews the change in sets per muscle and lists the new exercises. History, PRs and weights belong to the exercise, so they carry over.
+    - **Your own exercises:**
+      - "Like…" copies an exercise's muscles, joints and demo pose.
+      - Saying which joints it loads is required.
+      - "Not sure" counts as loading every joint, so it's never offered as a swap for a sore joint and is swapped out when any joint is sore.
+      - The demo is the borrowed pose, or a plain steps card. Your own photo or video demo comes later.
+    - **Load types:** barbell, dumbbell (per hand), machine, bodyweight, bodyweight + added weight, assisted (progress means less help), timed hold and distance. PRs are scored per type (`src/engine/load.js`). Bodyweight and timed moves now get rep and time PRs.
+    - **Units:** kg or lb overall (guessed from the phone's region at sign-up), overridable per exercise by tapping the unit. Everything is stored in kg, so switching never changes history. Steps are 2.5 kg or 5 lb. Plate math uses your own plates (Settings). The set screen has "− Remove last set".
+    - **Not done:** dragging to reorder (↑/↓ buttons instead), and a per-split rep range on progression-type ladders.
+  - **F27 split checker** (`src/engine/splitcheck.js`): checks joint load, sessions over 25 sets, the same muscle trained hard on back-to-back days, volume (under 10 or over 22 sets), push vs pull balance, 3+ moves of the same pattern, and gentle rules (balance work, 2+ days). Every finding has a test.
+    - Each has "Fix it" and "Keep it, I like it" (stored in `kept`), and at most 3 are shown, ranked. Gentle profiles aim for 4+ sets on legs, back and chest only.
+  - **F26 cardio log:**
+    - **Logging:** walk, run, bike, swim, row, jump rope, hike, sports or other, with your favorites first. Duration is the only required field; distance gives a pace. Effort is easy, moderate or hard, or RPE in Advanced mode, plus an optional note.
+    - **What it counts for:** the streak (showing up), the Move ring, the Train ring and the weekly WHO target of 150–300 min (hard minutes count double, easy ones half, except walks).
+    - **Rewards:** 25 XP and 25 Sweat once per day, the same as a mission (decided here).
+    - **Units:** km or mi (Settings), stored in km.
+    - **Where to log it:** Home (a 🏃 widget, and the day's button on cardio days) and Activity.
+  - **G3 quests and chest** (`src/engine/quests.js`):
+    - **Quests:** 3 a day. First check in, then train (or log cardio, or rest), then one picked by date from warm-up, beat a number, 12+ sets, a 10-minute walk, water, stretch or sleep. Water, stretch and sleep are honor-system ticks. A sore knee never gets the walk.
+    - **Coins:** each finished quest pays 10 coins once (`questLog`).
+    - **Weekly chest:** opens after 4 good days (trained, a mission or a planned rest day). It gives 40–80 coins and about 1 week in 3 a decoration, fixed per week. A new one comes every Monday, with no expiring timers.
+    - **Where to see them:** the Town screen, and a 📜 widget on Home.
+  - **G4 town:**
+    - **Building list** (ids kept so saved towns stay the same): squat rack yard (level 2), running track (level 3) and protein shop (level 4). The rest garden unlocks on your first honest rest day, the new trophy hall on your first badge, and the calisthenics park on your first home or skills session. Each has a new 3D model.
+    - **Edit town:** move buildings and place or put away decorations, inside the base, off the paths and not on top of anything.
+    - **Protein shop:** coins only. Shirts, shorts and headbands for the avatar, and 6 decorations.
+  - **F28 plan for someone:**
+    - Kara drafts a gentle plan from a short profile: age range, days, place and joints to protect. It has balance work each session and an easy walk day, and the stricter checker rules run on it.
+    - It's shared as a file. Sharing by QR code would need a new package, so it's not done; ask first.
+    - The receiver imports it in Settings, and their own safety check runs first. Their answers stay on their phone, and any "yes" turns on gentle mode.
+  - **F29 flex poses:**
+    - 4 core poses plus 3 more. Each shows the demo rig (side-on), the camera view to use and 3 tips.
+    - Photos use a 5-second timer with a live camera (CAMERA permission added), or fall back to the phone's camera picker.
+    - Photos stay on the phone in their own storage keys and are not in the JSON backup. The first and latest photo of each pose show side by side, and the inbox reminds you after 28 days.
+  - **PWA:** a manifest, Kara icons (192, 512 and SVG) and a hand-written service worker (no package) for offline use in browsers. It's not registered inside the Android app.
+  - **Rule zero:** the town opens in week 2 (day 8). Advanced mode shows it now, and anyone who has already built something keeps it.

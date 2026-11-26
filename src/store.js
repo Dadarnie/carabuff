@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 const KEY = 'carabuff:v1';
-const EMPTY = { profile: null, plan: null, overrides: {}, checkins: [], sessions: [], missions: [], skips: [], badges: [], seen: {}, inbox: [] };
+const EMPTY = { profile: null, plan: null, overrides: {}, checkins: [], sessions: [], missions: [], skips: [], badges: [], seen: {}, inbox: [], splits: [], customExercises: [], kept: {}, cardio: [], questLog: {}, questTicks: {}, chests: {}, decor: [], photoLog: [] };
 
 function load() {
   try { return { ...EMPTY, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return EMPTY; }

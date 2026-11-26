@@ -11,7 +11,7 @@ export function dayStatuses(db, today = todayISO()) {
   // Local day of sign-up (createdAt is UTC, so slicing it would be off by a day in UTC+8 mornings).
   const start = db.profile?.createdAt ? todayISO(new Date(db.profile.createdAt)) : today;
   const byDate = (list) => new Set(list.map((x) => x.date));
-  const trained = byDate(db.sessions || []);
+  const trained = byDate([...(db.sessions || []), ...(db.cardio || [])]); // F26: any logged cardio counts as showing up
   const missions = byDate(db.missions || []);
   const skipped = byDate(db.skips || []); // "skip anyway" or "tell a buddy why" settles today right away
   const painRest = byDate((db.checkins || []).filter((c) => Object.values(c.pain || {}).includes('sharp')));
@@ -64,10 +64,11 @@ export function checkinStreak(checkins, today = todayISO()) {
 export function rings(db, date, moveGoal = 45) {
   const sessions = (db.sessions || []).filter((s) => s.date === date);
   const missions = (db.missions || []).filter((m) => m.date === date);
-  const move = sessions.reduce((t, s) => t + (s.minutes || 0), 0) + missions.reduce((t, m) => t + (m.minutes || 5), 0);
+  const cardio = (db.cardio || []).filter((c) => c.date === date);
+  const move = sessions.reduce((t, s) => t + (s.minutes || 0), 0) + missions.reduce((t, m) => t + (m.minutes || 5), 0) + cardio.reduce((t, c) => t + c.minutes, 0);
   return {
     move, moveGoal, moveP: Math.min(1, move / moveGoal),
-    trainP: sessions.length ? 1 : missions.length ? 0.5 : 0,
+    trainP: sessions.length || cardio.length ? 1 : missions.length ? 0.5 : 0,
     checkP: (db.checkins || []).some((c) => c.date === date) ? 1 : 0,
   };
 }

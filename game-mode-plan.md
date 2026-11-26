@@ -1,6 +1,6 @@
 # Carabuff Game Mode: plan (draft for approval)
 
-Status: **APPROVED 2026-11-26.** G1 and G2 are built (see the end of this file); G3 is next.
+Status: **APPROVED 2026-11-26.** G1–G4 are built (see the end of this file). G5 (social) needs a server.
 Decided so far: part of Carabuff, solo first, free (no pay-to-win), honor system, 3D isometric town, a human avatar (man or woman) with Kara as coach, real-time build timers, a small Clash of Clans-style starting base, and a simple 2D avatar on Home for now.
 
 ## 1. The idea in one line
@@ -125,3 +125,8 @@ Still open:
   - **In the 3D town:** builds in progress show an orange plate, a crate and a crane. Upgraded buildings stand a bit taller.
   - **Saved:** the game state is in the backup, and export → import gives the same town (tested). Players who had the G1 town keep every building.
   - **Not yet:** the new building list from §6 (it needs new art), the week-2 unlock, and spending coins.
+- **G3 done (2026-11-26):** 3 daily quests (10 coins each, honor ticks for water, stretch and sleep; sore joints never get quests that load them) and the weekly chest (4 good days; 40–80 coins and sometimes a decoration). Code is in `src/engine/quests.js`.
+- **G4 done (2026-11-26):**
+  - The §6 building list is in. Ids are kept so saved towns stay the same, and there's a new Trophy hall.
+  - "Edit town" moves buildings and places decorations. The Protein shop sells outfits and decorations, for coins only.
+  - The town opens in week 2 (rule zero).

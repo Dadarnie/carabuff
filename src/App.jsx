@@ -1,10 +1,19 @@
 // Screen router: onboarding → plan → home → check-in → warm-up → session → finish, plus town, activity, inbox.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore } from './store.js';
-import { buildPlan, dayFor, keyForWeekday, todayISO, weekStart, weekdayIndex } from './plan.js';
+import { buildPlan, dayFor, keyForWeekday, todayISO, weekStart, weekdayIndex, setCustomDays, splitFromPlan } from './plan.js';
+import { planFromSplit } from './engine/splits.js';
+import SplitBuilder from './screens/SplitBuilder.jsx';
+import CardioLog from './screens/CardioLog.jsx';
+import PlanForSomeone from './screens/PlanForSomeone.jsx';
+import ImportPlan from './screens/ImportPlan.jsx';
+import FlexPoses from './screens/FlexPoses.jsx';
+import { dailyQuests, chestProgress, chestReward, QUEST_COINS, DECOR } from './engine/quests.js';
+import { canPlace, SLOT } from './engine/townLayout.js';
+import { whyNotBuy, spendCoins, outfitColor } from './engine/shop.js';
 import { adaptWorkout } from './engine/adapt.js';
 import { prefill, rampSets, isPR } from './engine/session.js';
-import { BY_ID } from './data/exercises.js';
+import { BY_ID, registerCustom } from './data/exercises.js';
 import { DAYS } from './data/splits.js';
 import { Btn, Kara, TabBar, Toaster, Revealer, installPressFeedback } from './ui.jsx';
 import { fx, toast, reveal, setFeedbackPrefs } from './feedback.js';
@@ -24,11 +33,14 @@ import { streak, newMilestones } from './engine/streak.js';
 import Settings from './screens/Settings.jsx';
 import { daysSinceBackup } from './io.js';
 import { historyFor } from './engine/session.js';
-import { xpTotal, levelFor, town, badges, TOWN } from './engine/xp.js';
+import { xpTotal, levelFor, town, townFacts, badges, TOWN } from './engine/xp.js';
 import { initGame, settle, wallet, whyNot, startBuild, rush, earned, buildHours, baseSize, HQ } from './engine/build.js';
 import TownScreen from './screens/TownScreen.jsx';
 import { muscleSizes } from './engine/avatar.js';
 import DemoGallery from './screens/DemoGallery.jsx';
+
+// F25: the user's own exercises join the library; re-registered only when the list changes.
+let registered = null;
 
 function sessionItem(id, sets, why, restSec, sessions, withRamp, opts) {
   const p = prefill(id, sets, sessions, opts);
@@ -43,8 +55,26 @@ export default function App() {
   const [summary, setSummary] = useState(null);
   const [missionId, setMissionId] = useState(null);
   const [from, setFrom] = useState('home'); // where Back goes from the inbox / settings
+  const [planIn, setPlanIn] = useState(null); // F28: a plan file someone made for you
 
   useEffect(() => installPressFeedback(), []);
+  if (db.customExercises !== registered) { registerCustom(db.customExercises || []); registered = db.customExercises; }
+  setCustomDays(db.plan?.days);
+  // G3: write newly finished quests to the log once (each pays coins once). questRef is filled further down each render.
+  const questRef = useRef(null);
+  useEffect(() => {
+    const q = questRef.current;
+    if (!q) return;
+    const have = db.questLog?.[q.date] || [];
+    const fresh = q.done.filter((id) => !have.includes(id));
+    if (!fresh.length) return;
+    update((d) => ({ questLog: { ...(d.questLog || {}), [q.date]: [...new Set([...(d.questLog?.[q.date] || []), ...fresh])] } }));
+    fx('pop'); toast(`Quest done! +${fresh.length * QUEST_COINS} coins 🪙`, 'success');
+  });
+  // F25: a split chosen to start "next week" switches over on its start date.
+  useEffect(() => {
+    if (db.pendingPlan && todayISO() >= db.pendingPlan.from) update(() => ({ plan: db.pendingPlan.plan, pendingPlan: null }));
+  }, [db.pendingPlan]); // eslint-disable-line react-hooks/exhaustive-deps
   // Game mode G2: re-render every 30 s so build timers count down; start the town on first run;
   // save a build once its time is up and say so.
   const [, setTick] = useState(0);
@@ -54,7 +84,7 @@ export default function App() {
     if (!db.profile) return;
     if (!db.game) {
       const d = todayISO();
-      const unl = town(levelFor(xpTotal(db, d)).level, streak(db, d).best).list.filter((b) => b.open).map((b) => b.id);
+      const unl = town(levelFor(xpTotal(db, d)).level, streak(db, d).best, townFacts(db, d)).list.filter((b) => b.open).map((b) => b.id);
       update(() => ({ game: initGame(unl, Date.now()) }));
     } else if (doneJob) {
       const name = TOWN.find((b) => b.id === doneJob.id).name;
@@ -82,14 +112,26 @@ export default function App() {
   const weekSessions = db.sessions.filter((s) => s.date >= wk);
   const doneDays = new Set(weekSessions.map((s) => weekdayIndex(new Date(s.date + 'T12:00'))));
   const todayKey = keyForWeekday(db.plan, today, ov);
-  const day = dayFor(todayKey, db.sessions);
-  const doneToday = db.sessions.some((s) => s.date === date) || db.missions.some((m) => m.date === date);
+  const day0 = dayFor(todayKey, db.sessions);
+  const day = day0?.type === 'rest' ? null : day0; // a rest day inside a rotation
+  const quests = dailyQuests(db, { date, day, checkin: db.checkins.find((c) => c.date === date) });
+  questRef.current = { date, done: quests.filter((q) => q.done).map((q) => q.id) };
+  const chest = chestProgress(db, wk, date);
+  const tickQuest = (id) => update((d) => ({ questTicks: { ...(d.questTicks || {}), [date]: { ...(d.questTicks?.[date] || {}), [id]: !d.questTicks?.[date]?.[id] } } }));
+  const openChest = () => {
+    if (!chest.ready) return;
+    const r = chestReward(wk, db.decor || []);
+    update((d) => ({ chests: { ...(d.chests || {}), [wk]: { ...r, at: new Date().toISOString() } }, ...(r.decor ? { decor: [...(d.decor || []), r.decor] } : {}) }));
+    fx('level');
+    reveal({ title: 'Weekly chest!', icon: '🎁', sub: `+${r.coins} coins${r.decor ? ` and a ${DECOR.find(([id]) => id === r.decor)[1].toLowerCase()} for your town` : ''}. ${chest.good} good days this week.` });
+  };
+  const doneToday = db.sessions.some((s) => s.date === date) || db.missions.some((m) => m.date === date) || (db.cardio || []).some((c) => c.date === date);
   const st = { ...streak(db, date), week: [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = new Date(wk + 'T12:00'); d.setDate(d.getDate() + i); return todayISO(d); }) };
   const todayStatus = st.days.at(-1)?.status;
   const milestone = newMilestones(st.best, db.badges)[0] || null;
   const xp = xpTotal(db, date);
   const lvl = levelFor(xp);
-  const unl = town(lvl.level, st.best); // what's unlocked (F14)
+  const unl = town(lvl.level, st.best, townFacts(db, date)); // what's unlocked (F14)
   // G2: what's actually built comes from the game state; unlocking only lets you build it.
   const now = Date.now();
   const game = settle(db.game || initGame([], now), now);
@@ -102,8 +144,36 @@ export default function App() {
   const gain = (next) => {
     const after = xpTotal(next, date);
     const l = levelFor(after);
-    const t2 = town(l.level, streak(next, date).best);
+    const t2 = town(l.level, streak(next, date).best, townFacts(next, date));
     return { xpGain: after - xp, sweatGain: earned(next, date).sweat - earned(db, date).sweat, level: l, levelUp: l.level > lvl.level, nextBuilding: t2.nextByLevel, newBuildings: t2.built - unl.built };
+  };
+  // G4: edit town (move buildings, place decorations) and the Protein shop (coins only).
+  const townCtx = { town: tw, place: game.place || {}, decor: game.decor || [], size: tw.base };
+  const setGame = (fn) => update((d) => ({ game: fn(settle(d.game || game, Date.now())) }));
+  const townEdit = {
+    decorOwned: db.decor || [],
+    outfit: db.profile.outfit || {},
+    outfitColors: { shirt: outfitColor('shirt', db.profile.outfit?.shirt), shorts: outfitColor('shorts', db.profile.outfit?.shorts), band: outfitColor('band', db.profile.outfit?.band) },
+    onMove: (id, x, z) => {
+      const [, , w, d] = SLOT[id];
+      const why = canPlace(townCtx, w, d, x, z, id);
+      if (why) { toast(why, 'warn'); return false; }
+      setGame((g) => ({ ...g, place: { ...(g.place || {}), [id]: [x, z] } })); fx('pop'); return true;
+    },
+    onPlace: (kind, x, z, moving = null) => {
+      const why = canPlace(townCtx, 1, 1, x, z, moving);
+      if (why) { toast(why, 'warn'); return false; }
+      setGame((g) => ({ ...g, decor: [...(g.decor || []).filter((_, i) => i !== moving), { kind, x, z }] })); fx('pop'); return true;
+    },
+    onRemoveDecor: (i) => { setGame((g) => ({ ...g, decor: (g.decor || []).filter((_, k) => k !== i) })); fx('tap'); },
+    onBuy: (item) => {
+      const why = whyNotBuy(game, purse.coins, item.price, { shopBuilt: !!game.levels.shop });
+      if (why) { toast(why, 'warn'); return; }
+      if (item.decor) update((d) => ({ game: spendCoins(settle(d.game || game, Date.now()), item.price), decor: [...(d.decor || []), item.decor] }));
+      else update((d) => ({ game: { ...spendCoins(settle(d.game || game, Date.now()), item.price), owned: [...(d.game?.owned || []), `${item.slot}:${item.name}`] }, profile: { ...d.profile, outfit: { ...(d.profile.outfit || {}), [item.slot]: item.name } } }));
+      fx('success'); toast(item.decor ? 'Bought! Place it with ✏️ Edit town.' : 'Bought and wearing it!', 'success');
+    },
+    onWear: (slot, name) => { setProfile({ outfit: { ...(db.profile.outfit || {}), [slot]: name } }); fx('tap'); },
   };
   const build = (id) => {
     const why = whyNot(game, id, buildCtx);
@@ -116,13 +186,16 @@ export default function App() {
   const startFromCheckin = (checkin) => {
     update((d) => ({ checkins: [...d.checkins.filter((c) => c.date !== date), { date, ...checkin }] }));
     const key = todayKey || db.plan.week.find(Boolean);
-    const place = DAYS[key] ? 'gym' : 'home';
-    const w = adaptWorkout({ day: dayFor(key, db.sessions), checkin, profile: db.profile, place });
+    const d0 = dayFor(key, db.sessions);
+    const place = DAYS[key] || d0?.type === 'lift' ? 'gym' : 'home';
+    const w = adaptWorkout({ day: d0, checkin, profile: db.profile, place });
     if (w.rest) { setRestNote(w.notes[0]); setScreen('rest'); return; }
     const heavy = w.exercises.findIndex((e) => BY_ID[e.id].equipment === 'barbell');
     // Advanced mode: hard last time (RPE 9+) and low energy today lowers the weight (F4).
     const lowerWeight = (id) => !!db.profile.advanced && checkin.energy === 'low' && (historyFor(id, db.sessions)[0]?.sets || []).some((s) => s.rpe >= 9);
-    const items = w.exercises.map((e, i) => sessionItem(e.id, e.sets, e.why, e.restSec, db.sessions, i === heavy, { lowerWeight: lowerWeight(e.id) }));
+    // A split's own rep range and rest per exercise (F25) win over the library defaults.
+    const own = (id) => d0?.items?.find((x) => x.id === id) || {};
+    const items = w.exercises.map((e, i) => sessionItem(e.id, e.sets, e.why, own(e.id).restSec || e.restSec, db.sessions, i === heavy, { lowerWeight: lowerWeight(e.id), units: db.profile.units, repRange: own(e.id).reps }));
     update(() => ({ active: { date, startedAt: new Date().toISOString(), dayKey: key, title: dayFor(key).title, place, checkin, notes: w.notes, extraSet: w.optionalExtraSet, items, index: 0 } }));
     setScreen('warmup');
   };
@@ -137,9 +210,9 @@ export default function App() {
     }
     const prs = exercises.filter((e) => e.sets.some((s) => isPR(e.id, s, db.sessions))).length;
     const mins = Math.max(1, Math.round((Date.now() - Date.parse(a.startedAt)) / 60000));
-    const session = { date: a.date, type: db.plan.style, dayKey: a.dayKey, title: a.title, startedAt: a.startedAt, minutes: mins, exercises };
+    const session = { date: a.date, type: db.plan.style, dayKey: a.dayKey, title: a.title, startedAt: a.startedAt, minutes: mins, exercises, ...(a.warmupDone ? { warmup: true } : {}) };
     const r = rush(game, Date.now()); // the workout finishes the running build (G2)
-    update((d) => ({ sessions: [...d.sessions, session], active: null, game: r.game }));
+    update((d) => ({ sessions: [...d.sessions, session], active: null, game: r.game, ...(d.plan.cycle ? { plan: { ...d.plan, cycleDone: (d.plan.cycleDone || 0) + 1 } } : {}) }));
     const next = { ...db, sessions: [...db.sessions, session] };
     const g = gain(next);
     const rushed = r.rushed && { name: TOWN.find((b) => b.id === r.rushed.id).name, to: r.rushed.to };
@@ -152,7 +225,7 @@ export default function App() {
   const swap = (newId) => update((d) => {
     const a = d.active;
     const old = a.items[a.index];
-    const it = sessionItem(newId, old.sets.length, `${BY_ID[old.id].name} swapped for ${BY_ID[newId].name}`, BY_ID[newId].restSec, d.sessions, false);
+    const it = sessionItem(newId, old.sets.length, `${BY_ID[old.id].name} swapped for ${BY_ID[newId].name}`, BY_ID[newId].restSec, d.sessions, false, { units: d.profile.units });
     return { active: { ...a, items: a.items.map((x, k) => (k === a.index ? it : x)) } };
   });
 
@@ -187,7 +260,11 @@ export default function App() {
   });
   const backupDue = daysSinceBackup(db) >= 14;
 
-  const go = (t) => setScreen(t);
+  // Rule zero (ux-principles.md): the town opens in week 2, so week 1 is about the habit. Advanced mode shows it now;
+  // anyone who has already built something keeps it.
+  const townOpen = st.days.length >= 8 || !!db.profile.advanced || (db.game?.spent?.sweat || 0) > 0;
+  const goTown = () => (townOpen ? setScreen('town') : toast(`Your town opens in week 2, ${8 - st.days.length} more ${8 - st.days.length === 1 ? 'day' : 'days'}. Advanced mode (Settings) shows it now.`, 'info', 3500));
+  const go = (t) => (t === 'town' ? goTown() : setScreen(t));
   const tabs = (tab) => <TabBar tab={tab} go={go} />;
   const open = (s) => { setFrom(screen); setScreen(s); };
 
@@ -195,10 +272,10 @@ export default function App() {
   const alertList = alerts(db, { st, milestone, backupDue, day, doneToday });
   const bellCount = unreadCount(alertList, db.seen);
   const homeProps = {
-    db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, backupDue, weekPlanned: plannedDays.size,
+    db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, quests, backupDue, weekPlanned: plannedDays.size,
     onBell: () => { update((d) => ({ seen: { ...d.seen, ...Object.fromEntries(alertList.map((a) => ['n-' + a.id, true])) } })); open('inbox'); },
     onStart: () => setScreen('checkin'), onSkip: () => setScreen('skip'), onSettings: () => open('settings'),
-    onTown: () => setScreen('town'), onPlan: () => setScreen('plan'), onActivity: () => setScreen('activity'),
+    onTown: goTown, onPlan: () => setScreen('plan'), onActivity: () => setScreen('activity'), onCardio: () => open('cardio'),
     onMilestoneSeen: () => { update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] })); logEvent(`Badge: ${milestone.name}`, milestone.line); fx('success'); },
     avatarSizes: st.days.length >= 8 ? muscleSizes(db.sessions, date) : null,
   };
@@ -207,9 +284,49 @@ export default function App() {
 
   function route() {
   switch (screen) {
+    case 'cardio':
+      return <CardioLog db={db} onBack={() => setScreen(from === 'cardio' ? 'home' : from)} onSave={(entry) => {
+        const next = { ...db, cardio: [...(db.cardio || []), entry] };
+        const g = gain(next);
+        update((d) => ({ cardio: [...(d.cardio || []), entry] }));
+        celebrate(g, `${entry.minutes} min ${entry.activity} logged`);
+        toast(`${entry.minutes} min logged. It counts for your streak.`, 'success');
+        setScreen(from === 'cardio' ? 'home' : from);
+      }} />;
+    case 'flex':
+      return <FlexPoses db={db} onBack={() => setScreen('activity')} onShot={(entry) => update((d) => ({ photoLog: [...(d.photoLog || []), entry] }))} />;
+    case 'forSomeone':
+      return <PlanForSomeone maker={db.profile.name || 'A friend'} onBack={() => setScreen('splits')} />;
+    case 'importPlan':
+      return planIn ? <ImportPlan file={planIn} onBack={() => setScreen('settings')} onApply={({ screener, gentle }) => {
+        const s = { ...planIn.split, id: 'imp' + Date.now(), name: `${planIn.split.name} (from ${planIn.from})` };
+        update((d) => {
+          const splits = [...(d.splits || []), s];
+          if (!d.plan.splitId) splits.unshift({ ...splitFromPlan(d.plan, d.sessions), id: 'prev' + Date.now(), name: d.plan.name + ' (original)' });
+          return { splits, plan: planFromSplit(s, date), profile: { ...d.profile, screener: { ...(d.profile.screener || {}), ...screener }, gentleMode: gentle || d.profile.gentleMode } };
+        });
+        setPlanIn(null); fx('success'); toast(`You’re on ${planIn.from}’s plan. Your old plan is saved in My splits.`, 'success', 4000); setScreen('plan');
+      }} /> : null;
+    case 'splits':
+      return <SplitBuilder db={db} onBack={() => setScreen('plan')} onForSomeone={() => setScreen('forSomeone')}
+        onSaveSplit={(s) => update((d) => ({ splits: [...(d.splits || []).filter((x) => x.id !== s.id), s], ...(d.plan.splitId === s.id ? { plan: { ...planFromSplit(s, d.plan.startedAt || date), cycleDone: d.plan.cycleDone || 0 } } : {}) }))}
+        onSaveExercise={(e) => update((d) => ({ customExercises: [...(d.customExercises || []), e] }))}
+        onKeep={(id) => update((d) => ({ kept: { ...(d.kept || {}), [id]: true } }))}
+        onUse={(s, when) => {
+          update((d) => {
+            const splits = [...(d.splits || []).filter((x) => x.id !== s.id), s];
+            // Keep the plan being left, so switching back is one tap.
+            if (!d.plan.splitId) splits.unshift({ ...splitFromPlan(d.plan, d.sessions), id: 'prev' + Date.now(), name: d.plan.name + ' (original)' });
+            const plan = planFromSplit(s, date);
+            if (when === 'next') { const n = new Date(); n.setDate(n.getDate() + 7); return { splits, pendingPlan: { from: weekStart(n), plan } }; }
+            return { splits, plan, pendingPlan: null };
+          });
+          toast(when === 'next' ? `“${s.name}” starts on Monday.` : `Switched to “${s.name}”. Re-download calendar reminders if you use them.`, 'success', 3500);
+          setScreen('plan');
+        }} />;
     case 'plan':
       return <>
-        <PlanScreen db={db} weekKey={wk} doneDays={doneDays} first={firstPlan} onHome={() => { setFirstPlan(false); setScreen('home'); }}
+        <PlanScreen db={db} weekKey={wk} doneDays={doneDays} first={firstPlan} onSplits={() => setScreen('splits')} onHome={() => { setFirstPlan(false); setScreen('home'); }}
           onToggle={(i, v) => update((d) => ({ overrides: { ...d.overrides, [wk]: { ...(d.overrides[wk] || {}), [i]: v } } }))} />
         {!firstPlan && tabs('plan')}
       </>;
@@ -226,9 +343,9 @@ export default function App() {
         </main>
       );
     case 'warmup':
-      return db.active ? <Warmup active={db.active} gentle={db.profile.gentleMode} onBack={() => { update(() => ({ active: null })); setScreen('home'); }} onStart={() => setScreen('session')} /> : null;
+      return db.active ? <Warmup active={db.active} gentle={db.profile.gentleMode} onBack={() => { update(() => ({ active: null })); setScreen('home'); }} onStart={(warmed) => { if (warmed) update((d) => ({ active: { ...d.active, warmupDone: true } })); setScreen('session'); }} /> : null;
     case 'session':
-      return db.active ? <Session active={db.active} sessions={db.sessions} profile={db.profile} onFinish={finish} onSwap={swap}
+      return db.active ? <Session active={db.active} sessions={db.sessions} profile={db.profile} onFinish={finish} onSwap={swap} onUnit={(id, u) => setProfile({ exUnits: { ...(db.profile.exUnits || {}), [id]: u } })}
         update={(fn) => update((d) => ({ active: fn(d.active) }))} /> : <><Home {...homeProps} />{tabs('home')}</>;
     case 'skip':
       return <SkipScreen checkin={db.checkins.find((c) => c.date === date)} profile={db.profile} tokenLeft={st.tokenLeft} firstTime={!db.seen.skip}
@@ -238,11 +355,11 @@ export default function App() {
     case 'settings':
       return <Settings db={db} onBack={() => setScreen(from === 'settings' ? 'home' : from)} setProfile={setProfile}
         onBackedUp={() => update(() => ({ lastBackup: new Date().toISOString() }))}
-        onRestore={(data) => update(() => ({ ...data, active: null }))} />;
+        onRestore={(data) => update(() => ({ ...data, active: null }))} onImportPlan={(f) => { setPlanIn(f); setScreen('importPlan'); }} />;
     case 'activity':
-      return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onTown={() => setScreen('town')} />{tabs('activity')}</>;
+      return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onCardio={() => open('cardio')} onFlex={() => setScreen('flex')} onTown={goTown} />{tabs('activity')}</>;
     case 'town':
-      return <><TownScreen t={tw} game={game} purse={purse} canBuild={(id) => whyNot(game, id, buildCtx)} onBuild={build} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
+      return <><TownScreen t={tw} game={game} purse={purse} {...townEdit} quests={quests} onTick={tickQuest} chest={chest} onChest={openChest} canBuild={(id) => whyNot(game, id, buildCtx)} onBuild={build} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
         onTrain={() => setScreen(doneToday ? 'home' : 'checkin')} doneToday={doneToday} />{db.profile.avatar && tabs('town')}</>;
     case 'inbox':
       return <Inbox list={alertList} onBack={() => setScreen(from === 'inbox' ? 'home' : from)} onGo={(s) => setScreen(s)} />;
