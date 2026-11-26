@@ -1,4 +1,5 @@
 // F5 session: one exercise at a time, sets pre-filled, ✓ to log, + and − to adjust. No typing needed.
+import { fx, toast } from '../feedback.js';
 import { useEffect, useState } from 'react';
 import { Btn, Sheet, Check, Chevron } from '../ui.jsx';
 import { BY_ID } from '../data/exercises.js';
@@ -25,7 +26,7 @@ export default function Session({ active, sessions, profile, update, onFinish, o
   }, [active.startedAt]);
   useEffect(() => {
     if (!rest) return undefined;
-    if (rest.left <= 0) { setRest(null); return undefined; }
+    if (rest.left <= 0) { setRest(null); fx('timer'); toast('Rest done. Next set!', 'info'); return undefined; }
     const t = setTimeout(() => setRest((r) => r && { ...r, left: r.left - 1 }), 1000);
     return () => clearTimeout(t);
   }, [rest]);
@@ -37,6 +38,7 @@ export default function Session({ active, sessions, profile, update, onFinish, o
   const tick = (kind, i) => {
     const s = item[kind][i];
     editSet(kind, i, { done: !s.done });
+    if (!s.done) fx('done');
     if (!s.done && kind === 'sets') setRest({ left: item.restSec, total: item.restSec });
   };
   const addSet = () => update((a) => ({ ...a, items: a.items.map((it, k) => (k !== a.index ? it : { ...it, sets: [...it.sets, { ...it.sets[it.sets.length - 1], done: false }] })) }));

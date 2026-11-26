@@ -1,4 +1,6 @@
-// Shared bits: Kara, buttons, top bar, tab bar, bottom sheet.
+// Shared bits: Kara, buttons, top bar, tab bar, bottom sheet, toasts.
+import { useEffect, useState } from 'react';
+import { fx, toast, onToast } from './feedback.js';
 
 // F8 moods: determined, cheering, resting, sad. ('happy' is an alias for cheering.)
 export function Kara({ size = 120, mood = 'determined', label = 'Kara the carabao', level = 1 }) {
@@ -39,8 +41,12 @@ export function Kara({ size = 120, mood = 'determined', label = 'Kara the caraba
   );
 }
 
-export function Btn({ children, kind = 'primary', ...p }) {
-  return <button type="button" className={'btn ' + kind} {...p}>{children}</button>;
+// A button that can't be used yet says WHY when tapped (blocked), instead of silently doing nothing.
+export function Btn({ children, kind = 'primary', blocked, onClick, disabled, ...p }) {
+  if (blocked) {
+    return <button type="button" aria-disabled="true" className={'btn ' + kind + ' blocked'} onClick={() => toast(blocked, 'warn')} {...p}>{children}</button>;
+  }
+  return <button type="button" className={'btn ' + kind} disabled={disabled} onClick={onClick} {...p}>{children}</button>;
 }
 
 export function Pill({ on, children, ...p }) {
@@ -61,8 +67,15 @@ export function Steps({ n, of = 5 }) {
   return <div className="steps" aria-label={`Step ${n} of ${of}`}>{Array.from({ length: of }, (_, i) => <span key={i} className={i < n ? 'on' : ''} />)}</div>;
 }
 
+// 5 tabs, balanced around the big check-in button in the middle.
 export function TabBar({ tab, go }) {
-  const tabs = [['home', 'Home', 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['checkin', 'Check in', 'M12 5v14M5 12h14'], ['plan', 'Plan', 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4'], ['activity', 'Activity', 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z']];
+  const tabs = [
+    ['home', 'Home', 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],
+    ['plan', 'Plan', 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4'],
+    ['checkin', 'Check in', 'M12 5v14M5 12h14'],
+    ['town', 'Town', 'M3 21h18M5 21V10l4-3 4 3v11M13 21V6l4-3 4 3v15M8 14h2M16 10h2M16 14h2'],
+    ['activity', 'Activity', 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z'],
+  ];
   return (
     <nav className="tabbar" aria-label="Main">
       {tabs.map(([id, label, d]) => (
@@ -88,3 +101,41 @@ export function Sheet({ title, onClose, children }) {
 
 export const Chevron = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>;
 export const Check = ({ size = 18 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>;
+
+// Toasts: short messages that slide in above the tab bar (what happened, or why you can't go on).
+export function Toaster() {
+  const [list, setList] = useState([]);
+  useEffect(() => onToast((e) => setList((l) => (e.add ? [...l.slice(-2), e.add] : l.filter((x) => x.id !== e.remove)))), []);
+  return (
+    <div className="toaster" role="status" aria-live="polite">
+      {list.map((t) => <div key={t.id} className={'toast ' + t.kind}>{t.kind === 'warn' ? '⚠️ ' : t.kind === 'success' ? '✓ ' : ''}{t.text}</div>)}
+    </div>
+  );
+}
+
+// Every button press: a soft tap sound + tiny vibration, and a ripple where the finger landed.
+export function installPressFeedback() {
+  const onDown = (e) => {
+    const b = e.target.closest?.('button, a, [role="button"]');
+    if (!b || b.disabled) return;
+    fx('tap');
+    const r = b.getBoundingClientRect();
+    const s = document.createElement('span');
+    const size = Math.max(r.width, r.height);
+    s.className = 'ripple';
+    Object.assign(s.style, { width: size + 'px', height: size + 'px', left: e.clientX - r.left - size / 2 + 'px', top: e.clientY - r.top - size / 2 + 'px' });
+    b.appendChild(s);
+    setTimeout(() => s.remove(), 500);
+  };
+  document.addEventListener('pointerdown', onDown, { passive: true });
+  return () => document.removeEventListener('pointerdown', onDown);
+}
+
+export function Bell({ count, onClick }) {
+  return (
+    <button type="button" className="round bell" aria-label={count ? `Notifications, ${count} new` : 'Notifications'} onClick={onClick}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" /></svg>
+      {count > 0 && <i>{count}</i>}
+    </button>
+  );
+}

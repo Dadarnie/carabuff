@@ -1,4 +1,5 @@
 // F2: this week's plan. Tap a future day to switch it between training and planned rest.
+import { toast } from '../feedback.js';
 import { useState } from 'react';
 import { Btn, Check } from '../ui.jsx';
 import { buildICS } from '../io.js';
@@ -24,7 +25,7 @@ export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, fi
           const future = i > today;
           const rest = !day;
           return (
-            <button key={wd} type="button" className={'plan-row' + (rest ? ' rest' : '') + (i === today ? ' today' : '')} disabled={!future} onClick={() => onToggle(i, rest ? 'train' : 'rest')} aria-label={`${wd}: ${rest ? 'Rest day' : day.title}${future ? ', tap to switch' : ''}`}>
+            <button key={wd} type="button" className={'plan-row' + (rest ? ' rest' : '') + (i === today ? ' today' : '')} aria-disabled={!future} onClick={() => { if (!future) { toast(i === today ? 'Today can’t be switched. Check in, or use “Can’t today?” on Home.' : 'Past days can’t change.', 'info'); return; } onToggle(i, rest ? 'train' : 'rest'); toast(`${wd} is now ${rest ? 'a training day' : 'a rest day'}.`, 'success'); }} aria-label={`${wd}: ${rest ? 'Rest day' : day.title}${future ? ', tap to switch' : ''}`}>
               <span className="badge">{wd}</span>
               <span className="grow"><b>{rest ? 'Rest day' : day.title}</b><small>{rest ? 'Planned rest · counts for streak' : `${day.items.length} exercises · ${minutes(day)} min`}</small></span>
               {done && <span className="done-dot"><Check size={16} /></span>}

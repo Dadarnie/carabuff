@@ -3,6 +3,8 @@ import { useRef, useState } from 'react';
 import { Btn, TopBar } from '../ui.jsx';
 import { exportBackup, parseBackup, daysSinceBackup } from '../io.js';
 import { todayISO } from '../plan.js';
+import { enableReminders } from '../notify.js';
+import { toast } from '../feedback.js';
 
 export function download(name, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -56,6 +58,19 @@ export default function Settings({ db, onBack, setProfile, onRestore, onBackedUp
         <Toggle on={!!p.gentleMode} label="Gentle mode" sub="Chair, wall and band moves, longer rests, bigger text. 3 days a week." onChange={(v) => setProfile({ gentleMode: v }, true)} />
         <Toggle on={!!p.quietMode} label="Quiet mode" sub="Prefers machines and floor work over the free-weights area." onChange={(v) => setProfile({ quietMode: v })} />
         <Toggle on={!!p.advanced} label="Advanced mode" sub="Log effort (RPE 1–10) on each set." onChange={(v) => setProfile({ advanced: v })} />
+      </div>
+
+      <span className="label">Reminders and feedback</span>
+      <div className="card white tight">
+        <Toggle on={!!p.reminders} label="Workout reminders" sub="A phone notification on training days, and a streak saver at 8:30 pm if you haven't trained." onChange={async (v) => {
+          if (!v) { setProfile({ reminders: false }); toast('Reminders off.'); return; }
+          const ok = await enableReminders();
+          if (ok) { setProfile({ reminders: true }); toast('Reminders on. Kara will nudge you.', 'success'); }
+          else toast('Notifications are blocked or not available here. Allow them in your phone settings, or use the calendar file on the Plan tab.', 'warn', 4500);
+        }} />
+        {p.reminders && <div className="row-sb toggle-row"><b>Reminder time</b><input type="time" className="time-input" value={p.remindTime || '18:00'} onChange={(e) => setProfile({ remindTime: e.target.value })} aria-label="Reminder time" /></div>}
+        <Toggle on={p.sound !== false} label="Sounds" sub="Soft taps, set ticks, level-ups." onChange={(v) => setProfile({ sound: v })} />
+        <Toggle on={p.haptics !== false} label="Vibration" sub="A tiny buzz when you tap and log." onChange={(v) => setProfile({ haptics: v })} />
       </div>
 
       <span className="label">Your avatar (game mode)</span>

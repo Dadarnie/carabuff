@@ -173,6 +173,19 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail }) 
       const onVis = () => (document.hidden ? stopLoop() : startLoop());
       document.addEventListener('visibilitychange', onVis);
 
+      // A tapped building does a little squash-and-stretch so you can see it was pressed.
+      const bounce = (g) => {
+        if (reduce) return;
+        const s0 = performance.now();
+        const step = (n) => {
+          const k = Math.min(1, (n - s0) / 380), w = Math.sin(k * Math.PI);
+          g.scale.set(1 + 0.12 * w, 1 + 0.22 * w, 1 + 0.12 * w);
+          render();
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
       // Drag to pan, pinch or wheel to zoom, tap to pick.
       const el = renderer.domElement;
       const pointers = new Map();
@@ -205,6 +218,7 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail }) 
           const r = el.getBoundingClientRect();
           ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
           const hit = ray.intersectObjects(pickables, true)[0];
+          if (hit) { let g = hit.object; while (g.parent && !pickables.includes(g)) g = g.parent; bounce(g); }
           onPick(hit ? hit.object.userData.building : null);
         }
       };
@@ -227,6 +241,7 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail }) 
         },
       };
       render();
+      requestAnimationFrame(() => el.classList.add('ready')); // fade the town in
       startLoop();
     }).catch(() => onFail());
     return () => { cancelled = true; api.current?.dispose(); api.current = null; };

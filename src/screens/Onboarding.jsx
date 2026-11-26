@@ -102,7 +102,7 @@ export default function Onboarding({ onDone }) {
       </>}
 
       <div className="bottom">
-        <Btn disabled={!canNext || !canNextStyles} onClick={next}>{step === 5 ? 'See my plan' : step === 4 ? 'Continue' : 'Next'}</Btn>
+        <Btn blocked={!canNext ? 'Tick “I’m 18 or older” to continue.' : !canNextStyles ? 'Pick at least one way you train.' : null} onClick={next}>{step === 5 ? 'See my plan' : step === 4 ? 'Continue' : 'Next'}</Btn>
       </div>
     </main>
   );

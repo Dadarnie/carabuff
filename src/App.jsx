@@ -1,12 +1,15 @@
-// Build step 3: onboarding → plan → home → check-in → warm-up → session → finish.
-import { useState } from 'react';
+// Screen router: onboarding → plan → home → check-in → warm-up → session → finish, plus town, activity, inbox.
+import { useEffect, useState } from 'react';
 import { useStore } from './store.js';
 import { buildPlan, dayFor, keyForWeekday, todayISO, weekStart, weekdayIndex } from './plan.js';
 import { adaptWorkout } from './engine/adapt.js';
 import { prefill, rampSets, isPR } from './engine/session.js';
 import { BY_ID } from './data/exercises.js';
 import { DAYS } from './data/splits.js';
-import { Btn, Kara, TabBar } from './ui.jsx';
+import { Btn, Kara, TabBar, Toaster, installPressFeedback } from './ui.jsx';
+import { fx, toast, setFeedbackPrefs } from './feedback.js';
+import { alerts, unreadCount, scheduleReminders } from './notify.js';
+import Inbox from './screens/Inbox.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import PlanScreen from './screens/PlanScreen.jsx';
 import Home from './screens/Home.jsx';
@@ -38,11 +41,17 @@ export default function App() {
   const [restNote, setRestNote] = useState(null);
   const [summary, setSummary] = useState(null);
   const [missionId, setMissionId] = useState(null);
+  const [from, setFrom] = useState('home'); // where Back goes from the inbox / settings
+
+  useEffect(() => installPressFeedback(), []);
+  setFeedbackPrefs({ sound: db.profile?.sound !== false, haptics: db.profile?.haptics !== false });
+  // Re-plan phone reminders when the log or the plan changes (no-op in the browser).
+  useEffect(() => { scheduleReminders(db); }, [db.sessions.length, db.missions.length, db.profile?.reminders, db.profile?.remindTime, db.plan, db.overrides]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (typeof location !== 'undefined' && location.hash === '#demos') return <DemoGallery />;
 
   if (!db.profile) {
-    return <Onboarding onDone={(profile) => { update(() => ({ profile, plan: buildPlan(profile) })); setFirstPlan(true); setScreen('plan'); }} />;
+    return <><Onboarding onDone={(profile) => { update(() => ({ profile, plan: buildPlan(profile) })); setFirstPlan(true); setScreen('plan'); fx('success'); }} /><Toaster /></>;
   }
 
   const date = todayISO();
@@ -87,13 +96,18 @@ export default function App() {
     const a = db.active;
     const exercises = a.items.map((it) => ({ id: it.id, target: it.target, sets: it.sets.filter((s) => s.done).map(({ reps, weight, rpe }) => (rpe ? { reps, weight, rpe } : { reps, weight })) })).filter((e) => e.sets.length);
     const sets = exercises.reduce((t, e) => t + e.sets.length, 0);
-    if (!sets) { update(() => ({ active: null })); setScreen('home'); return; }
+    if (!sets) {
+      if (!window.confirm('No sets are ticked yet, so nothing will be saved. End this workout?')) return;
+      update(() => ({ active: null })); setScreen('home'); toast('Workout ended. Nothing was saved.', 'info'); return;
+    }
     const prs = exercises.filter((e) => e.sets.some((s) => isPR(e.id, s, db.sessions))).length;
     const mins = Math.max(1, Math.round((Date.now() - Date.parse(a.startedAt)) / 60000));
     const session = { date: a.date, type: db.plan.style, dayKey: a.dayKey, title: a.title, startedAt: a.startedAt, minutes: mins, exercises };
     update((d) => ({ sessions: [...d.sessions, session], active: null }));
     const next = { ...db, sessions: [...db.sessions, session] };
-    setSummary({ title: a.title, minutes: mins, sets, prs, weekDone: new Set([...doneDays, today]).size, weekPlanned: plannedDays.size, streak: streak(next, date).current, ...gain(next) });
+    const g = gain(next);
+    setSummary({ title: a.title, minutes: mins, sets, prs, weekDone: new Set([...doneDays, today]).size, weekPlanned: plannedDays.size, streak: streak(next, date).current, ...g });
+    celebrate(g, `${a.title} done`);
     setScreen('finish');
   };
 
@@ -109,12 +123,23 @@ export default function App() {
     const entry = { date, id: m.id, minutes: mins };
     update((d) => ({ missions: [...d.missions, entry], seen: { ...d.seen, skip: true } }));
     const next = { ...db, missions: [...db.missions, entry] };
-    setSummary({ title: m.name, minutes: mins, mission: true, streak: streak(next, date).current, ...gain(next) });
+    const g = gain(next);
+    setSummary({ title: m.name, minutes: mins, mission: true, streak: streak(next, date).current, ...g });
+    celebrate(g, 'Mission done, streak saved');
     setScreen('finish');
   };
   const skipToday = (reason) => {
     update((d) => ({ skips: [...d.skips.filter((s) => s.date !== date), { date, reason }], seen: { ...d.seen, skip: true } }));
     setScreen('home');
+    toast(st.tokenLeft ? 'Skipped. This week’s rest token covers it.' : 'Skipped. Your streak starts again tomorrow.', 'info');
+  };
+  // Wins get a sound, a toast and a line in the inbox history.
+  const logEvent = (title, body) => update((d) => ({ inbox: [...(d.inbox || []).slice(-40), { id: 'e' + Date.now(), title, body, at: new Date().toISOString(), tone: 'reward' }] }));
+  const celebrate = (g, title) => {
+    if (g.levelUp) { fx('level'); toast(`Level up! Level ${g.level.level} · ${g.level.title}`, 'success', 3500); logEvent(`Level ${g.level.level}: ${g.level.title}`, 'Kara got buffer.'); }
+    else fx('success');
+    if (g.newBuildings > 0) logEvent('New building in your town', 'Go see what was built.');
+    logEvent(title, `+${g.xpGain} XP`);
   };
 
   // Gentle mode changes the program, so it rebuilds the plan (F11).
@@ -126,9 +151,23 @@ export default function App() {
 
   const go = (t) => setScreen(t);
   const tabs = (tab) => <TabBar tab={tab} go={go} />;
+  const open = (s) => { setFrom(screen); setScreen(s); };
 
   document.documentElement.classList.toggle('gentle', !!db.profile.gentleMode);
+  const alertList = alerts(db, { st, milestone, backupDue, day, doneToday });
+  const bellCount = unreadCount(alertList, db.seen);
+  const homeProps = {
+    db, day, doneToday, todayStatus, st, milestone, lvl, tw, bellCount, backupDue, weekPlanned: plannedDays.size,
+    onBell: () => { update((d) => ({ seen: { ...d.seen, ...Object.fromEntries(alertList.map((a) => ['n-' + a.id, true])) } })); open('inbox'); },
+    onStart: () => setScreen('checkin'), onSkip: () => setScreen('skip'), onSettings: () => open('settings'),
+    onTown: () => setScreen('town'), onPlan: () => setScreen('plan'), onActivity: () => setScreen('activity'),
+    onMilestoneSeen: () => { update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] })); logEvent(`Badge: ${milestone.name}`, milestone.line); fx('success'); },
+    avatarSizes: st.days.length >= 8 ? muscleSizes(db.sessions, date) : null,
+  };
 
+  return <>{route()}<Toaster /></>;
+
+  function route() {
   switch (screen) {
     case 'plan':
       return <>
@@ -152,29 +191,27 @@ export default function App() {
       return db.active ? <Warmup active={db.active} gentle={db.profile.gentleMode} onBack={() => { update(() => ({ active: null })); setScreen('home'); }} onStart={() => setScreen('session')} /> : null;
     case 'session':
       return db.active ? <Session active={db.active} sessions={db.sessions} profile={db.profile} onFinish={finish} onSwap={swap}
-        update={(fn) => update((d) => ({ active: fn(d.active) }))} /> : <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} backupDue={backupDue} onSettings={() => setScreen('settings')} lvl={lvl}
-          avatarSizes={st.days.length >= 8 ? muscleSizes(db.sessions, date) : null} onTown={() => setScreen('town')} />;
+        update={(fn) => update((d) => ({ active: fn(d.active) }))} /> : <><Home {...homeProps} />{tabs('home')}</>;
     case 'skip':
       return <SkipScreen checkin={db.checkins.find((c) => c.date === date)} profile={db.profile} tokenLeft={st.tokenLeft} firstTime={!db.seen.skip}
         onBack={() => setScreen('home')} onMission={(id) => { setMissionId(id); setScreen('mission'); }} onSkip={skipToday} />;
     case 'mission':
       return <MissionScreen mission={MISSIONS.find((m) => m.id === missionId)} onBack={() => setScreen('skip')} onDone={doMission} />;
     case 'settings':
-      return <Settings db={db} onBack={() => setScreen('home')} setProfile={setProfile}
+      return <Settings db={db} onBack={() => setScreen(from === 'settings' ? 'home' : from)} setProfile={setProfile}
         onBackedUp={() => update(() => ({ lastBackup: new Date().toISOString() }))}
         onRestore={(data) => update(() => ({ ...data, active: null }))} />;
     case 'activity':
       return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onTown={() => setScreen('town')} />{tabs('activity')}</>;
     case 'town':
-      return <TownScreen t={tw} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} onPickAvatar={(a) => setProfile({ avatar: a })}
-        onBack={() => setScreen('activity')} onTrain={() => setScreen(doneToday ? 'home' : 'checkin')} />;
+      return <><TownScreen t={tw} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
+        onTrain={() => setScreen(doneToday ? 'home' : 'checkin')} doneToday={doneToday} />{db.profile.avatar && tabs('town')}</>;
+    case 'inbox':
+      return <Inbox list={alertList} onBack={() => setScreen(from === 'inbox' ? 'home' : from)} onGo={(s) => setScreen(s)} />;
     case 'finish':
       return <Finish summary={summary} onDone={() => setScreen('home')} />;
     default:
-      return <>
-        <Home db={db} day={day} doneToday={doneToday} todayStatus={todayStatus} st={st} milestone={milestone} onStart={() => setScreen('checkin')} onSkip={() => setScreen('skip')} onMilestoneSeen={() => update((d) => ({ badges: [...d.badges, { id: milestone.id, earnedAt: date }] }))} backupDue={backupDue} onSettings={() => setScreen('settings')} lvl={lvl}
-          avatarSizes={st.days.length >= 8 ? muscleSizes(db.sessions, date) : null} onTown={() => setScreen('town')} />
-        {tabs('home')}
-      </>;
+      return <><Home {...homeProps} />{tabs('home')}</>;
+  }
   }
 }

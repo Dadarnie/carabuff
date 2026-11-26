@@ -614,3 +614,24 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Lateral raise:** the arm stays straight and goes out to the side. In 2D it looks shorter (`straightArms`) instead of bending like a curl, and 3D adds the sideways reach at full arm length (tested).
 - **2026-11-26, game mode (decided, being planned):** the owner wants a game that keeps people training. It combines a gym-simulator avatar that gets visibly buffer from REAL logged training with a Clash of Clans-style base or gym town, built with resources earned from workouts, check-ins and missions, plus daily quests and timers. It will be **part of Carabuff**, growing F13 XP and the F14 town, not a separate game. The art style is chunky and isometric (Clucky-inspired mood, our own art). The plan is being written in a separate session as `game-mode-plan.md`. Decided the same day: solo first (social later), free with no pay-to-win, honor system for logged workouts, and a 3D isometric town. Choosing 3D approves three.js (0.187.0) for the town as well as the exercise demos.
 - **2026-11-26, game mode G1 built:** the 3D isometric town, an avatar body grown from real training, a man/woman choice and a 2D avatar card on Home. Details are in `game-mode-plan.md` under Progress. three.js is now used for the town as well, as the owner approved.
+- **2026-11-26, "life" and usability pass (owner request):**
+  - **Sounds** are synthesized with Web Audio (no files): tap, set done, success, level up, rest-timer end, and an error buzz.
+  - **Vibration** uses `navigator.vibrate` (VIBRATE permission added). Both can be turned off in Settings.
+  - **Every tap** shrinks the button slightly and shows a ripple.
+  - **Screens** fade up as they open, with their cards following one by one.
+  - **Gradients** on hero cards, buttons and the page. All motion turns off with reduced motion.
+  - **Toasts** show what happened, and **why you can't go on**. Blocked buttons now explain themselves instead of staying grey:
+    - onboarding: "Tick 18+", "pick a style"
+    - check-in: lists what's missing
+    - past plan days, dimmed missions
+    - rest timer done, skip, a workout ended with nothing logged (asks first)
+  - **Bottom nav: 5 tabs** — Home · Plan · (+) Check in · Town · Activity. Town replaces Family until Phase 3.
+  - **Home dashboard:**
+    - **Header:** streak, bell and settings.
+    - **Hero card:** today's workout with its time, the week strip, and the Start button inside it. A "Can't today?" link goes to Skip.
+    - **3 tiles:** workouts this week, level with XP bar, and town progress (each opens its tab).
+    - Kara's line, and the avatar card.
+  - **Notifications:**
+    - **Bell inbox:** what needs you now (today's workout, streak at risk after 6 pm, backup due, turn on reminders), plus recent wins (level-ups, badges, workouts) with an unread badge.
+    - **Phone reminders:** with `@capacitor/local-notifications` **8.3.1** (approved, pinned). Re-planned for the next 7 days on every app start and after each workout or mission. One at the user's reminder time on training days, and a streak saver at 8:30 pm, skipped on days already done. Turned on in Settings, which asks for permission (POST_NOTIFICATIONS added). No server.
+  - **Town:** a sky-to-grass gradient behind the scene, the town fades in, tapped buildings squash and stretch with a pop sound, info cards pop in, locked ones say what level unlocks them, and the "Next:" building shows under the town.

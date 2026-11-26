@@ -1,4 +1,5 @@
 // F6: skipping is earned. A 5-min mission keeps the streak; a reason or "skip anyway" uses the token.
+import { toast } from '../feedback.js';
 import { useEffect, useState } from 'react';
 import { Btn, Kara, TopBar, Check } from '../ui.jsx';
 import Demo from './Demo.jsx';
@@ -19,7 +20,7 @@ export function SkipScreen({ checkin, profile, tokenLeft, firstTime, onBack, onM
       <span className="label">Do a mini mission (keeps your streak)</span>
       <div className="stack tight">
         {missions.map((m) => (
-          <button key={m.id} type="button" className={'mission' + (m.id === defaultId ? ' best' : '') + (m.dim ? ' dim' : '')} disabled={m.dim} onClick={() => onMission(m.id)}>
+          <button key={m.id} type="button" className={'mission' + (m.id === defaultId ? ' best' : '') + (m.dim ? ' dim' : '')} aria-disabled={m.dim} onClick={() => (m.dim ? toast(`${m.name}: ${m.why}. Pick another one.`, 'warn') : onMission(m.id))}>
             <span className="grow"><b>{m.name}</b><small>{m.why || m.dose}</small></span>
             {m.id === defaultId && <span className="chip green">Kara’s pick</span>}
           </button>

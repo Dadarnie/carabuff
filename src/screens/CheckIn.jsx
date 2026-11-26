@@ -57,7 +57,7 @@ export default function CheckIn({ onBack, onDone }) {
       <small className="muted">Carabuff adapts for comfort and safety. It is not medical advice.</small>
 
       <div className="bottom">
-        <Btn disabled={!ready} onClick={() => onDone({ mood, energy, pain })}>{sharp.length ? 'Okay, rest today' : 'Build today’s workout'}</Btn>
+        <Btn blocked={ready ? null : `Almost: ${[!mood && 'pick a mood', !energy && 'pick your energy', !pain && 'tap “No pain” or a sore spot'].filter(Boolean).join(', ')}.`} onClick={() => onDone({ mood, energy, pain })}>{sharp.length ? 'Okay, rest today' : 'Build today’s workout'}</Btn>
       </div>
     </main>
   );

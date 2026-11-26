@@ -1,0 +1,35 @@
+// Notifications inbox (the bell): what needs you now, then recent wins. Tap one to go there.
+import { TopBar, Kara } from '../ui.jsx';
+
+const ICON = { warn: '🔥', info: '💬', reward: '⭐' };
+
+export default function Inbox({ list, onBack, onGo }) {
+  const now = list.filter((a) => !a.past), past = list.filter((a) => a.past);
+  return (
+    <main className="screen">
+      <TopBar onBack={onBack} title="Notifications" />
+      {list.length === 0 && (
+        <div className="center-col empty">
+          <Kara size={110} mood="resting" label="Kara resting" />
+          <b>All caught up</b>
+          <small className="muted">Reminders, badges and level-ups show up here.</small>
+        </div>
+      )}
+      {now.length > 0 && <span className="label">Now</span>}
+      {now.map((a) => (
+        <button key={a.id} type="button" className={'note ' + a.tone} onClick={() => onGo(a.go)}>
+          <span className="note-icon" aria-hidden="true">{ICON[a.tone] || '💬'}</span>
+          <span className="grow"><b>{a.title}</b><small>{a.body}</small></span>
+          <span className="note-go" aria-hidden="true">›</span>
+        </button>
+      ))}
+      {past.length > 0 && <span className="label">Recent</span>}
+      {past.map((a) => (
+        <div key={a.id} className="note past">
+          <span className="note-icon" aria-hidden="true">{ICON[a.tone] || '⭐'}</span>
+          <span className="grow"><b>{a.title}</b><small>{a.body}{a.at ? ` · ${new Date(a.at).toLocaleDateString('en', { month: 'short', day: 'numeric' })}` : ''}</small></span>
+        </div>
+      ))}
+    </main>
+  );
+}

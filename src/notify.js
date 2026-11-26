@@ -1,0 +1,61 @@
+// Notifications. Two parts:
+// 1) In-app inbox (the bell): alerts worked out from the current state, plus a small stored history.
+// 2) Phone reminders (Android APK) with @capacitor/local-notifications, scheduled on the phone (no server).
+//    Re-planned for the next 7 days whenever the app opens or a workout/mission is saved, so a day
+//    that's already done never gets a reminder.
+import { Capacitor } from '@capacitor/core';
+import { LocalNotifications } from '@capacitor/local-notifications';
+import { dayFor, keyForWeekday, todayISO, weekStart, weekdayIndex } from './plan.js';
+
+const native = () => { try { return Capacitor.isNativePlatform(); } catch { return false; } };
+
+// Alerts for the bell, newest first: { id, title, body, go (screen), tone }.
+export function alerts(db, { st, milestone, backupDue, day, doneToday, now = new Date() }) {
+  const out = [];
+  if (milestone) out.push({ id: 'ms-' + milestone.id, title: `New badge: ${milestone.name}`, body: milestone.line, go: 'home', tone: 'reward' });
+  if (day && !doneToday) {
+    out.push({ id: 'train-' + todayISO(now), title: `${day.title} today`, body: 'Check in and Kara sets it up. 3 taps.', go: 'checkin', tone: 'info' });
+    if (now.getHours() >= 18 && st.current > 0) out.push({ id: 'risk-' + todayISO(now), title: 'Keep your streak', body: `${st.current}-day streak. A 5-minute mission saves it.`, go: 'skip', tone: 'warn' });
+  }
+  if (backupDue) out.push({ id: 'backup', title: 'Back up your data', body: 'Everything lives only on this phone.', go: 'settings', tone: 'info' });
+  if (db.profile && !db.profile.reminders && !db.seen?.remindAsk) out.push({ id: 'remind-ask', title: 'Turn on reminders?', body: 'Kara can nudge you on training days.', go: 'settings', tone: 'info' });
+  for (const h of (db.inbox || []).slice(-15).reverse()) out.push({ ...h, tone: h.tone || 'reward', past: true });
+  return out;
+}
+
+export const unreadCount = (list, seen = {}) => list.filter((a) => !a.past && !seen['n-' + a.id]).length;
+
+// Ask the phone for permission. Returns true if allowed (always false in the browser).
+export async function enableReminders() {
+  if (!native()) return false;
+  try {
+    const p = await LocalNotifications.requestPermissions();
+    return p.display === 'granted';
+  } catch { return false; }
+}
+
+// Plan the next 7 days of phone reminders from the current log.
+export async function scheduleReminders(db, now = new Date()) {
+  if (!native() || !db.profile?.reminders) return 0;
+  try {
+    const pending = await LocalNotifications.getPending();
+    if (pending.notifications.length) await LocalNotifications.cancel({ notifications: pending.notifications.map((n) => ({ id: n.id })) });
+    const [hh, mm] = (db.profile.remindTime || '18:00').split(':').map(Number);
+    const done = new Set([...(db.sessions || []), ...(db.missions || [])].map((s) => s.date));
+    const list = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(now); d.setDate(d.getDate() + i);
+      const iso = todayISO(d);
+      if (done.has(iso)) continue;
+      const key = keyForWeekday(db.plan, weekdayIndex(d), db.overrides?.[weekStart(d)] || {});
+      if (!key) continue;
+      const title = dayFor(key, db.sessions)?.title || 'Workout';
+      const at = new Date(d); at.setHours(hh, mm, 0, 0);
+      if (at > now) list.push({ id: 1000 + i, title: `${title} today 💪`, body: 'Kara is waiting. Check in and start.', schedule: { at } });
+      const save = new Date(d); save.setHours(20, 30, 0, 0);
+      if (save > now) list.push({ id: 2000 + i, title: 'Keep your streak', body: 'Not today? A 5-minute mission still counts.', schedule: { at: save } });
+    }
+    if (list.length) await LocalNotifications.schedule({ notifications: list });
+    return list.length;
+  } catch { return 0; }
+}
