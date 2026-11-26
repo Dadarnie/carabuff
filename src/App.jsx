@@ -6,8 +6,8 @@ import { adaptWorkout } from './engine/adapt.js';
 import { prefill, rampSets, isPR } from './engine/session.js';
 import { BY_ID } from './data/exercises.js';
 import { DAYS } from './data/splits.js';
-import { Btn, Kara, TabBar, Toaster, installPressFeedback } from './ui.jsx';
-import { fx, toast, setFeedbackPrefs } from './feedback.js';
+import { Btn, Kara, TabBar, Toaster, Revealer, installPressFeedback } from './ui.jsx';
+import { fx, toast, reveal, setFeedbackPrefs } from './feedback.js';
 import { alerts, unreadCount, scheduleReminders } from './notify.js';
 import Inbox from './screens/Inbox.jsx';
 import Onboarding from './screens/Onboarding.jsx';
@@ -24,7 +24,8 @@ import { streak, newMilestones } from './engine/streak.js';
 import Settings from './screens/Settings.jsx';
 import { daysSinceBackup } from './io.js';
 import { historyFor } from './engine/session.js';
-import { xpTotal, levelFor, town, badges } from './engine/xp.js';
+import { xpTotal, levelFor, town, badges, TOWN } from './engine/xp.js';
+import { initGame, settle, wallet, whyNot, startBuild, rush, earned, buildHours, baseSize, HQ } from './engine/build.js';
 import TownScreen from './screens/TownScreen.jsx';
 import { muscleSizes } from './engine/avatar.js';
 import DemoGallery from './screens/DemoGallery.jsx';
@@ -44,9 +45,28 @@ export default function App() {
   const [from, setFrom] = useState('home'); // where Back goes from the inbox / settings
 
   useEffect(() => installPressFeedback(), []);
+  // Game mode G2: re-render every 30 s so build timers count down; start the town on first run;
+  // save a build once its time is up and say so.
+  const [, setTick] = useState(0);
+  useEffect(() => { const t = setInterval(() => setTick((n) => n + 1), 30000); return () => clearInterval(t); }, []);
+  const doneJob = db.game?.job && db.game.job.endsAt <= Date.now() ? db.game.job : null;
+  useEffect(() => {
+    if (!db.profile) return;
+    if (!db.game) {
+      const d = todayISO();
+      const unl = town(levelFor(xpTotal(db, d)).level, streak(db, d).best).list.filter((b) => b.open).map((b) => b.id);
+      update(() => ({ game: initGame(unl, Date.now()) }));
+    } else if (doneJob) {
+      const name = TOWN.find((b) => b.id === doneJob.id).name;
+      update((d) => ({ game: settle(d.game, Date.now()), inbox: [...(d.inbox || []).filter((e) => e.id !== 'b' + doneJob.endsAt).slice(-40), { id: 'b' + doneJob.endsAt, title: `${name} built`, body: doneJob.to > 1 ? `Now level ${doneJob.to}.` : 'Come see your town.', at: new Date().toISOString(), tone: 'reward' }] }));
+      const msg = `${name} ${doneJob.to > 1 ? `is now level ${doneJob.to}` : 'is built'}!`;
+      if (['session', 'warmup'].includes(screen)) toast('🔨 ' + msg, 'success', 3500); // don't interrupt a workout
+      else { fx('success'); reveal({ title: 'Build finished!', icon: '🔨', sub: msg }); }
+    }
+  }, [!!db.profile, !!db.game, doneJob?.endsAt]); // eslint-disable-line react-hooks/exhaustive-deps
   setFeedbackPrefs({ sound: db.profile?.sound !== false, haptics: db.profile?.haptics !== false });
   // Re-plan phone reminders when the log or the plan changes (no-op in the browser).
-  useEffect(() => { scheduleReminders(db); }, [db.sessions.length, db.missions.length, db.profile?.reminders, db.profile?.remindTime, db.plan, db.overrides]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { scheduleReminders(db); }, [db.sessions.length, db.missions.length, db.profile?.reminders, db.profile?.remindTime, db.plan, db.overrides, db.game?.job?.endsAt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (typeof location !== 'undefined' && location.hash === '#demos') return <DemoGallery />;
 
@@ -69,13 +89,28 @@ export default function App() {
   const milestone = newMilestones(st.best, db.badges)[0] || null;
   const xp = xpTotal(db, date);
   const lvl = levelFor(xp);
-  const tw = town(lvl.level, st.best);
+  const unl = town(lvl.level, st.best); // what's unlocked (F14)
+  // G2: what's actually built comes from the game state; unlocking only lets you build it.
+  const now = Date.now();
+  const game = settle(db.game || initGame([], now), now);
+  const purse = wallet(game, db, date);
+  const unlocked = unl.list.filter((b) => b.open).map((b) => b.id);
+  const buildCtx = { now, unlocked, playerLevel: lvl.level, sweat: purse.sweat };
+  const tw = { ...unl, built: Object.keys(game.levels).length, base: baseSize(game.levels[HQ]),
+    list: unl.list.map((b) => ({ ...b, unlocked: b.open, open: !!game.levels[b.id], lvl: game.levels[b.id] || 0, building: game.job?.id === b.id })) };
   // XP and level before → after a workout or mission, for the finish screen (F13).
   const gain = (next) => {
     const after = xpTotal(next, date);
     const l = levelFor(after);
     const t2 = town(l.level, streak(next, date).best);
-    return { xpGain: after - xp, level: l, levelUp: l.level > lvl.level, nextBuilding: t2.nextByLevel, newBuildings: t2.built - tw.built };
+    return { xpGain: after - xp, sweatGain: earned(next, date).sweat - earned(db, date).sweat, level: l, levelUp: l.level > lvl.level, nextBuilding: t2.nextByLevel, newBuildings: t2.built - unl.built };
+  };
+  const build = (id) => {
+    const why = whyNot(game, id, buildCtx);
+    if (why) { toast(why, 'warn'); return; }
+    const name = TOWN.find((b) => b.id === id).name;
+    update((d) => ({ game: startBuild(settle(d.game || game, now), id, buildCtx) }));
+    toast(`🔨 Building ${name}: ${buildHours((game.levels[id] || 0) + 1)} h. Finish a workout to complete it now.`, 'success', 3500);
   };
 
   const startFromCheckin = (checkin) => {
@@ -103,11 +138,14 @@ export default function App() {
     const prs = exercises.filter((e) => e.sets.some((s) => isPR(e.id, s, db.sessions))).length;
     const mins = Math.max(1, Math.round((Date.now() - Date.parse(a.startedAt)) / 60000));
     const session = { date: a.date, type: db.plan.style, dayKey: a.dayKey, title: a.title, startedAt: a.startedAt, minutes: mins, exercises };
-    update((d) => ({ sessions: [...d.sessions, session], active: null }));
+    const r = rush(game, Date.now()); // the workout finishes the running build (G2)
+    update((d) => ({ sessions: [...d.sessions, session], active: null, game: r.game }));
     const next = { ...db, sessions: [...db.sessions, session] };
     const g = gain(next);
-    setSummary({ title: a.title, minutes: mins, sets, prs, weekDone: new Set([...doneDays, today]).size, weekPlanned: plannedDays.size, streak: streak(next, date).current, ...g });
+    const rushed = r.rushed && { name: TOWN.find((b) => b.id === r.rushed.id).name, to: r.rushed.to };
+    setSummary({ title: a.title, minutes: mins, sets, prs, weekDone: new Set([...doneDays, today]).size, weekPlanned: plannedDays.size, streak: streak(next, date).current, rushed, ...g });
     celebrate(g, `${a.title} done`);
+    if (rushed) { logEvent(`${rushed.name} built`, 'Your workout finished the build.'); reveal({ title: 'Build finished!', icon: '🔨', sub: `Your workout finished it: ${rushed.name}${rushed.to > 1 ? ` is now level ${rushed.to}` : ' is ready'}.` }); }
     setScreen('finish');
   };
 
@@ -134,12 +172,12 @@ export default function App() {
     toast(st.tokenLeft ? 'Skipped. This week’s rest token covers it.' : 'Skipped. Your streak starts again tomorrow.', 'info');
   };
   // Wins get a sound, a toast and a line in the inbox history.
-  const logEvent = (title, body) => update((d) => ({ inbox: [...(d.inbox || []).slice(-40), { id: 'e' + Date.now(), title, body, at: new Date().toISOString(), tone: 'reward' }] }));
+  const logEvent = (title, body) => update((d) => ({ inbox: [...(d.inbox || []).slice(-40), { id: 'e' + Date.now() + Math.random().toString(36).slice(2, 6), title, body, at: new Date().toISOString(), tone: 'reward' }] }));
   const celebrate = (g, title) => {
-    if (g.levelUp) { fx('level'); toast(`Level up! Level ${g.level.level} · ${g.level.title}`, 'success', 3500); logEvent(`Level ${g.level.level}: ${g.level.title}`, 'Kara got buffer.'); }
+    if (g.levelUp) { fx('level'); reveal({ title: 'Level up!', icon: 'kara', level: g.level.level, sub: `Level ${g.level.level} · ${g.level.title}. Kara got buffer.` }); logEvent(`Level ${g.level.level}: ${g.level.title}`, 'Kara got buffer.'); }
     else fx('success');
-    if (g.newBuildings > 0) logEvent('New building in your town', 'Go see what was built.');
-    logEvent(title, `+${g.xpGain} XP`);
+    if (g.newBuildings > 0) logEvent('New building unlocked', 'Spend Sweat to build it in your town.');
+    logEvent(title, `+${g.xpGain} XP · +${g.sweatGain} Sweat`);
   };
 
   // Gentle mode changes the program, so it rebuilds the plan (F11).
@@ -157,7 +195,7 @@ export default function App() {
   const alertList = alerts(db, { st, milestone, backupDue, day, doneToday });
   const bellCount = unreadCount(alertList, db.seen);
   const homeProps = {
-    db, day, doneToday, todayStatus, st, milestone, lvl, tw, bellCount, backupDue, weekPlanned: plannedDays.size,
+    db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, backupDue, weekPlanned: plannedDays.size,
     onBell: () => { update((d) => ({ seen: { ...d.seen, ...Object.fromEntries(alertList.map((a) => ['n-' + a.id, true])) } })); open('inbox'); },
     onStart: () => setScreen('checkin'), onSkip: () => setScreen('skip'), onSettings: () => open('settings'),
     onTown: () => setScreen('town'), onPlan: () => setScreen('plan'), onActivity: () => setScreen('activity'),
@@ -165,7 +203,7 @@ export default function App() {
     avatarSizes: st.days.length >= 8 ? muscleSizes(db.sessions, date) : null,
   };
 
-  return <>{route()}<Toaster /></>;
+  return <>{route()}<Toaster /><Revealer /></>;
 
   function route() {
   switch (screen) {
@@ -204,7 +242,7 @@ export default function App() {
     case 'activity':
       return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onTown={() => setScreen('town')} />{tabs('activity')}</>;
     case 'town':
-      return <><TownScreen t={tw} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
+      return <><TownScreen t={tw} game={game} purse={purse} canBuild={(id) => whyNot(game, id, buildCtx)} onBuild={build} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
         onTrain={() => setScreen(doneToday ? 'home' : 'checkin')} doneToday={doneToday} />{db.profile.avatar && tabs('town')}</>;
     case 'inbox':
       return <Inbox list={alertList} onBack={() => setScreen(from === 'inbox' ? 'home' : from)} onGo={(s) => setScreen(s)} />;

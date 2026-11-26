@@ -1,13 +1,20 @@
-// Home dashboard: the important things at a glance, one main action.
-// Top: greeting, streak, bell, settings. Hero: today's workout with the Start button inside.
-// Then 3 quick tiles (this week, level, town), Kara's line, and the avatar card.
-import { Btn, Kara, Check, Bell } from '../ui.jsx';
+// Home dashboard, laid out like a game lobby over a full-screen 3D gym (2D picture without WebGL):
+// top: HUD, greeting, streak, bell, settings. Right: small widgets (week, town, avatar). Middle: open, so the gym shows.
+// Bottom: Kara's line, then today's card with the one main action. Backup reminders live in the bell.
+import { lazy, Suspense, useState } from 'react';
+import { Btn, Kara, Check, Bell, Hud } from '../ui.jsx';
+import { fx } from '../feedback.js';
 import { WEEKDAYS, minutes, weekdayIndex, todayISO } from '../plan.js';
 import { karaSay } from '../data/kara.js';
 import { Avatar2D } from './Avatar2D.jsx';
-import { GROUPS } from '../engine/avatar.js';
+import GymScene from './GymScene.jsx';
 
-export default function Home({ db, day, doneToday, todayStatus, st, milestone, lvl, tw, bellCount, onBell, onStart, onSkip, onMilestoneSeen, onSettings, onTown, onPlan, onActivity, avatarSizes, backupDue, weekPlanned }) {
+const GymBackdrop3D = lazy(() => import('./GymBackdrop3D.jsx'));
+const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
+
+export default function Home({ db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, onBell, onStart, onSkip, onMilestoneSeen, onSettings, onTown, onPlan, onActivity, avatarSizes, weekPlanned }) {
+  const [use3d, setUse3d] = useState(webgl);
+  const [pets, setPets] = useState(0); // taps on Kara: she hops and says another line
   const now = new Date();
   const hour = now.getHours();
   const p = db.profile;
@@ -15,13 +22,19 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
   const state = doneToday ? 'done' : todayStatus === 'token' || todayStatus === 'missed' ? 'skipped' : day ? 'train' : 'rest';
   const early = st.best < 90;
   const moment = { done: missionToday ? 'streakSaved' : 'done', skipped: 'skip', rest: 'restDay', train: early ? 'early' : 'gymDay' }[state];
-  const say = milestone ? { mood: 'cheering', line: milestone.line } : karaSay(moment, { voice: p.voice, gentleMode: p.gentleMode, date: todayISO(now) });
+  const say = milestone ? { mood: 'cheering', line: milestone.line } : karaSay(moment, { voice: p.voice, gentleMode: p.gentleMode, date: todayISO(now) + (pets ? '#' + pets : '') });
+  const mood = pets && !milestone ? 'cheering' : say.mood;
   const byDate = Object.fromEntries(st.days.map((d) => [d.date, d.status]));
   const today = weekdayIndex(now);
   const doneWeek = st.week.filter((d) => ['train', 'mission'].includes(byDate[d])).length;
 
   return (
+    <>
+    <div className="dash-bg" aria-hidden="true">
+      {use3d ? <Suspense fallback={<GymScene />}><GymBackdrop3D onFail={() => setUse3d(false)} /></Suspense> : <GymScene />}
+    </div>
     <main className="screen with-tabs dash">
+      <Hud lvl={lvl} sweat={purse.sweat} coins={purse.coins} onLevel={onActivity} />
       <header className="dash-head">
         <div>
           <span className="label">{now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
@@ -39,7 +52,35 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
         </div>
       </header>
 
-      {/* Hero: today. The main action lives inside it. */}
+      {/* Small widgets on the right, like a game's side buttons. The middle stays open for the gym. */}
+      <nav className="dash-side" aria-label="Quick links">
+        <button type="button" className="widget" onClick={onPlan} aria-label={`This week: ${doneWeek} of ${Math.max(weekPlanned, doneWeek)} workouts`}>
+          <span className="w-ic" aria-hidden="true">📅</span><b>{doneWeek}/{Math.max(weekPlanned, doneWeek)}</b><small>week</small>
+        </button>
+        <button type="button" className="widget" onClick={onTown} aria-label={`Town: ${tw.built} of ${tw.list.length} built`}>
+          <span className="w-ic" aria-hidden="true">🏘️</span><b>{tw.built}/{tw.list.length}</b><small>town</small>
+        </button>
+        {avatarSizes && p.avatar && <button type="button" className="widget" onClick={onTown} aria-label="Your avatar">
+          <Avatar2D sizes={avatarSizes} avatar={p.avatar} size={30} /><small>you</small>
+        </button>}
+      </nav>
+      <div className="dash-spacer" />
+
+
+      {/* Kara talks from the gym: a speech bubble over the 3D Kara (with a small 2D Kara when there's no 3D). Tap for another line. */}
+      <div className={'kara-bubble' + (milestone ? ' celebrate' : '')}>
+        {!use3d && <button type="button" className="kara-pet" aria-label="Tap Kara" title="Tap Kara" onClick={() => { setPets((n) => n + 1); fx('pop'); }}>
+          <span key={pets} className={'kara-body' + (pets ? ' hop' : '')}><Kara size={48} mood={mood} level={lvl.level} label="" /></span>
+        </button>}
+        <div className="grow" role={use3d ? 'button' : undefined} tabIndex={use3d ? 0 : undefined} aria-label={use3d ? 'Kara says. Tap for another line.' : undefined}
+          onClick={use3d && !milestone ? () => { setPets((n) => n + 1); fx('pop'); } : undefined}>
+          {milestone && <b>Badge: {milestone.name}</b>}
+          <p key={pets} className={'kara-line' + (pets ? ' swap' : '')}>{say.line}</p>
+          {milestone && <button type="button" className="link" onClick={onMilestoneSeen}>Thanks, Kara</button>}
+        </div>
+      </div>
+
+      {/* Today, at the bottom near your thumb, with the main action inside. */}
       <section className={'card hero hero-today s-' + state}>
         <div className="row-sb">
           <span className="eyebrow light">{early ? `Day ${Math.max(1, st.current)} of 90` : 'Today'}</span>
@@ -68,38 +109,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
         {state === 'skipped' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onStart}>Changed my mind, let’s train</Btn></div>}
         {state === 'done' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onTown}>See your town</Btn></div>}
       </section>
-
-      {/* Quick tiles: tap to jump. */}
-      <div className="tiles">
-        <button type="button" className="tile" onClick={onPlan}>
-          <small>This week</small><b>{doneWeek}<span>/{Math.max(weekPlanned, doneWeek)}</span></b><em>workouts</em>
-        </button>
-        <button type="button" className="tile" onClick={onActivity}>
-          <small>Level {lvl.level}</small><b className="lvl">{lvl.title}</b>
-          <span className="xp-bar"><i style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} /></span>
-        </button>
-        <button type="button" className="tile" onClick={onTown}>
-          <small>Town</small><b>{tw.built}<span>/{tw.list.length}</span></b><em>built</em>
-        </button>
-      </div>
-
-      <div className={'card row-c kara-strip ' + (milestone ? 'celebrate' : 'white')}>
-        <Kara size={64} mood={say.mood} level={lvl.level} label={`Kara, ${say.mood}`} />
-        <div className="grow">
-          {milestone && <b>Badge: {milestone.name}</b>}
-          <p className="kara-line">{say.line}</p>
-          {milestone && <button type="button" className="link" onClick={onMilestoneSeen}>Thanks, Kara</button>}
-        </div>
-      </div>
-
-      {avatarSizes && p.avatar && (
-        <button type="button" className="card white row-c avatar-card" onClick={onTown} aria-label="Your avatar and town">
-          <Avatar2D sizes={avatarSizes} avatar={p.avatar} size={54} />
-          <span className="grow"><b>Your body is growing</b><small className="muted">{GROUPS.filter((g) => avatarSizes[g].level > 0).length} of 6 muscle groups trained · see your town ›</small></span>
-        </button>
-      )}
-
-      {backupDue && <button type="button" className="card tint row-c backup-nudge" onClick={onSettings}><b className="grow">Back up your data</b><small className="muted">It only lives on this phone ›</small></button>}
     </main>
+    </>
   );
 }

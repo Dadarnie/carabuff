@@ -6,7 +6,7 @@ import { dayStatuses, streak, MILESTONES } from './streak.js';
 export const XP = { checkin: 5, session: 50, mission: 25, honestRest: 10, pr: 20 };
 
 // PRs in date order: weight × reps beats every earlier set of that exercise (not on the first time).
-function prEvents(sessions) {
+export function prEvents(sessions) {
   const best = {};
   const out = [];
   for (const s of [...sessions].sort((a, b) => (a.date < b.date ? -1 : 1))) {
@@ -19,9 +19,15 @@ function prEvents(sessions) {
   return out;
 }
 
+// Rest days with a check-in (honest rest). Also earns coins in game mode.
+export function honestRests(db, today) {
+  const checkinDates = new Set((db.checkins || []).map((c) => c.date));
+  return dayStatuses(db, today).filter((d) => d.status === 'rest' && checkinDates.has(d.date)).length;
+}
+
 export function xpTotal(db, today) {
   const checkinDates = new Set((db.checkins || []).map((c) => c.date));
-  const rests = dayStatuses(db, today).filter((d) => d.status === 'rest' && checkinDates.has(d.date)).length;
+  const rests = honestRests(db, today);
   return checkinDates.size * XP.checkin
     + (db.sessions || []).length * XP.session
     + (db.missions || []).length * XP.mission
@@ -61,14 +67,15 @@ export function badges(db, today) {
   return list.map((b) => ({ ...b, earned: b.earned || null }));
 }
 
-// F14: 10 buildings, unlocked by level or by the best streak.
+// F14: 10 buildings, unlocked by level or by the best streak. Game mode G2: unlocking lets you build it
+// (with Sweat and a timer, see build.js). The town gym is the Gym HQ and is there from the start.
 export const TOWN = [
   { id: 'hut', name: 'Kara’s hut', level: 1 },
   { id: 'garden', name: 'Garden', level: 2 },
   { id: 'well', name: 'Water well', streak: 7 },
   { id: 'court', name: 'Basketball court', level: 4 },
   { id: 'shop', name: 'Corner shop', level: 5 },
-  { id: 'gym', name: 'Town gym', level: 7 },
+  { id: 'gym', name: 'Gym HQ', level: 1 },
   { id: 'park', name: 'Park', streak: 30 },
   { id: 'school', name: 'School', level: 9 },
   { id: 'stage', name: 'Festival stage', streak: 60 },

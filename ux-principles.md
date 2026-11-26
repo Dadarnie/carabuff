@@ -99,3 +99,21 @@ Each new thing is introduced once, with one line from Kara, when it first become
 - **Never rely on color alone.** Always add an icon or label (✓, flame, lock). About 1 in 12 men are color-blind.
 - **Warm for motivation, cool for calm.** Orange and coral go on streak and reward moments. Green and blue go on planning and settings. This is design practice, not strong research.
 - **Dark mode later:** a "midnight" theme as an option, not the default, because it's harder for older eyes.
+
+## Apple UI design tips as Carabuff checks
+Source: https://developer.apple.com/design/tips/ (read 2026-11-26). Checked on every main screen at 375 × 812 with a small audit script (target size, text size, contrast, sideways scroll).
+
+| Tip | Carabuff rule | Status 2026-11-26 |
+|---|---|---|
+| **Fit the screen** | No zooming or sideways scrolling; respect safe areas | Pass on Home, Plan, Check-in, Town, Activity, Settings, Inbox |
+| **Touch controls** | Use controls made for fingers: big buttons, drag and pinch in the town | Pass |
+| **Hit targets** | Every tappable thing is at least 44 × 44 | Pass (none under 44) |
+| **Text size** | No text under 11 px | Fixed: the town's "Next:" hint was 10 px, now 12 px |
+| **Contrast** | Text at least 4.5:1 (3:1 for big bold text) | Fixed: locked badges (3.2:1) and blocked buttons (3.6:1) darkened to about 5.5:1 |
+| **Spacing** | Text never overlaps; keep line height | Pass (visual check) |
+| **High resolution** | Art is SVG or 3D in code, so it's sharp on every screen | Pass. Keep any future PNG art at 2× and 3× |
+| **No distortion** | Images keep their aspect ratio | Pass. The 3D town resizes the camera, not the picture |
+| **Organization** | Controls sit next to what they change | Pass. Example: the Build button is inside the building's card |
+| **Alignment** | Align text, images and buttons to show what belongs together | Pass. Cards and tiles share one grid |
+
+Re-run the audit after big UI changes. Outlined game titles (white text with a dark outline) are skipped by the contrast check, because the outline gives the contrast.

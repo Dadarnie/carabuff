@@ -65,3 +65,72 @@ test('scenery stays outside the base and on the map', () => {
     assert.ok(!(o.x >= BASE_START && o.x < BASE_START + BASE && o.z >= BASE_START && o.z < BASE_START + BASE));
   }
 });
+
+// G2: Sweat, coins, Gym HQ, build timers.
+import { earned, wallet, initGame, settle, whyNot, startBuild, rush, cost, buildHours, baseSize, HQ_MAX } from './build.js';
+import { exportBackup, parseBackup } from '../io.js';
+
+const H = 3600000;
+const T0 = Date.parse('2026-11-26T10:00:00Z');
+const ctx = (over = {}) => ({ now: T0 + 2 * H, unlocked: ['hut', 'gym', 'garden', 'well', 'court', 'shop'], playerLevel: 4, sweat: 500, ...over });
+
+test('new base: Gym HQ and hut built, garden already being built for free', () => {
+  const g = initGame(['hut', 'gym'], T0);
+  assert.deepEqual(g.levels, { gym: 1, hut: 1 });
+  assert.equal(g.job.id, 'garden');
+  assert.equal(g.job.endsAt - T0, H);
+  assert.equal(g.spent.sweat, 0);
+  assert.equal(settle(g, T0 + H).levels.garden, 1, 'done when the hour is up');
+  assert.equal(settle(g, T0 + H - 1).job.id, 'garden', 'not before');
+});
+
+test('existing players keep every building they already had', () => {
+  const g = initGame(['hut', 'gym', 'garden', 'well'], T0);
+  assert.deepEqual(Object.keys(g.levels).sort(), ['garden', 'gym', 'hut', 'well']);
+  assert.equal(g.job, null);
+});
+
+test('sweat and coins come from the log', () => {
+  const db = { profile: { createdAt: '2026-11-20T08:00:00' }, plan: { week: ['upper_a', 'upper_a', 'upper_a', 'upper_a', 'upper_a', 'upper_a', null] }, overrides: {}, skips: [], sessions: [legDay('2026-11-20'), { date: '2026-11-22', exercises: [{ id: 'leg_press', sets: [{ reps: 10, weight: 80 }] }] }], missions: [{ date: '2026-11-23' }], checkins: [{ date: '2026-11-20' }, { date: '2026-11-22' }, { date: '2026-11-22' }] };
+  const e = earned(db, '2026-11-23');
+  assert.equal(e.sweat, 2 * 50 + 25 + 20); // 2 sessions, 1 mission, 1 PR
+  assert.equal(e.coins, 2 * 5); // 2 check-in days (a repeat on the same day counts once)
+  assert.equal(wallet({ spent: { sweat: 60, coins: 0 } }, db, '2026-11-23').sweat, e.sweat - 60);
+});
+
+test('building spends sweat and starts a real-time timer', () => {
+  const g = settle(initGame(['hut', 'gym'], T0), T0 + H);
+  const b = startBuild(g, 'well', ctx());
+  assert.equal(b.job.id, 'well');
+  assert.equal(b.job.endsAt - ctx().now, buildHours(1) * H);
+  assert.equal(b.spent.sweat, cost('well', 1));
+});
+
+test('says why a build cannot start', () => {
+  const g = settle(initGame(['hut', 'gym'], T0), T0 + H);
+  assert.match(whyNot(initGame(['hut', 'gym'], T0), 'well', ctx({ now: T0 })), /busy/);
+  assert.match(whyNot(g, 'tower', ctx()), /Not unlocked/);
+  assert.match(whyNot(g, 'well', ctx({ sweat: 10 })), /Needs 60 Sweat/);
+  assert.match(whyNot(g, 'hut', ctx()), /Gym HQ to level 2/, 'buildings are capped by the Gym HQ level');
+  assert.match(whyNot(g, 'gym', ctx({ playerLevel: 2 })), /player level 3/);
+  assert.equal(whyNot(g, 'gym', ctx()), null);
+  assert.match(whyNot({ ...g, levels: { ...g.levels, gym: HQ_MAX } }, 'gym', ctx({ playerLevel: 99 })), /max level/);
+  assert.equal(startBuild(g, 'tower', ctx()), g, 'a blocked build changes nothing');
+});
+
+test('finishing a workout completes the running build right away', () => {
+  const g = startBuild(settle(initGame(['hut', 'gym'], T0), T0 + H), 'gym', ctx());
+  const r = rush(g, ctx().now + 60000);
+  assert.equal(r.rushed.id, 'gym');
+  assert.equal(r.game.levels.gym, 2);
+  assert.equal(r.game.job, null);
+  assert.equal(rush(r.game, ctx().now).rushed, null, 'nothing to rush');
+  assert.equal(baseSize(2), 16);
+  assert.equal(baseSize(HQ_MAX), 32);
+});
+
+test('the town survives export and import', () => {
+  const game = startBuild(settle(initGame(['hut', 'gym'], T0), T0 + H), 'well', ctx());
+  const db = { profile: { createdAt: '2026-11-01' }, plan: { week: [] }, checkins: [], sessions: [], game };
+  assert.deepEqual(parseBackup(exportBackup(db)).game, game);
+});

@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1795675825.357763,
-    "seen": 1795675828.2255974,
-    "ast_hash": "db5d60d111ee1dbedfd23e74495bff52",
+    "mtime": 1795692627.1233623,
+    "seen": 1795692629.9837124,
+    "ast_hash": "1e32fd70dc824743fa30a26da3f97030",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -36,10 +36,10 @@
     "semantic_hash": ""
   },
   "ux-principles.md": {
-    "mtime": 1795615759.080026,
-    "seen": 1795617968.9755921,
-    "ast_hash": "603f6eee50ff46ecd26bccbe38ba36ab",
-    "semantic_hash": "603f6eee50ff46ecd26bccbe38ba36ab"
+    "mtime": 1795686578.791792,
+    "seen": 1795686579.8507473,
+    "ast_hash": "8aede6fb9befe324d8874544ffe9fc5e",
+    "semantic_hash": ""
   },
   ".claude/launch.json": {
     "mtime": 1795618661.4024992,
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1795675758.5693297,
-    "seen": 1795675828.2255974,
-    "ast_hash": "2516cad726241f740b79b01f1f8886df",
+    "mtime": 1795691350.7063353,
+    "seen": 1795691567.7853363,
+    "ast_hash": "1409d1313944f79cb3a0aebcbb617de9",
     "semantic_hash": ""
   },
   "src/data/exercises.js": {
@@ -156,21 +156,21 @@
     "semantic_hash": ""
   },
   "src/screens/CheckIn.jsx": {
-    "mtime": 1795675695.2292593,
-    "seen": 1795675828.2255974,
-    "ast_hash": "b0ca579d5fcc2f711555795224778e4b",
+    "mtime": 1795686654.843473,
+    "seen": 1795686679.8547118,
+    "ast_hash": "c80291aa302e5a51856749dabc72f808",
     "semantic_hash": ""
   },
   "src/screens/Finish.jsx": {
-    "mtime": 1795621292.6655643,
-    "seen": 1795621350.2934945,
-    "ast_hash": "3f16ccfe824ee8afd8709d17578d06a2",
+    "mtime": 1795686302.3006842,
+    "seen": 1795686373.1096814,
+    "ast_hash": "e43ab66c0a1b17a8b5f8b764d204d258",
     "semantic_hash": ""
   },
   "src/screens/Home.jsx": {
-    "mtime": 1795675758.5683293,
-    "seen": 1795675828.2255974,
-    "ast_hash": "53ab26f1b8d2216b6385193841361fe8",
+    "mtime": 1795687333.3204317,
+    "seen": 1795687363.2717752,
+    "ast_hash": "2232fe0fea7716388a653facca7f553c",
     "semantic_hash": ""
   },
   "src/screens/Onboarding.jsx": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "src/ui.jsx": {
-    "mtime": 1795675580.751494,
-    "seen": 1795675828.2255974,
-    "ast_hash": "21df3a80284adf3ffd795191366617c4",
+    "mtime": 1795686362.3367496,
+    "seen": 1795686373.1096814,
+    "ast_hash": "3dc8488edaa62078f08825a733f72cd0",
     "semantic_hash": ""
   },
   "src/engine/streak.js": {
@@ -336,15 +336,15 @@
     "semantic_hash": ""
   },
   "src/engine/xp.js": {
-    "mtime": 1795621216.3136945,
-    "seen": 1795621350.2934945,
-    "ast_hash": "fd77294c141cd52690619d8083296aa0",
+    "mtime": 1795685291.3210657,
+    "seen": 1795685491.870464,
+    "ast_hash": "d175c3dfd46eb4e3da83124c2f9cc888",
     "semantic_hash": ""
   },
   "src/engine/xp.test.js": {
-    "mtime": 1795625400.6512084,
-    "seen": 1795625454.489341,
-    "ast_hash": "39862905951201bd6b1060fde0c57a15",
+    "mtime": 1795685291.3210657,
+    "seen": 1795685491.870464,
+    "ast_hash": "4a4d9e0ec0e3eb3d485b62b618937e46",
     "semantic_hash": ""
   },
   "src/screens/Town.jsx": {
@@ -468,15 +468,15 @@
     "semantic_hash": ""
   },
   "src/engine/game.test.js": {
-    "mtime": 1795674366.9002447,
-    "seen": 1795674569.0322292,
-    "ast_hash": "04aab8a9101bd951159b9f18f7c11a82",
+    "mtime": 1795685330.6022222,
+    "seen": 1795685491.870464,
+    "ast_hash": "fd9a2d311e704cea1f1bda49a21a16b2",
     "semantic_hash": ""
   },
   "src/engine/townLayout.js": {
-    "mtime": 1795674366.665751,
-    "seen": 1795674569.0322292,
-    "ast_hash": "1dec70d680ff26a1aa5376401e0d82c7",
+    "mtime": 1795685375.143785,
+    "seen": 1795685491.870464,
+    "ast_hash": "e771c1c677ec189ecc27c56d9d46fbd5",
     "semantic_hash": ""
   },
   "src/screens/Avatar2D.jsx": {
@@ -486,39 +486,81 @@
     "semantic_hash": ""
   },
   "src/screens/Town3D.jsx": {
-    "mtime": 1795675733.5734336,
-    "seen": 1795675828.2255974,
-    "ast_hash": "c751e6f827592cefc606540b3aa6f659",
+    "mtime": 1795692597.5399837,
+    "seen": 1795692629.9837124,
+    "ast_hash": "030910e713893e4dca00ff5406028c48",
     "semantic_hash": ""
   },
   "src/screens/TownScreen.jsx": {
-    "mtime": 1795675674.1756587,
-    "seen": 1795675828.2255974,
-    "ast_hash": "130b70efc7b06b94d25a26b32ca6d32a",
+    "mtime": 1795686302.3006842,
+    "seen": 1795686373.1096814,
+    "ast_hash": "16a78669f582716016dd9692076eca0b",
     "semantic_hash": ""
   },
   "game-mode-plan.md": {
-    "mtime": 1795674564.886681,
-    "seen": 1795674569.0322292,
-    "ast_hash": "1dff1eeb4a3b9ef1de827ed7d14c68b5",
+    "mtime": 1795685488.8992054,
+    "seen": 1795685491.870464,
+    "ast_hash": "c026b8b0c25fe67b17a1e7af8ef21ebf",
     "semantic_hash": ""
   },
   "src/feedback.js": {
-    "mtime": 1795675557.3694985,
-    "seen": 1795675828.2255974,
-    "ast_hash": "956c240d7931c250054c45a799daa3f0",
+    "mtime": 1795686302.2353647,
+    "seen": 1795686373.1096814,
+    "ast_hash": "ac59dd1246c79deb746f74e97b13b8ce",
     "semantic_hash": ""
   },
   "src/notify.js": {
-    "mtime": 1795675557.6179926,
-    "seen": 1795675828.2255974,
-    "ast_hash": "0f39413d0990c7b7828a6799739e30ee",
+    "mtime": 1795685358.7858455,
+    "seen": 1795685491.870464,
+    "ast_hash": "eec6e5ec8366c0e86ee49e2c8aece6ec",
     "semantic_hash": ""
   },
   "src/screens/Inbox.jsx": {
-    "mtime": 1795675647.6483293,
-    "seen": 1795675828.2255974,
-    "ast_hash": "43b3b3f136df06910619b7f0c7d2b56f",
+    "mtime": 1795691345.216104,
+    "seen": 1795691567.7853363,
+    "ast_hash": "7afe5ee561e10f76c6c3400889e6d574",
+    "semantic_hash": ""
+  },
+  "src/engine/build.js": {
+    "mtime": 1795685304.4284315,
+    "seen": 1795685491.870464,
+    "ast_hash": "09ee7dc78df115d41e99bf79bd23b197",
+    "semantic_hash": ""
+  },
+  "src/screens/GymScene.jsx": {
+    "mtime": 1795687281.765459,
+    "seen": 1795687363.2717752,
+    "ast_hash": "c16e82bd12138203362c17847a6fb0cd",
+    "semantic_hash": ""
+  },
+  "src/screens/GymBackdrop3D.jsx": {
+    "mtime": 1795692567.1058471,
+    "seen": 1795692629.9837124,
+    "ast_hash": "e5864ab53495e5c34be82016e522e5c3",
+    "semantic_hash": ""
+  },
+  "src/screens/karaModel.js": {
+    "mtime": 1795691777.1963265,
+    "seen": 1795692629.9837124,
+    "ast_hash": "51952d6c0ff86eb5558b8b3754ed5dac",
+    "semantic_hash": ""
+  },
+  "assets-src/README.md": {
+    "mtime": 1795692627.1029198,
+    "seen": 1795692629.9837124,
+    "ast_hash": "f96d7a141bed97e0f7b11e91ee52b679",
+    "semantic_hash": ""
+  },
+  "assets-src/build_kara_body.py": {
+    "mtime": 1795691749.3572104,
+    "seen": 1795692629.9837124,
+    "ast_hash": "92c80ffa9efcd41b491b0b4a4df0f670",
+    "semantic_hash": ""
+  },
+  "src/screens/toon.js": {
+    "mtime": 1795692545.43271,
+    "seen": 1795692629.9837124,
+    "ast_hash": "f8a289ed7f96c7720f7e0a4bf49dbcce",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -635,3 +635,73 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
     - **Bell inbox:** what needs you now (today's workout, streak at risk after 6 pm, backup due, turn on reminders), plus recent wins (level-ups, badges, workouts) with an unread badge.
     - **Phone reminders:** with `@capacitor/local-notifications` **8.3.1** (approved, pinned). Re-planned for the next 7 days on every app start and after each workout or mission. One at the user's reminder time on training days, and a streak saver at 8:30 pm, skipped on days already done. Turned on in Settings, which asks for permission (POST_NOTIFICATIONS added). No server.
   - **Town:** a sky-to-grass gradient behind the scene, the town fades in, tapped buildings squash and stretch with a pop sound, info cards pop in, locked ones say what level unlocks them, and the "Next:" building shows under the town.
+- **2026-11-26, game mode G2 (Sweat, coins, Gym HQ, build timers):**
+  - **Engine:** `src/engine/build.js`, tested in `game.test.js`. Sweat (session 50, PR 20, mission 25) and coins (check-in day 5, honest rest 10) come from the log. Only spending, building levels and the running build are stored in `db.game`, which is in the backup.
+  - **Unlock vs build:** a level or streak now only unlocks a building. You spend Sweat to build it, and a real-time timer runs (1, 2, 4, 8, 12, then 24 h per level). One builder at a time. Cost: 60 Sweat × level, Gym HQ 150 × level.
+  - **Gym HQ:** the old "Town gym" (was level 7) is now the Gym HQ, there from the start. Its level caps other buildings (max 5). HQ level n needs player level 3 × (n − 1), up to level 6. Each HQ level grows the base by 4 tiles per side (12 → 32). Buildings keep their fixed spots, so the new space is for G4 placing.
+  - **Speed-up:** finishing a workout completes the running build. Missions don't, to keep the reward on real sessions.
+  - **Existing players:** everything the old town had unlocked counts as built, so nobody loses a building. New players start with Gym HQ and Kara's hut, and the garden being built for free (1 hour).
+  - **Feedback:** a toast and an inbox line when a build finishes. A phone notification is scheduled for the finish time. The finish screen shows +Sweat and "Build finished!".
+  - **Not yet:** the plan's new building list (squat rack yard, running track, trophy hall and so on) still waits. It needs new 3D and 2D art, so the F14 list stays for now. Coins can't be spent until G4 (Protein shop). The 2D fallback town (no WebGL) shows unlocks only, with no build actions.
+- **2026-11-26, dashboard life, safe areas, town full screen:**
+  - **Kara on Home:**
+    - She breathes and bobs all the time.
+    - Tap her and she hops (squash and stretch), cheers, makes a pop sound and says another line.
+    - The streak flame flickers, and XP bars fill in when Home opens.
+    - Reduced motion turns all of this off.
+  - **Safe areas:**
+    - Every screen, the tab bar, the toasts, sheets and the rest overlay keep clear of the notch, the status bar and the gesture bar.
+    - The CSS uses `--sat/--sab/--sal/--sar`. They read Capacitor's `--safe-area-inset-*` variables on Android and fall back to `env(safe-area-inset-*)` in browsers.
+  - **Town full screen:**
+    - The ⛶ button fills the screen with the town, inside the safe area, and hides the tab bar. It also asks for the browser or phone's real full screen when that's allowed.
+    - ⟳ locks landscape or portrait where the device allows it. Otherwise a toast asks you to turn the phone.
+    - The camera keeps the shorter side at the same zoom, so landscape shows more of the town instead of zooming in.
+    - Not verified on the phone yet. The Android WebView may refuse real full screen and the orientation lock; then the in-app full screen and turning the phone by hand still work.
+- **2026-11-26, game-style UI polish (patterns from popular mobile runner games, own colors and art):**
+  - **Top HUD** on Home, the town and the full-screen town:
+    - A hexagon level badge with an XP bar; tap it to open Activity.
+    - Dark resource pills for Sweat and coins.
+  - **Chunky look:**
+    - Raised buttons with a darker edge that sink in when pressed.
+    - Cards and tiles have a soft bottom edge.
+    - The active tab sits on a tinted tile.
+    - "Buff Town" and "You showed up." use an outlined white title.
+  - **Reward reveal:** a full-screen "Tap to continue" screen for level-ups and finished builds, with glow, spinning rays, sparkles and the prize popping in.
+    - Level-ups show buff Kara. Builds show a hammer.
+    - A build that finishes during a workout stays a small toast, so the workout isn't interrupted.
+  - **Kept our own palette** (green and lime), not the blue and purple of the reference. No copied art or fonts.
+- **2026-11-26, check-in made clearer (user said it was confusing):**
+  - Three numbered cards: 1 mood, 2 energy, 3 pain. Each shows ✓ when answered. The next unanswered card has a lime outline, the screen scrolls to it, and a 0/3 counter sits by the title.
+  - **Pain is asked first as two choices:** "Nothing hurts" or "Something's sore". Only "Something's sore" shows the joint grid, with a colored legend (1× mild, 2× sharp, 3× fine) instead of small hint text.
+  - **Clearer choices:** each mood face is tinted from red to green and fills when picked. Energy is three big tiles with icons.
+  - **The button counts down** ("2 more to go"), and tapping it early names the step that's missing. Blocked buttons no longer look raised.
+  - It's still 3 taps when nothing hurts.
+- **2026-11-26, soft and floaty pass, plus a gym backdrop on Home:**
+  - **No sharp edges:** the HUD level badge is round instead of a hexagon, and the HUD bar has rounded ends. The tab bar is a floating rounded pill. The 3D town uses rounded boxes with smooth shading (`RoundedBoxGeometry` from three.js's own addons, no new dependency). Ground and tiles stay flat because there are many of them.
+  - **Depth:** shared soft shadow tokens (`--sh-1/2/3`) and a light top edge (`--hi`) on cards, tiles, round buttons and choice tiles. Kara casts a drop shadow.
+  - **Buttons:** a glossy top light, a darker edge underneath and a soft shadow. Main buttons gently float up and down (CSS `translate`, so pressing still sinks them).
+  - **Home backdrop:** `src/screens/GymScene.jsx`, our own SVG gym. A runner on a treadmill, a bench press and a lat pulldown each loop, the belt moves, and the bottom fades out. It sits in its own band between the greeting and today's card, which moved down 98 px so the people stay visible. Reduced motion stops the loops.
+- **2026-11-26, Home as a game lobby over a 3D gym (inspired by mobile game lobbies, our own art):**
+  - **Backdrop:** `src/screens/GymBackdrop3D.jsx` (three.js, lazy-loaded, rounded shapes) fills the whole screen behind Home.
+    - A runner on a treadmill, a bench press and a lat pulldown, with the bars following the hands and the cable stretching.
+    - A dumbbell rack, kettlebells, plants, windows, and Kara the coach bobbing in front.
+    - It uses the same quality levels as the town (30 fps on low-end phones), pauses when the app is hidden, and stays still with reduced motion.
+    - Without WebGL, the 2D `GymScene` SVG fills the screen instead.
+  - **Layout:** the UI sits around the edges on see-through (frosted) panels, so the scene is never covered in the middle.
+    - **Top:** HUD, greeting, streak, bell, settings.
+    - **Right:** small widgets for the week, the town and your avatar.
+    - **Middle:** open, so the gym shows.
+    - **Bottom:** Kara's speech bubble, pointing at the 3D Kara (tap it for another line), then today's card with the main button.
+    - The camera is shifted (`setViewOffset`) so the people sit in the open middle band.
+  - **Removed from Home:** the level tile (the HUD shows the level), the separate avatar card (now a widget) and the backup card (the bell inbox already has it).
+- **2026-11-26, 3D Kara head:** `public/models/kara-head.glb` (7.5k faces, 268 KB) replaces the boxy head on Kara in the Home gym and the town.
+  - **How it was made:** Hunyuan3D-2.1's free Hugging Face demo turned Kara's 2D art into a shape. The free tier is too short for textures. Blender then colored it from the art, added the horns and simplified it. The steps and scripts are in `assets-src/README.md`.
+  - **Loading:** three.js's own GLTFLoader, through `src/screens/karaModel.js`. It loads once and is shared. The boxy head shows until the model arrives, and if it fails (offline).
+  - **License:** Tencent Hunyuan 3D 2.1 Community License. It doesn't apply in the EU, UK or South Korea, and above 1M monthly users a separate license is needed. Fine for the Philippines launch; recheck before any EU or UK release.
+  - **Not available here:** this PC has an AMD RX 5700 XT with no CUDA, so none of these models run locally. Only the online demos work.
+  - **2026-11-26 fix:** the face looked broken, because the AI-made eye and muzzle bumps had ragged color edges. The face is now rebuilt in Blender with clean shapes: round white eyes with pupils and a shine, a smooth muzzle and a curved smile. The AI shape is kept for the head, ears and headband. The model is now 9.8k faces and 329 KB. Look target noted: chunky, flat-colored, cartoony 3D, like mobile games such as Rodeo Stampede.
+- **2026-11-26, jacked Kara and the cartoon restyle:**
+  - **Kara:** now a full-body 3D model (`public/models/kara.glb`, built in code by `assets-src/build_kara_body.py`). She's a carabao standing on two legs with a bodybuilder V-shape: big chest, shoulders and arms, and legs that clearly don't skip leg day. Her face follows real carabao art, and she wears the lime headband and green shorts. She does a double-biceps flex every few seconds in the gym and the town. This replaces the AI-made head, whose files are deleted. The body proportions take after jacked cartoon characters, but the design is our own.
+  - **Cel shading:** `src/screens/toon.js` gives both scenes cartoon shading with 3 soft light bands, including Kara.
+  - **Gym:** a warm palette with a wood floor, mint walls and brighter equipment, plus warm light.
+  - **Town:** grass tiles instead of white ones, sandy dirt paths along row 7 and column 5 (always free of buildings), stacked-pine and round cartoon trees, sandy base edges and warm light. The target look is chunky cartoon mobile games (Rodeo Stampede, village builders).

@@ -1,6 +1,6 @@
 # Carabuff Game Mode: plan (draft for approval)
 
-Status: **APPROVED 2026-11-26.** G1 is built (see the end of this file); G2 is next.
+Status: **APPROVED 2026-11-26.** G1 and G2 are built (see the end of this file); G3 is next.
 Decided so far: part of Carabuff, solo first, free (no pay-to-win), honor system, 3D isometric town, a human avatar (man or woman) with Kara as coach, real-time build timers, a small Clash of Clans-style starting base, and a simple 2D avatar on Home for now.
 
 ## 1. The idea in one line
@@ -117,3 +117,11 @@ Still open:
   - **Avatar choice:** man or woman, picked on the first town visit and changeable in Settings.
   - **Home card:** a 2D avatar card from day 8, plus muscle bars and Kara's hint about the weakest group on the town screen.
   - **Not yet:** the town still unlocks from Activity on day 1, not week 2 as rule zero says. The plan's building list replaces F14's in G2.
+- **G2 done (2026-11-26):**
+  - **Sweat and coins:** calculated from the log minus what's been spent (`src/engine/build.js`, tested). Coins are shown but can't be spent until G4.
+  - **Building:** unlocking a building lets you build it with Sweat. One builder, with a real-time timer of 1 h to 24 h. Tap a building to build or upgrade it, or use "Build next".
+  - **Gym HQ:** the old town gym, there from the start. It caps other buildings and grows the base 4 tiles per side per level.
+  - **Speed-up:** finishing a workout completes the running build. The finish screen shows +Sweat and "Build finished!".
+  - **In the 3D town:** builds in progress show an orange plate, a crate and a crane. Upgraded buildings stand a bit taller.
+  - **Saved:** the game state is in the backup, and export → import gives the same town (tested). Players who had the G1 town keep every building.
+  - **Not yet:** the new building list from §6 (it needs new art), the week-2 unlock, and spending coins.

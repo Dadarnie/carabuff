@@ -55,6 +55,8 @@ export async function scheduleReminders(db, now = new Date()) {
       const save = new Date(d); save.setHours(20, 30, 0, 0);
       if (save > now) list.push({ id: 2000 + i, title: 'Keep your streak', body: 'Not today? A 5-minute mission still counts.', schedule: { at: save } });
     }
+    const job = db.game?.job; // G2: say when a build is done
+    if (job && job.endsAt > now.getTime()) list.push({ id: 3000, title: 'Build finished 🔨', body: 'Come see your town.', schedule: { at: new Date(job.endsAt) } });
     if (list.length) await LocalNotifications.schedule({ notifications: list });
     return list.length;
   } catch { return 0; }

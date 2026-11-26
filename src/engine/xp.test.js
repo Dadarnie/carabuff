@@ -46,8 +46,8 @@ test('badges come from the log', () => {
 
 test('town: 10 buildings, by level or best streak', () => {
   assert.equal(town(1, 0).list.length, 10);
-  assert.deepEqual(town(1, 0).list.filter((b) => b.open).map((b) => b.id), ['hut']);
-  assert.equal(town(4, 7).built, 4); // hut, garden, well, court
+  assert.deepEqual(town(1, 0).list.filter((b) => b.open).map((b) => b.id), ['hut', 'gym']);
+  assert.equal(town(4, 7).built, 5); // hut, gym HQ, garden, well, court
   assert.equal(town(4, 7).nextByLevel.id, 'shop');
 });
 

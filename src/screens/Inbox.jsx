@@ -24,8 +24,8 @@ export default function Inbox({ list, onBack, onGo }) {
         </button>
       ))}
       {past.length > 0 && <span className="label">Recent</span>}
-      {past.map((a) => (
-        <div key={a.id} className="note past">
+      {past.map((a, i) => (
+        <div key={a.id + "-" + i} className="note past">
           <span className="note-icon" aria-hidden="true">{ICON[a.tone] || '⭐'}</span>
           <span className="grow"><b>{a.title}</b><small>{a.body}{a.at ? ` · ${new Date(a.at).toLocaleDateString('en', { month: 'short', day: 'numeric' })}` : ''}</small></span>
         </div>

@@ -50,3 +50,8 @@ export function toast(text, kind = 'info', ms = 2600) {
   else if (kind === 'success') fx('success');
 }
 export const onToast = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
+
+// Big "tap to continue" reward screens (level up, build finished). <Revealer/> (ui.jsx) shows them one at a time.
+const revealers = new Set();
+export const reveal = (r) => revealers.forEach((l) => l(r));
+export const onReveal = (fn) => { revealers.add(fn); return () => revealers.delete(fn); };

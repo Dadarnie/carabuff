@@ -1,6 +1,6 @@
 // Shared bits: Kara, buttons, top bar, tab bar, bottom sheet, toasts.
 import { useEffect, useState } from 'react';
-import { fx, toast, onToast } from './feedback.js';
+import { fx, toast, onToast, onReveal } from './feedback.js';
 
 // F8 moods: determined, cheering, resting, sad. ('happy' is an alias for cheering.)
 export function Kara({ size = 120, mood = 'determined', label = 'Kara the carabao', level = 1 }) {
@@ -110,6 +110,39 @@ export function Toaster() {
     <div className="toaster" role="status" aria-live="polite">
       {list.map((t) => <div key={t.id} className={'toast ' + t.kind}>{t.kind === 'warn' ? '⚠️ ' : t.kind === 'success' ? '✓ ' : ''}{t.text}</div>)}
     </div>
+  );
+}
+
+// Game-style top bar: level badge with XP bar, and resource pills (Sweat, coins).
+export function Hud({ lvl, sweat, coins, onLevel }) {
+  return (
+    <div className="hud">
+      <button type="button" className="hud-level" onClick={onLevel} aria-label={`Level ${lvl.level}, ${lvl.into} of ${lvl.need} XP`}>
+        <span className="hud-badge">{lvl.level}</span>
+        <span className="hud-bar"><i style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} /><b>{lvl.into}/{lvl.need}</b></span>
+      </button>
+      <div className="hud-pills">
+        <span className="pill-res" title="Sweat: from workouts, builds your town">💧 {sweat}</span>
+        <span className="pill-res" title="Coins: from check-ins and honest rest">🪙 {coins}</span>
+      </div>
+    </div>
+  );
+}
+
+// Full-screen reward reveal: glow, spinning rays, sparkles, the prize popping in, "Tap to continue".
+export function Revealer() {
+  const [q, setQ] = useState([]);
+  useEffect(() => onReveal((r) => setQ((x) => (x.some((y) => y.title === r.title && y.sub === r.sub) ? x : [...x, { ...r, id: Math.random() }]))), []);
+  const r = q[0];
+  if (!r) return null;
+  return (
+    <button type="button" key={r.id} className="reveal" aria-label={`${r.title}. ${r.sub || ''} Tap to continue.`} onClick={() => { fx('tap'); setQ((x) => x.slice(1)); }}>
+      {[1, 2, 3, 4].map((n) => <i key={n} className={'spark s' + n} aria-hidden="true">✦</i>)}
+      <span className="game-title reveal-title">{r.title}</span>
+      <span className="reveal-item">{r.icon === 'kara' ? <Kara size={190} mood="cheering" level={r.level || 1} label="" /> : <span className="reveal-emoji">{r.icon}</span>}</span>
+      {r.sub && <span className="reveal-sub">{r.sub}</span>}
+      <b className="tap-go">Tap to continue</b>
+    </button>
   );
 }
 
