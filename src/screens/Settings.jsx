@@ -31,7 +31,7 @@ export function BreakCard({ db, onBreak, onEndBreak }) {
   const today = todayISO();
   const now = (db.pauses || []).find((x) => today >= x.from && today <= x.to);
   return (
-    <div className="card white tight">
+    <div className="card white tight tone-rest">
       <b className="row-c"><Icon name="break" size={22} /> Take a break</b>
       {now ? <>
         <small className="muted">You’re on a break until {now.to}. Your streak is frozen and reminders are off. Rest well.</small>

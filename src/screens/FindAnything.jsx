@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Sheet } from '../ui.jsx';
 import { EXERCISES, BY_ID } from '../data/exercises.js';
 import Demo from './Demo.jsx';
-import { Icon } from '../icons.jsx';
+import { Icon, IconTile } from '../icons.jsx';
 
 // [icon name, title, where it is, screen, extra search words]
 const PLACES = [
@@ -55,13 +55,13 @@ export default function FindAnything({ onClose, onGo }) {
       <div className="stack tight find-list">
         {places.map(([icon, title, where, screen]) => (
           <button key={title} type="button" className="find-row" onClick={() => onGo(screen)}>
-            <span className="find-ic" aria-hidden="true"><Icon name={icon} size={24} /></span><span className="grow"><b>{title}</b><small>{where}</small></span><span aria-hidden="true">›</span>
+            <IconTile name={icon} size={22} /><span className="grow"><b>{title}</b><small>{where}</small></span><span aria-hidden="true">›</span>
           </button>
         ))}
         {moves.length > 0 && <span className="label">Exercises · tap to see how</span>}
         {moves.map((e) => (
           <button key={e.id} type="button" className="find-row" onClick={() => setDemo(e.id)}>
-            <span className="find-ic" aria-hidden="true"><Icon name="dumbbell" size={24} /></span><span className="grow"><b>{e.name}</b><small>{e.muscle} · {e.place.includes('home') ? 'home or gym' : 'gym'}</small></span><span aria-hidden="true">›</span>
+            <IconTile name="dumbbell" size={22} /><span className="grow"><b>{e.name}</b><small>{e.muscle} · {e.place.includes('home') ? 'home or gym' : 'gym'}</small></span><span aria-hidden="true">›</span>
           </button>
         ))}
         {words.length > 0 && !places.length && !moves.length && <small className="muted">Nothing found for “{q}”. Try a simpler word.</small>}

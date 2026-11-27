@@ -1,7 +1,7 @@
 // Home dashboard, laid out like a game lobby over a full-screen 3D gym (2D picture without WebGL):
 // top: HUD, greeting, streak, bell, settings. Right: small widgets (week, town, avatar). Middle: open, so the gym shows.
 // Bottom: Kara's line, then today's card with the one main action. Backup reminders live in the bell.
-import { Icon } from '../icons.jsx';
+import { Icon, IconTile } from '../icons.jsx';
 import { lazy, Suspense, useState } from 'react';
 import { Btn, Kara, Check, Bell, Hud, Sheet } from '../ui.jsx';
 import { BreakCard } from './Settings.jsx';
@@ -58,16 +58,16 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
       {/* Small widgets on the right, like a game's side buttons. The middle stays open for the gym. */}
       <nav className="dash-side" aria-label="Quick links">
         <button type="button" className="widget" onClick={onPlan} aria-label={`This week: ${doneWeek} of ${Math.max(weekPlanned, doneWeek)} workouts`}>
-          <Icon name="calendar" size={26} /><b>{doneWeek}/{Math.max(weekPlanned, doneWeek)}</b><small>week</small>
+          <IconTile name="calendar" size={22} /><b>{doneWeek}/{Math.max(weekPlanned, doneWeek)}</b><small>week</small>
         </button>
         <button type="button" className="widget" onClick={onTown} aria-label={`Town: ${tw.built} of ${tw.list.length} built`}>
-          <Icon name="town" size={26} /><b>{tw.built}/{tw.list.length}</b><small>town</small>
+          <IconTile name="town" size={22} /><b>{tw.built}/{tw.list.length}</b><small>town</small>
         </button>
         <button type="button" className="widget" onClick={onTown} aria-label={`Quests: ${quests.filter((q) => q.done).length} of 3 done`}>
-          <Icon name="quests" size={26} /><b>{quests.filter((q) => q.done).length}/3</b><small>quests</small>
+          <IconTile name="quests" size={22} /><b>{quests.filter((q) => q.done).length}/3</b><small>quests</small>
         </button>
         <button type="button" className="widget" onClick={onCardio} aria-label="Log cardio">
-          <Icon name="run" size={26} /><small>cardio</small>
+          <IconTile name="run" size={22} /><small>cardio</small>
         </button>
         {avatarSizes && p.avatar && <button type="button" className="widget" onClick={onTown} aria-label="Your avatar">
           <Avatar2D sizes={avatarSizes} avatar={p.avatar} size={30} /><small>you</small>
@@ -77,7 +77,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
 
 
       {/* Burnout check: three tough check-ins in a row. One tap makes today a planned rest day (streak-safe). */}
-      {tired && state === 'train' && <div className="card white tight tired-card pop-in" role="status">
+      {tired && state === 'train' && <div className="card white tight tired-card tone-rest pop-in" role="status">
         <b>Kara: you’ve felt low 3 days in a row.</b>
         <small className="muted">Rest is training too. Make today a rest day? It still counts for your streak.</small>
         <div className="row2"><Btn kind="soft" onClick={onNotTired}>I’m okay</Btn><Btn kind="lime" onClick={onRestToday}>Rest today</Btn></div>

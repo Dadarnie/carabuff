@@ -16,12 +16,12 @@ const ICONS = {
   walk: <><circle {...F} cx="13" cy="4.5" r="2" /><path {...S} d="m13 8-2 6 3 3 1 4M11 11l-3 2v3M13 8l3 3 2.5.5M11 14l-2.5 7" /></>,
   bike: <><circle {...F} cx="6" cy="16" r="4" /><circle {...F} cx="18" cy="16" r="4" /><path {...S} d="M6 16 9.5 9h5L18 16M9.5 9 12 16h-1M13 6h2.5" /></>,
   swim: <><circle {...F} cx="16.5" cy="7" r="2" /><path {...S} d="m5 13 4-4 4 2.5 3-1M3 17.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1" /></>,
-  row: <><path {...F} d="M3 16h18l-2 3.5H5Z" /><circle {...F} cx="11" cy="6" r="2" /><path {...S} d="m11 9-2 4h5M5 9l14 7" /></>,
+  row: <><path {...F} d="M2.5 17h19L19 20.5H5Z" /><circle {...F} cx="12" cy="6.5" r="2" /><path {...S} d="m12 9-1.5 4.5H15M4 9.5l16 8" /></>,
   rope: <><path {...S} d="M6 4v5M18 4v5M6 9c0 9 12 9 12 0" /><rect {...F} x="4.5" y="3" width="3" height="5" rx="1.5" /><rect {...F} x="16.5" y="3" width="3" height="5" rx="1.5" /></>,
   hike: <><path {...F} d="m2 20 7-11 4 6 3-4 6 9Z" /><path {...S} d="m7.5 11.5 1.5 1.5 1.5-1.5" /></>,
   ball: <><circle {...F} cx="12" cy="12" r="9" /><path {...S} d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8" /></>,
   star: <path {...F} d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z" />,
-  flex: <><path {...F} d="M3.5 16.5c0-3 2-5.5 4.5-6.5l1.5-4.5 3 .5-.5 4c3.5-.5 8.5 1 8.5 5.5 0 3-2.5 4.5-6 4.5H8c-2.5 0-4.5-1.5-4.5-3.5Z" /><path {...S} d="M12 10.5c-1 1.5-1 3.5.5 4.5" /></>,
+  flex: <><path {...F} d="M3 20v-4.5C3 13 5 12 7 12.5c1-2.5 4-3 6-1l1.6 1.4.9-5.4C15.4 6 15 5 15.5 3.9c.7-1.3 3.2-1.2 3.9.2.7 1.4 0 2.9-.5 3.9l-.5 6c0 3.5-2 6-5.5 6Z" /><path {...S} d="M8.5 15.8c1.5-.9 3-.6 4 .5" /></>,
   splits: <><path {...F} d="m12 3 9 5-9 5-9-5Z" /><path {...S} d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5" /></>,
   family: <><path {...F} d="M12 20.5s-8.5-5-8.5-11.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 8.5 2.1C20.5 15.5 12 20.5 12 20.5Z" /><path {...S} d="M9.5 12.5h5M12 10v5" /></>,
   bell: <><path {...F} d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path {...S} d="M10 20.5a2.2 2.2 0 0 0 4 0" /></>,
@@ -59,20 +59,49 @@ const ICONS = {
   thumb: <><path {...F} d="M7.5 10.5 11 3.5c1.5 0 2.5 1 2.5 2.5v3.5H19a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7.5Z" /><rect {...F} x="3" y="10.5" width="4.5" height="10" rx="1.5" /></>,
   bandage: <><rect {...F} x="2" y="8" width="20" height="8" rx="4" transform="rotate(-35 12 12)" /><circle {...D} cx="11" cy="11" r=".9" /><circle {...D} cx="13" cy="13" r=".9" /><circle {...D} cx="11" cy="13" r=".9" /><circle {...D} cx="13" cy="11" r=".9" /></>,
   hammer: <><path {...F} d="M5 6.5 9.5 3l6 5-3 3.5Z" /><path {...S} d="m12.5 11.5 8 8.5" /></>,
-  statue: <><rect {...F} x="7" y="16" width="10" height="4.5" rx="1" /><path {...F} d="M9 16V9.5a3 3 0 0 1 6 0V16Z" /><path {...S} d="M8 6 6.5 3.5M16 6l1.5-2.5" /></>,
+  statue: <><rect {...F} x="6.5" y="16.5" width="11" height="4" rx="1" /><circle {...F} cx="12" cy="11.5" r="4" /><path {...S} d="M8.6 9.3C6.4 8.4 5.6 6.4 6 4.5M15.4 9.3c2.2-.9 3-2.9 2.6-4.8M10.5 13h3" /></>,
 };
 
 export const ICON_NAMES = Object.keys(ICONS);
 
-// Icons that read better in their own colour (a gold coin, a blue drop...). Everything else uses the lime fill.
-const TONE = { coin: '#F7D46B', sweat: '#9AD6F2', flame: '#FFB37A', chest: '#F5C77E', badge: '#F7D46B', star: '#F7D46B', bolt: '#FFE08A', family: '#F7A8B8', break: '#FFD77A', bandage: '#F5C9A8', hammer: '#F5C77E' };
+// Colour by area of the app: one accent per area so the same kind of thing always looks the same.
+// line = outline, fill = icon fill, tile = soft background for IconTile. Brand green stays the main colour.
+export const TONES = {
+  train: { line: '#1F6E4E', fill: '#BDEBA0', tile: '#E3F6D3' },
+  cardio: { line: '#1D5F9E', fill: '#A9DAF7', tile: '#E2F2FD' },
+  rest: { line: '#5B4BB8', fill: '#D3CAFB', tile: '#EFEBFE' },
+  reward: { line: '#8A5A06', fill: '#F9D56E', tile: '#FFF3D6' },
+  family: { line: '#A8325A', fill: '#F9B6C8', tile: '#FDE8EE' },
+  progress: { line: '#0F6F6F', fill: '#9FE3DC', tile: '#DDF6F3' },
+  alert: { line: '#A63A1E', fill: '#FDB79F', tile: '#FDE6DE' },
+  neutral: { line: '#2E4A40', fill: '#D9E6DF', tile: '#EEF4F0' },
+};
+const AREA = {
+  calendar: 'train', splits: 'train', check: 'train', dumbbell: 'train', home: 'train', plus: 'train', thumb: 'train', battery: 'train',
+  sweat: 'cardio', run: 'cardio', walk: 'cardio', bike: 'cardio', swim: 'cardio', row: 'cardio', rope: 'cardio', hike: 'cardio', ball: 'cardio',
+  break: 'rest', chair: 'rest', clock: 'rest',
+  coin: 'reward', town: 'reward', quests: 'reward', star: 'reward', shop: 'reward', chest: 'reward', badge: 'reward', bolt: 'reward', hammer: 'reward',
+  flower: 'reward', bench: 'reward', lamp: 'reward', flag: 'reward', fountain: 'reward', statue: 'reward',
+  family: 'family',
+  flex: 'progress', camera: 'progress', rings: 'progress',
+  flame: 'alert', bell: 'alert', skip: 'alert', batteryLow: 'alert', bandage: 'alert',
+};
+export const toneOf = (name, tone) => TONES[tone || AREA[name] || 'neutral'];
 
-export function Icon({ name, size = 22, label, className = '' }) {
+// tone: an area name to override the default; line: a forced outline colour (e.g. white on a dark pill).
+export function Icon({ name, size = 22, label, className = '', tone, line }) {
   const body = ICONS[name];
   if (!body) return null;
+  const t = toneOf(name, tone);
   return (
-    <svg className={'icon ' + className} style={TONE[name] ? { '--ic-fill': TONE[name] } : undefined} viewBox="0 0 24 24" width={size} height={size} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    <svg className={'icon ' + className} style={{ color: line || t.line, '--ic-fill': t.fill }} viewBox="0 0 24 24" width={size} height={size} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       {body}
     </svg>
   );
+}
+
+// An icon on a soft rounded tile in its area's colour: for widgets, tool tiles, list rows.
+export function IconTile({ name, size = 26, tone, className = '' }) {
+  const t = toneOf(name, tone);
+  return <span className={'itile ' + className} style={{ background: t.tile, width: size + 18, height: size + 18 }} aria-hidden="true"><Icon name={name} size={size} tone={tone} /></span>;
 }

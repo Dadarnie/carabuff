@@ -662,3 +662,18 @@ body:has(.town-full) .tabbar { display: none; }
 .btn.primary .icon, .btn.small .icon { color: #FFFFFF; }
 .note-icon .icon { display: block; }
 .badge-pill .icon { vertical-align: -3px; }
+
+/* Colour by area (src/icons.jsx TONES): icon tiles and soft area cards */
+.itile { display: inline-grid; place-items: center; border-radius: 30%; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(15, 61, 46, 0.08); }
+.widget .itile { margin-bottom: 4px; }
+.tool .itile { margin-bottom: 6px; }
+.tool-grid.four .tool .itile { margin: 0 auto 4px; }
+.find-row .itile { border-radius: 14px; }
+.flex-entry .itile { border-radius: 16px; }
+/* On dark or selected surfaces icons turn white, whatever their area colour. */
+.choice-tile.on .icon, .btn.primary .icon, .btn.small .icon, .pill.on .icon { color: #FFFFFF !important; --ic-fill: rgba(255, 255, 255, 0.28) !important; }
+.choice-tile.on.warn .icon { color: #A63A1E !important; --ic-fill: #FDB79F !important; }
+.tone-cardio { background: #EEF7FE !important; border: 1px solid #D3E9FA; }
+.tone-rest { background: #F5F2FF !important; border: 1px solid #E3DCFC; }
+.tone-reward { background: #FFF8E6 !important; border: 1px solid #F7E5B5; }
+.tone-family { background: #FEF1F5 !important; border: 1px solid #F9D3DE; }

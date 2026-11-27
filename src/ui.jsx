@@ -123,8 +123,8 @@ export function Hud({ lvl, sweat, coins, onLevel }) {
         <span className="hud-bar"><i style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} /><b>{lvl.into}/{lvl.need}</b></span>
       </button>
       <div className="hud-pills">
-        <span className="pill-res" title="Sweat: from workouts, builds your town"><Icon name="sweat" size={18} /> {sweat}</span>
-        <span className="pill-res" title="Coins: from check-ins and honest rest"><Icon name="coin" size={18} /> {coins}</span>
+        <span className="pill-res" title="Sweat: from workouts, builds your town"><Icon name="sweat" size={18} line="#FFFFFF" /> {sweat}</span>
+        <span className="pill-res" title="Coins: from check-ins and honest rest"><Icon name="coin" size={18} line="#FFFFFF" /> {coins}</span>
       </div>
     </div>
   );

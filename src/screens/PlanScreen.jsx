@@ -1,5 +1,5 @@
 // F2: this week's plan. Tap a future day to switch it between training and planned rest.
-import { Icon } from '../icons.jsx';
+import { Icon, IconTile } from '../icons.jsx';
 import { toast } from '../feedback.js';
 import { useState } from 'react';
 import { Btn, Check } from '../ui.jsx';
@@ -20,10 +20,10 @@ export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, fi
       </div>
       {/* Training tools in one place: big, labelled tiles instead of buttons spread over screens. */}
       {!first && <div className="tool-grid" role="navigation" aria-label="Training tools">
-        <button type="button" className="tool" onClick={onSplits}><Icon name="splits" size={30} /><b>My splits</b><small>Edit or build your own</small></button>
-        <button type="button" className="tool" onClick={onCardio}><Icon name="run" size={30} /><b>Log cardio</b><small>Walk, run, ride</small></button>
-        <button type="button" className="tool" onClick={onForSomeone}><Icon name="family" size={30} /><b>Plan for family</b><small>Mom, dad, a friend</small></button>
-        <button type="button" className="tool" onClick={() => document.getElementById('remind-time')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}><Icon name="calendar" size={30} /><b>Calendar</b><small>Add reminders</small></button>
+        <button type="button" className="tool" onClick={onSplits}><IconTile name="splits" size={24} /><b>My splits</b><small>Edit or build your own</small></button>
+        <button type="button" className="tool" onClick={onCardio}><IconTile name="run" size={24} /><b>Log cardio</b><small>Walk, run, ride</small></button>
+        <button type="button" className="tool" onClick={onForSomeone}><IconTile name="family" size={24} /><b>Plan for family</b><small>Mom, dad, a friend</small></button>
+        <button type="button" className="tool" onClick={() => document.getElementById('remind-time')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}><IconTile name="calendar" size={24} /><b>Calendar</b><small>Add reminders</small></button>
       </div>}
       <div className="stack tight">
         {WEEKDAYS.map((wd, i) => {

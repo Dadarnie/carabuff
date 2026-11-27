@@ -770,3 +770,10 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Replaced emoji** (which look different on every phone brand) in: the Home widgets and header (search, bell, gear), the Plan and Activity tool grids, Find anything, the HUD's Sweat and coins, the Town's tools, shop, quests, chest and decorations, the cardio activities, check-in energy and pain, the inbox, the finish screen and the reward screens.
   - **Toasts** are plain words now.
   - **Previews:** all the icons show at the top of the `#demos` dev page.
+- **2026-11-28, colour by area:** on top of the brand green, each area of the app has one accent colour (`TONES` in `src/icons.jsx`):
+  - **Areas:** train is green, cardio sky blue, rest lavender, rewards and game gold, family pink, progress teal and alerts coral. Anything else is neutral.
+  - **Icons:** every icon takes its area's colours (deep outline, soft fill) and shares the same drawing rules (24 px grid, 2 px rounded lines).
+  - **Icon tiles:** `IconTile` sets an icon on a soft rounded tile in its colour, used for the Home widgets, the Plan and Activity tools, Find anything and the inbox.
+  - **Area cards:** cards get a light wash of their area's colour: cardio cards blue, break and tired cards lavender, quests gold.
+  - **Dark and selected surfaces:** icons turn white there.
+  - **Redrawn icons:** flex (now a flexed bicep), rowing and the Kara statue.

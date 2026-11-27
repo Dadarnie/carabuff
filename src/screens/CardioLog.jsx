@@ -49,7 +49,7 @@ export default function CardioLog({ db, onBack, onSave }) {
 
       <input className="field" placeholder="Note (optional)" aria-label="Note" value={note} onChange={(e) => setNote(e.target.value)} />
 
-      <div className="card tint tight">
+      <div className="card tint tight tone-cardio">
         <div className="row-sb"><b>This week</b><small>{done} / {WHO[0]} min</small></div>
         <span className="xp-bar"><i style={{ width: `${Math.min(100, Math.round((done / WHO[0]) * 100))}%` }} /></span>
         <small className="muted">The WHO suggests 150–300 minutes of moderate activity a week. Hard minutes count double.</small>

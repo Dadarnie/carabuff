@@ -2,7 +2,7 @@
 // and muscle levels from real training. G2: Sweat and coins, tap a building to build or upgrade it, one builder
 // with a real-time timer. Layer 1 keeps one main action: build next, or go train.
 // G4 (layer 2): "Edit town" to move buildings and place decorations, and the Protein shop for outfits and decor (coins).
-import { Icon } from '../icons.jsx';
+import { Icon, IconTile } from '../icons.jsx';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Btn, Kara, Hud, Sheet } from '../ui.jsx';
 import { OUTFITS, DECOR_SHOP, owns, unplaced } from '../engine/shop.js';
@@ -136,7 +136,7 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
         {t.list.find((b) => b.id === 'shop')?.open && <Btn kind="soft" onClick={() => setShop(true)}><Icon name="shop" size={20} /> Shop</Btn>}
       </div>}
       {/* G3: today's 3 quests (10 coins each) and the weekly chest (4 good days). Honor quests: tap to tick. */}
-      <div className="card white tight quests">
+      <div className="card white tight quests tone-reward">
         <div className="row-sb"><b>Today’s quests</b><small className="muted">{quests.filter((q) => q.done).length}/3 · <Icon name="coin" size={16} /> 10 each</small></div>
         {quests.map((q) => (
           <button key={q.id} type="button" className={'quest' + (q.done ? ' done' : '')} disabled={!q.honor} aria-pressed={q.done} onClick={() => q.honor && onTick(q.id)}>
@@ -158,7 +158,7 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
         ? <Btn onClick={() => { onBuild(ready.id); setPickedId(null); }}>Build next: {ready.name}{ready.lvl ? ` (level ${ready.lvl + 1})` : ''} · <Icon name="sweat" size={18} /> {cost(ready.id, ready.lvl + 1)}</Btn>
         : <Btn onClick={onTrain}>{doneToday ? 'Done today. See you tomorrow' : 'Go train to earn Sweat'}</Btn>}
       {shop && <Sheet title="Protein shop" onClose={() => setShop(false)}>
-        <div className="row-sb"><small className="muted">Coins only. Cosmetic, never pay-to-win.</small><span className="pill-res"><Icon name="coin" size={18} /> {purse.coins}</span></div>
+        <div className="row-sb"><small className="muted">Coins only. Cosmetic, never pay-to-win.</small><span className="pill-res"><Icon name="coin" size={18} line="#FFFFFF" /> {purse.coins}</span></div>
         {Object.entries(OUTFITS).map(([slot, list]) => (
           <div key={slot} className="stack tight">
             <span className="label">{{ shirt: 'Shirt', shorts: 'Shorts', band: 'Headband' }[slot]}</span>
