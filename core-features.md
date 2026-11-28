@@ -777,3 +777,13 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Area cards:** cards get a light wash of their area's colour: cardio cards blue, break and tired cards lavender, quests gold.
   - **Dark and selected surfaces:** icons turn white there.
   - **Redrawn icons:** flex (now a flexed bicep), rowing and the Kara statue.
+- **2026-11-28, new theme "Iron & Volt" (owner's pick, replaces the soft green that read as a plant or wellness app):**
+  - **Research:** training apps use dark surfaces with one energetic accent (volt, orange or electric blue), soft greens signal wellness, and about 55% of health and fitness design systems default to dark. The owner compared three mockups and picked Iron & Volt.
+  - **Colours:** charcoal page (#121418), steel cards (#1C2027 and #252A33), volt (#C8FF00) as the one main colour, with dark text on volt, light text (#F2F4F7) and grey supporting text (#9AA3AF). The tokens live at the top of `src/styles.css`, with component fixes at its end.
+  - **Area colours** (icons and tiles) switched to a dark set: bright outline on a deep fill.
+  - **Activity rings:** Move is volt, Train orange, Check-in blue.
+  - **3D gym:** charcoal walls, a rubber floor, a glowing volt stripe with a volt light, and cool light.
+  - **Phone theme colour and app manifest:** #121418.
+  - **Home widgets:** slim pills (icon and number) in one row under the header, so they no longer cover today's card or the people in the gym. The avatar widget is gone (your avatar is in the Town).
+  - **Today in the plan:** a volt outline instead of a fill.
+  - **Contrast:** checked on Home, Plan, Activity, Town and Settings; all text passes 4.5:1. The Town keeps its bright daytime game world.

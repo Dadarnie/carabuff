@@ -1,17 +1,17 @@
 # Graph Report - carabuff  (2026-11-28)
 
 ## Corpus Check
-- 102 files · ~88,352 words
+- 102 files · ~88,614 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: .xml 10, (none) 3, .properties 2)
 
 ## Summary
-- 706 nodes · 1978 edges · 44 communities (27 shown, 17 thin omitted)
+- 706 nodes · 1978 edges · 45 communities (28 shown, 17 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 39 edges (avg confidence: 0.86)
 - Token cost: 625,293 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4eb7e5a0`
+- Built from commit: `104f2e63`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -52,6 +52,7 @@
 - rig.js
 - exercises.js
 - demos.js
+- engine.test.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `App()` - 58 edges
@@ -86,7 +87,7 @@
 - **openGym Ideas Adopted Into Carabuff** — gym_app_research_opengym [EXTRACTED 1.00]
 - **Simple by default: progressive disclosure** — ux_principles_rule_zero, ux_principles_two_layers, ux_principles_progressive_feature_unlock, ux_principles_cognitive_load, ux_principles_hick_s_law [INFERRED 0.85]
 
-## Communities (44 total, 17 thin omitted)
+## Communities (45 total, 17 thin omitted)
 
 ### Community 0 - "f25.test.js"
 Cohesion: 0.17
@@ -94,7 +95,7 @@ Nodes (25): sessionItem(), gearTip(), PRESS, SEE_PRO, withPro(), BW, fromUnit(),
 
 ### Community 2 - "App.jsx"
 Cohesion: 0.06
-Nodes (69): App(), addDays(), FULL, GROUPS, muscleSizes(), sizeOf(), weakestGroup(), window4w() (+61 more)
+Nodes (70): App(), addDays(), FULL, GROUPS, muscleSizes(), sizeOf(), weakestGroup(), window4w() (+62 more)
 
 ### Community 3 - "Carabuff Gym App Plan"
 Cohesion: 0.14
@@ -102,7 +103,7 @@ Nodes (17): Adaptation rules (plain rules, no AI), Advanced mode, Carabuff Gym A
 
 ### Community 4 - "ui.jsx"
 Cohesion: 0.06
-Nodes (78): react, route(), audio(), BUZZ, fx(), listeners, onReveal(), onToast() (+70 more)
+Nodes (77): react, route(), audio(), BUZZ, fx(), listeners, onReveal(), onToast() (+69 more)
 
 ### Community 5 - "F4 Adaptive workout engine"
 Cohesion: 0.24
@@ -169,8 +170,8 @@ Cohesion: 0.20
 Nodes (7): arm(), blob(), hx(), mat(), meta(), to_mesh(), tube()
 
 ### Community 36 - "Carabuff Game Mode: plan (draft for approval)"
-Cohesion: 0.08
-Nodes (27): 10. Tech, 11. Decisions and open questions, 12. Build phases (after approval), 13. Risks, 1. The idea in one line, 2. Pillars, 3. Core loop (every day), 4. Resources (two, both from the log) (+19 more)
+Cohesion: 0.12
+Nodes (15): 10. Tech, 11. Decisions and open questions, 12. Build phases (after approval), 13. Risks, 1. The idea in one line, 2. Pillars, 3. Core loop (every day), 4. Resources (two, both from the log) (+7 more)
 
 ### Community 37 - "Town3D.jsx"
 Cohesion: 0.13
@@ -178,23 +179,27 @@ Nodes (24): Asset sources, Kara in 3D (`public/models/kara.glb`), three@0.187.0,
 
 ### Community 38 - "library.test.js"
 Cohesion: 0.15
-Nodes (13): CALI_LADDERS, HOME_LADDERS, LADDERS, variants(), pushLadder, MISSIONS, pickMissions(), DAYS (+5 more)
+Nodes (14): BY_ID, CALI_LADDERS, HOME_LADDERS, LADDERS, variants(), pushLadder, MISSIONS, pickMissions() (+6 more)
 
 ### Community 39 - "BY_ID"
-Cohesion: 0.28
-Nodes (11): BY_ID, frame3d(), MUSCLE_PARTS, PART_MUSCLES, PART_NAMES, partInfo(), PARTS, pickQuality() (+3 more)
+Cohesion: 0.27
+Nodes (11): frame3d(), MUSCLE_PARTS, PART_MUSCLES, PART_NAMES, partInfo(), PARTS, pickQuality(), to3() (+3 more)
 
 ### Community 40 - "rig.js"
-Cohesion: 0.26
-Nodes (10): add(), dir(), dist(), GROUND, ik(), L, lerp(), rad() (+2 more)
+Cohesion: 0.29
+Nodes (9): add(), dir(), dist(), ik(), L, lerp(), rad(), resolve() (+1 more)
 
 ### Community 42 - "exercises.js"
-Cohesion: 0.24
-Nodes (9): ANY, ex(), EXERCISES, HOME, JOINTS, registerCustom(), FindAnything(), norm() (+1 more)
+Cohesion: 0.18
+Nodes (12): ANY, ex(), EXERCISES, HOME, JOINTS, registerCustom(), adaptWorkout(), FREE_WEIGHTS (+4 more)
 
 ### Community 43 - "demos.js"
 Cohesion: 0.25
 Nodes (6): DEMO, P, PATTERNS, STAND, wallHand, WIDTH
+
+### Community 44 - "engine.test.js"
+Cohesion: 0.23
+Nodes (9): cap(), daysBetween(), hitAll(), nextTarget(), plateMath(), roundTo(), untrained(), weeklySets() (+1 more)
 
 ## Knowledge Gaps
 - **34 isolated node(s):** `Lally 2010: Exercise Habits About 91 Days`, `Mammoth Hunters Retention Study`, `Cochrane: Progressive Resistance Training in Older People`, `2025 Elastic Bands Meta-analysis for Older Adults`, `Autoregulation Meta-analysis (Same Gains as Fixed Plans)` (+29 more)
@@ -210,11 +215,11 @@ _Questions this graph is uniquely positioned to answer:_
   _34 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Laws of UX (30 laws)` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `weeklySets()` connect `Carabuff Game Mode: plan (draft for approval)` to `App.jsx`?**
+- **Why does `weeklySets()` connect `engine.test.js` to `App.jsx`, `Carabuff Game Mode: plan (draft for approval)`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `App.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06498599439775911 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06429548563611491 - nodes in this community are weakly interconnected._
+- **Why does `5. Your avatar (the gym-simulator part)` connect `Carabuff Game Mode: plan (draft for approval)` to `engine.test.js`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `Carabuff Gym App Plan` be split into smaller, more focused modules?**
   _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._
-- **Should `ui.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.05742393045069778 - nodes in this community are weakly interconnected._

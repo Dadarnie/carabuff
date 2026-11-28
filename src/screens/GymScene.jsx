@@ -8,16 +8,16 @@ export default function GymScene() {
   return (
     <svg className="gym-scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <linearGradient id="gs-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E3F3D2" /><stop offset="1" stopColor="#F3FAEA" /></linearGradient>
+        <linearGradient id="gs-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#262A32" /><stop offset="1" stopColor="#1C1F25" /></linearGradient>
       </defs>
       {/* Room: wall, windows, a lime stripe, the floor and a dumbbell rack. */}
       <rect width="400" height="240" fill="url(#gs-wall)" />
-      {[20, 150, 280].map((x) => <g key={x}><rect x={x} y="18" width="100" height="62" rx="14" fill="#FFFFFF" opacity="0.7" /><path d={`M${x + 50} 22 V76 M${x + 4} 49 H${x + 96}`} stroke="#E3F3D2" strokeWidth="4" {...L} /></g>)}
-      <rect x="0" y="96" width="400" height="10" rx="5" fill="#CFEAB0" />
-      <rect x="0" y="198" width="400" height="42" fill="#D6EBC2" />
-      <rect x="0" y="196" width="400" height="6" rx="3" fill="#C3DDA9" />
+      {[20, 150, 280].map((x) => <g key={x}><rect x={x} y="18" width="100" height="62" rx="14" fill="#8FB4D9" opacity="0.35" /><path d={`M${x + 50} 22 V76 M${x + 4} 49 H${x + 96}`} stroke="#262A32" strokeWidth="4" {...L} /></g>)}
+      <rect x="0" y="96" width="400" height="10" rx="5" fill="#C8FF00" />
+      <rect x="0" y="198" width="400" height="42" fill="#2C3038" />
+      <rect x="0" y="196" width="400" height="6" rx="3" fill="#1B1E23" />
       <g transform="translate(244 150)">
-        <rect width="34" height="40" rx="8" fill="#B7CDB0" />
+        <rect width="34" height="40" rx="8" fill="#3A3F48" />
         {[8, 20, 32].map((y) => <rect key={y} x="4" y={y - 4} width="26" height="6" rx="3" fill="#5E7268" />)}
       </g>
 

@@ -29,8 +29,8 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
   const counts = new Set(['train', 'mission', 'rest', 'token']);
   const checkSet = new Set(db.checkins.map((c) => c.date));
   const cards = [
-    { name: 'Showing up', n: st.current, best: st.best, color: 'var(--green)', bar: last7.map((d) => counts.has(statusOf[d])) },
-    { name: 'Daily check-in', n: checkinStreak(db.checkins, today), color: '#B07A00', bar: last7.map((d) => checkSet.has(d)) },
+    { name: 'Showing up', n: st.current, best: st.best, color: '#C8FF00', bar: last7.map((d) => counts.has(statusOf[d])) },
+    { name: 'Daily check-in', n: checkinStreak(db.checkins, today), color: '#FFC23D', bar: last7.map((d) => checkSet.has(d)) },
   ];
   const next = MILESTONES.find((m) => st.best < m.day);
 
@@ -55,15 +55,15 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
       <div className="card white row-c">
         <svg viewBox="0 0 160 160" width="150" height="150" role="img" aria-label={`Move ${r.move} of ${r.moveGoal} minutes, train ${r.trainP * 100}%, check-in ${r.checkP ? 'done' : 'not done'}`}>
           <g transform="rotate(-90 80 80)">
-            <Ring r={68} p={shown ? r.moveP : 0} color="#0F5C45" track="#E3F6CF" />
-            <Ring r={50} p={shown ? r.trainP : 0} color="#E6A10E" track="#FCEFCF" />
-            <Ring r={32} p={shown ? r.checkP : 0} color="#7CC24E" track="#EEF8E2" />
+            <Ring r={68} p={shown ? r.moveP : 0} color="#C8FF00" track="#2A3311" />
+            <Ring r={50} p={shown ? r.trainP : 0} color="#FF7A1A" track="#3A2414" />
+            <Ring r={32} p={shown ? r.checkP : 0} color="#5BB3FF" track="#14263A" />
           </g>
         </svg>
         <div className="stack tight">
-          <div><small className="ring-l" style={{ color: '#0F5C45' }}>Move</small><b className="ring-v">{r.move}<small> /{r.moveGoal} min</small></b></div>
-          <div><small className="ring-l" style={{ color: '#8A5A00' }}>Train</small><b className="ring-v">{r.trainP === 1 ? 'Done' : r.trainP ? 'Mission' : '—'}</b></div>
-          <div><small className="ring-l" style={{ color: '#3F7A1F' }}>Check-in</small><b className="ring-v">{r.checkP ? 'Done' : '—'}</b></div>
+          <div><small className="ring-l" style={{ color: '#C8FF00' }}>Move</small><b className="ring-v">{r.move}<small> /{r.moveGoal} min</small></b></div>
+          <div><small className="ring-l" style={{ color: '#FF9A4D' }}>Train</small><b className="ring-v">{r.trainP === 1 ? 'Done' : r.trainP ? 'Mission' : '—'}</b></div>
+          <div><small className="ring-l" style={{ color: '#5BB3FF' }}>Check-in</small><b className="ring-v">{r.checkP ? 'Done' : '—'}</b></div>
         </div>
       </div>
 
@@ -92,7 +92,7 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
       {cards.map((c) => (
         <div key={c.name} className="card white row-c">
           <div className="grow"><b>{c.name}</b>
-            <div className="bar7" aria-hidden="true">{c.bar.map((on, i) => <span key={i} style={{ background: on ? c.color : '#E3EFD6' }} />)}</div>
+            <div className="bar7" aria-hidden="true">{c.bar.map((on, i) => <span key={i} style={{ background: on ? c.color : '#262B34' }} />)}</div>
           </div>
           <div className="count"><b>{c.n}</b><small>{c.best != null ? `days · best ${c.best}` : 'days'}</small></div>
         </div>

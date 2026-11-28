@@ -34,5 +34,6 @@
   "40": "rig.js",
   "41": "sw.js",
   "42": "exercises.js",
-  "43": "demos.js"
+  "43": "demos.js",
+  "44": "engine.test.js"
 }

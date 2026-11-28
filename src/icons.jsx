@@ -65,16 +65,16 @@ const ICONS = {
 export const ICON_NAMES = Object.keys(ICONS);
 
 // Colour by area of the app: one accent per area so the same kind of thing always looks the same.
-// line = outline, fill = icon fill, tile = soft background for IconTile. Brand green stays the main colour.
+// Iron & Volt (dark): line = bright outline, fill = deep icon fill, tile = dark tinted background for IconTile.
 export const TONES = {
-  train: { line: '#1F6E4E', fill: '#BDEBA0', tile: '#E3F6D3' },
-  cardio: { line: '#1D5F9E', fill: '#A9DAF7', tile: '#E2F2FD' },
-  rest: { line: '#5B4BB8', fill: '#D3CAFB', tile: '#EFEBFE' },
-  reward: { line: '#8A5A06', fill: '#F9D56E', tile: '#FFF3D6' },
-  family: { line: '#A8325A', fill: '#F9B6C8', tile: '#FDE8EE' },
-  progress: { line: '#0F6F6F', fill: '#9FE3DC', tile: '#DDF6F3' },
-  alert: { line: '#A63A1E', fill: '#FDB79F', tile: '#FDE6DE' },
-  neutral: { line: '#2E4A40', fill: '#D9E6DF', tile: '#EEF4F0' },
+  train: { line: '#C8FF00', fill: '#3C4A10', tile: '#222A12' },
+  cardio: { line: '#5BB3FF', fill: '#173A5E', tile: '#14263A' },
+  rest: { line: '#B3A6FF', fill: '#352C66', tile: '#221D3D' },
+  reward: { line: '#FFC23D', fill: '#5A4310', tile: '#2E2410' },
+  family: { line: '#FF8FB0', fill: '#5E2338', tile: '#331824' },
+  progress: { line: '#3FE0D0', fill: '#124B47', tile: '#0F2B29' },
+  alert: { line: '#FF7A59', fill: '#5C2416', tile: '#33170F' },
+  neutral: { line: '#C9D1DB', fill: '#2E343F', tile: '#232831' },
 };
 const AREA = {
   calendar: 'train', splits: 'train', check: 'train', dumbbell: 'train', home: 'train', plus: 'train', thumb: 'train', battery: 'train',

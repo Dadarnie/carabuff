@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1795800035.3419771,
-    "seen": 1795800037.8468065,
-    "ast_hash": "1b6c585468fadce401414871e293298b",
+    "mtime": 1795829965.3775966,
+    "seen": 1795829968.6278312,
+    "ast_hash": "d748f91bbbc274fcd7c7280472799ffe",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1795694295.431827,
-    "seen": 1795694365.8889117,
-    "ast_hash": "eca58b18f4ff174a373db265becabf75",
+    "mtime": 1795829780.60817,
+    "seen": 1795829968.6278312,
+    "ast_hash": "acbd719e44323e81be4589e098897348",
     "semantic_hash": ""
   },
   "src/data/ladders.js": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "src/screens/Home.jsx": {
-    "mtime": 1795799988.4344401,
-    "seen": 1795800037.8468065,
-    "ast_hash": "ab5a12737ce58e5e069b60c9de0aed3c",
+    "mtime": 1795829892.5043383,
+    "seen": 1795829968.6278312,
+    "ast_hash": "7cc8dc84147d1753c27d284abc837347",
     "semantic_hash": ""
   },
   "src/screens/Onboarding.jsx": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "src/screens/Activity.jsx": {
-    "mtime": 1795799988.4334414,
-    "seen": 1795800037.8468065,
-    "ast_hash": "c0353379e0f69bde98885dafd69ff92c",
+    "mtime": 1795829780.6071658,
+    "seen": 1795829968.6278312,
+    "ast_hash": "37980f796b23d089415bec623f7e8ad5",
     "semantic_hash": ""
   },
   "src/screens/Skip.jsx": {
@@ -264,8 +264,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1795697385.087463,
-    "seen": 1795800037.8468065,
+    "mtime": 1795800044.302988,
+    "seen": 1795829968.6278312,
     "ast_hash": "40ff4eb78cc563ba8310aef14d1256c5",
     "semantic_hash": ""
   },
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1795697385.087463,
-    "seen": 1795800037.8468065,
+    "mtime": 1795800044.302988,
+    "seen": 1795829968.6278312,
     "ast_hash": "d70c5b5a81b7362527e6d71aea3bd487",
     "semantic_hash": ""
   },
@@ -528,15 +528,15 @@
     "semantic_hash": ""
   },
   "src/screens/GymScene.jsx": {
-    "mtime": 1795687281.765459,
-    "seen": 1795687363.2717752,
-    "ast_hash": "c16e82bd12138203362c17847a6fb0cd",
+    "mtime": 1795829805.3284657,
+    "seen": 1795829968.6278312,
+    "ast_hash": "de7fdc494a4ee75c58dae42ca906be00",
     "semantic_hash": ""
   },
   "src/screens/GymBackdrop3D.jsx": {
-    "mtime": 1795692567.1058471,
-    "seen": 1795692629.9837124,
-    "ast_hash": "e5864ab53495e5c34be82016e522e5c3",
+    "mtime": 1795829805.321958,
+    "seen": 1795829968.6278312,
+    "ast_hash": "f7d7683437c1e20643add4abd89f82aa",
     "semantic_hash": ""
   },
   "src/screens/karaModel.js": {
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "src/icons.jsx": {
-    "mtime": 1795800008.2557461,
-    "seen": 1795800037.8468065,
-    "ast_hash": "6cd4d4903f37fafbe6aa7b3ccce7e09d",
+    "mtime": 1795829770.905745,
+    "seen": 1795829968.6278312,
+    "ast_hash": "afda60f85d34201ebd1564588575a114",
     "semantic_hash": ""
   },
   "package-lock.json": {

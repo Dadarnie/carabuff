@@ -67,11 +67,8 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
           <IconTile name="quests" size={22} /><b>{quests.filter((q) => q.done).length}/3</b><small>quests</small>
         </button>
         <button type="button" className="widget" onClick={onCardio} aria-label="Log cardio">
-          <IconTile name="run" size={22} /><small>cardio</small>
+          <IconTile name="run" size={22} /><b>Log</b><small>cardio</small>
         </button>
-        {avatarSizes && p.avatar && <button type="button" className="widget" onClick={onTown} aria-label="Your avatar">
-          <Avatar2D sizes={avatarSizes} avatar={p.avatar} size={30} /><small>you</small>
-        </button>}
       </nav>
       <div className="dash-spacer" />
 

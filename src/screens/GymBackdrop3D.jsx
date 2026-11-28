@@ -8,8 +8,9 @@ import { toonKit } from './toon.js';
 
 // Bright, warm cartoon palette (wood floor, mint walls, saturated equipment), cel-shaded with toon.js.
 const C = {
-  bg: 0xe4f6d2, floor: 0xf0c78a, mat: 0x2f7f6f, wall: 0xdcf3c4, stripe: 0x9ee05a, win: 0xffffff, metal: 0x6f8796,
-  steel: 0xdfe7ec, dark: 0x25463c, orange: 0xff8a3d, green: 0x26a269, lime: 0x8fd14f, kara: 0x4a4e55, horn: 0xfbf1df,
+  // Iron & Volt: a moody industrial gym (charcoal walls, rubber floor, a glowing volt stripe), people in bright kit.
+  bg: 0x14171c, floor: 0x2c3038, mat: 0x1b1e23, wall: 0x262a32, stripe: 0xc8ff00, win: 0x8fb4d9, metal: 0x7d8790,
+  steel: 0xd3dae2, dark: 0x1b1e23, orange: 0xff7a1a, green: 0x3b82ff, lime: 0xc8ff00, kara: 0x4a4e55, horn: 0xfbf1df,
   stone: 0xa39e96, leaf: 0x47a83a, pot: 0xe58e4f,
 };
 const SKIN = [0xc98b63, 0x8d5a3b, 0xe3b48c];
@@ -51,8 +52,8 @@ export default function GymBackdrop3D({ onFail }) {
       scene.fog = new THREE.Fog(C.bg, 16, 28);
       const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 60);
 
-      scene.add(new THREE.HemisphereLight(0xfffbe8, 0xd9b98a, 1.7));
-      const sun = new THREE.DirectionalLight(0xffe6c0, 2.8);
+      scene.add(new THREE.HemisphereLight(0xdfe7f2, 0x1a1d22, 1.5));
+      const sun = new THREE.DirectionalLight(0xffffff, 2.6);
       sun.position.set(4, 9, 6);
       sun.castShadow = q.shadows;
       if (q.shadows) {
@@ -65,8 +66,10 @@ export default function GymBackdrop3D({ onFail }) {
       // Room: floor, back wall with windows and a lime stripe, rubber mats.
       add(RB(16, 0.3, 12, 0.05), C.floor, 0, -0.15, 0, scene);
       add(RB(16, 7, 0.3, 0.05), C.wall, 0, 3.5, -4.4, scene);
-      add(RB(16, 0.3, 0.34, 0.3), C.stripe, 0, 1.3, -4.2, scene);
-      const glass = K(new THREE.MeshStandardMaterial({ color: C.win, emissive: 0xf4fbea, emissiveIntensity: 0.6, roughness: 0.3 }));
+      const glow = K(new THREE.MeshStandardMaterial({ color: C.stripe, emissive: C.stripe, emissiveIntensity: 0.9 }));
+      add(RB(16, 0.3, 0.34, 0.3), glow, 0, 1.3, -4.2, scene);
+      const voltLight = new THREE.PointLight(0xc8ff00, 6, 9, 2); voltLight.position.set(0, 1.6, -3.4); scene.add(voltLight);
+      const glass = K(new THREE.MeshStandardMaterial({ color: C.win, emissive: 0x6f95bd, emissiveIntensity: 0.55, roughness: 0.3 }));
       for (const x of [-4.4, 0, 4.4]) add(RB(3, 1.9, 0.12, 0.3), glass, x, 3.7, -4.22, scene);
 
       // A human with jointed limbs. Returns the joints so poses can be animated.
