@@ -164,6 +164,17 @@ export default function GymBackdrop3D({ onFail }) {
         for (const [dx, dy, r] of [[0, 0.95, 0.42], [0.2, 1.3, 0.3], [-0.18, 1.25, 0.28]]) add(new THREE.IcosahedronGeometry(r, 1), C.leaf, x + dx, dy, -3.6, scene);
       }
 
+      // More gym (2026-11-30): ceiling light bars, a mirror wall, plate stacks and a swinging punching bag.
+      const lightM = K(new THREE.MeshBasicMaterial({ color: 0xeaf6ff }));
+      for (const z of [-2.8, -0.6, 1.6]) { const bar = new THREE.Mesh(K(new THREE.BoxGeometry(5, 0.08, 0.25)), lightM); bar.position.set(0, 5.2, z); scene.add(bar); }
+      const mirror = K(new THREE.MeshStandardMaterial({ color: 0x9fb4c8, metalness: 0.6, roughness: 0.15, emissive: 0x1a2430 }));
+      add(RB(4.6, 1.9, 0.06, 0.2), mirror, 0, 2.35, -4.22, scene);
+      for (const [x, n] of [[-3.3, 5], [3.2, 4]]) for (let i = 0; i < n; i++) add(new THREE.CylinderGeometry(0.32 - i * 0.03, 0.32 - i * 0.03, 0.07, 20), i % 2 ? C.dark : 0x3a3f48, x, 0.04 + i * 0.075, -1.2, scene);
+      const bag = new THREE.Group(); bag.position.set(3.3, 3.6, 0.2); scene.add(bag);
+      add(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 6), C.steel, 0, -0.35, 0, bag);
+      add(new THREE.CapsuleGeometry(0.28, 0.9, 6, 14), 0xc0262d, 0, -1.25, 0, bag);
+      add(new THREE.CylinderGeometry(0.29, 0.29, 0.06, 16), C.dark, 0, -0.95, 0, bag);
+
       // Kara the coach, front left, cheering the room on.
       const kara = new THREE.Group(); kara.position.set(-1.0, 0, 0.55); kara.rotation.y = 0.55; kara.scale.setScalar(1.35); scene.add(kara);
       add(RB(0.55, 0.42, 0.8), C.kara, 0, 0.47, 0, kara);
@@ -206,6 +217,7 @@ export default function GymBackdrop3D({ onFail }) {
         const p2 = (1 - Math.cos(t * 2.2 + 1)) / 2; // pulldown: 0 = arms up, 1 = bar at chest
         puller.arms.forEach(([sh, el2], i) => { const s = i ? 1 : -1; sh.rotation.z = s * (Math.PI - 1.35 * p2); el2.rotation.z = -s * 1.9 * p2; });
         kara.position.y = Math.abs(Math.sin(t * 2.4)) * 0.04;
+        bag.rotation.z = Math.sin(t * 1.6) * 0.12; bag.rotation.x = Math.cos(t * 1.3) * 0.06; // someone just hit it
         flexKara(karaArms, Math.max(0, Math.sin(t * 0.8)) ** 3); // a proud double-biceps every few seconds
         scene.updateMatrixWorld();
         holdBar(benchBar, lifter.arms[0][2], lifter.arms[1][2]);

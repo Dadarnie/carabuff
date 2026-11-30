@@ -169,6 +169,60 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
       decor.forEach((o) => { const g = new THREE.Group(); g.position.set(10 + o.x + 0.5, 0.15, 10 + o.z + 0.5); DECOR3D[o.kind]?.(g); g.traverse((m) => { m.userData.decor = o; }); scene.add(g); pickables.push(g); });
       // Edit mode: a faint grid over the base so free tiles are easy to see.
       if (edit) { const grid = new THREE.GridHelper(BASE, BASE, 0x0f5c45, 0x0f5c45); grid.position.set(BASE_START + BASE / 2, 0.17, BASE_START + BASE / 2); grid.material.transparent = true; grid.material.opacity = 0.35; keep(grid.geometry); keep(grid.material); scene.add(grid); }
+      // ---- Life and detail (2026-11-30): fence, path lamps, drifting clouds, joggers, a waving flag, chimney smoke. ----
+      const life = { clouds: [], joggers: [], smoke: [], flag: null };
+      // Low wooden fence around the base, with a gap where the path leaves it.
+      const fenceM = keep(new THREE.BoxGeometry(1, 0.08, 0.06)), postM = keep(new THREE.BoxGeometry(0.1, 0.5, 0.1));
+      for (let i = 0; i <= BASE; i++) for (const [x, z, rot] of [[BASE_START + i, BASE_START - 0.25, 0], [BASE_START + i, BASE_START + BASE + 0.25, 0], [BASE_START - 0.25, BASE_START + i, 1], [BASE_START + BASE + 0.25, BASE_START + i, 1]]) {
+        if (Math.abs((rot ? z : x) - (BASE_START + BASE / 2)) < 0.8 && !rot) continue; // gate
+        const post = new THREE.Mesh(postM, mat(C.trunk)); post.position.set(x, 0.25, z); post.castShadow = q.shadows; scene.add(post);
+        if (i < BASE) for (const y of [0.18, 0.38]) { const r = new THREE.Mesh(fenceM, mat(C.wood)); r.position.set(rot ? x : x + 0.5, y, rot ? z + 0.5 : z); r.rotation.y = rot ? Math.PI / 2 : 0; scene.add(r); }
+      }
+      // Lamps at the path ends and the crossing.
+      for (const [ix, iz] of [[0, 7], [11, 7], [5, 3], [5, 11], [6, 6]]) {
+        const X = 10 + ix + 0.5, Z = 10 + iz + 0.5;
+        if (X < BASE_START || X > BASE_START + BASE) continue;
+        add(new THREE.CylinderGeometry(0.04, 0.06, 1.2, 8), C.dark, X + 0.42, 0.6, Z + 0.42);
+        const bulb = new THREE.Mesh(keep(new THREE.SphereGeometry(0.12, 12, 8)), keep(new THREE.MeshBasicMaterial({ color: 0xfff1b0 }))); bulb.position.set(X + 0.42, 1.25, Z + 0.42); scene.add(bulb);
+      }
+      // Clouds drifting high over the map.
+      const puff = keep(new THREE.SphereGeometry(1, 10, 8)), white = keep(new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }));
+      for (let i = 0; i < 5; i++) {
+        const c = new THREE.Group();
+        for (const [dx, dy, r] of [[0, 0, 0.9], [0.9, 0.1, 0.7], [-0.9, 0.05, 0.65], [0.3, 0.45, 0.6]]) { const m = new THREE.Mesh(puff, white); m.position.set(dx, dy, 0); m.scale.setScalar(r); c.add(m); }
+        c.position.set(4 + i * 6, 13 + (i % 2) * 1.5, -2 + ((i * 7) % 12)); scene.add(c); life.clouds.push(c);
+      }
+      // Two townsfolk jogging along the main path, in Carabuff kit.
+      for (const [col, off] of [[0xff7a1a, 0], [0x3b82ff, 0.5]]) {
+        const j = new THREE.Group();
+        add(new THREE.CapsuleGeometry(0.11, 0.22, 4, 8), col, 0, 0.5, 0, j);
+        add(new THREE.SphereGeometry(0.1, 10, 8), 0xd9a77c, 0, 0.78, 0, j);
+        const legs = [-1, 1].map((sd) => { const l = add(new THREE.CapsuleGeometry(0.045, 0.2, 3, 6), C.dark, sd * 0.06, 0.22, 0, j); return l; });
+        scene.add(j); life.joggers.push({ g: j, legs, off });
+      }
+      // Kara's hut chimney smoke and a flag on the Gym HQ.
+      const placedNow = layout(town, place);
+      const hutB = placedNow.find((b) => b.id === 'hut' && b.open), hqB = placedNow.find((b) => b.id === 'gym' && b.open);
+      if (hutB) for (let i = 0; i < 4; i++) { const sm = new THREE.Mesh(puff, keep(new THREE.MeshLambertMaterial({ color: 0xe8e8e8, transparent: true, opacity: 0.6 }))); sm.scale.setScalar(0.12); sm.position.set(hutB.x + hutB.w * 0.7, 1.7, hutB.z + hutB.d * 0.3); scene.add(sm); life.smoke.push({ m: sm, i, x: sm.position.x, z: sm.position.z }); }
+      if (hqB) {
+        add(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 8), C.white, hqB.x + 0.3, 2.0, hqB.z + 0.3);
+        const flag = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.6, 0.36, 8, 1)), keep(new THREE.MeshLambertMaterial({ color: C.lime, side: THREE.DoubleSide })));
+        flag.position.set(hqB.x + 0.6, 2.5, hqB.z + 0.3); scene.add(flag); life.flag = flag;
+      }
+      const animateLife = (t) => {
+        for (const [i, c] of life.clouds.entries()) { c.position.x = ((4 + i * 6 + t * 0.25) % 40) - 4; }
+        const p0 = BASE_START + 0.5, p1 = BASE_START + BASE - 0.5, L = p1 - p0;
+        for (const j of life.joggers) {
+          const u = ((t * 0.07 + j.off) % 1) * 2; const fwd = u < 1; const x = fwd ? p0 + u * L : p1 - (u - 1) * L;
+          j.g.position.set(x, 0.12, 10 + 7 + 0.5 + (j.off ? 0.2 : -0.2)); j.g.rotation.y = fwd ? Math.PI / 2 : -Math.PI / 2;
+          j.legs.forEach((l, k) => { l.rotation.x = Math.sin(t * 10 + k * Math.PI) * 0.6; });
+          j.g.position.y = 0.12 + Math.abs(Math.sin(t * 10)) * 0.03;
+        }
+        for (const s2 of life.smoke) { const k = ((t * 0.35 + s2.i / 4) % 1); s2.m.position.set(s2.x + k * 0.3, 1.7 + k * 1.4, s2.z); s2.m.scale.setScalar(0.1 + k * 0.25); s2.m.material.opacity = 0.6 * (1 - k); }
+        if (life.flag) { const pos = life.flag.geometry.attributes.position; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i); pos.setZ(i, Math.sin(t * 5 + x * 6) * 0.06 * (x + 0.3)); } pos.needsUpdate = true; }
+      };
+      animateLife(0);
+
       const spot = standSpot(layout(town, place));
       const kara = new THREE.Group();
       add(Box(0.55, 0.4, 0.8), C.kara, 0, 0.45, 0, kara);
@@ -218,6 +272,7 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
       const loop = (now) => {
         const t = (now - t0) / 1000;
         kara.position.y = 0.15 + Math.abs(Math.sin(t * 2)) * 0.04;
+        animateLife(t);
         const flex = Math.max(0, Math.sin(t * 0.9)) ** 3; // every few seconds: a proud double-biceps
         for (const [arm, s] of arms) arm.rotation.z = s * flex * 2.4;
         flexKara(karaArms, Math.max(0, Math.sin(t * 0.9 + 1.6)) ** 3); // Kara flexes too, a beat later

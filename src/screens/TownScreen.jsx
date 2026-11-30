@@ -2,7 +2,7 @@
 // and muscle levels from real training. G2: Sweat and coins, tap a building to build or upgrade it, one builder
 // with a real-time timer. Layer 1 keeps one main action: build next, or go train.
 // G4 (layer 2): "Edit town" to move buildings and place decorations, and the Protein shop for outfits and decor (coins).
-import { Icon, IconTile } from '../icons.jsx';
+import { Icon, IconTile, GameButton } from '../icons.jsx';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Btn, Kara, Hud, Sheet } from '../ui.jsx';
 import { OUTFITS, DECOR_SHOP, owns, unplaced } from '../engine/shop.js';
@@ -22,7 +22,7 @@ const DECOR_NAME = Object.fromEntries(DECOR);
 const DECOR_ICON = { flowers: 'flower', bench: 'bench', lamp: 'lamp', flag: 'flag', fountain: 'fountain', statue: 'statue' };
 const hex = (n) => (n == null ? 'transparent' : '#' + n.toString(16).padStart(6, '0'));
 
-export default function TownScreen({ t, game, purse, quests = [], onTick, chest, onChest, canBuild, onBuild, decorOwned = [], outfit = {}, outfitColors, canEdit = true, onMove, onPlace, onRemoveDecor, onBuy, onWear, sizes, avatar, lvl, onPickAvatar, onTrain, doneToday }) {
+export default function TownScreen({ t, game, purse, quests = [], onTick, chest, onChest, canBuild, onBuild, decorOwned = [], outfit = {}, outfitColors, canEdit = true, onLeaders, onMove, onPlace, onRemoveDecor, onBuy, onWear, sizes, avatar, lvl, onPickAvatar, onTrain, doneToday }) {
   const [use3d, setUse3d] = useState(webgl);
   const [pickedId, setPickedId] = useState(null);
   const [edit, setEdit] = useState(false); // G4 layer 2
@@ -131,10 +131,12 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
         : <div className="hint-row"><span>Drag to look around · tap a building</span>{next && <small>Next: {next.name}</small>}</div>)}
       </div>
       {/* Layer 2 tools appear only once they're useful (rule zero): Edit town from week 2, Shop once it's built. */}
-      {(canEdit || t.list.find((b) => b.id === 'shop')?.open) && <div className="row2 town-tools">
-        {canEdit && <Btn kind="soft" onClick={() => { setEdit(!edit); setSel(null); setPickedId(null); fx('tap'); }}>{edit ? 'Done editing' : <><Icon name="edit" size={20} /> Edit town</>}</Btn>}
-        {t.list.find((b) => b.id === 'shop')?.open && <Btn kind="soft" onClick={() => setShop(true)}><Icon name="shop" size={20} /> Shop</Btn>}
-      </div>}
+      <div className="game-row town-tools">
+        {canEdit && <GameButton icon="edit" label={edit ? 'Done' : 'Edit'} onClick={() => { setEdit(!edit); setSel(null); setPickedId(null); fx('tap'); }} />}
+        <GameButton icon="shop" label="Shop" onClick={() => (t.list.find((b) => b.id === 'shop')?.open ? setShop(true) : toast('Build the Protein shop first (it unlocks at level 4).', 'warn'))} />
+        <GameButton icon="quests" label="Quests" badge={quests.filter((q) => !q.done).length || null} onClick={() => document.querySelector('.quests')?.scrollIntoView({ behavior: 'smooth', block: 'center' })} />
+        {onLeaders && <GameButton icon="badge" label="Ranks" onClick={onLeaders} />}
+      </div>
       {/* G3: today's 3 quests (10 coins each) and the weekly chest (4 good days). Honor quests: tap to tick. */}
       <div className="card white tight quests tone-reward">
         <div className="row-sb"><b>Today’s quests</b><small className="muted">{quests.filter((q) => q.done).length}/3 · <Icon name="coin" size={16} /> 10 each</small></div>

@@ -9,6 +9,8 @@ import PlanForSomeone from './screens/PlanForSomeone.jsx';
 import ImportPlan from './screens/ImportPlan.jsx';
 import FlexPoses from './screens/FlexPoses.jsx';
 import FindAnything from './screens/FindAnything.jsx';
+import Leaderboard from './screens/Leaderboard.jsx';
+import { weekPoints } from './engine/leaders.js';
 import { dailyQuests, chestProgress, chestReward, QUEST_COINS, DECOR } from './engine/quests.js';
 import { canPlace, SLOT } from './engine/townLayout.js';
 import { whyNotBuy, spendCoins, outfitColor } from './engine/shop.js';
@@ -292,7 +294,7 @@ export default function App() {
     avatarSizes: st.days.length >= 8 ? muscleSizes(db.sessions, date) : null,
   };
 
-  const findGo = (s) => { setFinding(false); fx('tap'); if (s === 'town') goTown(); else if (['settings', 'inbox', 'cardio'].includes(s)) open(s); else setScreen(s); };
+  const findGo = (s) => { setFinding(false); fx('tap'); if (s === 'town') goTown(); else if (['settings', 'inbox', 'cardio', 'leaders'].includes(s)) open(s); else setScreen(s); };
   return <>{route()}{finding && <FindAnything onClose={() => setFinding(false)} onGo={findGo} />}<Toaster /><Revealer /></>;
 
   function route() {
@@ -306,6 +308,14 @@ export default function App() {
         toast(`${entry.minutes} min logged. It counts for your streak.`, 'success');
         setScreen(from === 'cardio' ? 'home' : from);
       }} />;
+    case 'leaders': {
+      const wp = weekPoints(db, wk, date);
+      const me = { id: db.profile.friendId || 'me', name: db.profile.name, week: wk, points: wp.points, days: wp.days, streak: st.current, level: lvl.level, avatar: db.profile.avatar };
+      return <Leaderboard db={db} me={me} week={wk} sizes={muscleSizes(db.sessions, date)} onBack={() => setScreen(from === 'leaders' ? 'town' : from)}
+        onName={(name) => setProfile({ name, friendId: db.profile.friendId || 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) })}
+        onAdd={(f) => update((d) => ({ friends: [...(d.friends || []).filter((x) => !(x.id === f.id && x.week <= f.week)), f] }))}
+        onRemove={(id) => update((d) => ({ friends: (d.friends || []).filter((x) => x.id !== id) }))} />;
+    }
     case 'flex':
       return <FlexPoses db={db} onBack={() => setScreen('activity')} onShot={(entry) => update((d) => ({ photoLog: [...(d.photoLog || []), entry] }))} />;
     case 'forSomeone':
@@ -372,7 +382,7 @@ export default function App() {
     case 'activity':
       return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onCardio={() => open('cardio')} onFlex={() => setScreen('flex')} onTown={goTown} />{tabs('activity')}</>;
     case 'town':
-      return <><TownScreen t={tw} game={game} purse={purse} {...townEdit} {...townTools} quests={quests} onTick={tickQuest} chest={chest} onChest={openChest} canBuild={(id) => whyNot(game, id, buildCtx)} onBuild={build} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
+      return <><TownScreen t={tw} game={game} purse={purse} onLeaders={() => open('leaders')} {...townEdit} {...townTools} quests={quests} onTick={tickQuest} chest={chest} onChest={openChest} canBuild={(id) => whyNot(game, id, buildCtx)} onBuild={build} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
         onTrain={() => setScreen(doneToday ? 'home' : 'checkin')} doneToday={doneToday} />{db.profile.avatar && tabs('town')}</>;
     case 'inbox':
       return <Inbox list={alertList} onBack={() => setScreen(from === 'inbox' ? 'home' : from)} onGo={(s) => setScreen(s)} />;

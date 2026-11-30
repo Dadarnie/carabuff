@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Sheet } from '../ui.jsx';
 import { EXERCISES, BY_ID } from '../data/exercises.js';
 import Demo from './Demo.jsx';
+import ExerciseExtras from './ExerciseExtras.jsx';
 import { Icon, IconTile } from '../icons.jsx';
 
 // [icon name, title, where it is, screen, extra search words]
@@ -20,6 +21,7 @@ const PLACES = [
   ['edit', 'Edit town', 'Town tab', 'town', 'move buildings decorations place'],
   ['rings', 'Activity rings & streaks', 'Activity tab', 'activity', 'rings move train streak history progress'],
   ['badge', 'Badges', 'Activity tab', 'activity', 'badge milestone trophy'],
+  ['star', 'Ranks: friends leaderboard', 'Town › Ranks', 'leaders', 'leaderboard rank friends compete race league score points'],
   ['camera', 'Flex poses & progress photos', 'Activity tab', 'flex', 'photo camera pose progress body'],
   ['bell', 'Notifications', 'Bell on Home', 'inbox', 'inbox alerts news'],
   ['gear', 'Settings', 'Gear on Home', 'settings', 'options preferences'],
@@ -46,6 +48,7 @@ export default function FindAnything({ onClose, onGo }) {
     <Sheet title={BY_ID[demo].name} onClose={() => setDemo(null)}>
       <Demo id={demo} />
       <ol className="how">{BY_ID[demo].how.map((h) => <li key={h}>{h}</li>)}</ol>
+      <ExerciseExtras id={demo} onPick={(nid) => setDemo(nid)} />
     </Sheet>
   );
   return (

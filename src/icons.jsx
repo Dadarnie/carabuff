@@ -1,7 +1,7 @@
 // Carabuff's own icon set: chunky, rounded, duotone (dark green outline, lime fill), drawn on a 24 x 24 grid.
 // Same look on every phone (emoji differ by brand). Use <Icon name="coin" size={22} />; colours come from CSS
 // (--ic-line, --ic-fill), so an icon can sit on light or dark surfaces.
-const F = { fill: 'var(--ic-fill, #C8EDA0)', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' };
+const F = { fill: 'var(--ic-fill, #C8EDA0)', stroke: 'currentColor', strokeWidth: 1.9, strokeLinejoin: 'round', strokeLinecap: 'round' };
 const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' };
 const D = { fill: 'currentColor' };
 
@@ -65,16 +65,17 @@ const ICONS = {
 export const ICON_NAMES = Object.keys(ICONS);
 
 // Colour by area of the app: one accent per area so the same kind of thing always looks the same.
-// Iron & Volt (dark): line = bright outline, fill = deep icon fill, tile = dark tinted background for IconTile.
+// Game style (like chunky mobile-game icons): glossy gradient fill g = [highlight, base, shade], a near-black outline
+// and a small drop shadow; tiles are dark beveled squares. line/fill/tile are kept for flat uses.
 export const TONES = {
-  train: { line: '#C8FF00', fill: '#3C4A10', tile: '#222A12' },
-  cardio: { line: '#5BB3FF', fill: '#173A5E', tile: '#14263A' },
-  rest: { line: '#B3A6FF', fill: '#352C66', tile: '#221D3D' },
-  reward: { line: '#FFC23D', fill: '#5A4310', tile: '#2E2410' },
-  family: { line: '#FF8FB0', fill: '#5E2338', tile: '#331824' },
-  progress: { line: '#3FE0D0', fill: '#124B47', tile: '#0F2B29' },
-  alert: { line: '#FF7A59', fill: '#5C2416', tile: '#33170F' },
-  neutral: { line: '#C9D1DB', fill: '#2E343F', tile: '#232831' },
+  train: { line: '#C8FF00', fill: '#3C4A10', tile: '#222A12', g: ['#F1FF9E', '#C8FF00', '#6E8F00'] },
+  cardio: { line: '#5BB3FF', fill: '#173A5E', tile: '#14263A', g: ['#B8E2FF', '#3B9BFF', '#1A56B8'] },
+  rest: { line: '#B3A6FF', fill: '#352C66', tile: '#221D3D', g: ['#E2DBFF', '#9B87FF', '#5341C2'] },
+  reward: { line: '#FFC23D', fill: '#5A4310', tile: '#2E2410', g: ['#FFF0B0', '#FFC23D', '#D17C00'] },
+  family: { line: '#FF8FB0', fill: '#5E2338', tile: '#331824', g: ['#FFD1DE', '#FF6F98', '#C2305C'] },
+  progress: { line: '#3FE0D0', fill: '#124B47', tile: '#0F2B29', g: ['#B6FFF6', '#2FD3C2', '#0F7F75'] },
+  alert: { line: '#FF7A59', fill: '#5C2416', tile: '#33170F', g: ['#FFC7B3', '#FF6B3D', '#BF3A12'] },
+  neutral: { line: '#C9D1DB', fill: '#2E343F', tile: '#232831', g: ['#F4F7FA', '#B8C2CE', '#66717F'] },
 };
 const AREA = {
   calendar: 'train', splits: 'train', check: 'train', dumbbell: 'train', home: 'train', plus: 'train', thumb: 'train', battery: 'train',
@@ -88,20 +89,35 @@ const AREA = {
 };
 export const toneOf = (name, tone) => TONES[tone || AREA[name] || 'neutral'];
 
-// tone: an area name to override the default; line: a forced outline colour (e.g. white on a dark pill).
-export function Icon({ name, size = 22, label, className = '', tone, line }) {
+// Icons drawn mostly with lines: in game style they get a thick dark underlay and coloured lines on top (sticker look).
+const LINEY = new Set(['run', 'walk', 'swim', 'rope', 'flower', 'row', 'bike', 'lamp', 'bench', 'hike', 'hammer', 'flag', 'fountain']);
+
+// tone: an area name to override the default; line: a forced outline colour; flat: no gloss (plain duotone).
+export function Icon({ name, size = 22, label, className = '', tone, line, flat = false }) {
   const body = ICONS[name];
   if (!body) return null;
-  const t = toneOf(name, tone);
+  const key = tone || AREA[name] || 'neutral';
+  const t = TONES[key];
+  const gid = 'icg-' + key;
   return (
-    <svg className={'icon ' + className} style={{ color: line || t.line, '--ic-fill': t.fill }} viewBox="0 0 24 24" width={size} height={size} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      {body}
+    <svg className={'icon ' + (flat ? '' : 'glossy ') + className} style={{ color: line || (flat ? t.line : '#0B0C0F'), '--ic-fill': flat ? t.fill : `url(#${gid})` }} viewBox="0 0 24 24" width={size} height={size} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      {!flat && <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={t.g[0]} /><stop offset="0.45" stopColor={t.g[1]} /><stop offset="1" stopColor={t.g[2]} /></linearGradient></defs>}
+      {!flat && LINEY.has(name) ? <><g className="ic-under">{body}</g><g style={{ color: t.g[1] }}>{body}</g></> : body}
     </svg>
   );
 }
 
-// An icon on a soft rounded tile in its area's colour: for widgets, tool tiles, list rows.
+// An icon on a dark beveled game tile (like mobile-game menu buttons).
 export function IconTile({ name, size = 26, tone, className = '' }) {
-  const t = toneOf(name, tone);
-  return <span className={'itile ' + className} style={{ background: t.tile, width: size + 18, height: size + 18 }} aria-hidden="true"><Icon name={name} size={size} tone={tone} /></span>;
+  return <span className={'itile ' + className} style={{ width: size + 18, height: size + 18 }} aria-hidden="true"><Icon name={name} size={size} tone={tone} /></span>;
+}
+
+// A game menu button: big icon on a dark tile with a bold outlined label underneath ("Shop", "Index"...).
+export function GameButton({ icon, label, onClick, tone, size = 34, badge }) {
+  return (
+    <button type="button" className="game-btn" onClick={onClick} aria-label={label}>
+      <span className="game-tile"><Icon name={icon} size={size} tone={tone} />{badge ? <i className="game-badge">{badge}</i> : null}</span>
+      <b className={'game-label tone-' + (tone || AREA[icon] || 'neutral')}>{label}</b>
+    </button>
+  );
 }

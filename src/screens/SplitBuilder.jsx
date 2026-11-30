@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Btn, TopBar, Sheet, Pill } from '../ui.jsx';
 import { toast, fx, speak } from '../feedback.js';
 import Demo, { MiniDemo } from './Demo.jsx';
+import ExerciseExtras from './ExerciseExtras.jsx';
 import { BY_ID, EXERCISES } from '../data/exercises.js';
 import { DAYS, SPLITS } from '../data/splits.js';
 import { WEEKDAYS, splitFromPlan, dayFor } from '../plan.js';
@@ -233,6 +234,7 @@ function Editor({ split, setSplit, db, pick, setPick, make, setMake, onCancel, o
         <Demo id={demo} />
         <p className="muted">Works: {[BY_ID[demo].muscle, ...BY_ID[demo].secondary].join(', ')} · Loads: {BY_ID[demo].stresses.join(', ') || 'no joint in particular'}</p>
         <ol className="how">{BY_ID[demo].how.map((h) => <li key={h}>{h}</li>)}</ol>
+        <ExerciseExtras id={demo} onPick={(nid) => setDemo(nid)} />
       </Sheet>}
       {pick && <Picker onClose={() => setPick(null)} onPick={(id) => { setDay(pick, { items: [...split.days[pick].items, { id, sets: 3 }] }); setPick(null); fx('pop'); }} onMake={() => setMake({ name: '', muscle: 'chest', secondary: [], equipment: 'dumbbell', load: 'dumbbell', place: ['gym'], stresses: [], unsure: false, repRange: [8, 12], restSec: 90, steps: '' })} />}
       {make && <MakeExercise draft={make} setDraft={setMake} onClose={() => setMake(null)} onSave={(e) => { onSaveExercise(e); if (pick) setDay(pick, { items: [...split.days[pick].items, { id: e.id, sets: 3 }] }); setMake(null); setPick(null); toast(`Added “${e.name}”.`, 'success'); }} />}

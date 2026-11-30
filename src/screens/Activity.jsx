@@ -1,5 +1,5 @@
 // F15 Activity: 3 rings for any day this week, plus streak cards. Replaces History in v1.
-import { Icon, IconTile } from '../icons.jsx';
+import { Icon, IconTile, GameButton } from '../icons.jsx';
 import { useEffect, useState } from 'react';
 import { WEEKDAYS, todayISO, weekStart } from '../plan.js';
 import { rings, streak, checkinStreak, MILESTONES } from '../engine/streak.js';
@@ -38,11 +38,11 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
     <main className="screen with-tabs">
       <div><span className="label">Carabuff</span><h1>Activity</h1></div>
       {/* Shortcuts: everything about your progress, one tap away. */}
-      <div className="tool-grid four" role="navigation" aria-label="Progress shortcuts">
-        <button type="button" className="tool" onClick={onCardio}><IconTile name="run" size={22} /><b>Cardio</b></button>
-        <button type="button" className="tool" onClick={onFlex}><IconTile name="camera" size={22} /><b>Photos</b></button>
-        <button type="button" className="tool" onClick={onTown}><IconTile name="town" size={22} /><b>Town</b></button>
-        <button type="button" className="tool" onClick={() => document.getElementById('badges')?.scrollIntoView({ behavior: 'smooth' })}><IconTile name="badge" size={22} /><b>Badges</b></button>
+      <div className="game-row" role="navigation" aria-label="Progress shortcuts">
+        <GameButton icon="run" label="Cardio" onClick={onCardio} />
+        <GameButton icon="camera" label="Photos" onClick={onFlex} />
+        <GameButton icon="town" label="Town" onClick={onTown} />
+        <GameButton icon="badge" label="Badges" onClick={() => document.getElementById('badges')?.scrollIntoView({ behavior: 'smooth' })} />
       </div>
       <div role="tablist" aria-label="Pick a day" className="date-strip">
         {week.map((d) => (

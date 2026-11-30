@@ -787,3 +787,20 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - **Home widgets:** slim pills (icon and number) in one row under the header, so they no longer cover today's card or the people in the gym. The avatar widget is gone (your avatar is in the Town).
   - **Today in the plan:** a volt outline instead of a fill.
   - **Contrast:** checked on Home, Plan, Activity, Town and Settings; all text passes 4.5:1. The Town keeps its bright daytime game world.
+- **2026-11-30, game polish round (owner's list):**
+  - **Game-style icons** (after the owner's Roblox-style examples):
+    - Every icon has a glossy three-stop gradient in its area colour, a near-black outline and a drop shadow. Line-only icons get a thick dark underlay with coloured lines on top (sticker look).
+    - `IconTile` is now a dark beveled tile.
+    - `GameButton` is a big tile with a bold outlined label and an optional badge, used for the Town tools (Edit, Shop, Quests with an open-quest count, Ranks) and the Activity shortcuts.
+  - **Swap animation:** in a workout the exercise block slides in on next/back and flips in when you swap to another variation, with a looping mini demo next to the name.
+  - **Gear that helps and alternatives** (`gearFor` in `src/engine/gear.js`, `ExerciseExtras.jsx`): every How-to sheet (workout, planner, Find anything) lists up to 4 gear tips for the move and up to 6 alternatives (easier/harder, safe swaps, home options). Tapping an alternative in a workout swaps to it.
+    - **Gear covered:** lifting straps, chalk, resistance band, dip belt, ankle cuff strap, knee sleeves, belt, flat shoes, wrist wraps, push-up handles, EZ bar or rope, door anchor and mat.
+    - Matching uses whole words of the exercise id ("machine" doesn't match "chin").
+  - **Flex poses:** each pose sits on a stage with a 2D/3D toggle (the same rig as the demos), its camera view and numbered tips.
+  - **Ranks (F19 early, no server):** a weekly friends leaderboard by share code (`src/engine/leaders.js`, `Leaderboard.jsx`; Town › Ranks or Find anything).
+    - Points are this week's XP-weighted showing up: workouts, missions, cardio, check-ins and PRs.
+    - You pick a display name; nothing else is shared. Codes start with `CB1.` and change weekly, and older codes are listed as waiting. Honor system; online leagues need a server later.
+  - **More detailed 3D:**
+    - **Town:** a wooden fence around the base, lamps along the paths, drifting clouds, two joggers on the main path, a waving flag on the Gym HQ and chimney smoke from Kara's hut.
+    - **Gym:** ceiling light bars, a mirror wall, plate stacks and a swinging punching bag.
+  - Vibration waits for the first tap (browsers block it before then).

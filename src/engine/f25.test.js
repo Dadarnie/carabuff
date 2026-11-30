@@ -153,3 +153,36 @@ test('a break freezes the streak (no add, no break) and a tired run is noticed',
   assert.equal(tiredSignal(low, '2026-11-10'), true);
   assert.equal(tiredSignal([...low.slice(0, 2), { date: '2026-11-10', energy: 'high', mood: 4 }], '2026-11-10'), false);
 });
+
+// Gear that helps
+import { gearFor } from './gear.js';
+test('gear tips fit the exercise: straps for heavy pulls, knee sleeves for squats, wraps for presses', () => {
+  assert.ok(gearFor('deadlift').some((g) => g.name === 'Lifting straps'));
+  assert.ok(gearFor('back_squat').some((g) => g.name === 'Knee sleeves'));
+  assert.ok(gearFor('bench_press').some((g) => g.name === 'Wrist wraps'));
+  assert.ok(gearFor('hip_thrust').some((g) => g.name === 'Ankle cuff strap'));
+  assert.ok(gearFor('pull_up').some((g) => g.name === 'Resistance band'));
+  for (const g of gearFor('back_squat')) assert.ok(g.icon && g.why.length > 10);
+});
+
+// Ranks
+import { weekPoints, myCode, parseCode, board } from './leaders.js';
+test('friends leaderboard: weekly points from showing up, codes round-trip, best first', () => {
+  const db = { sessions: [{ date: '2026-11-24', exercises: [] }, { date: '2026-11-20', exercises: [] }], missions: [], cardio: [{ date: '2026-11-25', minutes: 20 }], checkins: [{ date: '2026-11-24' }] };
+  const wp = weekPoints(db, '2026-11-23', '2026-11-29');
+  assert.deepEqual(wp, { points: 50 + 25 + 5, days: 2 });
+  const code = myCode({ id: 'u1', name: 'Juan', week: '2026-11-23', points: 80, days: 2, streak: 5, level: 3 });
+  const f = parseCode(code);
+  assert.equal(f.name, 'Juan'); assert.equal(f.points, 80);
+  assert.throws(() => parseCode('hello'), /CB1/);
+  const b = board({ id: 'me', name: 'Me', week: '2026-11-23', points: 50, days: 1 }, [f, { ...f, id: 'u2', name: 'Old', week: '2026-11-16' }], '2026-11-23');
+  assert.deepEqual(b.ranked.map((r) => r.name), ['Juan', 'Me']);
+  assert.equal(b.stale[0].name, 'Old');
+});
+test('gear tips never match inside a word (machine is not chin)', () => {
+  const names = gearFor('chest_press_machine').map((g) => g.name);
+  assert.ok(!names.includes('Lifting straps') && !names.includes('Chalk') && !names.includes('Dip belt'), names.join());
+  assert.ok(names.includes('Wrist wraps'));
+  assert.ok(gearFor('lat_pulldown').some((g) => g.name === 'Lifting straps'));
+  assert.ok(!gearFor('leg_curl').some((g) => g.name === 'EZ bar or rope'));
+});

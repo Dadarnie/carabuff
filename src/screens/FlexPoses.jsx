@@ -6,6 +6,23 @@ import { useEffect, useRef, useState } from 'react';
 import { Btn, TopBar } from '../ui.jsx';
 import { fx, toast } from '../feedback.js';
 import { Figure } from './Demo.jsx';
+import { lazy, Suspense } from 'react';
+
+const Demo3D = lazy(() => import('./Demo3D.jsx'));
+const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
+
+// The pose on a stage: the 2D figure, or the 3D one you can turn (same rig as the exercise demos).
+function PoseView({ pose }) {
+  const [mode, setMode] = useState('2d');
+  const [can3d] = useState(webgl);
+  return (
+    <div className="pose-stage">
+      {mode === '3d' ? <Suspense fallback={<Figure demo={pose.pose} t={0} size={200} />}><Demo3D id={pose.id} demo={pose.pose} t={0} onFail={() => setMode('2d')} /></Suspense>
+        : <Figure demo={pose.pose} t={0} size={200} />}
+      {can3d && <div className="seg pose-seg">{['2d', '3d'].map((m) => <button key={m} type="button" className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{m.toUpperCase()}</button>)}</div>}
+    </div>
+  );
+}
 import { FLEX_POSES, RESHOOT_DAYS } from '../data/flex.js';
 import { savePhoto, loadPhoto, toJpeg } from '../photos.js';
 import { todayISO } from '../plan.js';
@@ -32,11 +49,9 @@ export default function FlexPoses({ db, onBack, onShot }) {
         const first = shots[0], latest = shots[shots.length - 1];
         return (
           <section key={p.id} className="card white tight flex-card">
-            <div className="row-sb"><b>{p.name}</b><span className="chip">{p.view} view</span></div>
-            <div className="row-c">
-              <div className="flex-fig"><Figure demo={p.pose} t={0} size={110} /></div>
-              <ol className="how grow">{p.tips.map((t) => <li key={t}>{t}</li>)}</ol>
-            </div>
+            <div className="row-sb"><b className="flex-name">{p.name}</b><span className="chip view-chip">{p.view} view</span></div>
+            <PoseView pose={p} />
+            <ol className="flex-tips">{p.tips.map((t, i) => <li key={t}><span className="tip-n">{i + 1}</span>{t}</li>)}</ol>
             {first && <div className="compare">
               <figure><img src={loadPhoto(first.id) || ''} alt={`${p.name}, ${first.date}`} /><figcaption>{first.date}</figcaption></figure>
               {latest !== first && <figure><img src={loadPhoto(latest.id) || ''} alt={`${p.name}, ${latest.date}`} /><figcaption>{latest.date}</figcaption></figure>}

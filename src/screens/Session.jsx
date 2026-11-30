@@ -7,7 +7,8 @@ import { variants } from '../data/ladders.js';
 import { isPR, swapOptions } from '../engine/session.js';
 import { gearTip, withPro } from '../engine/gear.js';
 import { loadType, LOAD_TYPES, toUnit, fromUnit, stepFor, platesText } from '../engine/load.js';
-import Demo from './Demo.jsx';
+import Demo, { MiniDemo } from './Demo.jsx';
+import ExerciseExtras from './ExerciseExtras.jsx';
 
 const BW = ['bodyweight', 'band', 'chair', 'towel', 'table', 'bar', 'dip_bars'];
 
@@ -51,7 +52,9 @@ export default function Session({ active, sessions, profile, update, onFinish, o
   };
   const addSet = () => update((a) => ({ ...a, items: a.items.map((it, k) => (k !== a.index ? it : { ...it, sets: [...it.sets, { ...it.sets[it.sets.length - 1], done: false }] })) }));
   const removeSet = () => update((a) => ({ ...a, items: a.items.map((it, k) => (k !== a.index || it.sets.length < 2 ? it : { ...it, sets: it.sets.slice(0, -1) })) }));
-  const go = (d) => update((a) => ({ ...a, index: Math.min(a.items.length - 1, Math.max(0, a.index + d)) }));
+  const [anim, setAnim] = useState('slide');
+  const go = (d) => { setAnim(d > 0 ? 'slide' : 'slide-back'); go2(d); };
+  const go2 = (d) => update((a) => ({ ...a, index: Math.min(a.items.length - 1, Math.max(0, a.index + d)) }));
   const pr = item.sets.some((s) => s.done && isPR(item.id, s, sessions));
   const next = active.items[active.index + 1];
   const mm = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, '0')}`;
@@ -86,8 +89,11 @@ export default function Session({ active, sessions, profile, update, onFinish, o
         <Btn kind="small" onClick={onFinish}>Finish</Btn>
       </div>
 
-      <div className="row-sb">
-        <button type="button" className="ex-name" onClick={() => setSheet('how')}>{ex.name} <span className="chip">How to</span></button>
+      {/* The exercise block animates in: a slide for next/back, a flip when you swap to another variation. */}
+      <div key={item.id + '-' + active.index} className={'ex-swap ' + anim}>
+      <div className="row-c ex-head">
+        <button type="button" className="ex-demo" aria-label={`Show how to do ${ex.name}`} onClick={() => setSheet('how')}><MiniDemo id={item.id} size={76} /></button>
+        <button type="button" className="ex-name grow" onClick={() => setSheet('how')}>{ex.name} <span className="chip">How to</span></button>
         <button type="button" className="round" aria-label="Swap exercise" onClick={() => setSheet('swap')}>⋯</button>
       </div>
       {item.why && <small className="why">{item.why}</small>}
@@ -98,6 +104,7 @@ export default function Session({ active, sessions, profile, update, onFinish, o
         <small className="coach">{item.coachWhy}</small>
       </div>
       {tip && <div className="tip"><b>Gear tip</b> {tip}</div>}
+      </div>
 
       {item.ramp.length > 0 && <><span className="label">Warm-up sets (not counted)</span>{item.ramp.map((s, i) => row('ramp', s, i))}</>}
       <div className="row-sb">
@@ -137,14 +144,14 @@ export default function Session({ active, sessions, profile, update, onFinish, o
           <ol className="how">{ex.how.map((h) => <li key={h}>{h}</li>)}</ol>
           <p><b>Cues:</b> {ex.cues.join(' ')}</p>
           <p><b>Common mistake:</b> {ex.mistake}</p>
-          <p className="muted">{[v.easier && `Easier: ${BY_ID[v.easier].name}`, v.harder && `Harder: ${BY_ID[v.harder].name}`].filter(Boolean).join(' · ')}</p>
+          <ExerciseExtras id={item.id} onPick={(nid) => { if (nid === item.id) return; setAnim('flip'); onSwap(nid); setSheet(null); fx('pop'); }} />
         </Sheet>
       )}
       {sheet === 'swap' && (
         <Sheet title="Swap this exercise" onClose={() => setSheet(null)}>
           <p className="muted">Machine taken, or it hurts? Pick one that trains the same muscle.</p>
           {opts.length === 0 && <p>No safe swap here. Do fewer sets, or skip it.</p>}
-          <div className="stack tight">{opts.map((o) => <Btn key={o.id} kind="soft" onClick={() => { onSwap(o.id); setSheet(null); }}>{o.name}</Btn>)}</div>
+          <div className="stack tight">{opts.map((o) => <Btn key={o.id} kind="soft" onClick={() => { setAnim('flip'); onSwap(o.id); setSheet(null); fx('pop'); }}>{o.name}</Btn>)}</div>
         </Sheet>
       )}
     </main>

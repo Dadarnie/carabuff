@@ -36,7 +36,7 @@ const BUZZ = { tap: 8, done: 20, success: [20, 40, 30], level: [30, 50, 30, 50, 
 
 export function fx(kind = 'tap') {
   if (prefs.sound) SOUNDS[kind]?.();
-  if (prefs.haptics) try { navigator.vibrate?.(BUZZ[kind] ?? 10); } catch { /* no vibration */ }
+  if (prefs.haptics && navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate?.(BUZZ[kind] ?? 10); } catch { /* no vibration */ }
 }
 
 // Toasts: a small global queue. <Toaster/> (ui.jsx) shows them.
