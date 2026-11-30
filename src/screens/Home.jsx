@@ -1,7 +1,7 @@
 // Home dashboard, laid out like a game lobby over a full-screen 3D gym (2D picture without WebGL):
 // top: HUD, greeting, streak, bell, settings. Right: small widgets (week, town, avatar). Middle: open, so the gym shows.
 // Bottom: Kara's line, then today's card with the one main action. Backup reminders live in the bell.
-import { Icon, IconTile } from '../icons.jsx';
+import { Icon } from '../icons.jsx';
 import { lazy, Suspense, useState } from 'react';
 import { Btn, Kara, Check, Bell, Hud, Sheet } from '../ui.jsx';
 import { BreakCard } from './Settings.jsx';
@@ -13,6 +13,8 @@ import GymScene from './GymScene.jsx';
 
 const GymBackdrop3D = lazy(() => import('./GymBackdrop3D.jsx'));
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
+
+const W3D = import.meta.env.BASE_URL + 'icons3d/';
 
 export default function Home({ db, day, doneToday, todayStatus, st, milestone, lvl, tw, purse, bellCount, onBell, onStart, onSkip, onMilestoneSeen, onSettings, onTown, onPlan, onActivity, avatarSizes, weekPlanned, onCardio, quests, pause, tired, onBreak, onEndBreak, onRestToday, onNotTired, onFind }) {
   const [use3d, setUse3d] = useState(webgl);
@@ -58,16 +60,16 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
       {/* Small widgets on the right, like a game's side buttons. The middle stays open for the gym. */}
       <nav className="dash-side" aria-label="Quick links">
         <button type="button" className="widget" onClick={onPlan} aria-label={`This week: ${doneWeek} of ${Math.max(weekPlanned, doneWeek)} workouts`}>
-          <IconTile name="calendar" size={22} /><b>{doneWeek}/{Math.max(weekPlanned, doneWeek)}</b><small>week</small>
+          <img className="w3d" src={W3D + 'calendar.png'} alt="" /><b>{doneWeek}/{Math.max(weekPlanned, doneWeek)}</b><small>week</small>
         </button>
         <button type="button" className="widget" onClick={onTown} aria-label={`Town: ${tw.built} of ${tw.list.length} built`}>
-          <IconTile name="town" size={22} /><b>{tw.built}/{tw.list.length}</b><small>town</small>
+          <img className="w3d" src={W3D + 'house.png'} alt="" /><b>{tw.built}/{tw.list.length}</b><small>town</small>
         </button>
         <button type="button" className="widget" onClick={onTown} aria-label={`Quests: ${quests.filter((q) => q.done).length} of 3 done`}>
-          <IconTile name="quests" size={22} /><b>{quests.filter((q) => q.done).length}/3</b><small>quests</small>
+          <img className="w3d" src={W3D + 'clipboard.png'} alt="" /><b>{quests.filter((q) => q.done).length}/3</b><small>quests</small>
         </button>
         <button type="button" className="widget" onClick={onCardio} aria-label="Log cardio">
-          <IconTile name="run" size={22} /><b>Log</b><small>cardio</small>
+          <img className="w3d" src={W3D + 'stopwatch.png'} alt="" /><b>Log</b><small>cardio</small>
         </button>
       </nav>
       <div className="dash-spacer" />

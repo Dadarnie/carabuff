@@ -1,0 +1,126 @@
+# Blender (background) script: Carabuff's 3D game icons, iron style (owner's pick): charcoal bodies, volt and
+# orange accents, glossy toy materials, thick black outline (inverted hull), 3/4 tilt, transparent PNG.
+# Run: blender -b --factory-startup --python assets-src/icons3d.py -- <name> <out.png> [px]
+#   names: calendar, house, clipboard, stopwatch
+import bpy, sys, os, math
+from mathutils import Vector
+
+argv = sys.argv[sys.argv.index('--') + 1:]
+NAME, OUT = argv[0], os.path.abspath(argv[1])
+PX = int(argv[2]) if len(argv) > 2 else 512
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+
+CHARCOAL, STEELDARK, VOLT, ORANGE, STEEL, PAPER, GLASS, CREAM = '#2E333C', '#454C57', '#C8FF00', '#FF7A1A', '#E8EEF4', '#F4F6F8', '#6FB6FF', '#F1E4CC'
+
+def srgb(h):
+    h = h.lstrip('#'); return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
+MATS = {}
+def toy(color, rough=0.25, metal=0.0, emit=0.15):
+    if color in MATS: return MATS[color]
+    m = bpy.data.materials.new(color); m.use_nodes = True
+    b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    b.inputs['Base Color'].default_value = (*srgb(color), 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
+    for key in ('Coat Weight', 'Clearcoat'):
+        if key in b.inputs: b.inputs[key].default_value = 0.6
+    if emit and 'Emission Color' in b.inputs:
+        b.inputs['Emission Color'].default_value = (*srgb(color), 1); b.inputs['Emission Strength'].default_value = emit
+    MATS[color] = m
+    return m
+OUTLINE = bpy.data.materials.new('outline'); OUTLINE.use_nodes = True
+_o = next(n for n in OUTLINE.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); _o.inputs['Base Color'].default_value = (0.01, 0.01, 0.012, 1); _o.inputs['Roughness'].default_value = 1
+OUTLINE.use_backface_culling = True
+
+def finish(o, color, thick=0.06, bevel=0.05, **kw):
+    o.data.materials.append(toy(color, **kw)); o.data.materials.append(OUTLINE)
+    if bevel:
+        b = o.modifiers.new('bevel', 'BEVEL'); b.width = bevel; b.segments = 4; b.limit_method = 'ANGLE'
+    s = o.modifiers.new('outline', 'SOLIDIFY'); s.thickness = thick; s.offset = 1; s.use_flip_normals = True; s.material_offset = 1
+    for f in o.data.polygons: f.use_smooth = True
+    return o
+def box(w, h, d, loc, color, **kw):
+    bpy.ops.mesh.primitive_cube_add(location=loc); o = bpy.context.active_object; o.scale = (w / 2, d / 2, h / 2)
+    bpy.ops.object.transform_apply(scale=True); return finish(o, color, **kw)
+def cyl(r, depth, loc, color, rot=(0, 0, 0), verts=48, **kw):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=depth, location=loc, rotation=rot); return finish(bpy.context.active_object, color, **kw)
+def tube(points, r, color, **kw):
+    cu = bpy.data.curves.new('t', 'CURVE'); cu.dimensions = '3D'
+    sp = cu.splines.new('POLY'); sp.points.add(len(points) - 1)
+    for p, c in zip(sp.points, points): p.co = (*c, 1)
+    cu.bevel_depth = r; cu.bevel_resolution = 4; cu.use_fill_caps = True
+    o = bpy.data.objects.new('t', cu); sc.collection.objects.link(o); bpy.context.view_layer.objects.active = o
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.ops.object.convert(target='MESH')
+    return finish(bpy.context.active_object, color, bevel=0, **kw)
+
+# Front of each icon faces -Y (the camera). x = right, z = up.
+def calendar():
+    box(2.2, 2.0, 0.45, (0, 0, -0.1), CHARCOAL)
+    box(2.2, 0.55, 0.5, (0, 0, 0.78), ORANGE, emit=0.25)
+    box(1.75, 1.15, 0.08, (0, -0.24, -0.3), PAPER, bevel=0.03, emit=0.2)
+    for x in (-0.55, 0.55): cyl(0.13, 0.5, (x, -0.05, 1.12), STEEL, rot=(0, 0, 0), metal=0.15)
+    tube([(-0.5, -0.32, -0.3), (-0.12, -0.32, -0.65), (0.6, -0.32, 0.12)], 0.11, VOLT, emit=0.5)
+def house():
+    box(1.9, 1.4, 1.6, (0, 0, -0.35), CREAM)
+    # roof: triangular prism, ridge along x
+    w, d, z0, z1 = 1.15, 1.05, 0.3, 1.25
+    v = [(x, y, z) for x in (-w, w) for (y, z) in ((-d, z0), (d, z0), (0, z1))]
+    me = bpy.data.meshes.new('roof'); me.from_pydata(v, [], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)])
+    r = bpy.data.objects.new('roof', me); sc.collection.objects.link(r); finish(r, ORANGE, emit=0.25)
+    box(0.5, 0.85, 0.12, (0.35, -0.82, -0.62), CHARCOAL, bevel=0.04)
+    box(0.5, 0.45, 0.1, (-0.45, -0.82, -0.2), GLASS, bevel=0.04, emit=0.3)
+    box(0.36, 0.7, 0.36, (0.55, 0.3, 1.0), CHARCOAL, bevel=0.05)
+    box(0.42, 0.12, 0.42, (0.55, 0.3, 1.38), VOLT, bevel=0.03, emit=0.5)
+def clipboard():
+    box(1.8, 2.4, 0.25, (0, 0, 0), CHARCOAL)
+    box(1.45, 1.95, 0.06, (0, -0.15, -0.12), PAPER, bevel=0.02, emit=0.2)
+    box(0.8, 0.3, 0.32, (0, -0.02, 1.15), STEEL, metal=0.2)
+    for i, z in enumerate((0.45, -0.1, -0.65)):
+        tube([(-0.55, -0.22, z), (-0.42, -0.22, z - 0.13), (-0.2, -0.22, z + 0.12)], 0.06, VOLT if i < 2 else STEELDARK, emit=0.4)
+        box(0.65, 0.1, 0.05, (0.25, -0.2, z), STEELDARK, bevel=0.02)
+def stopwatch():
+    cyl(1.05, 0.45, (0, 0, -0.1), CHARCOAL, rot=(math.pi / 2, 0, 0), verts=64)
+    cyl(0.82, 0.1, (0, -0.24, -0.1), PAPER, rot=(math.pi / 2, 0, 0), verts=64, emit=0.2, bevel=0.02)
+    cyl(0.16, 0.3, (0, 0, 1.08), STEEL, metal=0.2)
+    box(0.5, 0.2, 0.32, (0, 0, 1.3), ORANGE, emit=0.3)
+    tube([(0, -0.31, -0.1), (0.38, -0.31, 0.35)], 0.06, ORANGE, emit=0.4)
+    cyl(0.09, 0.08, (0, -0.32, -0.1), CHARCOAL, rot=(math.pi / 2, 0, 0), bevel=0)
+    for a in range(0, 360, 30):
+        t = math.radians(a); cyl(0.045, 0.04, (0.66 * math.sin(t), -0.3, -0.1 + 0.66 * math.cos(t)), VOLT if a % 90 == 0 else STEELDARK, rot=(math.pi / 2, 0, 0), verts=12, bevel=0)
+    box(0.28, 0.14, 0.25, (0.75, 0, 0.75), VOLT, emit=0.5)
+
+{'calendar': calendar, 'house': house, 'clipboard': clipboard, 'stopwatch': stopwatch}[NAME]()
+
+root = bpy.data.objects.new('icon', None); sc.collection.objects.link(root)
+for o in list(sc.objects):
+    if o.type == 'MESH': o.parent = root
+root.rotation_euler = (math.radians(12), 0, math.radians(-24))
+bpy.context.view_layer.update()
+
+# camera: orthographic, framed on the icon's bounds
+cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
+cam.data.type = 'ORTHO'
+pts = [o.matrix_world @ Vector(c) for o in sc.objects if o.type == 'MESH' for c in o.bound_box]
+mn = Vector([min(p[i] for p in pts) for i in range(3)]); mx = Vector([max(p[i] for p in pts) for i in range(3)])
+cam.data.ortho_scale = max(mx.x - mn.x, mx.z - mn.z) * 1.18
+cam.location = ((mn.x + mx.x) / 2, -10, (mn.z + mx.z) / 2); cam.rotation_euler = (math.pi / 2, 0, 0)
+def light(loc, energy, color=(1, 1, 1)):
+    L = bpy.data.lights.new('l', 'AREA'); L.energy = energy; L.color = color; L.size = 3
+    o = bpy.data.objects.new('l', L); sc.collection.objects.link(o); o.location = loc
+    o.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+light((-4, -6, 5), 2600); light((5, -4, -1), 900, (0.85, 0.9, 1)); light((2, 5, 4), 1400, (0.85, 1, 0.4))
+sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True
+next(n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND').inputs['Strength'].default_value = 1.6
+engines = [i.identifier for i in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
+for e in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE', 'CYCLES'):
+    if e in engines:
+        try: sc.render.engine = e; break
+        except TypeError: pass
+sc.render.film_transparent = True
+sc.render.resolution_x = sc.render.resolution_y = PX
+sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
+try: sc.view_settings.view_transform = 'Standard'
+except TypeError: pass
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+sc.render.filepath = OUT
+bpy.ops.render.render(write_still=True)
+print('wrote', OUT)

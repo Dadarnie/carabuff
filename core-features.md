@@ -804,3 +804,4 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
     - **Town:** a wooden fence around the base, lamps along the paths, drifting clouds, two joggers on the main path, a waving flag on the Gym HQ and chimney smoke from Kara's hut.
     - **Gym:** ceiling light bars, a mirror wall, plate stacks and a swinging punching bag.
   - Vibration waits for the first tap (browsers block it before then).
+- 2026-11-30: Home widgets use 3D Blender icons (iron style: calendar, house, clipboard, stopwatch) from `assets-src/icons3d.py`, rendered to `public/icons3d/`. Other screens keep the SVG icons until the owner picks.

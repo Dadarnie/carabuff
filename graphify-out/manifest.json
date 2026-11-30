@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1796050997.9086716,
-    "seen": 1796051001.7994893,
-    "ast_hash": "e3760a77bba3e202e614cbfa16f7e283",
+    "mtime": 1796051981.8676052,
+    "seen": 1796051984.4672737,
+    "ast_hash": "fc1b825a7c3d74ae03a028512f0d1340",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "src/screens/Home.jsx": {
-    "mtime": 1795829892.5043383,
-    "seen": 1795829968.6278312,
-    "ast_hash": "7cc8dc84147d1753c27d284abc837347",
+    "mtime": 1796051969.9235873,
+    "seen": 1796051984.4672737,
+    "ast_hash": "a08161de1dd976a6bc38fb54ee75a7a6",
     "semantic_hash": ""
   },
   "src/screens/Onboarding.jsx": {
@@ -264,8 +264,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1795829977.3570137,
-    "seen": 1796051001.7994893,
+    "mtime": 1796051015.3603563,
+    "seen": 1796051984.4672737,
     "ast_hash": "40ff4eb78cc563ba8310aef14d1256c5",
     "semantic_hash": ""
   },
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1795829977.3570137,
-    "seen": 1796051001.7994893,
+    "mtime": 1796051015.3603563,
+    "seen": 1796051984.4672737,
     "ast_hash": "d70c5b5a81b7362527e6d71aea3bd487",
     "semantic_hash": ""
   },
@@ -546,9 +546,9 @@
     "semantic_hash": ""
   },
   "assets-src/README.md": {
-    "mtime": 1795692627.1029198,
-    "seen": 1795692629.9837124,
-    "ast_hash": "f96d7a141bed97e0f7b11e91ee52b679",
+    "mtime": 1796051776.031532,
+    "seen": 1796051984.4672737,
+    "ast_hash": "792ba9883e9cd02c7a414907e1f1e31b",
     "semantic_hash": ""
   },
   "assets-src/build_kara_body.py": {
@@ -717,6 +717,48 @@
     "mtime": 1796050802.923792,
     "seen": 1796051001.7994893,
     "ast_hash": "e911a8237cbd706418e058cd6703fae1",
+    "semantic_hash": ""
+  },
+  "assets-src/icon_dumbbell.py": {
+    "mtime": 1796051775.9857903,
+    "seen": 1796051984.4672737,
+    "ast_hash": "a3886906939e4e8b96968066e225c840",
+    "semantic_hash": ""
+  },
+  "assets-src/icons3d.py": {
+    "mtime": 1796051946.4220853,
+    "seen": 1796051984.4672737,
+    "ast_hash": "7ece75996a282541aff4ee369ad642d7",
+    "semantic_hash": ""
+  },
+  "public/icons3d/calendar.png": {
+    "mtime": 1796051920.262525,
+    "seen": 1796051984.4672737,
+    "ast_hash": "e322ae86665a3f1bd740e48168171cf4",
+    "semantic_hash": ""
+  },
+  "public/icons3d/clipboard.png": {
+    "mtime": 1796051930.1187174,
+    "seen": 1796051984.4672737,
+    "ast_hash": "13d711fe3fafed66258187313b46a294",
+    "semantic_hash": ""
+  },
+  "public/icons3d/dumbbell.png": {
+    "mtime": 1796051775.7536874,
+    "seen": 1796051984.4672737,
+    "ast_hash": "f7f1d6050ebc6c26b780a8bd164665be",
+    "semantic_hash": ""
+  },
+  "public/icons3d/house.png": {
+    "mtime": 1796051950.7604089,
+    "seen": 1796051984.4672737,
+    "ast_hash": "c2817c0fa4d9b8053481372f3c4dd6a4",
+    "semantic_hash": ""
+  },
+  "public/icons3d/stopwatch.png": {
+    "mtime": 1796051933.8705323,
+    "seen": 1796051984.4672737,
+    "ast_hash": "f636820c2d31fc89642ed3f36b2e6f95",
     "semantic_hash": ""
   },
   "package-lock.json": {
