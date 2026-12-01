@@ -129,13 +129,24 @@ def tongue(x, z, h, w, lean, color, y=0.0, emit=0.45):
     e = bpy.data.objects.new('tongue', None); sc.collection.objects.link(e)
     for o in (sph(w, (0, 0, 0), color, emit=emit), cone(w * 0.99, 0.0, h, (0, 0, h / 2), color, emit=emit)): o.parent = e
     e.location = (x, y, z); e.rotation_euler = (0, math.radians(lean), 0)
+FLAME = [(0, -1.0, 0), (0.78, -0.7, 0), (1.02, 0.0, 0), (0.9, 0.6, 0), (0.72, 1.1, 1), (0.45, 0.62, 0), (0.22, 0.85, 0),
+         (-0.08, 1.75, 1), (-0.5, 1.0, 0), (-0.88, 0.5, 0), (-1.02, 0.0, 0), (-0.78, -0.7, 0)]  # (x, z, sharp tip?)
+def flat(points, scale, loc, color, depth=0.22, puff=0.14, emit=0.45):
+    # 2D outline -> puffy extruded badge shape (emoji style), standing up and facing the camera
+    cu = bpy.data.curves.new('f', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'
+    cu.extrude = depth; cu.bevel_depth = puff; cu.bevel_resolution = 5; cu.resolution_u = 16
+    sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(points) - 1); sp.use_cyclic_u = True
+    for bp, (x, z, sharp) in zip(sp.bezier_points, points):
+        bp.co = (x * scale, z * scale, 0); bp.handle_left_type = bp.handle_right_type = 'VECTOR' if sharp else 'AUTO'
+    o = bpy.data.objects.new('f', cu); sc.collection.objects.link(o); o.location = loc; o.rotation_euler = (math.pi / 2, 0, 0)
+    bpy.context.view_layer.objects.active = o; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.ops.object.convert(target='MESH')
+    return finish(bpy.context.active_object, color, bevel=0, emit=emit)
 def flame():
-    # campfire-style flame: tall middle tongue, two side tongues leaning out, yellow core in front
-    tongue(-0.55, -0.35, 1.0, 0.45, -28, ORANGE, y=0.1)
-    tongue(0.55, -0.3, 1.15, 0.45, 30, ORANGE, y=0.1)
-    tongue(0, -0.2, 1.9, 0.62, 6, '#FF4A1A')
-    tongue(0.05, -0.45, 0.95, 0.38, 4, YELLOW, y=-0.45, emit=0.7)
-    return (4, 0, 6)
+    # like the fire emoji: red-orange outer flame with a curled main tip and a small side tip, orange then yellow inside
+    flat(FLAME, 1.0, (0, 0, 0), '#FF4A1A')
+    flat(FLAME, 0.64, (0.02, -0.3, -0.32), '#FF9A1A', emit=0.55)
+    flat(FLAME, 0.36, (0.03, -0.58, -0.56), YELLOW, emit=0.7)
+    return (2, 0, 8)
 def search():
     # magnifying glass: thick ring seen at 3/4, glass with a glint, collar + rounded handle down-right
     torus(0.62, 0.2, (-0.25, 0, 0.3), CHARCOAL); cyl(0.6, 0.08, (-0.25, 0.0, 0.3), GLASS, rot=FACE, emit=0.4, bevel=0)
