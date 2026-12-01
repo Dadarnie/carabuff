@@ -9,7 +9,7 @@ OUT = os.path.abspath(argv[0] if argv else 'public/icons3d/dumbbell.png')
 PX = int(argv[1]) if len(argv) > 1 else 512
 # Colourways in the Iron & Volt theme: plate, inner plate, rim accent, collar. Volt is an accent, not the whole icon.
 PALETTES = {
-  'iron': ('#2E333C', '#454C57', '#C8FF00', '#FF7A1A'),
+  'iron': ('#34406A', '#5566A0', '#C8FF00', '#FF7A1A'),
   'fire': ('#FF6A1A', '#D8480A', '#FFD166', '#2E333C'),
   'electric': ('#2F7BFF', '#1C56C8', '#C8FF00', '#2E333C'),
   'volt': ('#C8FF00', '#9BD400', '#FFFFFF', '#3A4049'),
@@ -21,14 +21,14 @@ sc = bpy.context.scene
 def srgb(h):
     h = h.lstrip('#'); return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
 
-def toy(name, color, rough=0.28, metal=0.0, emit=0.0):
+def toy(name, color, rough=0.38, metal=0.0, emit=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True
     b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
     b.inputs['Base Color'].default_value = (*srgb(color), 1)
     b.inputs['Roughness'].default_value = rough
     b.inputs['Metallic'].default_value = metal
     for key in ('Coat Weight', 'Clearcoat'):
-        if key in b.inputs: b.inputs[key].default_value = 0.6
+        if key in b.inputs: b.inputs[key].default_value = 0.35
     if emit and 'Emission Color' in b.inputs:
         b.inputs['Emission Color'].default_value = (*srgb(color), 1); b.inputs['Emission Strength'].default_value = emit
     return m
@@ -77,7 +77,7 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.ob
 cam.data.type = 'ORTHO'; cam.data.ortho_scale = 3.9
 cam.location = (0, -10, 0); cam.rotation_euler = (math.pi / 2, 0, 0)
 def light(kind, loc, energy, color=(1, 1, 1), size=3):
-    L = bpy.data.lights.new(kind, kind); L.energy = energy; L.color = color
+    L = bpy.data.lights.new(kind, kind); L.energy = energy * 0.6; L.color = color; L.use_shadow = False  # no speckle
     if kind == 'AREA': L.size = size
     o = bpy.data.objects.new(kind, L); sc.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
@@ -85,7 +85,7 @@ light('AREA', (-4, -6, 5), 2600)
 light('AREA', (5, -4, -1), 900, (0.85, 0.9, 1))
 light('AREA', (2, 5, 4), 1400, (0.85, 1, 0.4))
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True
-bg = next(n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs['Strength'].default_value = 1.6
+bg = next(n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs['Strength'].default_value = 0.8
 
 # render: EEVEE if available, transparent background, a touch of bloom-free contrast
 engines = [i.identifier for i in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
@@ -94,6 +94,12 @@ for e in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE', 'CYCLES'):
         try: sc.render.engine = e; break
         except TypeError: pass
 if sc.render.engine == 'CYCLES': sc.cycles.samples = 64
+
+# smooth, grain-free render: many AA samples, no raytraced noise
+for attr, val in (('taa_render_samples', 128), ('use_raytracing', False), ('use_shadows', True)):
+    try: setattr(sc.eevee, attr, val)
+    except Exception: pass
+if sc.render.engine == 'CYCLES': sc.cycles.samples = 256; sc.cycles.use_denoising = True
 sc.render.film_transparent = True
 sc.render.resolution_x = sc.render.resolution_y = PX
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'

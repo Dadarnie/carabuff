@@ -11,18 +11,19 @@ PX = int(argv[2]) if len(argv) > 2 else 512
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
-CHARCOAL, STEELDARK, VOLT, ORANGE, STEEL, PAPER, GLASS, CREAM = '#2E333C', '#454C57', '#C8FF00', '#FF7A1A', '#E8EEF4', '#F4F6F8', '#6FB6FF', '#F1E4CC'
+# brighter, candy-like toy colours (owner: more vibrant). Dark parts are deep slate-blue, not grey.
+CHARCOAL, STEELDARK, VOLT, ORANGE, STEEL, PAPER, GLASS, CREAM = '#34406A', '#5566A0', '#C8FF00', '#FF7A1A', '#EEF3FA', '#FFFFFF', '#5BC8FF', '#FFE9C4'
 
 def srgb(h):
     h = h.lstrip('#'); return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
 MATS = {}
-def toy(color, rough=0.25, metal=0.0, emit=0.15):
+def toy(color, rough=0.38, metal=0.0, emit=0.25):
     if color in MATS: return MATS[color]
     m = bpy.data.materials.new(color); m.use_nodes = True
     b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
     b.inputs['Base Color'].default_value = (*srgb(color), 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
     for key in ('Coat Weight', 'Clearcoat'):
-        if key in b.inputs: b.inputs[key].default_value = 0.6
+        if key in b.inputs: b.inputs[key].default_value = 0.35
     if emit and 'Emission Color' in b.inputs:
         b.inputs['Emission Color'].default_value = (*srgb(color), 1); b.inputs['Emission Strength'].default_value = emit
     MATS[color] = m
@@ -34,7 +35,7 @@ OUTLINE.use_backface_culling = True
 def finish(o, color, thick=0.06, bevel=0.05, **kw):
     o.data.materials.append(toy(color, **kw)); o.data.materials.append(OUTLINE)
     if bevel:
-        b = o.modifiers.new('bevel', 'BEVEL'); b.width = bevel; b.segments = 4; b.limit_method = 'ANGLE'
+        b = o.modifiers.new('bevel', 'BEVEL'); b.width = bevel; b.segments = 4; b.limit_method = 'ANGLE'; b.harden_normals = True  # flat faces stay flat: no blotchy shading
     s = o.modifiers.new('outline', 'SOLIDIFY'); s.thickness = thick; s.offset = 1; s.use_flip_normals = True; s.material_offset = 1
     for f in o.data.polygons: f.use_smooth = True
     return o
@@ -107,7 +108,7 @@ def stopwatch():
     box(0.28, 0.14, 0.25, (0.75, 0, 0.75), VOLT, rot=(0, -40, 0), emit=0.5)
     return (14, 18, -16)
 
-GOLD, GOLDDARK, BLUE, YELLOW = '#FFC21A', '#E09A00', '#3FA9FF', '#FFE45C'
+GOLD, GOLDDARK, BLUE, YELLOW = '#FFCC33', '#FF9F1A', '#3FB4FF', '#FFEA61'
 FACE = (math.pi / 2, 0, 0)  # cylinder/torus facing the camera
 def sph(r, loc, color, scale=(1, 1, 1), **kw):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=48, ring_count=24); o = bpy.context.active_object
@@ -193,17 +194,23 @@ mn = Vector([min(p[i] for p in pts) for i in range(3)]); mx = Vector([max(p[i] f
 cam.data.ortho_scale = max(mx.x - mn.x, mx.z - mn.z) * 1.18
 cam.location = ((mn.x + mx.x) / 2, -10, (mn.z + mx.z) / 2); cam.rotation_euler = (math.pi / 2, 0, 0)
 def light(loc, energy, color=(1, 1, 1)):
-    L = bpy.data.lights.new('l', 'AREA'); L.energy = energy; L.color = color; L.size = 3
+    L = bpy.data.lights.new('l', 'AREA'); L.energy = energy; L.color = color; L.size = 3; L.use_shadow = False  # outline shell self-shadow = speckle
     o = bpy.data.objects.new('l', L); sc.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-light((-4, -6, 5), 2600); light((5, -4, -1), 900, (0.85, 0.9, 1)); light((2, 5, 4), 1400, (0.85, 1, 0.4))
+light((-4, -6, 5), 1500); light((5, -4, -1), 450, (0.85, 0.9, 1)); light((2, 5, 4), 900, (0.85, 1, 0.4))
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True
-next(n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND').inputs['Strength'].default_value = 1.6
+next(n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND').inputs['Strength'].default_value = 0.8
 engines = [i.identifier for i in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
-for e in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE', 'CYCLES'):
+for e in ('CYCLES', 'BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE'):  # Cycles + denoise: clean, no grain
     if e in engines:
         try: sc.render.engine = e; break
         except TypeError: pass
+
+# smooth, grain-free render: many AA samples, no raytraced noise
+for attr, val in (('taa_render_samples', 128), ('use_raytracing', False), ('use_shadows', True)):
+    try: setattr(sc.eevee, attr, val)
+    except Exception: pass
+if sc.render.engine == 'CYCLES': sc.cycles.samples = 96; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
 sc.render.film_transparent = True
 sc.render.resolution_x = sc.render.resolution_y = PX
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
@@ -212,4 +219,4 @@ except TypeError: pass
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 sc.render.filepath = OUT
 bpy.ops.render.render(write_still=True)
-print('wrote', OUT)
+print('engine', sc.render.engine, 'wrote', OUT)
