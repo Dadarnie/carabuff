@@ -30,7 +30,7 @@ def toy(name, color, rough=0.38, metal=0.0, emit=0.0):
     for key in ('Coat Weight', 'Clearcoat'):
         if key in b.inputs: b.inputs[key].default_value = 0.35
     if emit and 'Emission Color' in b.inputs:
-        b.inputs['Emission Color'].default_value = (*srgb(color), 1); b.inputs['Emission Strength'].default_value = emit
+        b.inputs['Emission Color'].default_value = (*srgb(color), 1); b.inputs['Emission Strength'].default_value = emit * 0.45
     return m
 
 OUTLINE = bpy.data.materials.new('outline'); OUTLINE.use_nodes = True
@@ -77,7 +77,7 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.ob
 cam.data.type = 'ORTHO'; cam.data.ortho_scale = 3.9
 cam.location = (0, -10, 0); cam.rotation_euler = (math.pi / 2, 0, 0)
 def light(kind, loc, energy, color=(1, 1, 1), size=3):
-    L = bpy.data.lights.new(kind, kind); L.energy = energy * 0.6; L.color = color; L.use_shadow = False  # no speckle
+    L = bpy.data.lights.new(kind, kind); L.energy = energy * 0.45; L.color = color; L.use_shadow = False  # no speckle
     if kind == 'AREA': L.size = size
     o = bpy.data.objects.new(kind, L); sc.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
@@ -85,7 +85,7 @@ light('AREA', (-4, -6, 5), 2600)
 light('AREA', (5, -4, -1), 900, (0.85, 0.9, 1))
 light('AREA', (2, 5, 4), 1400, (0.85, 1, 0.4))
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True
-bg = next(n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs['Strength'].default_value = 0.8
+bg = next(n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs['Strength'].default_value = 0.55
 
 # render: EEVEE if available, transparent background, a touch of bloom-free contrast
 engines = [i.identifier for i in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]

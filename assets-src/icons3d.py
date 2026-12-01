@@ -25,7 +25,7 @@ def toy(color, rough=0.38, metal=0.0, emit=0.25):
     for key in ('Coat Weight', 'Clearcoat'):
         if key in b.inputs: b.inputs[key].default_value = 0.35
     if emit and 'Emission Color' in b.inputs:
-        b.inputs['Emission Color'].default_value = (*srgb(color), 1); b.inputs['Emission Strength'].default_value = emit
+        b.inputs['Emission Color'].default_value = (*srgb(color), 1); b.inputs['Emission Strength'].default_value = emit * 0.45  # toned down (owner: too bright)
     MATS[color] = m
     return m
 OUTLINE = bpy.data.materials.new('outline'); OUTLINE.use_nodes = True
@@ -197,9 +197,9 @@ def light(loc, energy, color=(1, 1, 1)):
     L = bpy.data.lights.new('l', 'AREA'); L.energy = energy; L.color = color; L.size = 3; L.use_shadow = False  # outline shell self-shadow = speckle
     o = bpy.data.objects.new('l', L); sc.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-light((-4, -6, 5), 1500); light((5, -4, -1), 450, (0.85, 0.9, 1)); light((2, 5, 4), 900, (0.85, 1, 0.4))
+light((-4, -6, 5), 1150); light((5, -4, -1), 320, (0.85, 0.9, 1)); light((2, 5, 4), 650, (0.85, 1, 0.4))
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True
-next(n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND').inputs['Strength'].default_value = 0.8
+next(n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND').inputs['Strength'].default_value = 0.55
 engines = [i.identifier for i in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
 for e in ('CYCLES', 'BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE'):  # Cycles + denoise: clean, no grain
     if e in engines:
