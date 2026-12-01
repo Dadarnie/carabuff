@@ -68,7 +68,13 @@ export function Steps({ n, of = 5 }) {
   return <div className="steps" aria-label={`Step ${n} of ${of}`}>{Array.from({ length: of }, (_, i) => <span key={i} className={i < n ? 'on' : ''} />)}</div>;
 }
 
+const TAB3D = { home: 'dumbbell', plan: 'calendar', town: 'house', activity: 'rings' };
 // 5 tabs, balanced around the big check-in button in the middle.
+// 3D game icons rendered in Blender (assets-src/icons3d.py), served from public/icons3d/.
+export function Icon3D({ name, size = 28, className = '' }) {
+  return <img className={'i3d ' + className} src={import.meta.env.BASE_URL + 'icons3d/' + name + '.png'} width={size} height={size} alt="" aria-hidden="true" draggable="false" />;
+}
+
 export function TabBar({ tab, go }) {
   const tabs = [
     ['home', 'Home', 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],
@@ -81,7 +87,7 @@ export function TabBar({ tab, go }) {
     <nav className="tabbar" aria-label="Main">
       {tabs.map(([id, label, d]) => (
         <button key={id} type="button" className={(tab === id ? 'on ' : '') + (id === 'checkin' ? 'plus' : '')} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+          {TAB3D[id] ? <Icon3D name={TAB3D[id]} size={30} /> : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>}
           <span>{label}</span>
         </button>
       ))}
@@ -123,8 +129,8 @@ export function Hud({ lvl, sweat, coins, onLevel }) {
         <span className="hud-bar"><i style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} /><b>{lvl.into}/{lvl.need}</b></span>
       </button>
       <div className="hud-pills">
-        <span className="pill-res" title="Sweat: from workouts, builds your town"><Icon name="sweat" size={18} line="#FFFFFF" /> {sweat}</span>
-        <span className="pill-res" title="Coins: from check-ins and honest rest"><Icon name="coin" size={18} line="#FFFFFF" /> {coins}</span>
+        <span className="pill-res" title="Sweat: from workouts, builds your town"><Icon3D name="drop" size={22} /> {sweat}</span>
+        <span className="pill-res" title="Coins: from check-ins and honest rest"><Icon3D name="coin" size={22} /> {coins}</span>
       </div>
     </div>
   );
@@ -168,7 +174,7 @@ export function installPressFeedback() {
 export function Bell({ count, onClick }) {
   return (
     <button type="button" className="round bell" aria-label={count ? `Notifications, ${count} new` : 'Notifications'} onClick={onClick}>
-      <Icon name="bell" size={24} />
+      <Icon3D name="bell" size={26} />
       {count > 0 && <i>{count}</i>}
     </button>
   );

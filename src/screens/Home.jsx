@@ -1,9 +1,8 @@
 // Home dashboard, laid out like a game lobby over a full-screen 3D gym (2D picture without WebGL):
 // top: HUD, greeting, streak, bell, settings. Right: small widgets (week, town, avatar). Middle: open, so the gym shows.
 // Bottom: Kara's line, then today's card with the one main action. Backup reminders live in the bell.
-import { Icon } from '../icons.jsx';
 import { lazy, Suspense, useState } from 'react';
-import { Btn, Kara, Check, Bell, Hud, Sheet } from '../ui.jsx';
+import { Btn, Kara, Check, Bell, Hud, Sheet, Icon3D } from '../ui.jsx';
 import { BreakCard } from './Settings.jsx';
 import { fx } from '../feedback.js';
 import { WEEKDAYS, minutes, weekdayIndex, todayISO } from '../plan.js';
@@ -43,16 +42,16 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
       <header className="dash-head">
         <div>
           <span className="label">{now.toLocaleDateString('en', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
-          <h1>{hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'}</h1>
+          <h1>{hour < 12 ? 'Morning!' : hour < 18 ? 'Afternoon!' : 'Evening!'}</h1>
         </div>
         <div className="row-c">
           <div className={'streak' + (st.current ? '' : ' cold')} aria-label={`${st.current} day streak`} title="Day streak">
-            <svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1 C13 6 17 9 17 14 C17 18.5 13.5 21 9 21 C4.5 21 1 18.5 1 14 C1 11 3 8.5 5 7 C5 10 6.5 11.5 8 12 C7 8 8 4 9 1Z" fill="currentColor" /></svg>
+            <Icon3D name="flame" size={22} />
             <b>{st.current}</b>
           </div>
-          <button type="button" className="round" aria-label="Find anything" title="Find anything" onClick={onFind}><Icon name="search" size={24} /></button>
+          <button type="button" className="round" aria-label="Find anything" title="Find anything" onClick={onFind}><Icon3D name="search" size={26} /></button>
           <Bell count={bellCount} onClick={onBell} />
-          <button type="button" className="round" aria-label="Settings" onClick={onSettings}><Icon name="gear" size={24} />
+          <button type="button" className="round" aria-label="Settings" onClick={onSettings}><Icon3D name="gear" size={26} />
           </button>
         </div>
       </header>

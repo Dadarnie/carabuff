@@ -806,3 +806,4 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
   - Vibration waits for the first tap (browsers block it before then).
 - 2026-11-30: Home widgets use 3D Blender icons (iron style: calendar, house, clipboard, stopwatch) from `assets-src/icons3d.py`, rendered to `public/icons3d/`. Other screens keep the SVG icons until the owner picks.
 - 2026-12-01: 3D icons get their own pose each plus an overlapping prop (dumbbell, kettlebell, pencil, gym sign) instead of one shared slant, like mobile game icons (owner asked).
+- 2026-12-01: Dashboard fully on 3D icons: streak flame, search, bell, gear, sweat drop, coin, tabbar (dumbbell, calendar, house, activity rings). New `Icon3D` in `ui.jsx`. Header greeting shortened to one word ("Afternoon!") so the header fits 375px phones; it overflowed before.

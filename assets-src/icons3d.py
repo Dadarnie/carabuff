@@ -1,7 +1,7 @@
 # Blender (background) script: Carabuff's 3D game icons, iron style (owner's pick): charcoal bodies, volt and
 # orange accents, glossy toy materials, thick black outline (inverted hull), 3/4 tilt, transparent PNG.
 # Run: blender -b --factory-startup --python assets-src/icons3d.py -- <name> <out.png> [px]
-#   names: calendar, house, clipboard, stopwatch
+#   names: calendar, house, clipboard, stopwatch, flame, search, bell, gear, drop, coin, rings
 import bpy, sys, os, math
 from mathutils import Vector
 
@@ -107,7 +107,55 @@ def stopwatch():
     box(0.28, 0.14, 0.25, (0.75, 0, 0.75), VOLT, rot=(0, -40, 0), emit=0.5)
     return (14, 18, -16)
 
-TILT = {'calendar': calendar, 'house': house, 'clipboard': clipboard, 'stopwatch': stopwatch}[NAME]()
+GOLD, GOLDDARK, BLUE, YELLOW = '#FFC21A', '#E09A00', '#3FA9FF', '#FFE45C'
+FACE = (math.pi / 2, 0, 0)  # cylinder/torus facing the camera
+def sph(r, loc, color, scale=(1, 1, 1), **kw):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=48, ring_count=24); o = bpy.context.active_object
+    o.scale = scale; bpy.ops.object.transform_apply(scale=True); return finish(o, color, bevel=0, **kw)
+def cone(r1, r2, depth, loc, color, rot=(0, 0, 0), **kw):
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r1, radius2=r2, depth=depth, location=loc, rotation=rot); return finish(bpy.context.active_object, color, bevel=0.03, **kw)
+def torus(R_, r, loc, color, rot=FACE, **kw):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R_, minor_radius=r, location=loc, rotation=rot, major_segments=64, minor_segments=16); return finish(bpy.context.active_object, color, bevel=0, **kw)
+def spiky(r, depth, loc, color, verts, out, run=1, **kw):
+    # cylinder with every other rim pair pushed out: gear teeth (out>1) or a star (out<1 pulls in)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=depth, location=loc, rotation=FACE); o = bpy.context.active_object
+    for v in o.data.vertices:
+        if v.index < 2 * verts and (v.index // 2 // run) % 2: v.co.x *= out; v.co.y *= out
+    return finish(o, color, **kw)
+def shine(r, loc, scale=(1, 1, 1)):
+    return sph(r, loc, PAPER, scale, emit=1.2, thick=0.001)
+def flame():
+    sph(0.85, (0, 0, -0.3), ORANGE, emit=0.4); cone(0.84, 0.0, 1.6, (0, 0, 0.5), ORANGE, emit=0.4)
+    sph(0.48, (0, -0.8, -0.45), YELLOW, emit=0.6); cone(0.47, 0.0, 0.85, (0, -0.8, 0.0), YELLOW, emit=0.6)
+    return (4, 0, 10)
+def search():
+    torus(0.62, 0.16, (-0.2, 0, 0.25), CHARCOAL); cyl(0.6, 0.06, (-0.2, 0.02, 0.25), GLASS, rot=FACE, emit=0.35, bevel=0)
+    shine(0.12, (-0.45, -0.1, 0.5))
+    box(0.32, 1.0, 0.32, (0.55, 0, -0.62), ORANGE, rot=(0, -40, 0), emit=0.3)
+    return (6, 0, -14)
+def bell():
+    cone(0.95, 0.42, 1.3, (0, 0, 0), GOLD, emit=0.25); sph(0.44, (0, 0, 0.62), GOLD, emit=0.25)
+    torus(0.98, 0.12, (0, 0, -0.65), GOLDDARK, rot=(0, 0, 0)); sph(0.24, (0, 0, -0.85), CHARCOAL)
+    torus(0.16, 0.06, (0, 0, 1.12), STEELDARK, rot=(0, math.pi / 2, 0))
+    return (6, -14, 12)
+def gear():
+    spiky(0.8, 0.4, (0, 0, 0), STEELDARK, 48, 1.28, run=3, bevel=0.03)
+    cyl(0.36, 0.5, (0, 0, 0), VOLT, rot=FACE, emit=0.5); cyl(0.16, 0.56, (0, 0, 0), CHARCOAL, rot=FACE, bevel=0.02)
+    return (14, 0, -20)
+def drop():
+    sph(0.8, (0, 0, -0.3), BLUE, emit=0.3); cone(0.79, 0.0, 1.4, (0, 0, 0.6), BLUE, emit=0.3)
+    shine(0.16, (-0.35, -0.72, -0.1), (1, 0.4, 1.5))
+    return (4, 0, 8)
+def coin():
+    cyl(0.95, 0.28, (0, 0, 0), GOLD, rot=FACE, verts=64, emit=0.25); cyl(0.72, 0.34, (0, 0, 0), GOLDDARK, rot=FACE, verts=64, emit=0.2, bevel=0.03)
+    spiky(0.55, 0.42, (0, 0, 0), YELLOW, 10, 0.45, emit=0.45, bevel=0.02)
+    return (8, 28, -26)
+def rings():
+    torus(0.95, 0.15, (0, 0, 0), ORANGE, emit=0.35); torus(0.62, 0.15, (0, -0.06, 0), VOLT, emit=0.45); torus(0.3, 0.15, (0, -0.12, 0), BLUE, emit=0.35)
+    return (12, 0, -22)
+
+TILT = {'calendar': calendar, 'house': house, 'clipboard': clipboard, 'stopwatch': stopwatch, 'flame': flame, 'search': search, 'bell': bell,
+        'gear': gear, 'drop': drop, 'coin': coin, 'rings': rings}[NAME]()
 
 root = bpy.data.objects.new('icon', None); sc.collection.objects.link(root)
 for o in list(sc.objects):

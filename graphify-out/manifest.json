@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1796051981.8676052,
-    "seen": 1796051984.4672737,
-    "ast_hash": "fc1b825a7c3d74ae03a028512f0d1340",
+    "mtime": 1796119146.4095595,
+    "seen": 1796119148.9955585,
+    "ast_hash": "01df64369305697333536b79aa1b1e41",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "src/screens/Home.jsx": {
-    "mtime": 1796051969.9235873,
-    "seen": 1796051984.4672737,
-    "ast_hash": "a08161de1dd976a6bc38fb54ee75a7a6",
+    "mtime": 1796119138.3538935,
+    "seen": 1796119148.9955585,
+    "ast_hash": "359769beadcd12371972848ead002152",
     "semantic_hash": ""
   },
   "src/screens/Onboarding.jsx": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "src/ui.jsx": {
-    "mtime": 1795799974.4451592,
-    "seen": 1795800037.8468065,
-    "ast_hash": "ab06b08496679070e92c6ddd92693fa8",
+    "mtime": 1796119106.2981215,
+    "seen": 1796119148.9955585,
+    "ast_hash": "3a1957c162f910bf9e545418c997d6ba",
     "semantic_hash": ""
   },
   "src/engine/streak.js": {
@@ -726,21 +726,21 @@
     "semantic_hash": ""
   },
   "assets-src/icons3d.py": {
-    "mtime": 1796051946.4220853,
-    "seen": 1796051984.4672737,
-    "ast_hash": "7ece75996a282541aff4ee369ad642d7",
+    "mtime": 1796119015.8063393,
+    "seen": 1796119148.9955585,
+    "ast_hash": "2a4d9f717cc88e2be43e99805e6a9cf9",
     "semantic_hash": ""
   },
   "public/icons3d/calendar.png": {
-    "mtime": 1796051920.262525,
-    "seen": 1796051984.4672737,
-    "ast_hash": "e322ae86665a3f1bd740e48168171cf4",
+    "mtime": 1796118835.840126,
+    "seen": 1796119148.9955585,
+    "ast_hash": "6d253aa09d352dc1f81685801aab0122",
     "semantic_hash": ""
   },
   "public/icons3d/clipboard.png": {
-    "mtime": 1796051930.1187174,
-    "seen": 1796051984.4672737,
-    "ast_hash": "13d711fe3fafed66258187313b46a294",
+    "mtime": 1796118810.7820108,
+    "seen": 1796119148.9955585,
+    "ast_hash": "d43ed1ebfb9dd8021119d49883438a1d",
     "semantic_hash": ""
   },
   "public/icons3d/dumbbell.png": {
@@ -750,15 +750,57 @@
     "semantic_hash": ""
   },
   "public/icons3d/house.png": {
-    "mtime": 1796051950.7604089,
-    "seen": 1796051984.4672737,
-    "ast_hash": "c2817c0fa4d9b8053481372f3c4dd6a4",
+    "mtime": 1796118775.2840075,
+    "seen": 1796119148.9955585,
+    "ast_hash": "ce84703f760efab1a362212c9ddd0c25",
     "semantic_hash": ""
   },
   "public/icons3d/stopwatch.png": {
-    "mtime": 1796051933.8705323,
-    "seen": 1796051984.4672737,
-    "ast_hash": "f636820c2d31fc89642ed3f36b2e6f95",
+    "mtime": 1796118783.3064713,
+    "seen": 1796119148.9955585,
+    "ast_hash": "78465dff45bdaddfee9b6e8e12558afa",
+    "semantic_hash": ""
+  },
+  "public/icons3d/bell.png": {
+    "mtime": 1796118937.1009264,
+    "seen": 1796119148.9955585,
+    "ast_hash": "63c1d76909ed9f97452b20dfff6f957b",
+    "semantic_hash": ""
+  },
+  "public/icons3d/coin.png": {
+    "mtime": 1796119000.8576958,
+    "seen": 1796119148.9955585,
+    "ast_hash": "8f243c40bca706dcb46c83ab13ca0c5e",
+    "semantic_hash": ""
+  },
+  "public/icons3d/drop.png": {
+    "mtime": 1796118997.398794,
+    "seen": 1796119148.9955585,
+    "ast_hash": "7b10f4c419a7b4575c86a975ce37dd27",
+    "semantic_hash": ""
+  },
+  "public/icons3d/flame.png": {
+    "mtime": 1796118989.451479,
+    "seen": 1796119148.9955585,
+    "ast_hash": "71f9c541af3759d55ad67df12c319f46",
+    "semantic_hash": ""
+  },
+  "public/icons3d/gear.png": {
+    "mtime": 1796119019.192704,
+    "seen": 1796119148.9955585,
+    "ast_hash": "261e048bae6067c54638ade89f141740",
+    "semantic_hash": ""
+  },
+  "public/icons3d/rings.png": {
+    "mtime": 1796118953.916729,
+    "seen": 1796119148.9955585,
+    "ast_hash": "f490dab85cefc3d63f260d6f31b94f7d",
+    "semantic_hash": ""
+  },
+  "public/icons3d/search.png": {
+    "mtime": 1796119005.358257,
+    "seen": 1796119148.9955585,
+    "ast_hash": "72eb94872c10dfc45029d204ae0f3763",
     "semantic_hash": ""
   },
   "package-lock.json": {
