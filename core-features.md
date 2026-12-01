@@ -805,3 +805,4 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
     - **Gym:** ceiling light bars, a mirror wall, plate stacks and a swinging punching bag.
   - Vibration waits for the first tap (browsers block it before then).
 - 2026-11-30: Home widgets use 3D Blender icons (iron style: calendar, house, clipboard, stopwatch) from `assets-src/icons3d.py`, rendered to `public/icons3d/`. Other screens keep the SVG icons until the owner picks.
+- 2026-12-01: 3D icons get their own pose each plus an overlapping prop (dumbbell, kettlebell, pencil, gym sign) instead of one shared slant, like mobile game icons (owner asked).

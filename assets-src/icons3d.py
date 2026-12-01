@@ -38,9 +38,19 @@ def finish(o, color, thick=0.06, bevel=0.05, **kw):
     s = o.modifiers.new('outline', 'SOLIDIFY'); s.thickness = thick; s.offset = 1; s.use_flip_normals = True; s.material_offset = 1
     for f in o.data.polygons: f.use_smooth = True
     return o
-def box(w, h, d, loc, color, **kw):
+def box(w, h, d, loc, color, rot=(0, 0, 0), **kw):
     bpy.ops.mesh.primitive_cube_add(location=loc); o = bpy.context.active_object; o.scale = (w / 2, d / 2, h / 2)
-    bpy.ops.object.transform_apply(scale=True); return finish(o, color, **kw)
+    bpy.ops.object.transform_apply(scale=True); o.rotation_euler = [math.radians(a) for a in rot]; return finish(o, color, **kw)
+def dumbbell(loc, rot, s=1.0, plate=ORANGE):
+    # small prop dumbbell, built along x then posed: overlaps the main object like a game icon prop
+    parts = [cyl(0.07 * s, 1.3 * s, (0, 0, 0), STEEL, rot=(0, math.pi / 2, 0), metal=0.2, bevel=0.02)]
+    for x in (-1, 1):
+        parts.append(cyl(0.34 * s, 0.18 * s, (x * 0.42 * s, 0, 0), plate, rot=(0, math.pi / 2, 0), emit=0.25, bevel=0.03))
+        parts.append(cyl(0.24 * s, 0.12 * s, (x * 0.58 * s, 0, 0), CHARCOAL, rot=(0, math.pi / 2, 0), bevel=0.03))
+    e = bpy.data.objects.new('prop', None); sc.collection.objects.link(e)
+    for o in parts: o.parent = e
+    e.location = loc; e.rotation_euler = [math.radians(a) for a in rot]
+    return e
 def cyl(r, depth, loc, color, rot=(0, 0, 0), verts=48, **kw):
     bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=depth, location=loc, rotation=rot); return finish(bpy.context.active_object, color, **kw)
 def tube(points, r, color, **kw):
@@ -59,6 +69,8 @@ def calendar():
     box(1.75, 1.15, 0.08, (0, -0.24, -0.3), PAPER, bevel=0.03, emit=0.2)
     for x in (-0.55, 0.55): cyl(0.13, 0.5, (x, -0.05, 1.12), STEEL, rot=(0, 0, 0), metal=0.15)
     tube([(-0.5, -0.32, -0.3), (-0.12, -0.32, -0.65), (0.6, -0.32, 0.12)], 0.11, VOLT, emit=0.5)
+    dumbbell((-0.45, -0.75, -1.05), (0, 18, -12), 0.85)
+    return (6, 0, 14)
 def house():
     box(1.9, 1.4, 1.6, (0, 0, -0.35), CREAM)
     # roof: triangular prism, ridge along x
@@ -70,6 +82,10 @@ def house():
     box(0.5, 0.45, 0.1, (-0.45, -0.82, -0.2), GLASS, bevel=0.04, emit=0.3)
     box(0.36, 0.7, 0.36, (0.55, 0.3, 1.0), CHARCOAL, bevel=0.05)
     box(0.42, 0.12, 0.42, (0.55, 0.3, 1.38), VOLT, bevel=0.03, emit=0.5)
+    box(1.2, 0.32, 0.3, (-0.15, -0.95, 0.15), VOLT, rot=(0, 0, 0), bevel=0.06, emit=0.4)
+    cyl(0.32, 0.5, (-0.95, -1.0, -0.85), CHARCOAL, verts=32)
+    tube([(-1.15, -1.0, -0.62), (-1.1, -1.0, -0.42), (-0.8, -1.0, -0.42), (-0.75, -1.0, -0.62)], 0.06, CHARCOAL)
+    return (10, 0, -30)
 def clipboard():
     box(1.8, 2.4, 0.25, (0, 0, 0), CHARCOAL)
     box(1.45, 1.95, 0.06, (0, -0.15, -0.12), PAPER, bevel=0.02, emit=0.2)
@@ -77,6 +93,8 @@ def clipboard():
     for i, z in enumerate((0.45, -0.1, -0.65)):
         tube([(-0.55, -0.22, z), (-0.42, -0.22, z - 0.13), (-0.2, -0.22, z + 0.12)], 0.06, VOLT if i < 2 else STEELDARK, emit=0.4)
         box(0.65, 0.1, 0.05, (0.25, -0.2, z), STEELDARK, bevel=0.02)
+    box(0.18, 1.5, 0.18, (0.75, -0.45, -0.45), ORANGE, rot=(0, -35, 0), bevel=0.04, emit=0.3)
+    return (8, -10, 18)
 def stopwatch():
     cyl(1.05, 0.45, (0, 0, -0.1), CHARCOAL, rot=(math.pi / 2, 0, 0), verts=64)
     cyl(0.82, 0.1, (0, -0.24, -0.1), PAPER, rot=(math.pi / 2, 0, 0), verts=64, emit=0.2, bevel=0.02)
@@ -86,14 +104,15 @@ def stopwatch():
     cyl(0.09, 0.08, (0, -0.32, -0.1), CHARCOAL, rot=(math.pi / 2, 0, 0), bevel=0)
     for a in range(0, 360, 30):
         t = math.radians(a); cyl(0.045, 0.04, (0.66 * math.sin(t), -0.3, -0.1 + 0.66 * math.cos(t)), VOLT if a % 90 == 0 else STEELDARK, rot=(math.pi / 2, 0, 0), verts=12, bevel=0)
-    box(0.28, 0.14, 0.25, (0.75, 0, 0.75), VOLT, emit=0.5)
+    box(0.28, 0.14, 0.25, (0.75, 0, 0.75), VOLT, rot=(0, -40, 0), emit=0.5)
+    return (14, 18, -16)
 
-{'calendar': calendar, 'house': house, 'clipboard': clipboard, 'stopwatch': stopwatch}[NAME]()
+TILT = {'calendar': calendar, 'house': house, 'clipboard': clipboard, 'stopwatch': stopwatch}[NAME]()
 
 root = bpy.data.objects.new('icon', None); sc.collection.objects.link(root)
 for o in list(sc.objects):
-    if o.type == 'MESH': o.parent = root
-root.rotation_euler = (math.radians(12), 0, math.radians(-24))
+    if o is not root and o.parent is None: o.parent = root
+root.rotation_euler = [math.radians(a) for a in TILT]  # each icon its own pose, not one shared slant
 bpy.context.view_layer.update()
 
 # camera: orthographic, framed on the icon's bounds
