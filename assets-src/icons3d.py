@@ -124,15 +124,26 @@ def spiky(r, depth, loc, color, verts, out, run=1, **kw):
     return finish(o, color, **kw)
 def shine(r, loc, scale=(1, 1, 1)):
     return sph(r, loc, PAPER, scale, emit=1.2, thick=0.001)
+def tongue(x, z, h, w, lean, color, y=0.0, emit=0.45):
+    # one flame tongue: round base + pointed tip, leaning sideways (degrees)
+    e = bpy.data.objects.new('tongue', None); sc.collection.objects.link(e)
+    for o in (sph(w, (0, 0, 0), color, emit=emit), cone(w * 0.99, 0.0, h, (0, 0, h / 2), color, emit=emit)): o.parent = e
+    e.location = (x, y, z); e.rotation_euler = (0, math.radians(lean), 0)
 def flame():
-    sph(0.85, (0, 0, -0.3), ORANGE, emit=0.4); cone(0.84, 0.0, 1.6, (0, 0, 0.5), ORANGE, emit=0.4)
-    sph(0.48, (0, -0.8, -0.45), YELLOW, emit=0.6); cone(0.47, 0.0, 0.85, (0, -0.8, 0.0), YELLOW, emit=0.6)
-    return (4, 0, 10)
+    # campfire-style flame: tall middle tongue, two side tongues leaning out, yellow core in front
+    tongue(-0.55, -0.35, 1.0, 0.45, -28, ORANGE, y=0.1)
+    tongue(0.55, -0.3, 1.15, 0.45, 30, ORANGE, y=0.1)
+    tongue(0, -0.2, 1.9, 0.62, 6, '#FF4A1A')
+    tongue(0.05, -0.45, 0.95, 0.38, 4, YELLOW, y=-0.45, emit=0.7)
+    return (4, 0, 6)
 def search():
-    torus(0.62, 0.16, (-0.2, 0, 0.25), CHARCOAL); cyl(0.6, 0.06, (-0.2, 0.02, 0.25), GLASS, rot=FACE, emit=0.35, bevel=0)
-    shine(0.12, (-0.45, -0.1, 0.5))
-    box(0.32, 1.0, 0.32, (0.55, 0, -0.62), ORANGE, rot=(0, -40, 0), emit=0.3)
-    return (6, 0, -14)
+    # magnifying glass: thick ring seen at 3/4, glass with a glint, collar + rounded handle down-right
+    torus(0.62, 0.2, (-0.25, 0, 0.3), CHARCOAL); cyl(0.6, 0.08, (-0.25, 0.0, 0.3), GLASS, rot=FACE, emit=0.4, bevel=0)
+    shine(0.1, (-0.5, -0.12, 0.55), (1.6, 0.5, 1.0))
+    for c, ln, r, col in ((0.95, 0.3, 0.2, STEELDARK), (1.45, 0.75, 0.2, ORANGE)):
+        cx, cz = -0.25 + 0.707 * c, 0.3 - 0.707 * c
+        cyl(r, ln, (cx, 0, cz), col, rot=(0, math.radians(-45), 0), emit=0.3, bevel=0.06)
+    return (10, 0, -12)
 def bell():
     cone(0.95, 0.42, 1.3, (0, 0, 0), GOLD, emit=0.25); sph(0.44, (0, 0, 0.62), GOLD, emit=0.25)
     torus(0.98, 0.12, (0, 0, -0.65), GOLDDARK, rot=(0, 0, 0)); sph(0.24, (0, 0, -0.85), CHARCOAL)
