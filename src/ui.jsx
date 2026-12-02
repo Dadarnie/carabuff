@@ -68,7 +68,7 @@ export function Steps({ n, of = 5 }) {
   return <div className="steps" aria-label={`Step ${n} of ${of}`}>{Array.from({ length: of }, (_, i) => <span key={i} className={i < n ? 'on' : ''} />)}</div>;
 }
 
-const TAB3D = { home: 'dumbbell', plan: 'calendar', town: 'house', activity: 'rings' };
+const TAB3D = { home: 'dumbbell', plan: 'calendar', checkin: 'plus', town: 'city', activity: 'target' };
 // 5 tabs, balanced around the big check-in button in the middle.
 // 3D game icons rendered in Blender (assets-src/icons3d.py), served from public/icons3d/.
 export function Icon3D({ name, size = 28, className = '' }) {
@@ -87,7 +87,7 @@ export function TabBar({ tab, go }) {
     <nav className="tabbar" aria-label="Main">
       {tabs.map(([id, label, d]) => (
         <button key={id} type="button" className={(tab === id ? 'on ' : '') + (id === 'checkin' ? 'plus' : '')} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}>
-          {TAB3D[id] ? <Icon3D name={TAB3D[id]} size={30} /> : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>}
+          {TAB3D[id] ? <Icon3D name={TAB3D[id]} size={id === 'checkin' ? 52 : 38} /> : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>}
           <span>{label}</span>
         </button>
       ))}

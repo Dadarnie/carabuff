@@ -9,7 +9,7 @@ OUT = os.path.abspath(argv[0] if argv else 'public/icons3d/dumbbell.png')
 PX = int(argv[1]) if len(argv) > 1 else 512
 # Colourways in the Iron & Volt theme: plate, inner plate, rim accent, collar. Volt is an accent, not the whole icon.
 PALETTES = {
-  'iron': ('#34406A', '#5566A0', '#C8FF00', '#FF7A1A'),
+  'iron': ('#2F5FD8', '#4C82F0', '#C8FF00', '#FF7A1A'),  # glossy blue (owner's mockup)
   'fire': ('#FF6A1A', '#D8480A', '#FFD166', '#2E333C'),
   'electric': ('#2F7BFF', '#1C56C8', '#C8FF00', '#2E333C'),
   'volt': ('#C8FF00', '#9BD400', '#FFFFFF', '#3A4049'),
@@ -35,7 +35,7 @@ def toy(name, color, rough=0.38, metal=0.0, emit=0.0):
 
 OUTLINE = bpy.data.materials.new('outline'); OUTLINE.use_nodes = True
 ob = next(n for n in OUTLINE.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-ob.inputs['Base Color'].default_value = (0.01, 0.01, 0.012, 1); ob.inputs['Roughness'].default_value = 1
+ob.inputs['Base Color'].default_value = (*srgb('#141B3A'), 1); ob.inputs['Roughness'].default_value = 1
 OUTLINE.use_backface_culling = True
 
 def outlined(o, thick=0.06):

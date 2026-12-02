@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1796119146.4095595,
-    "seen": 1796119148.9955585,
-    "ast_hash": "01df64369305697333536b79aa1b1e41",
+    "mtime": 1796183281.6139095,
+    "seen": 1796183284.564855,
+    "ast_hash": "3a65a655b64d0978685b0d47fc24f27d",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -168,8 +168,8 @@
     "semantic_hash": ""
   },
   "src/screens/Home.jsx": {
-    "mtime": 1796119138.3538935,
-    "seen": 1796119148.9955585,
+    "mtime": 1796183231.756992,
+    "seen": 1796183284.564855,
     "ast_hash": "359769beadcd12371972848ead002152",
     "semantic_hash": ""
   },
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "src/ui.jsx": {
-    "mtime": 1796119106.2981215,
-    "seen": 1796119148.9955585,
-    "ast_hash": "3a1957c162f910bf9e545418c997d6ba",
+    "mtime": 1796183231.7361734,
+    "seen": 1796183284.564855,
+    "ast_hash": "fca97874b9ae58b8d4fda7aef3bf33e0",
     "semantic_hash": ""
   },
   "src/engine/streak.js": {
@@ -264,8 +264,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1796051015.3603563,
-    "seen": 1796051984.4672737,
+    "mtime": 1796175467.6106522,
+    "seen": 1796183284.564855,
     "ast_hash": "40ff4eb78cc563ba8310aef14d1256c5",
     "semantic_hash": ""
   },
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1796051015.3603563,
-    "seen": 1796051984.4672737,
+    "mtime": 1796175467.6106522,
+    "seen": 1796183284.564855,
     "ast_hash": "d70c5b5a81b7362527e6d71aea3bd487",
     "semantic_hash": ""
   },
@@ -720,87 +720,105 @@
     "semantic_hash": ""
   },
   "assets-src/icon_dumbbell.py": {
-    "mtime": 1796051775.9857903,
-    "seen": 1796051984.4672737,
-    "ast_hash": "a3886906939e4e8b96968066e225c840",
+    "mtime": 1796183082.112322,
+    "seen": 1796183284.564855,
+    "ast_hash": "e3a980838822c9c0152ce9f75bc093f9",
     "semantic_hash": ""
   },
   "assets-src/icons3d.py": {
-    "mtime": 1796119015.8063393,
-    "seen": 1796119148.9955585,
-    "ast_hash": "2a4d9f717cc88e2be43e99805e6a9cf9",
+    "mtime": 1796183141.5635648,
+    "seen": 1796183284.564855,
+    "ast_hash": "12108189a17a9a1c2d3aa88cc8e41f58",
     "semantic_hash": ""
   },
   "public/icons3d/calendar.png": {
-    "mtime": 1796118835.840126,
-    "seen": 1796119148.9955585,
-    "ast_hash": "6d253aa09d352dc1f81685801aab0122",
+    "mtime": 1796183161.7238357,
+    "seen": 1796183284.564855,
+    "ast_hash": "1ba1cf53c79d2078d5cc67ef9067e1f1",
     "semantic_hash": ""
   },
   "public/icons3d/clipboard.png": {
-    "mtime": 1796118810.7820108,
-    "seen": 1796119148.9955585,
-    "ast_hash": "d43ed1ebfb9dd8021119d49883438a1d",
+    "mtime": 1796183172.7962015,
+    "seen": 1796183284.564855,
+    "ast_hash": "eb4c4a85ff1755c282108945dd14fb2d",
     "semantic_hash": ""
   },
   "public/icons3d/dumbbell.png": {
-    "mtime": 1796051775.7536874,
-    "seen": 1796051984.4672737,
-    "ast_hash": "f7f1d6050ebc6c26b780a8bd164665be",
+    "mtime": 1796183107.1672988,
+    "seen": 1796183284.564855,
+    "ast_hash": "1e5238a4172ef376930b4c95cad4ef7e",
     "semantic_hash": ""
   },
   "public/icons3d/house.png": {
-    "mtime": 1796118775.2840075,
-    "seen": 1796119148.9955585,
-    "ast_hash": "ce84703f760efab1a362212c9ddd0c25",
+    "mtime": 1796183167.602583,
+    "seen": 1796183284.564855,
+    "ast_hash": "7be09f318690886fd1e0add74dcdf254",
     "semantic_hash": ""
   },
   "public/icons3d/stopwatch.png": {
-    "mtime": 1796118783.3064713,
-    "seen": 1796119148.9955585,
-    "ast_hash": "78465dff45bdaddfee9b6e8e12558afa",
+    "mtime": 1796183179.303404,
+    "seen": 1796183284.564855,
+    "ast_hash": "1f5cea2cbf027ff71ec10a6302cd1885",
     "semantic_hash": ""
   },
   "public/icons3d/bell.png": {
-    "mtime": 1796118937.1009264,
-    "seen": 1796119148.9955585,
-    "ast_hash": "63c1d76909ed9f97452b20dfff6f957b",
+    "mtime": 1796183198.7549162,
+    "seen": 1796183284.564855,
+    "ast_hash": "02f110588942a63cba2945a54987ae75",
     "semantic_hash": ""
   },
   "public/icons3d/coin.png": {
-    "mtime": 1796119000.8576958,
-    "seen": 1796119148.9955585,
-    "ast_hash": "8f243c40bca706dcb46c83ab13ca0c5e",
+    "mtime": 1796183215.0947323,
+    "seen": 1796183284.564855,
+    "ast_hash": "aaa901c7c6bf6acc0fff36422245bbea",
     "semantic_hash": ""
   },
   "public/icons3d/drop.png": {
-    "mtime": 1796118997.398794,
-    "seen": 1796119148.9955585,
-    "ast_hash": "7b10f4c419a7b4575c86a975ce37dd27",
+    "mtime": 1796183208.2716718,
+    "seen": 1796183284.564855,
+    "ast_hash": "5243a1e26e16e788b0545fd98ec647f7",
     "semantic_hash": ""
   },
   "public/icons3d/flame.png": {
-    "mtime": 1796118989.451479,
-    "seen": 1796119148.9955585,
-    "ast_hash": "71f9c541af3759d55ad67df12c319f46",
+    "mtime": 1796183184.7784915,
+    "seen": 1796183284.564855,
+    "ast_hash": "4d0d2ea9761cea5f2fd6aa6bb895321d",
     "semantic_hash": ""
   },
   "public/icons3d/gear.png": {
-    "mtime": 1796119019.192704,
-    "seen": 1796119148.9955585,
-    "ast_hash": "261e048bae6067c54638ade89f141740",
+    "mtime": 1796183203.8593407,
+    "seen": 1796183284.564855,
+    "ast_hash": "633ebb21e48213cc4d3f42eb1c87e308",
     "semantic_hash": ""
   },
   "public/icons3d/rings.png": {
-    "mtime": 1796118953.916729,
-    "seen": 1796119148.9955585,
-    "ast_hash": "f490dab85cefc3d63f260d6f31b94f7d",
+    "mtime": 1796183221.9334447,
+    "seen": 1796183284.564855,
+    "ast_hash": "43b0af13557d25f11ce03d6536f22188",
     "semantic_hash": ""
   },
   "public/icons3d/search.png": {
-    "mtime": 1796119005.358257,
-    "seen": 1796119148.9955585,
-    "ast_hash": "72eb94872c10dfc45029d204ae0f3763",
+    "mtime": 1796183191.2847528,
+    "seen": 1796183284.564855,
+    "ast_hash": "27e70fd508ebd12fb8b34c281a74133a",
+    "semantic_hash": ""
+  },
+  "public/icons3d/city.png": {
+    "mtime": 1796183095.5234735,
+    "seen": 1796183284.564855,
+    "ast_hash": "aa39309cbdc04779ce69c2ad8771dbe5",
+    "semantic_hash": ""
+  },
+  "public/icons3d/plus.png": {
+    "mtime": 1796183088.5821216,
+    "seen": 1796183284.564855,
+    "ast_hash": "e2f3ee5853434a42c4ada743cf695b29",
+    "semantic_hash": ""
+  },
+  "public/icons3d/target.png": {
+    "mtime": 1796183148.4728367,
+    "seen": 1796183284.564855,
+    "ast_hash": "a41938d83fbbd11a898425f294ae10f7",
     "semantic_hash": ""
   },
   "package-lock.json": {

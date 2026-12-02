@@ -1,0 +1,42 @@
+{
+  "runs": [
+    {
+      "date": "2026-11-24T12:50:57.319543+00:00",
+      "input_tokens": 107237,
+      "output_tokens": 0,
+      "files": 4
+    },
+    {
+      "date": "2026-11-24T13:33:16.401763+00:00",
+      "input_tokens": 95258,
+      "output_tokens": 0,
+      "files": 4
+    },
+    {
+      "date": "2026-11-25T09:42:42.260432+00:00",
+      "input_tokens": 117326,
+      "output_tokens": 0,
+      "files": 4
+    },
+    {
+      "date": "2026-11-25T10:00:56.093488+00:00",
+      "input_tokens": 96570,
+      "output_tokens": 0,
+      "files": 1
+    },
+    {
+      "date": "2026-11-25T10:10:53.048232+00:00",
+      "input_tokens": 98725,
+      "output_tokens": 0,
+      "files": 2
+    },
+    {
+      "date": "2026-11-25T10:50:37.989028+00:00",
+      "input_tokens": 110177,
+      "output_tokens": 0,
+      "files": 3
+    }
+  ],
+  "total_input_tokens": 625293,
+  "total_output_tokens": 0
+}

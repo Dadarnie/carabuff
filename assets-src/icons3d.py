@@ -29,7 +29,7 @@ def toy(color, rough=0.38, metal=0.0, emit=0.25):
     MATS[color] = m
     return m
 OUTLINE = bpy.data.materials.new('outline'); OUTLINE.use_nodes = True
-_o = next(n for n in OUTLINE.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); _o.inputs['Base Color'].default_value = (0.01, 0.01, 0.012, 1); _o.inputs['Roughness'].default_value = 1
+_o = next(n for n in OUTLINE.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); _o.inputs['Base Color'].default_value = (*srgb('#141B3A'), 1)  # dark navy outline, game style; _o.inputs['Roughness'].default_value = 1
 OUTLINE.use_backface_culling = True
 
 def finish(o, color, thick=0.06, bevel=0.05, **kw):
@@ -177,7 +177,37 @@ def rings():
     torus(0.95, 0.15, (0, 0, 0), ORANGE, emit=0.35); torus(0.62, 0.15, (0, -0.06, 0), VOLT, emit=0.45); torus(0.3, 0.15, (0, -0.12, 0), BLUE, emit=0.35)
     return (12, 0, -22)
 
-TILT = {'calendar': calendar, 'house': house, 'clipboard': clipboard, 'stopwatch': stopwatch, 'flame': flame, 'search': search, 'bell': bell,
+RED, GREEN, GREENDARK, SKY = '#FF4A4A', '#7BD44A', '#3E9A2E', '#3D7BFF'
+def prism(w, d, h, loc, color, **kw):
+    # gable roof: triangular prism, ridge along x
+    x0, y0, z0 = loc; v = [(x0 + x, y0 + y, z0 + z) for x in (-w / 2, w / 2) for (y, z) in ((-d / 2, 0), (d / 2, 0), (0, h))]
+    me = bpy.data.meshes.new('roof'); me.from_pydata(v, [], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)])
+    o = bpy.data.objects.new('roof', me); sc.collection.objects.link(o); return finish(o, color, bevel=0.04, **kw)
+def plus():
+    # chunky lime plus on a darker base: the Check in button
+    for z, y, c in ((-0.12, 0.18, '#5E9A00'), (0, 0, VOLT)):
+        box(0.75, 2.1, 0.55, (0, y, z), c, bevel=0.16, emit=0.3); box(2.1, 0.75, 0.55, (0, y, z), c, bevel=0.16, emit=0.3)
+    return (10, 0, -8)
+def city():
+    # mini town: green ground, blue tower with windows, two red-roofed houses
+    box(2.6, 0.25, 1.4, (0, 0.1, -1.0), GREEN, bevel=0.08)
+    box(0.8, 2.3, 0.8, (0.45, 0.25, 0.25), SKY, bevel=0.06)
+    for zz in (0.95, 0.5, 0.05, -0.4):
+        for xx in (0.28, 0.62): box(0.2, 0.24, 0.06, (xx, -0.18, zz), GLASS, bevel=0.02, emit=0.4)
+    box(0.9, 0.8, 0.8, (-0.65, -0.25, -0.5), CREAM); prism(1.1, 1.0, 0.6, (-0.65, -0.25, -0.1), RED)
+    box(0.25, 0.4, 0.06, (-0.65, -0.67, -0.7), CHARCOAL, bevel=0.02)
+    box(0.6, 0.55, 0.6, (1.05, -0.5, -0.62), CREAM); prism(0.78, 0.78, 0.42, (1.05, -0.5, -0.34), RED)
+    sph(0.32, (-1.15, 0.1, -0.55), GREENDARK)
+    return (14, 0, -18)
+def target():
+    # archery target: red/white rings, blue-feathered arrow in the bullseye
+    for r, c, y in ((1.0, RED, 0), (0.75, PAPER, -0.03), (0.5, RED, -0.06), (0.25, PAPER, -0.09)):
+        cyl(r, 0.3, (0, y, 0), c, rot=FACE, verts=64, bevel=0.04)
+    tube([(0, -0.3, 0), (0.95, -0.55, 0.95)], 0.07, STEELDARK)
+    tube([(0.68, -0.5, 0.68), (1.0, -0.56, 1.0)], 0.16, SKY, emit=0.3)  # chunky blue arrow tail
+    return (6, 22, -8)
+
+TILT = {'plus': plus, 'city': city, 'target': target, 'calendar': calendar, 'house': house, 'clipboard': clipboard, 'stopwatch': stopwatch, 'flame': flame, 'search': search, 'bell': bell,
         'gear': gear, 'drop': drop, 'coin': coin, 'rings': rings}[NAME]()
 
 root = bpy.data.objects.new('icon', None); sc.collection.objects.link(root)

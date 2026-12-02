@@ -808,3 +808,4 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
 - 2026-12-01: 3D icons get their own pose each plus an overlapping prop (dumbbell, kettlebell, pencil, gym sign) instead of one shared slant, like mobile game icons (owner asked).
 - 2026-12-01: Dashboard fully on 3D icons: streak flame, search, bell, gear, sweat drop, coin, tabbar (dumbbell, calendar, house, activity rings). New `Icon3D` in `ui.jsx`. Header greeting shortened to one word ("Afternoon!") so the header fits 375px phones; it overflowed before.
 - 2026-12-01: 3D icons re-rendered clean and brighter. Grain came from light shadows of the black outline shell, so icon lights cast no shadows. Dark parts are slate blue `#34406A` instead of grey; softer coat; harder bevel normals.
+- 2026-12-02: Owner mockup applied: navy icon outlines, 3D tab icons (blue dumbbell, calendar, lime plus, mini city, target), orange streak bubble, bigger widget icons, glossy outlined primary button.
