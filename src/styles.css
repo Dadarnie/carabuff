@@ -931,3 +931,4 @@ html[data-dir] .screen > :not(.tabbar):not(.sheet-wrap):not(.reveal):not(.town-f
 .tabbar button.on .i3d { animation: tabLift 160ms ease-out both; transform: translateX(-50%) scale(1.06); }
 .tabbar button.on:not(.plus)::after { animation: none; }
 .tabbar button.on:not(.plus)::after { display: none; } /* no horn curve over the active tab (owner) */
+.screen.with-tabs { padding-bottom: calc(140px + var(--sab)); } /* clear the taller tab bar + raised check-in plate */

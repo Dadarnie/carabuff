@@ -42,6 +42,7 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
       renderer.setPixelRatio(q.pixelRatio);
       renderer.setSize(W, H);
       renderer.shadowMap.enabled = q.shadows;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap; // soft shadow edges, like Clash
       renderer.domElement.style.touchAction = 'none';
       box.current.prepend(renderer.domElement);
 
@@ -66,8 +67,9 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
       };
       place();
 
-      scene.add(new THREE.HemisphereLight(0xfffbe8, 0xa8d878, 1.6));
-      const sun = new THREE.DirectionalLight(0xffe6c0, 2.5);
+      // Warm late-morning sun with a cool sky fill: more depth than flat light.
+      scene.add(new THREE.HemisphereLight(0xdff3ff, 0x5f8f34, 1.25));
+      const sun = new THREE.DirectionalLight(0xfff0d0, 3.1);
       sun.position.set(MAP / 2 + 12, 24, MAP / 2 + 6);
       sun.target.position.copy(center);
       sun.castShadow = q.shadows;
@@ -88,18 +90,48 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
       const Flat = (w, h, d) => new THREE.BoxGeometry(w, h, d);
       const Box = (w, h, d) => new RoundedBoxGeometry(w, h, d, q.level === 'low' ? 1 : 2, Math.min(w, h, d) * 0.22);
 
-      // Ground: locked grass around a checkered base, like a first Clash base on a bigger map.
-      add(Flat(MAP, 0.4, MAP), C.grass, MAP / 2, -0.2, MAP / 2, scene, false);
+      // Painted ground textures made in code (no image files): grass with blades and colour patches, dirt with pebbles.
+      const paint = (base, spots, n, size) => {
+        const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+        g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+        let r = 11; const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647);
+        for (let i = 0; i < n; i++) { g.fillStyle = spots[i % spots.length]; const x = rnd() * 256, y = rnd() * 256, w = size * (0.4 + rnd());
+          if (size < 4) { g.fillRect(x, y, 1.5, w * 2); } else { g.globalAlpha = 0.35; g.beginPath(); g.ellipse(x, y, w, w * 0.6, rnd() * 3, 0, 7); g.fill(); g.globalAlpha = 1; } }
+        const t = keep(new THREE.CanvasTexture(cv)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+      const grassTex = paint('#6cbc45', ['#5aa83a', '#7fd052', '#4f9a33', '#8edc5c'], 2600, 3);
+      const dirtTex = paint('#d9b67a', ['#c49c5e', '#e8cc96', '#b88d52', '#f0d9a8'], 160, 9);
+      const groundMat = (tex, rep, tint = 0xffffff) => { const t = tex.clone(); t.needsUpdate = true; keep(t); t.repeat.set(rep, rep); return keep(new THREE.MeshLambertMaterial({ map: t, color: tint })); };
+      const grassFar = groundMat(grassTex, MAP / 4, 0xe8f2d8), grassBase = groundMat(grassTex, 0.25), dirt = groundMat(dirtTex, 0.35);
+      // Ground: textured grass map, a lighter mown base, dirt paths (no checkerboard).
+      { const m = new THREE.Mesh(keep(Flat(MAP + 40, 0.4, MAP + 40)), grassFar); m.position.set(MAP / 2, -0.2, MAP / 2); m.receiveShadow = q.shadows; scene.add(m); }
       const BASE = town.base, BASE_START = baseStart(BASE); // grows with the Gym HQ level (G2)
       add(Flat(BASE + 0.6, 0.12, BASE + 0.6), C.edge, BASE_START + BASE / 2, 0.02, BASE_START + BASE / 2, scene, false);
-      const tile = keep(Flat(0.98, 0.1, 0.98));
+      const tile = keep(Flat(1.0, 0.1, 1.0));
+      { grassBase.map.repeat.set(BASE / 4, BASE / 4); const m = new THREE.Mesh(keep(Flat(BASE, 0.1, BASE)), grassBase); m.position.set(BASE_START + BASE / 2, 0.08, BASE_START + BASE / 2); m.receiveShadow = q.shadows; scene.add(m); }
       // Dirt paths between the building spots (row 7 and column 5 of the starting 12 x 12 are always free).
       const isPath = (X, Z) => { const ix = X - 10, iz = Z - 10; return (iz === 7 && ix >= 0 && ix < 12) || (ix === 5 && iz >= 3 && iz < 12); };
       for (let x = 0; x < BASE; x++) for (let z = 0; z < BASE; z++) {
-        const m = new THREE.Mesh(tile, mat(isPath(BASE_START + x, BASE_START + z) ? C.path : (x + z) % 2 ? C.tileB : C.tileA));
+        if (!isPath(BASE_START + x, BASE_START + z)) continue; // grass is one seamless sheet (below); only paths are tiles
+        const m = new THREE.Mesh(tile, dirt);
         m.position.set(BASE_START + x + 0.5, 0.1, BASE_START + z + 0.5);
         m.receiveShadow = q.shadows;
         scene.add(m);
+      }
+      // Thick pine forest around the map edge (instanced: hundreds of trees, few draw calls).
+      {
+        let r = 5; const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647);
+        const spots = [];
+        for (let i = 0; i < 420; i++) { const x = -14 + rnd() * (MAP + 28), z = -14 + rnd() * (MAP + 28); const inner = x > 1 && x < MAP - 1 && z > 1 && z < MAP - 1; if (!inner) spots.push([x, z, 0.8 + rnd() * 0.7]); }
+        const tiers = [[0.75, 0.55, 0.8], [1.25, 0.42, 0.7], [1.65, 0.28, 0.6]];
+        const dummy = new THREE.Object3D();
+        tiers.forEach(([y, rad, h], ti) => {
+          const im = new THREE.InstancedMesh(keep(new THREE.ConeGeometry(rad, h, 7)), mat(ti % 2 ? C.pine2 : C.pine), spots.length);
+          spots.forEach(([x, z, k], i) => { dummy.position.set(x, y * k, z); dummy.scale.setScalar(k); dummy.rotation.y = x * 3; dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+          im.castShadow = q.shadows; scene.add(im);
+        });
+        const trunks = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 6)), mat(C.trunk), spots.length);
+        spots.forEach(([x, z, k], i) => { dummy.position.set(x, 0.25 * k, z); dummy.scale.setScalar(k); dummy.updateMatrix(); trunks.setMatrixAt(i, dummy.matrix); });
+        scene.add(trunks);
       }
       for (const o of scenery(7, 70, BASE)) {
         if (o.kind === 'tree') {
