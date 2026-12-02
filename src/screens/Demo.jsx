@@ -12,6 +12,8 @@ const Demo3D = lazy(() => import('./Demo3D.jsx'));
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 
 const PROP = '#9AA39A', LIME = '#A6E07A';
+// Trial: detailed carabao body on Back squat only, for the owner to review before it goes on every demo.
+const RICH_DEMO = demoFor('back_squat');
 const line = (a, b, w, c) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={c} strokeWidth={w} strokeLinecap="round" />;
 
 function Prop({ p, j }) {
@@ -73,7 +75,7 @@ function KaraHead({ at, u, ghost }) {
   );
 }
 
-function Body({ j, hl = {}, ghost = false }) {
+function Body({ j, hl = {}, ghost = false, rich = false }) {
   const c = (part, near = true) => (ghost ? '#B7C9A8' : hl[part] ? COL[hl[part] + (near ? '' : 'Far')] : near ? COL.near : COL.far);
   const toe = (f) => [f[0] + 10, f[1]];
   const u = [(j.head[0] - j.shoulder[0]) / 16, (j.head[1] - j.shoulder[1]) / 16];
@@ -84,11 +86,20 @@ function Body({ j, hl = {}, ghost = false }) {
     <g opacity={ghost ? 0.55 : 1}>
       {line(f(j.shoulder), f(j.elbow2), 12, c('upperArm', false))}{line(f(j.elbow2), f(j.hand2), 10, c('forearm', false))}
       {!ghost && <circle cx={f(j.hand2)[0]} cy={f(j.hand2)[1]} r="5" fill={hl.forearm ? COL[hl.forearm + 'Far'] : COL.far} />}
-      {line(f(j.hip), f(j.knee2), 15, c('thigh', false))}{line(f(j.knee2), f(j.foot2), 13, c('shin', false))}{line(f(j.foot2), toe(f(j.foot2)), 7, ghost ? c('shin') : COL.far)}
-      {line(j.hip, j.shoulder, 24, c('torso'))}
+      {line(f(j.hip), f(j.knee2), 15, c('thigh', false))}{line(f(j.knee2), f(j.foot2), 13, c('shin', false))}{line(f(j.foot2), toe(f(j.foot2)), rich ? 9 : 7, ghost ? c('shin') : rich ? '#2B2E33' : COL.far)}
+      {rich && !ghost && (() => { const bk = [-front[0], -front[1]]; const t0 = [j.hip[0] + bk[0] * 9, j.hip[1] + bk[1] * 9];
+        return <><path d={`M${t0[0]} ${t0[1]} Q ${t0[0] + bk[0] * 14 - u[0] * 4} ${t0[1] + bk[1] * 14 - u[1] * 4} ${t0[0] + bk[0] * 10 - u[0] * 18} ${t0[1] + bk[1] * 10 - u[1] * 18}`} stroke={COL.near} strokeWidth="3" fill="none" strokeLinecap="round" />
+          <ellipse cx={t0[0] + bk[0] * 10 - u[0] * 20} cy={t0[1] + bk[1] * 10 - u[1] * 20} rx="3.5" ry="5" fill="#2B2E33" /></>; })()}
+      {line(j.hip, j.shoulder, rich ? 32 : 24, c('torso'))}
+      {rich && !ghost && <>
+        {line([j.hip[0] + front[0] * 5 + u[0] * 10, j.hip[1] + front[1] * 5 + u[1] * 10], [j.hip[0] + front[0] * 7 + u[0] * 24, j.hip[1] + front[1] * 7 + u[1] * 24], 14, hl.torso ? COL[hl.torso] : '#6A707A')}
+        {line([j.shoulder[0] + front[0] * 6 - u[0] * 4, j.shoulder[1] + front[1] * 6 - u[1] * 4], [j.shoulder[0] + front[0] * 6 - u[0] * 12, j.shoulder[1] + front[1] * 6 - u[1] * 12], 14, c('torso'))}
+        {line(j.hip, [j.hip[0] + u[0] * 9, j.hip[1] + u[1] * 9], 34, '#0F5C45')}
+        {line([j.hip[0] + u[0] * 9 - front[0] * 15, j.hip[1] + u[1] * 9 - front[1] * 15], [j.hip[0] + u[0] * 9 + front[0] * 15, j.hip[1] + u[1] * 9 + front[1] * 15], 3, LIME)}
+      </>}
       <KaraHead at={j.head} u={u} ghost={ghost} />
-      {line(j.hip, j.knee, 15, c('thigh'))}{line(j.knee, j.foot, 13, c('shin'))}{line(j.foot, toe(j.foot), 7, ghost ? c('shin') : COL.near)}
-      {line(j.shoulder, j.elbow, 12, c('upperArm'))}{line(j.elbow, j.hand, 10, c('forearm'))}
+      {line(j.hip, j.knee, rich ? 19 : 15, c('thigh'))}{line(j.knee, j.foot, rich ? 15 : 13, c('shin'))}{line(j.foot, toe(j.foot), rich ? 9 : 7, ghost ? c('shin') : rich ? '#2B2E33' : COL.near)}
+      {line(j.shoulder, j.elbow, rich ? 17 : 12, c('upperArm'))}{line(j.elbow, j.hand, rich ? 13 : 10, c('forearm'))}
       {!ghost && <circle cx={j.hand[0]} cy={j.hand[1]} r="5.5" fill={hl.forearm ? COL[hl.forearm] : '#2B2E33'} />}
     </g>
   );
@@ -111,7 +122,7 @@ export function Figure({ demo, t, size = 220, hl, guide = false }) {
       {behind.map((p, i) => <Prop key={'b' + i} p={p} j={j} />)}
       {ghostJ && <Body j={ghostJ} ghost />}
       {m && m.d > 12 && <path d={`M${from[0]} ${from[1]} L${to[0]} ${to[1]}`} stroke="#0F5C45" strokeWidth="3" strokeDasharray="5 4" fill="none" markerEnd="url(#arrow)" />}
-      <Body j={j} hl={hl} />
+      <Body j={j} hl={hl} rich={demo === RICH_DEMO} />
       {front.map((p, i) => <Prop key={'f' + i} p={p} j={j} />)}
     </svg>
   );

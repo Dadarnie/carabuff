@@ -79,6 +79,22 @@ export default function Demo3D({ id, demo, t, hl = {}, onFail }) {
       head.userData.part = 'head';
       scene.add(head);
 
+      // Trial (owner review first): a jacked carabao body on Back squat only. Other exercises keep the plain body.
+      const RICH = id === 'back_squat';
+      const extra = {};
+      if (RICH) {
+        const bulk = { torso: 1.45, upperArm: 1.35, upperArm2: 1.35, forearm: 1.15, forearm2: 1.15, thigh: 1.25, thigh2: 1.25 };
+        parts.forEach((m) => { const k = bulk[m.userData.part]; if (k) { m.scale.x = k; m.scale.z = m.userData.part === 'torso' ? k * 0.85 : k; } });
+        const mk = (geo, m) => { const o = new THREE.Mesh(geo, m); o.castShadow = q.shadows; scene.add(o); disposables.push(geo); return o; };
+        extra.belly = mk(new THREE.SphereGeometry(0.15, 16, 12), mat(0x6a707a)); extra.belly.scale.set(0.75, 1.1, 1.05);
+        extra.chest = mk(new THREE.SphereGeometry(0.13, 16, 12), near); extra.chest.scale.set(0.8, 0.75, 1.35);
+        extra.shorts = mk(new THREE.CylinderGeometry(0.2, 0.22, 0.2, 18), mat(0x0f5c45));
+        extra.waist = mk(new THREE.TorusGeometry(0.2, 0.025, 6, 20), lime); extra.waist.rotation.x = Math.PI / 2;
+        extra.tail = mk(new THREE.CylinderGeometry(0.012, 0.02, 0.32, 8), near);
+        extra.tuft = mk(new THREE.SphereGeometry(0.04, 10, 8), dark); extra.tuft.scale.set(1, 1.6, 1);
+        extra.hooves = [0, 1].map(() => mk(new THREE.CylinderGeometry(0.06, 0.07, 0.07, 12), dark));
+      }
+
       // Props: the common ones in 3D; the 2D view still shows all of them.
       const propMeshes = [];
       const addProp = (geo, m, at, rot) => {
@@ -113,6 +129,19 @@ export default function Demo3D({ id, demo, t, hl = {}, onFail }) {
         // Turn the head so the muzzle points where the face points (perpendicular to the neck).
         const u = [(f.joints.head[0] - f.joints.shoulder[0]) / 16, (f.joints.head[1] - f.joints.shoulder[1]) / 16];
         head.rotation.z = Math.atan2(-u[0], -u[1]);
+        if (RICH) {
+          const hip = new THREE.Vector3(...f.segs[0].a), sh = new THREE.Vector3(...f.segs[0].b);
+          const up = sh.clone().sub(hip).normalize(), fwd = new THREE.Vector3(-u[1], -u[0], 0).normalize();
+          const at = (k, fw) => hip.clone().lerp(sh, k).addScaledVector(fwd, fw);
+          extra.belly.position.copy(at(0.4, 0.09)); extra.belly.quaternion.setFromUnitVectors(UP, up);
+          extra.chest.position.copy(at(0.78, 0.07)); extra.chest.quaternion.setFromUnitVectors(UP, up);
+          extra.shorts.position.copy(at(0.05, 0)); extra.shorts.quaternion.setFromUnitVectors(UP, up);
+          extra.waist.position.copy(at(0.17, 0)); extra.waist.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up);
+          const back = fwd.clone().negate(), tailDir = back.clone().multiplyScalar(0.6).addScaledVector(up, -0.8).normalize();
+          extra.tail.position.copy(hip).addScaledVector(back, 0.17).addScaledVector(tailDir, 0.14); extra.tail.quaternion.setFromUnitVectors(UP, tailDir);
+          extra.tuft.position.copy(hip).addScaledVector(back, 0.17).addScaledVector(tailDir, 0.32);
+          [5, 7].forEach((si, i) => extra.hooves[i].position.set(f.segs[si].b[0] + 0.02, f.segs[si].b[1] - 0.02, f.segs[si].b[2]));
+        }
         for (const m of propMeshes) if (m.userData.at) m.position.set(...to3(f.joints[m.userData.at], m.userData.side ? m.userData.side * (demo.grip ?? 0.2) : 0));
         render();
       };
