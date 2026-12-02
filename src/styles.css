@@ -923,3 +923,10 @@ html[data-dir=right] .screen > :not(.tabbar):not(.sheet-wrap):not(.reveal):not(.
 html[data-dir=left] .screen > :not(.tabbar):not(.sheet-wrap):not(.reveal):not(.town-full):not(.dash-bg):not(.rest-overlay):not(.camera):not(.toaster) { animation: slideFromLeft 200ms cubic-bezier(.2,.8,.2,1) both; }
 .tabbar { transform: translateZ(0); }
 @media (prefers-reduced-motion: reduce) { .screen > * { animation: none !important; } }
+/* Minimal motion (owner): quick fade only, small icon lift */
+@keyframes softIn { from { opacity: 0; } }
+@keyframes tabLift { from { transform: translateX(-50%) translateY(3px); } to { transform: translateX(-50%) scale(1.06); } }
+.screen > :not(.tabbar):not(.sheet-wrap):not(.reveal):not(.town-full):not(.dash-bg):not(.rest-overlay):not(.camera):not(.toaster),
+html[data-dir] .screen > :not(.tabbar):not(.sheet-wrap):not(.reveal):not(.town-full):not(.dash-bg):not(.rest-overlay):not(.camera):not(.toaster) { animation: softIn 120ms ease-out both; }
+.tabbar button.on .i3d { animation: tabLift 160ms ease-out both; transform: translateX(-50%) scale(1.06); }
+.tabbar button.on:not(.plus)::after { animation: none; }
