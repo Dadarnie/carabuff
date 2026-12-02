@@ -65,12 +65,13 @@ export default function GymBackdrop3D({ onFail }) {
 
       // Room: floor, back wall with windows and a lime stripe, rubber mats.
       add(RB(16, 0.3, 12, 0.05), C.floor, 0, -0.15, 0, scene);
-      add(RB(16, 7, 0.3, 0.05), C.wall, 0, 3.5, -4.4, scene);
+      add(RB(16, 14, 0.3, 0.05), C.wall, 0, 7, -4.4, scene); // tall wall: fills the screen top under the HUD (no empty band)
       const glow = K(new THREE.MeshStandardMaterial({ color: C.stripe, emissive: C.stripe, emissiveIntensity: 0.9 }));
       add(RB(16, 0.3, 0.34, 0.3), glow, 0, 1.3, -4.2, scene);
       const voltLight = new THREE.PointLight(0xc8ff00, 6, 9, 2); voltLight.position.set(0, 1.6, -3.4); scene.add(voltLight);
       const glass = K(new THREE.MeshStandardMaterial({ color: C.win, emissive: 0x6f95bd, emissiveIntensity: 0.55, roughness: 0.3 }));
-      for (const x of [-4.4, 0, 4.4]) add(RB(3, 1.9, 0.12, 0.3), glass, x, 3.7, -4.22, scene);
+      for (const x of [-4.4, 0, 4.4]) { add(RB(3, 1.9, 0.12, 0.3), glass, x, 3.7, -4.22, scene); add(RB(3, 1.6, 0.12, 0.3), glass, x, 6.4, -4.22, scene); }
+      add(RB(16, 0.35, 0.4, 0.05), C.dark, 0, 5.05, -4.2, scene); // steel beam between window rows
 
       // A human with jointed limbs. Returns the joints so poses can be animated.
       const human = ({ skin, shirt, shorts = C.dark, hair = 0x2b1e16, woman = false }) => {
@@ -166,7 +167,8 @@ export default function GymBackdrop3D({ onFail }) {
 
       // More gym (2026-11-30): ceiling light bars, a mirror wall, plate stacks and a swinging punching bag.
       const lightM = K(new THREE.MeshBasicMaterial({ color: 0xeaf6ff }));
-      for (const z of [-2.8, -0.6, 1.6]) { const bar = new THREE.Mesh(K(new THREE.BoxGeometry(5, 0.08, 0.25)), lightM); bar.position.set(0, 5.2, z); scene.add(bar); }
+      // ceiling light bars removed: they showed as white stripes behind the HUD (owner). Wall lamps instead.
+      for (const x of [-6, 6]) { const lamp = new THREE.Mesh(K(new THREE.BoxGeometry(0.25, 1.2, 0.1)), lightM); lamp.position.set(x, 3.2, -4.2); scene.add(lamp); }
       const mirror = K(new THREE.MeshStandardMaterial({ color: 0x9fb4c8, metalness: 0.6, roughness: 0.15, emissive: 0x1a2430 }));
       add(RB(4.6, 1.9, 0.06, 0.2), mirror, 0, 2.35, -4.22, scene);
       for (const [x, n] of [[-3.3, 5], [3.2, 4]]) for (let i = 0; i < n; i++) add(new THREE.CylinderGeometry(0.32 - i * 0.03, 0.32 - i * 0.03, 0.07, 20), i % 2 ? C.dark : 0x3a3f48, x, 0.04 + i * 0.075, -1.2, scene);
