@@ -86,7 +86,11 @@ export function TabBar({ tab, go }) {
   return (
     <nav className="tabbar" aria-label="Main">
       {tabs.map(([id, label, d]) => (
-        <button key={id} type="button" className={(tab === id ? 'on ' : '') + (id === 'checkin' ? 'plus' : '')} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}>
+        <button key={id} type="button" className={(tab === id ? 'on ' : '') + (id === 'checkin' ? 'plus' : '')} aria-current={tab === id ? 'page' : undefined} onClick={() => {
+          // slide direction for the next screen: toward the tab you tapped
+          const ids = tabs.map((t) => t[0]); document.documentElement.dataset.dir = ids.indexOf(id) >= ids.indexOf(tab) ? 'right' : 'left';
+          go(id);
+        }}>
           {TAB3D[id] ? <Icon3D name={TAB3D[id]} size={id === 'checkin' ? 70 : 62} /> : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>}
           <span>{label}</span>
         </button>
