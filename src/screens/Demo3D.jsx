@@ -1,4 +1,4 @@
-// F24 3D demo: a mannequin of capsules built in code (no model files). Drag to rotate, tap a part.
+// F24 3D demo: Kara the carabao, capsule body plus a carabao head, built in code (no model files). Drag to rotate, tap a part.
 // three.js loads only when this opens, so the rest of the app stays small. It renders only when
 // something changes (t or the camera), so it costs nothing while paused, and it cleans up on close.
 import { useEffect, useRef, useState } from 'react';
@@ -58,19 +58,26 @@ export default function Demo3D({ id, demo, t, hl = {}, onFail }) {
         disposables.push(geo);
         return m;
       });
-      const headGeo = new THREE.SphereGeometry(0.13, 20, 16);
-      const head = new THREE.Mesh(headGeo, near);
+      // Kara's carabao head (built facing +x, up +y): muzzle, nostrils, eyes, ears, crescent horns, lime headband.
+      const head = new THREE.Group();
+      const part = (geo, m, x, y, z, sc) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (sc) o.scale.set(...sc); o.castShadow = q.shadows; o.userData.part = 'head'; head.add(o); disposables.push(geo); return o; };
+      const horn = mat(0xf1e4cc), muzzle = mat(0x8e949c), white = mat(0xffffff), ear = mat(0x3a3e45);
+      part(new THREE.SphereGeometry(0.13, 20, 16), near, 0, 0, 0, [1.05, 0.95, 0.95]);
+      part(new THREE.SphereGeometry(0.085, 16, 12), muzzle, 0.11, -0.035, 0, [1, 0.85, 1.15]);
+      for (const s of [-1, 1]) {
+        part(new THREE.SphereGeometry(0.014, 8, 6), dark, 0.19, -0.02, s * 0.035);
+        part(new THREE.SphereGeometry(0.03, 10, 8), white, 0.085, 0.04, s * 0.085);
+        part(new THREE.SphereGeometry(0.016, 8, 6), dark, 0.11, 0.045, s * 0.09);
+        part(new THREE.SphereGeometry(0.05, 10, 8), ear, -0.03, 0.02, s * 0.14, [0.5, 0.35, 1]);
+        // carabao horns: wide, nearly flat out to the side, then sweeping back and up in a crescent
+        const h1 = part(new THREE.CylinderGeometry(0.03, 0.045, 0.22, 10), horn, -0.02, 0.08, s * 0.2); h1.rotation.x = s * 1.45;
+        const h2 = part(new THREE.CylinderGeometry(0.022, 0.03, 0.14, 10), horn, -0.07, 0.12, s * 0.33); h2.rotation.x = s * 0.9; h2.rotation.z = 0.9;
+        const h3 = part(new THREE.ConeGeometry(0.022, 0.12, 10), horn, -0.15, 0.18, s * 0.35); h3.rotation.x = s * 0.2; h3.rotation.z = 1.2;
+      }
+      const bandGeo = new THREE.TorusGeometry(0.125, 0.022, 8, 24);
+      const band = new THREE.Mesh(bandGeo, lime); band.rotation.x = Math.PI / 2; band.rotation.z = 0.2; band.position.y = 0.04; head.add(band); disposables.push(bandGeo);
       head.userData.part = 'head';
-      head.castShadow = q.shadows;
-      const bandGeo = new THREE.TorusGeometry(0.125, 0.025, 8, 24);
-      const band = new THREE.Mesh(bandGeo, lime);
-      band.rotation.x = Math.PI / 2;
-      head.add(band);
       scene.add(head);
-      const noseGeo = new THREE.SphereGeometry(0.04, 10, 8);
-      const nose = new THREE.Mesh(noseGeo, near);
-      scene.add(nose);
-      disposables.push(headGeo, bandGeo, noseGeo);
 
       // Props: the common ones in 3D; the 2D view still shows all of them.
       const propMeshes = [];
@@ -103,9 +110,9 @@ export default function Demo3D({ id, demo, t, hl = {}, onFail }) {
           parts[i].quaternion.setFromUnitVectors(UP, d.normalize());
         });
         head.position.set(...f.head);
-        // Nose points where the face points (perpendicular to the neck), so you can tell which way Kara faces.
+        // Turn the head so the muzzle points where the face points (perpendicular to the neck).
         const u = [(f.joints.head[0] - f.joints.shoulder[0]) / 16, (f.joints.head[1] - f.joints.shoulder[1]) / 16];
-        nose.position.set(f.head[0] - u[1] * 0.13, f.head[1] - u[0] * 0.13, 0);
+        head.rotation.z = Math.atan2(-u[0], -u[1]);
         for (const m of propMeshes) if (m.userData.at) m.position.set(...to3(f.joints[m.userData.at], m.userData.side ? m.userData.side * (demo.grip ?? 0.2) : 0));
         render();
       };
@@ -126,7 +133,7 @@ export default function Demo3D({ id, demo, t, hl = {}, onFail }) {
         if (down && down.moved < 6) {
           const r = el.getBoundingClientRect();
           ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
-          const hit = ray.intersectObjects([...parts, head])[0];
+          const hit = ray.intersectObjects([...parts, head], true)[0];
           if (hit) setInfo(partInfo(hit.object.userData.part, BY_ID[id]).text);
         }
         down = null;

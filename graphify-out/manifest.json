@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1796184616.9716094,
-    "seen": 1796184621.5340037,
-    "ast_hash": "4cd4690863caea13c2c36f3f7658e791",
+    "mtime": 1796184776.2251568,
+    "seen": 1796184779.7209618,
+    "ast_hash": "2b46c10bd178dbdc03decea985aec177",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -264,8 +264,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1796184480.6466086,
-    "seen": 1796184621.5340037,
+    "mtime": 1796184623.1791127,
+    "seen": 1796184779.7209618,
     "ast_hash": "40ff4eb78cc563ba8310aef14d1256c5",
     "semantic_hash": ""
   },
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1796184480.6456065,
-    "seen": 1796184621.5340037,
+    "mtime": 1796184623.1781163,
+    "seen": 1796184779.7209618,
     "ast_hash": "d70c5b5a81b7362527e6d71aea3bd487",
     "semantic_hash": ""
   },
@@ -432,9 +432,9 @@
     "semantic_hash": ""
   },
   "src/screens/Demo.jsx": {
-    "mtime": 1795697312.2352934,
-    "seen": 1795697377.694447,
-    "ast_hash": "9a5e66c039314e0c79d1005c101f915a",
+    "mtime": 1796184716.1846447,
+    "seen": 1796184779.7209618,
+    "ast_hash": "a375dad4f3abc78cb0710ec2ff4866ba",
     "semantic_hash": ""
   },
   "src/screens/DemoGallery.jsx": {
@@ -456,9 +456,9 @@
     "semantic_hash": ""
   },
   "src/screens/Demo3D.jsx": {
-    "mtime": 1795625705.0951097,
-    "seen": 1795674569.0322292,
-    "ast_hash": "9f1662a8258e5541dbdafd8042865464",
+    "mtime": 1796184751.5039527,
+    "seen": 1796184779.7209618,
+    "ast_hash": "536f2e14eb578baff0e2bcca1591c048",
     "semantic_hash": ""
   },
   "src/engine/avatar.js": {

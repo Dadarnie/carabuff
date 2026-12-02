@@ -50,6 +50,29 @@ function mover(demo) {
   return JOINTS.map((k) => ({ k, a: a[k], b: b[k], d: Math.hypot(b[k][0] - a[k][0], b[k][1] - a[k][1]) })).sort((x, y) => y.d - x.d)[0];
 }
 
+// Kara's carabao head, drawn facing +x with up = -y, then turned to match the neck (u = up, the face points along front).
+const HORN = '#F1E4CC', MUZZLE = '#8E949C';
+function KaraHead({ at, u, ghost }) {
+  const deg = (Math.atan2(u[1], u[0]) * 180) / Math.PI + 90;
+  const g = ghost ? '#B7C9A8' : null;
+  return (
+    <g transform={`translate(${at[0]} ${at[1]}) rotate(${deg})`}>
+      <path d="M0 -10 C -6 -22, -26 -24, -30 -12" stroke={g || '#D9CCB2'} strokeWidth="5" strokeLinecap="round" fill="none" />
+      <ellipse cx="-9" cy="-3" rx="6" ry="3" fill={g || '#3A3E45'} transform="rotate(-25 -9 -3)" />
+      <ellipse cx="0" cy="0" rx="13.5" ry="12" fill={g || COL.near} />
+      <ellipse cx="10" cy="5" rx="8.5" ry="7" fill={g || MUZZLE} />
+      <path d="M-5 -8 C -20 -16, -36 -8, -32 6" stroke={g || HORN} strokeWidth="6.5" strokeLinecap="round" fill="none" />
+      {!ghost && <>
+        <circle cx="14" cy="3.5" r="1.5" fill="#2B2E33" />
+        <path d="M8 9 Q 11 11 14 9" stroke="#2B2E33" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+        <circle cx="3" cy="-3" r="3.4" fill="#FFFFFF" /><circle cx="4.2" cy="-3" r="1.8" fill="#2B2E33" /><circle cx="4.8" cy="-3.6" r=".6" fill="#FFFFFF" />
+        <path d="M-1 -7.5 L 6 -8" stroke="#2B2E33" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M-12 -5 Q 0 -14 11 -7" stroke={LIME} strokeWidth="4" fill="none" strokeLinecap="round" />
+      </>}
+    </g>
+  );
+}
+
 function Body({ j, hl = {}, ghost = false }) {
   const c = (part, near = true) => (ghost ? '#B7C9A8' : hl[part] ? COL[hl[part] + (near ? '' : 'Far')] : near ? COL.near : COL.far);
   const toe = (f) => [f[0] + 10, f[1]];
@@ -63,15 +86,10 @@ function Body({ j, hl = {}, ghost = false }) {
       {!ghost && <circle cx={f(j.hand2)[0]} cy={f(j.hand2)[1]} r="5" fill={hl.forearm ? COL[hl.forearm + 'Far'] : COL.far} />}
       {line(f(j.hip), f(j.knee2), 15, c('thigh', false))}{line(f(j.knee2), f(j.foot2), 13, c('shin', false))}{line(f(j.foot2), toe(f(j.foot2)), 7, ghost ? c('shin') : COL.far)}
       {line(j.hip, j.shoulder, 24, c('torso'))}
-      <circle cx={j.head[0]} cy={j.head[1]} r="13" fill={ghost ? '#B7C9A8' : COL.near} />
-      {!ghost && <>
-        <circle cx={j.head[0]} cy={j.head[1]} r="13" fill="none" stroke={LIME} strokeWidth="4" strokeDasharray="20 62" transform={`rotate(-110 ${j.head[0]} ${j.head[1]})`} />
-        <circle cx={j.head[0] + front[0] * 6 + u[0] * 2} cy={j.head[1] + front[1] * 6 + u[1] * 2} r="2.6" fill="#FFFFFF" />
-        <circle cx={j.head[0] + front[0] * 13} cy={j.head[1] + front[1] * 13} r="3.5" fill={COL.near} />
-      </>}
+      <KaraHead at={j.head} u={u} ghost={ghost} />
       {line(j.hip, j.knee, 15, c('thigh'))}{line(j.knee, j.foot, 13, c('shin'))}{line(j.foot, toe(j.foot), 7, ghost ? c('shin') : COL.near)}
       {line(j.shoulder, j.elbow, 12, c('upperArm'))}{line(j.elbow, j.hand, 10, c('forearm'))}
-      {!ghost && <circle cx={j.hand[0]} cy={j.hand[1]} r="5.5" fill={hl.forearm ? COL[hl.forearm] : COL.near} />}
+      {!ghost && <circle cx={j.hand[0]} cy={j.hand[1]} r="5.5" fill={hl.forearm ? COL[hl.forearm] : '#2B2E33'} />}
     </g>
   );
 }
