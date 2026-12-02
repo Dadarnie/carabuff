@@ -914,3 +914,12 @@ h1, h2, b, strong { color: inherit; }
 html[data-dir=right] .screen { animation: slideFromRight 260ms cubic-bezier(.2,.8,.2,1) both; }
 html[data-dir=left] .screen { animation: slideFromLeft 260ms cubic-bezier(.2,.8,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .tabbar button.on .i3d, html[data-dir] .screen, .tabbar button.on::after { animation: none; } }
+/* Fix: the tab bar lives inside .screen on most screens. Animating .screen with transform made the fixed bar
+   ride along (it dropped down). Now only the content moves, the bar never does. One quick slide, no stagger (less lag). */
+.screen, html[data-dir] .screen { animation: none; }
+.screen > *, .screen > *:nth-child(n) { animation: none; animation-delay: 0ms; }
+.screen > :not(.tabbar):not(.sheet-wrap):not(.reveal):not(.town-full):not(.dash-bg):not(.rest-overlay):not(.camera):not(.toaster) { animation: screenIn 200ms ease-out both; }
+html[data-dir=right] .screen > :not(.tabbar):not(.sheet-wrap):not(.reveal):not(.town-full):not(.dash-bg):not(.rest-overlay):not(.camera):not(.toaster) { animation: slideFromRight 200ms cubic-bezier(.2,.8,.2,1) both; }
+html[data-dir=left] .screen > :not(.tabbar):not(.sheet-wrap):not(.reveal):not(.town-full):not(.dash-bg):not(.rest-overlay):not(.camera):not(.toaster) { animation: slideFromLeft 200ms cubic-bezier(.2,.8,.2,1) both; }
+.tabbar { transform: translateZ(0); }
+@media (prefers-reduced-motion: reduce) { .screen > * { animation: none !important; } }
