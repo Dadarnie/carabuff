@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1796183717.2419872,
-    "seen": 1796183719.8735127,
-    "ast_hash": "3c01dfe7cc1b91736f8654dffd5717ab",
+    "mtime": 1796184473.8782701,
+    "seen": 1796184478.8841813,
+    "ast_hash": "ab26f3706ddc3267a127529a957495c2",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "src/ui.jsx": {
-    "mtime": 1796183669.3776324,
-    "seen": 1796183719.8735127,
-    "ast_hash": "0c8936f6079b29aa02498082cc0aad2a",
+    "mtime": 1796183951.556536,
+    "seen": 1796184478.8841813,
+    "ast_hash": "f6b04f54bfa1d01b2564c1d51ecd45bd",
     "semantic_hash": ""
   },
   "src/engine/streak.js": {
@@ -264,8 +264,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1796183286.3636084,
-    "seen": 1796183719.8735127,
+    "mtime": 1796184197.673546,
+    "seen": 1796184478.8841813,
     "ast_hash": "40ff4eb78cc563ba8310aef14d1256c5",
     "semantic_hash": ""
   },
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1796183286.362607,
-    "seen": 1796183719.8735127,
+    "mtime": 1796184197.673546,
+    "seen": 1796184478.8841813,
     "ast_hash": "d70c5b5a81b7362527e6d71aea3bd487",
     "semantic_hash": ""
   },
@@ -486,9 +486,9 @@
     "semantic_hash": ""
   },
   "src/screens/Town3D.jsx": {
-    "mtime": 1796050904.7744603,
-    "seen": 1796051001.7994893,
-    "ast_hash": "ac2586b321a20d70388ec6a611d28689",
+    "mtime": 1796184433.9635508,
+    "seen": 1796184478.8841813,
+    "ast_hash": "630fbe0d93a3b28a9fb3953f8a8a444a",
     "semantic_hash": ""
   },
   "src/screens/TownScreen.jsx": {
@@ -534,9 +534,9 @@
     "semantic_hash": ""
   },
   "src/screens/GymBackdrop3D.jsx": {
-    "mtime": 1796050869.5694118,
-    "seen": 1796051001.7994893,
-    "ast_hash": "296c304819c793f69858f239debf3ca0",
+    "mtime": 1796183800.6083615,
+    "seen": 1796184478.8841813,
+    "ast_hash": "dcc33ce0bdc89597f4940b3dd80f799b",
     "semantic_hash": ""
   },
   "src/screens/karaModel.js": {

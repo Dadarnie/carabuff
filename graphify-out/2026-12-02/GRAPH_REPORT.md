@@ -1,7 +1,7 @@
 # Graph Report - carabuff  (2026-12-02)
 
 ## Corpus Check
-- 108 files · ~96,158 words
+- 108 files · ~96,799 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: .xml 10, (none) 3, .properties 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 625,293 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d44e845d`
+- Built from commit: `2aa8fc6c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -66,10 +66,10 @@
 10. `BY_ID` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Kara in 3D (`public/models/kara.glb`)` --references--> `flexKara()`  [INFERRED]
-  assets-src/README.md → src/screens/karaModel.js
 - `5. Your avatar (the gym-simulator part)` --references--> `weeklySets()`  [INFERRED]
   game-mode-plan.md → src/engine/coach.js
+- `Kara in 3D (`public/models/kara.glb`)` --references--> `flexKara()`  [INFERRED]
+  assets-src/README.md → src/screens/karaModel.js
 - `Visual identity (deep green + soft lime)` --semantically_similar_to--> `Color rules (soft lime and deep green)`  [INFERRED] [semantically similar]
   gym-app-plan.md → ux-principles.md
 - `F26 Cardio and walking log` --cites--> `WHO: Strength and Balance 3 Days a Week for Older Adults`  [INFERRED]

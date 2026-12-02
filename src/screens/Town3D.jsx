@@ -144,8 +144,21 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
 
       // Buildings: chunky toy shapes. Each returns a group sitting on its footprint.
       const roof = (w, d, h, c, g, y) => { const m = add(new THREE.ConeGeometry(Math.max(w, d) * 0.75, h, 4), c, 0, y + h / 2, 0, g); m.rotation.y = Math.PI / 4; m.scale.set(w / Math.max(w, d), 1, d / Math.max(w, d)); };
+      // Detail kit (2026-12-02): stone plinths, framed windows, doors, eaves, corner beams, battlements.
+      const plinth = (g, w, d) => { add(Flat(w, 0.16, d), 0x8f949c, 0, 0.08, 0, g, false); add(Flat(w + 0.04, 0.04, d + 0.04), 0xb7bcc3, 0, 0.17, 0, g, false); };
+      const win = (g, x, y, z, ry = 0, w = 0.28, h = 0.3) => { const o = new THREE.Group(); o.position.set(x, y, z); o.rotation.y = ry; g.add(o);
+        add(Box(w + 0.09, h + 0.09, 0.05), C.white, 0, 0, 0, o, false); add(Flat(w, h, 0.06), C.glass, 0, 0, 0.01, o, false);
+        add(Flat(w, 0.025, 0.07), C.white, 0, 0, 0.012, o, false); add(Flat(0.025, h, 0.07), C.white, 0, 0, 0.012, o, false); add(Box(w + 0.14, 0.05, 0.1), C.woodDark, 0, -h / 2 - 0.06, 0.03, o, false); };
+      const door = (g, x, z, c = C.woodDark, ry = 0) => { const o = new THREE.Group(); o.position.set(x, 0.17, z); o.rotation.y = ry; g.add(o);
+        add(Box(0.42, 0.6, 0.06), C.white, 0, 0.3, 0, o, false); add(Box(0.34, 0.54, 0.07), c, 0, 0.27, 0.01, o, false); add(new THREE.SphereGeometry(0.025, 8, 6), C.gold, 0.11, 0.27, 0.05, o, false); };
+      const beams = (g, w, h, d) => { for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(Box(0.09, h, 0.09), C.woodDark, x * w / 2, 0.17 + h / 2, z * d / 2, g); add(Flat(w + 0.06, 0.08, d + 0.06), C.woodDark, 0, 0.17 + h, 0, g); };
+      const eave = (g, w, d, y, c) => add(Box(w, 0.07, d), c, 0, y, 0, g);
+      const battlements = (g, w, y, c) => { const n = 3; for (let i = 0; i < n; i++) for (const [x, z] of [[-w / 2 + i * w / (n - 1), -w / 2], [-w / 2 + i * w / (n - 1), w / 2], [-w / 2, -w / 2 + i * w / (n - 1)], [w / 2, -w / 2 + i * w / (n - 1)]]) add(Box(0.16, 0.18, 0.16), c, x, y, z, g); };
       const BUILD = {
-        hut: (g, w, d) => { add(Box(w * 0.7, 0.9, d * 0.7), C.cream, 0, 0.45, 0, g); roof(w * 0.8, d * 0.8, 0.7, C.red, g, 0.9); add(Box(0.3, 0.5, 0.05), C.woodDark, 0, 0.25, d * 0.35 + 0.01, g); },
+        hut: (g, w, d) => { const W = w * 0.7, D = d * 0.7; plinth(g, W + 0.2, D + 0.2); add(Box(W, 0.85, D), C.cream, 0, 0.6, 0, g); beams(g, W, 0.85, D);
+          eave(g, W + 0.3, D + 0.3, 1.05, C.woodDark); roof(W + 0.25, D + 0.25, 0.75, C.red, g, 1.07);
+          add(Box(0.22, 0.5, 0.22), C.stone, W * 0.28, 1.45, -D * 0.2, g); add(Box(0.27, 0.07, 0.27), 0x6e7178, W * 0.28, 1.72, -D * 0.2, g);
+          door(g, -W * 0.18, D / 2 + 0.02); win(g, W * 0.24, 0.65, D / 2 + 0.03); win(g, W / 2 + 0.03, 0.65, 0, Math.PI / 2); },
         garden: (g, w, d) => { for (let i = 0; i < 3; i++) { add(Box(0.8, 0.25, d * 0.8), C.wood, -w / 2 + 0.5 + i, 0.13, 0, g); for (let k = 0; k < 3; k++) add(new THREE.SphereGeometry(0.12, 6, 5), k % 2 ? C.orange : C.leaf2, -w / 2 + 0.5 + i, 0.32, -0.5 + k * 0.5, g); } },
         well: (g) => { add(new THREE.CylinderGeometry(0.35, 0.38, 0.4, 10), C.stone, 0, 0.2, 0, g); add(Box(0.06, 0.6, 0.06), C.woodDark, -0.3, 0.6, 0, g); add(Box(0.06, 0.6, 0.06), C.woodDark, 0.3, 0.6, 0, g); roof(0.8, 0.6, 0.3, C.red, g, 0.85); },
         // Squat rack yard: a rubber platform, a power rack and a loaded barbell.
@@ -155,8 +168,9 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
           add(new THREE.CylinderGeometry(0.03, 0.03, 1.6, 8), C.white, 0, 1.05, 0, g).rotation.z = Math.PI / 2;
           for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.22, 0.22, 0.08, 16), C.red, s * 0.68, 1.05, 0, g).rotation.z = Math.PI / 2; },
         // Protein shop: striped awning and a giant shaker on the roof.
-        shop: (g, w, d) => { add(new THREE.CylinderGeometry(0.2, 0.17, 0.5, 12), C.lime, 0.2, 1.4, 0, g); add(new THREE.CylinderGeometry(0.21, 0.21, 0.12, 12), C.dark, 0.2, 1.7, 0, g); add(Box(w * 0.85, 1.0, d * 0.85), C.cream, 0, 0.5, 0, g); for (let i = 0; i < 4; i++) add(Box(w * 0.22, 0.1, 0.5), i % 2 ? C.white : C.red, -w * 0.32 + i * w * 0.21, 1.0, d * 0.45, g); add(Box(w * 0.9, 0.12, d * 0.9), C.red, 0, 1.06, 0, g); add(Box(0.5, 0.35, 0.05), C.glass, -0.25, 0.55, d * 0.43, g); },
-        gym: (g, w, d) => { add(Box(w * 0.9, 1.3, d * 0.9), C.green, 0, 0.65, 0, g); add(Box(w * 0.92, 0.18, d * 0.92), C.lime, 0, 1.3, 0, g); add(Box(1.1, 0.12, 0.12), C.cream, 0, 1.7, 0, g); add(Box(0.18, 0.45, 0.45), C.cream, -0.55, 1.7, 0, g); add(Box(0.18, 0.45, 0.45), C.cream, 0.55, 1.7, 0, g); add(Box(0.6, 0.8, 0.05), C.glass, 0, 0.4, d * 0.45 + 0.01, g); },
+        shop: (g, w, d) => { plinth(g, w * 0.95, d * 0.95); win(g, w * 0.43 + 0.03, 0.6, 0, Math.PI / 2); door(g, w * 0.22, d * 0.43 + 0.03); add(new THREE.CylinderGeometry(0.2, 0.17, 0.5, 12), C.lime, 0.2, 1.4, 0, g); add(new THREE.CylinderGeometry(0.21, 0.21, 0.12, 12), C.dark, 0.2, 1.7, 0, g); add(Box(w * 0.85, 1.0, d * 0.85), C.cream, 0, 0.5, 0, g); for (let i = 0; i < 4; i++) add(Box(w * 0.22, 0.1, 0.5), i % 2 ? C.white : C.red, -w * 0.32 + i * w * 0.21, 1.0, d * 0.45, g); add(Box(w * 0.9, 0.12, d * 0.9), C.red, 0, 1.06, 0, g); add(Box(0.5, 0.35, 0.05), C.glass, -0.25, 0.55, d * 0.43, g); },
+        gym: (g, w, d) => { plinth(g, w * 0.98, d * 0.98); for (const x of [-0.6, 0, 0.6]) win(g, x * w / 2, 0.85, d * 0.45 + 0.03, 0, 0.32, 0.36); for (const z of [-0.5, 0.5]) win(g, w * 0.45 + 0.03, 0.85, z * d / 2, Math.PI / 2, 0.32, 0.36);
+          door(g, 0, d * 0.45 + 0.04, C.dark); add(Box(w * 0.9, 1.3, d * 0.9), C.green, 0, 0.65, 0, g); add(Box(w * 0.92, 0.18, d * 0.92), C.lime, 0, 1.3, 0, g); add(Box(1.1, 0.12, 0.12), C.cream, 0, 1.7, 0, g); add(Box(0.18, 0.45, 0.45), C.cream, -0.55, 1.7, 0, g); add(Box(0.18, 0.45, 0.45), C.cream, 0.55, 1.7, 0, g); add(Box(0.6, 0.8, 0.05), C.glass, 0, 0.4, d * 0.45 + 0.01, g); },
         park: (g, w, d) => { add(Box(w * 0.95, 0.08, d * 0.95), C.leaf2, 0, 0.06, 0, g, false); for (const [x, z] of [[-0.4, -0.7], [0.4, 0.6]]) { add(new THREE.CylinderGeometry(0.08, 0.1, 0.5, 6), C.woodDark, x, 0.3, z, g); add(new THREE.IcosahedronGeometry(0.42, 0), C.leaf, x, 0.8, z, g); } add(Box(0.8, 0.1, 0.25), C.wood, 0.3, 0.3, -0.3, g);
           // calisthenics: pull-up bars and parallel bars
           for (const x of [-0.35, 0.35]) add(Box(0.07, 1.3, 0.07), C.dark, x, 0.7, 0, g); add(new THREE.CylinderGeometry(0.03, 0.03, 0.8, 8), C.white, 0, 1.33, 0, g).rotation.z = Math.PI / 2;
@@ -166,12 +180,13 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
           const f = add(new THREE.CylinderGeometry(1, 1, 0.1, 40), C.leaf2, 0, 0.06, 0, g, false); f.scale.set(w * 0.3, 1, d * 0.26);
           const l = add(new THREE.TorusGeometry(1, 0.02, 4, 40), C.white, 0, 0.1, 0, g, false); l.rotation.x = Math.PI / 2; l.scale.set(w * 0.39, d * 0.36, 1); },
         // Trophy hall: a small hall with columns and a gold trophy on top.
-        trophy: (g, w, d) => { add(Box(w * 0.85, 0.9, d * 0.8), C.cream, 0, 0.45, 0, g); add(Box(w * 0.95, 0.14, d * 0.9), C.wood, 0, 0.95, 0, g);
+        trophy: (g, w, d) => { plinth(g, w * 0.98, d * 0.95); add(Flat(w * 0.7, 0.08, 0.3), 0xb7bcc3, 0, 0.04, d * 0.5, g, false); add(Box(w * 0.85, 0.9, d * 0.8), C.cream, 0, 0.45, 0, g); add(Box(w * 0.95, 0.14, d * 0.9), C.wood, 0, 0.95, 0, g);
           for (const x of [-0.6, -0.2, 0.2, 0.6]) add(new THREE.CylinderGeometry(0.07, 0.07, 0.8, 10), C.white, x, 0.45, d * 0.42, g);
           add(new THREE.CylinderGeometry(0.22, 0.08, 0.3, 14), C.gold, 0, 1.25, 0, g); add(new THREE.CylinderGeometry(0.12, 0.16, 0.12, 12), C.gold, 0, 1.06, 0, g);
           for (const s of [-1, 1]) add(new THREE.TorusGeometry(0.09, 0.025, 6, 12, Math.PI), C.gold, s * 0.22, 1.28, 0, g).rotation.z = s * Math.PI / 2; },
         stage: (g, w, d) => { add(Box(w * 0.9, 0.35, d * 0.8), C.wood, 0, 0.18, 0, g); add(Box(0.12, 1.3, 0.12), C.red, -w * 0.4, 0.95, -d * 0.35, g); add(Box(0.12, 1.3, 0.12), C.red, w * 0.4, 0.95, -d * 0.35, g); add(Box(w * 0.9, 0.18, 0.15), C.orange, 0, 1.6, -d * 0.35, g); },
-        tower: (g) => { add(Box(0.7, 2.2, 0.7), C.stone, 0, 1.1, 0, g); roof(0.9, 0.9, 0.7, C.green, g, 2.2); add(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 16), C.white, 0, 1.75, 0.36, g).rotation.x = Math.PI / 2; },
+        tower: (g) => { plinth(g, 0.95, 0.95); add(Box(0.7, 2.2, 0.7), C.stone, 0, 1.1, 0, g); add(Flat(0.9, 0.1, 0.9), 0x8f949c, 0, 2.2, 0, g); battlements(g, 0.82, 2.33, C.stone);
+          for (const y of [0.8, 1.45]) win(g, 0, y, 0.37, 0, 0.14, 0.26); roof(0.6, 0.6, 0.9, C.green, g, 2.25); add(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 16), C.white, 0, 1.75, 0.36, g).rotation.x = Math.PI / 2; },
       };
       const pickables = [];
       for (const b of layout(town, place)) {
@@ -224,14 +239,31 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
         for (const [dx, dy, r] of [[0, 0, 0.9], [0.9, 0.1, 0.7], [-0.9, 0.05, 0.65], [0.3, 0.45, 0.6]]) { const m = new THREE.Mesh(puff, white); m.position.set(dx, dy, 0); m.scale.setScalar(r); c.add(m); }
         c.position.set(4 + i * 6, 13 + (i % 2) * 1.5, -2 + ((i * 7) % 12)); scene.add(c); life.clouds.push(c);
       }
-      // Two townsfolk jogging along the main path, in Carabuff kit.
-      for (const [col, off] of [[0xff7a1a, 0], [0x3b82ff, 0.5]]) {
-        const j = new THREE.Group();
-        add(new THREE.CapsuleGeometry(0.11, 0.22, 4, 8), col, 0, 0.5, 0, j);
-        add(new THREE.SphereGeometry(0.1, 10, 8), 0xd9a77c, 0, 0.78, 0, j);
-        const legs = [-1, 1].map((sd) => { const l = add(new THREE.CapsuleGeometry(0.045, 0.2, 3, 6), C.dark, sd * 0.06, 0.22, 0, j); return l; });
-        scene.add(j); life.joggers.push({ g: j, legs, off });
-      }
+      // Chibi townsfolk (big heads, faces, hair styles, kit, shoes), like cartoon RTS villagers.
+      const person = (p, o) => {
+        const skin = o.skin ?? 0xe0ac82;
+        add(new THREE.CapsuleGeometry(0.1, 0.12, 4, 10), o.shirt, 0, 0.5, 0, p).scale.z = 0.8;
+        add(new THREE.CylinderGeometry(0.105, 0.11, 0.1, 12), o.shorts, 0, 0.36, 0, p);
+        add(new THREE.SphereGeometry(0.155, 16, 12), skin, 0, 0.8, 0, p);
+        for (const s of [-1, 1]) { add(new THREE.SphereGeometry(0.024, 8, 6), C.dark, s * 0.055, 0.82, 0.135, p, false); add(new THREE.SphereGeometry(0.008, 6, 4), C.white, s * 0.055 + 0.008, 0.83, 0.157, p, false);
+          add(new THREE.SphereGeometry(0.022, 8, 6), 0xf08a7a, s * 0.09, 0.76, 0.12, p, false).scale.z = 0.4; add(new THREE.SphereGeometry(0.035, 8, 6), skin, s * 0.155, 0.8, 0, p, false); }
+        const hairTop = add(new THREE.SphereGeometry(0.162, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2.1), o.hair, 0, 0.82, -0.01, p); hairTop.rotation.x = -0.25;
+        if (o.style === 'cap') { add(new THREE.SphereGeometry(0.168, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2.4), o.cap, 0, 0.83, 0, p); add(Box(0.2, 0.025, 0.14), o.cap, 0, 0.88, 0.15, p); }
+        if (o.style === 'bun') add(new THREE.SphereGeometry(0.07, 10, 8), o.hair, 0, 0.98, -0.08, p);
+        if (o.style === 'band') add(new THREE.TorusGeometry(0.155, 0.022, 6, 20), C.lime, 0, 0.88, 0, p).rotation.x = Math.PI / 2 - 0.25;
+        const limb = (x, y, len, r, c, shoe) => { const gg = new THREE.Group(); gg.position.set(x, y, 0); p.add(gg); add(new THREE.CapsuleGeometry(r, len, 3, 8), c, 0, -len / 2 - r, 0, gg); if (shoe) add(Box(0.08, 0.05, 0.13), shoe, 0, -len - r * 2, 0.03, gg); return gg; };
+        const legs = [-1, 1].map((s) => limb(s * 0.05, 0.33, 0.12, 0.04, skin, o.shoes ?? C.white));
+        const arms = [-1, 1].map((s) => { const a = limb(s * 0.135, 0.58, 0.13, 0.034, skin); a.rotation.z = s * 0.15; return a; });
+        return { legs, arms };
+      };
+      const folk = [
+        { shirt: 0xff7a1a, shorts: C.dark, hair: 0x2b1e16, style: 'cap', cap: 0x3b82ff, shoes: C.white },
+        { shirt: 0x3b82ff, shorts: 0x1f2c58, hair: 0x5a3a22, style: 'bun', skin: 0xc68e62, shoes: 0xff7a1a },
+        { shirt: C.lime, shorts: C.green, hair: 0x1a1a1a, style: 'band', skin: 0x9c6b48, shoes: C.white },
+        { shirt: 0xe0563a, shorts: 0x2b2e33, hair: 0xe8b04a, style: 'short', shoes: 0x3b82ff },
+      ];
+      // Joggers on the main path
+      folk.forEach((o, i) => { const j = new THREE.Group(); j.scale.setScalar(0.95); const { legs, arms } = person(j, o); scene.add(j); life.joggers.push({ g: j, legs, arms, off: i / folk.length }); });
       // Kara's hut chimney smoke and a flag on the Gym HQ.
       const placedNow = layout(town, place);
       const hutB = placedNow.find((b) => b.id === 'hut' && b.open), hqB = placedNow.find((b) => b.id === 'gym' && b.open);
@@ -246,8 +278,9 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
         const p0 = BASE_START + 0.5, p1 = BASE_START + BASE - 0.5, L = p1 - p0;
         for (const j of life.joggers) {
           const u = ((t * 0.07 + j.off) % 1) * 2; const fwd = u < 1; const x = fwd ? p0 + u * L : p1 - (u - 1) * L;
-          j.g.position.set(x, 0.12, 10 + 7 + 0.5 + (j.off ? 0.2 : -0.2)); j.g.rotation.y = fwd ? Math.PI / 2 : -Math.PI / 2;
-          j.legs.forEach((l, k) => { l.rotation.x = Math.sin(t * 10 + k * Math.PI) * 0.6; });
+          j.g.position.set(x, 0.12, 10 + 7 + 0.5 + (j.off < 0.5 ? -0.22 : 0.22)); j.g.rotation.y = fwd ? Math.PI / 2 : -Math.PI / 2;
+          j.legs.forEach((l, k) => { l.rotation.x = Math.sin(t * 10 + k * Math.PI) * 0.7; });
+          j.arms?.forEach((a, k) => { a.rotation.x = -Math.sin(t * 10 + k * Math.PI) * 0.8; });
           j.g.position.y = 0.12 + Math.abs(Math.sin(t * 10)) * 0.03;
         }
         for (const s2 of life.smoke) { const k = ((t * 0.35 + s2.i / 4) % 1); s2.m.position.set(s2.x + k * 0.3, 1.7 + k * 1.4, s2.z); s2.m.scale.setScalar(0.1 + k * 0.25); s2.m.material.opacity = 0.6 * (1 - k); }
@@ -277,7 +310,13 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
       const torso = add(new THREE.CapsuleGeometry(0.17 * Math.max(k('chest'), k('back')) * (woman ? 0.92 : 1), 0.32, 4, 10), shirt, 0, 1.0, 0, me);
       torso.scale.z = 0.7;
       add(new THREE.CapsuleGeometry(0.13 * k('core'), 0.12, 4, 10), shorts, 0, 0.72, 0, me).scale.z = 0.75;
-      add(new THREE.SphereGeometry(0.15, 12, 10), skin, 0, 1.43, 0, me);
+      add(new THREE.SphereGeometry(0.15, 16, 12), skin, 0, 1.43, 0, me);
+      for (const s of [-1, 1]) { // face: eyes with a glint, brows, cheeks, ears
+        add(new THREE.SphereGeometry(0.022, 8, 6), C.dark, s * 0.05, 1.45, 0.13, me, false); add(new THREE.SphereGeometry(0.008, 6, 4), C.white, s * 0.05 + 0.008, 1.46, 0.15, me, false);
+        add(Flat(0.05, 0.012, 0.02), hair, s * 0.055, 1.5, 0.135, me, false).rotation.z = s * -0.15;
+        add(new THREE.SphereGeometry(0.02, 8, 6), 0xf08a7a, s * 0.085, 1.39, 0.115, me, false).scale.z = 0.4;
+        add(new THREE.SphereGeometry(0.035, 8, 6), skin, s * 0.15, 1.43, 0, me, false); }
+      add(new THREE.TorusGeometry(0.03, 0.008, 4, 10, Math.PI), 0x8a3a2a, 0, 1.38, 0.135, me, false).rotation.z = Math.PI; // smile
       if (outfit.band) add(new THREE.TorusGeometry(0.15, 0.025, 6, 20), outfit.band, 0, 1.5, 0, me).rotation.x = Math.PI / 2; // G4 headband
       add(new THREE.SphereGeometry(0.155, 12, 10, 0, Math.PI * 2, 0, Math.PI / 2), hair, 0, 1.46, -0.01, me);
       if (woman) add(new THREE.CapsuleGeometry(0.05, 0.2, 3, 6), hair, 0, 1.34, -0.15, me);
@@ -290,7 +329,7 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
         add(new THREE.CapsuleGeometry(0.048 * k('arms'), 0.2, 3, 8), skin, 0, -0.45, 0, arm);
         me.add(arm); arms.push([arm, s]);
         add(new THREE.CapsuleGeometry(0.075 * k('legs'), 0.32, 3, 8), skin, s * 0.09 * k('legs'), 0.42, 0, me);
-        add(Box(0.11, 0.07, 0.2), C.dark, s * 0.09 * k('legs'), 0.06, 0.04, me);
+        add(Box(0.12, 0.08, 0.22), outfit.shoes ?? C.white, s * 0.09 * k('legs'), 0.06, 0.04, me); add(Flat(0.125, 0.025, 0.225), C.dark, s * 0.09 * k('legs'), 0.02, 0.04, me, false);
       }
       me.position.set(spot.x - 0.3, 0.15, spot.z);
       me.rotation.y = 0.6;
