@@ -82,6 +82,11 @@ function Body({ j, hl = {}, ghost = false, rich = false }) {
   const front = [-u[1], u[0]]; // the way the face points
   // Far-side arm and leg are drawn a little back and up (a slight 3/4 view), so both hands and both feet show.
   const f = (p) => [p[0] - 11, p[1] - 3];
+  // Muscle bulge: ellipse at fraction t along a-b, length len*|ab|, width w, pushed `side` px along the face direction.
+  const m = (part) => (hl[part] ? COL[hl[part]] : '#6A707A');
+  const mus = (a, b, t, len, w, side, fill) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    const cx = a[0] + dx * t + front[0] * side, cy = a[1] + dy * t + front[1] * side;
+    return <ellipse cx={cx} cy={cy} rx={L * len / 2} ry={w / 2} fill={fill} stroke="#2B2E33" strokeOpacity=".35" strokeWidth="1" transform={`rotate(${Math.atan2(dy, dx) * 180 / Math.PI} ${cx} ${cy})`} />; };
   return (
     <g opacity={ghost ? 0.55 : 1}>
       {line(f(j.shoulder), f(j.elbow2), 12, c('upperArm', false))}{line(f(j.elbow2), f(j.hand2), 10, c('forearm', false))}
@@ -92,14 +97,23 @@ function Body({ j, hl = {}, ghost = false, rich = false }) {
           <ellipse cx={t0[0] + bk[0] * 10 - u[0] * 20} cy={t0[1] + bk[1] * 10 - u[1] * 20} rx="3.5" ry="5" fill="#2B2E33" /></>; })()}
       {line(j.hip, j.shoulder, rich ? 32 : 24, c('torso'))}
       {rich && !ghost && <>
-        {line([j.hip[0] + front[0] * 5 + u[0] * 10, j.hip[1] + front[1] * 5 + u[1] * 10], [j.hip[0] + front[0] * 7 + u[0] * 24, j.hip[1] + front[1] * 7 + u[1] * 24], 14, hl.torso ? COL[hl.torso] : '#6A707A')}
-        {line([j.shoulder[0] + front[0] * 6 - u[0] * 4, j.shoulder[1] + front[1] * 6 - u[1] * 4], [j.shoulder[0] + front[0] * 6 - u[0] * 12, j.shoulder[1] + front[1] * 6 - u[1] * 12], 14, c('torso'))}
         {line(j.hip, [j.hip[0] + u[0] * 9, j.hip[1] + u[1] * 9], 34, '#0F5C45')}
         {line([j.hip[0] + u[0] * 9 - front[0] * 15, j.hip[1] + u[1] * 9 - front[1] * 15], [j.hip[0] + u[0] * 9 + front[0] * 15, j.hip[1] + u[1] * 9 + front[1] * 15], 3, LIME)}
+        {mus(j.hip, j.shoulder, .82, .42, 22, -9, m('torso'))}
+        {mus(j.hip, j.shoulder, .78, .34, 16, 10, m('torso'))}
+        {[.36, .5, .63].map((t) => <g key={t}>{mus(j.hip, j.shoulder, t, .12, 7, 9, m('torso'))}</g>)}
+        {mus(j.hip, j.shoulder, .98, .2, 10, -8, m('torso'))}
       </>}
       <KaraHead at={j.head} u={u} ghost={ghost} />
       {line(j.hip, j.knee, rich ? 19 : 15, c('thigh'))}{line(j.knee, j.foot, rich ? 15 : 13, c('shin'))}{line(j.foot, toe(j.foot), rich ? 9 : 7, ghost ? c('shin') : rich ? '#2B2E33' : COL.near)}
       {line(j.shoulder, j.elbow, rich ? 17 : 12, c('upperArm'))}{line(j.elbow, j.hand, rich ? 13 : 10, c('forearm'))}
+      {rich && !ghost && <>
+        {mus(j.hip, j.knee, .45, .8, 15, 5, m('thigh'))}{mus(j.hip, j.knee, .5, .6, 10, -6, m('thigh'))}
+        {mus(j.knee, j.foot, .3, .5, 10, -5, m('shin'))}
+        {mus(j.shoulder, j.elbow, .5, .7, 11, 4, m('upperArm'))}{mus(j.shoulder, j.elbow, .45, .6, 9, -4, m('upperArm'))}
+        <circle cx={j.shoulder[0]} cy={j.shoulder[1]} r="11" fill={m('upperArm')} />
+        {mus(j.elbow, j.hand, .3, .55, 11, 0, m('forearm'))}
+      </>}
       {!ghost && <circle cx={j.hand[0]} cy={j.hand[1]} r="5.5" fill={hl.forearm ? COL[hl.forearm] : '#2B2E33'} />}
     </g>
   );
