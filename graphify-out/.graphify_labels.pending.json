@@ -1,7 +1,7 @@
 {
-  "0": "plan.js",
+  "0": "Settings.jsx",
   "1": "Laws of UX (30 laws)",
-  "2": "App.jsx",
+  "2": "game.test.js",
   "3": "Carabuff Gym App Plan",
   "4": "ui.jsx",
   "5": "F4 Adaptive workout engine",
@@ -25,15 +25,14 @@
   "31": "Carabuff Core Features v1 (FINAL)",
   "32": "Demo.jsx",
   "33": "F13 XP, levels and badges",
-  "34": "f25.test.js",
+  "34": "Icon",
   "35": "icons3d.py",
   "36": "Carabuff Game Mode: plan (draft for approval)",
   "37": "Town3D.jsx",
-  "38": "library.test.js",
-  "39": "engine.test.js",
-  "40": "exercises.js",
+  "38": "io.test.js",
+  "39": "App.jsx",
+  "40": "xp.js",
   "41": "sw.js",
-  "42": "KEY",
-  "43": "plan.js",
-  "44": "avatar.js"
+  "42": "FlexPoses.jsx",
+  "43": "plan.js"
 }
