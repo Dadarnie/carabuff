@@ -12,6 +12,8 @@ public partial class Flow
 {
     FamilyClient fam; JObject famData; JArray famMembers, famCheers; string famErr; bool famBusy;
 
+    // Out of v1 (2026-12-10): needs a server, so nothing opens this screen. If it returns: explicit opt-in, off by default, clear consent,
+    // and revisit the offline QR/file-share approach from the spec instead of Supabase.
     public void OpenFamily() { fam = new FamilyClient(Store.Db.profile); FamilyScreen(); if (fam.Configured) RefreshFamily(); }
 
     object Me()

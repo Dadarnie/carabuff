@@ -47,7 +47,9 @@ Carabuff is a gym app. It makes skipping the gym harder than going, adapts each 
   - Version 1 is a PWA with no server, no accounts, and data in IndexedDB on the phone.
   - Hosting on the Vercel free tier.
   - Reminders through an `.ics` calendar export.
-- Health data never leaves the phone. The app gives general guidance, not medical advice. Sharp pain means no workout. Users are 18+.
+- Health data never leaves the phone. The app gives general guidance, not medical advice. Sharp pain means no workout. Users are 13+ (teens and adults); not for under-13. No 18+ gate.
+- **Families-safe (store path: Google Play Families policy):** no data collection, no server, no accounts, no ads or ad SDKs, everything on the phone. Never add anything that breaks this.
+- **Body-image safety:** no Kara voice (savage included) mentions weight, body, food, or compares the user to others. No calorie counting, calorie restriction, or weight-loss pressure anywhere, the fat-loss goal included. Progress is measured in showing up.
 - Ask the owner before adding any dependency.
 - UI style:
   - Light gray background, white rounded cards, near-black feature tiles.

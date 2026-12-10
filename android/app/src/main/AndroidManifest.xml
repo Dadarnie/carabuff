@@ -43,4 +43,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Workout reminders (Android 13+ asks the user first) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- GPS cardio, foreground only: no background location, no location service -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 </manifest>

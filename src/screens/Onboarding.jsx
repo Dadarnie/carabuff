@@ -6,7 +6,7 @@ import { toast } from '../feedback.js';
 import { SPLITS } from '../data/splits.js';
 import { WEEKDAYS } from '../plan.js';
 
-const GOALS = [['consistent', 'Show up consistently', 'Build the habit first. Kara’s favorite.'], ['muscle', 'Build muscle', 'Get bigger and stronger'], ['lose', 'Lose weight', 'Move more, keep muscle'], ['healthy', 'Stay healthy', 'Feel good, move well']];
+const GOALS = [['consistent', 'Show up consistently', 'Build the habit first. Kara’s favorite.'], ['muscle', 'Build muscle', 'Get bigger and stronger'], ['lose', 'Get fitter', 'Move more, feel stronger'], ['healthy', 'Stay healthy', 'Feel good, move well']];
 const STYLES = [['gym', 'Gym', 'Machines and free weights'], ['home', 'Home basics', 'Nothing, or a band and a chair'], ['cali', 'Calisthenics', 'Bodyweight skills, a bar helps']];
 export const SCREENER = [['heart', 'Heart condition?'], ['bp', 'High blood pressure?'], ['joint', 'Joint or back problem?'], ['preg', 'Pregnant?'], ['dizzy', 'Dizziness or chest pain when active?']];
 // Extra things Kara understands (tap any). gentle: true also starts gentle mode. Editable later in Settings.

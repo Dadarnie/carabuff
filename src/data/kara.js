@@ -46,7 +46,7 @@ export const LINES = {
   done: {
     gentle: ['All done for today. Well done.'],
     normal: ['Done for today. That’s how streaks are built.'],
-    savage: ['Done. Now go eat some protein.'],
+    savage: ['Done. Now go brag about it.'],
   },
   pr: {
     gentle: ['A new best! So proud of you.'],

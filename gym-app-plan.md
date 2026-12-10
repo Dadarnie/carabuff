@@ -197,7 +197,9 @@ Project location: `C:\Users\darnie\dev\web\<app-name>\`, started from `dev-setup
 - Severe or sharp pain means no workout, ever.
 - Health data never leaves the phone. That includes Phase 3, where only "moved today" and the streak sync.
 - No ads, no selling data, no trackers.
-- People under 18 are not the target. Add an age gate in onboarding.
+- Audience is 13+ (teens and adults), not under-13. No 18+ gate; "Under 18" is a safety option (lighter weights, form focus).
+- Store path is Google Play's Families policy: keep no data collection, no server, no accounts, no ads. Never add anything that breaks it.
+- Body-image safety is a hard rule: no Kara voice (savage included) mentions weight, body, food, or comparison. No calorie restriction or weight-loss pressure anywhere, the fat-loss goal included.
 
 ## 11. How we know it works
 - **North star:** % of testers still checking in at week 4. Goal: above 40%.

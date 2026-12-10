@@ -1,13 +1,13 @@
 // GPS cardio (Strava-style): live map of the route, distance, time, pace; pause, finish, then a
 // shareable card (route + stats) with a transparent or dark background.
-// Map tiles: OpenStreetMap (free, no key). Tracking keeps going with the screen off on the APK.
+// Map tiles: OpenStreetMap (free, no key). Tracking runs only while this screen is open (no background location).
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Btn, TopBar } from '../ui.jsx';
 import { newTrack, addFix, pauseTrack, stats, paceText, clock, thin } from '../engine/gps.js';
 import { KM_PER_MI } from '../engine/cardio.js';
-import { watchLocation, openLocationSettings } from '../location.js';
+import { watchLocation } from '../location.js';
 import { todayISO } from '../plan.js';
 import { toast } from '../feedback.js';
 import { shareCanvas } from '../shareCard.js';
@@ -75,9 +75,9 @@ export default function CardioTrack({ activity, label, unit, onBack, onSave }) {
   const start = async () => {
     t0.current = Date.now(); setState('live');
     stop.current = await watchLocation((f) => setTr((x) => addFix(x, f, activity)), (code) => {
-      if (code === 'denied') { toast('Kara needs location to track. Allow it in settings.', 'info', 5000); openLocationSettings(); }
+      if (code === 'denied') { toast('Kara needs location to track. Allow it in your phone settings.', 'info', 5000); }
       else toast('No GPS signal yet. Try outside, away from tall buildings.', 'info');
-    }, label.toLowerCase());
+    });
   };
   const pause = () => { stop.current?.(); stop.current = null; base.current += (Date.now() - t0.current) / 1000; setTr(pauseTrack); setState('paused'); };
   const finish = () => { if (state === 'live') pause(); setState('done'); };
@@ -97,7 +97,7 @@ export default function CardioTrack({ activity, label, unit, onBack, onSave }) {
         <span><small>Time</small><b>{clock(elapsed)}</b></span>
         <span><small>Pace</small><b>{paceText(elapsed, shown)}</b><em>/{unit}</em></span>
       </div>
-      {state === 'ready' && <small className="muted center">Works with the screen off.</small>}
+      {state === 'ready' && <small className="muted center">Keep Carabuff open while you track. Leaving the app pauses GPS.</small>}
       <div className="bottom row-c">
         {state === 'ready' && <Btn onClick={start}>Start</Btn>}
         {state === 'live' && <><Btn kind="soft" onClick={pause}>Pause</Btn><Btn onClick={finish}>Finish</Btn></>}

@@ -22,7 +22,6 @@ const PLACES = [
   ['rings', 'Activity rings & streaks', 'Activity tab', 'activity', 'rings move train streak history progress'],
   ['badge', 'Badges', 'Activity tab', 'activity', 'badge milestone trophy'],
   ['star', 'Ranks: friends leaderboard', 'Town › Ranks', 'leaders', 'leaderboard rank friends compete race league score points'],
-  ['camera', 'Flex poses & progress photos', 'Activity tab', 'flex', 'photo camera pose progress body'],
   ['bell', 'Notifications', 'Bell on Home', 'inbox', 'inbox alerts news'],
   ['gear', 'Settings', 'Gear on Home', 'settings', 'options preferences'],
   ['units', 'Units: kg / lb, km / mi, plates', 'Settings', 'settings', 'kg lb pounds kilos miles km plates units'],

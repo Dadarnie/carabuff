@@ -18,7 +18,8 @@ import { adaptWorkout } from './engine/adapt.js';
 import { prefill, rampSets, isPR } from './engine/session.js';
 import { BY_ID, registerCustom } from './data/exercises.js';
 import { DAYS } from './data/splits.js';
-import { Btn, Kara, KaraHead, TabBar, Toaster, askConfirm, Revealer, installPressFeedback } from './ui.jsx';
+import { Btn, Kara, KaraHead, TabBar, TopBar, Toaster, askConfirm, Revealer, installPressFeedback } from './ui.jsx';
+import { FAMILY } from './v1.js';
 import { fx, toast, reveal, setFeedbackPrefs } from './feedback.js';
 import { alerts, unreadCount, scheduleReminders, notifyNow, onNotificationTap } from './notify.js';
 import Inbox from './screens/Inbox.jsx';
@@ -108,7 +109,7 @@ export default function App() {
   setFeedbackPrefs({ sound: db.profile?.sound !== false, haptics: db.profile?.haptics !== false, speech: db.profile?.speech !== false });
   // Re-plan phone reminders when the log or the plan changes (no-op in the browser).
   useEffect(() => { // F16: hearts and nudges from family since last open
-    const p = db.profile; if (!p?.sbUrl || !p.sbKey) return;
+    const p = db.profile; if (!FAMILY || !p?.sbUrl || !p.sbKey) return; // family mode is out of v1 (no server)
     import('./family.js').then(({ newCheers }) => newCheers(p.sbUrl, p.sbKey, p.cheerSeen)).then(async ({ rows, last }) => {
       if (!rows.length) return;
       const hearts = rows.filter((c) => c.kind === 'heart').length, nudges = rows.length - hearts;
@@ -335,6 +336,7 @@ export default function App() {
       const wp = weekPoints(db, wk, date);
       const me = { id: db.profile.friendId || 'me', name: db.profile.name, week: wk, points: wp.points, days: wp.days, streak: st.current, level: lvl.level, avatar: db.profile.avatar };
       // F16/F19: the family screen; gentle users only ever see the family co-op view, never the points board.
+      if (!FAMILY && (screen === 'family' || db.profile.gentleMode)) return <main className="screen"><TopBar onBack={() => setScreen(from === screen ? 'activity' : from)} title="Family" /><p className="muted">Family mode comes in a later version. For now, everything stays on this phone.</p></main>;
       if (screen === 'family' || db.profile.gentleMode) return <Family db={db} me={{ ...me, date, town: { // G5: small snapshot so family can visit this town in 3D
         buildings: tw.list.filter((b) => b.open).map((b) => b.name), base: tw.base,
         list: tw.list.map((b) => ({ id: b.id, lvl: b.lvl, open: b.open })), place: game.place || {}, decor: game.decor || [],

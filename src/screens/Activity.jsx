@@ -1,5 +1,5 @@
 // F15 Activity: 3 rings for any day this week, plus streak cards. Replaces History in v1.
-import { Icon, IconTile, GameButton } from '../icons.jsx';
+import { Icon, GameButton } from '../icons.jsx';
 import { useEffect, useState } from 'react';
 import { WEEKDAYS, todayISO, weekStart } from '../plan.js';
 import { rings, streak, checkinStreak, MILESTONES } from '../engine/streak.js';
@@ -16,7 +16,7 @@ function Ring({ r, p, color, track }) {
   </>;
 }
 
-export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, onFlex, onStats, onForm, onFamily, onBadges, achReady }) {
+export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, onStats, onForm, onBadges, achReady }) {
   const today = todayISO();
   const week = WEEKDAYS.map((l, i) => ({ l, date: addDays(weekStart(), i) }));
   const [sel, setSel] = useState(today);
@@ -40,10 +40,8 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
       {/* Shortcuts: everything about your progress, one tap away. */}
       <div className="game-row" role="navigation" aria-label="Progress shortcuts">
         <GameButton icon="run" label="Cardio" onClick={onCardio} />
-        <GameButton icon="camera" label="Photos" onClick={onFlex} />
         <GameButton icon="progress" label="Stats" onClick={onStats} />
         <GameButton icon="camera" label="Form tips" onClick={onForm} />
-        <GameButton icon="family" label="Family" onClick={onFamily} />
         <GameButton icon="town" label="Town" onClick={onTown} />
         <GameButton icon="badge" label="Badges" onClick={onBadges} badge={achReady || null} />
       </div>
@@ -86,10 +84,6 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
         );
       })()}
 
-      <button type="button" className="card white row-c flex-entry" onClick={onFlex}>
-        <IconTile name="flex" size={26} />
-        <span className="grow"><b>Flex poses & progress photos</b><small className="muted">{(db.photoLog || []).length ? `${db.photoLog.length} photos · stay on this phone` : '4 poses, a 5-second timer, same spot each month'} ›</small></span>
-      </button>
 
       <b className="big2">Streaks</b>
       {cards.map((c) => (

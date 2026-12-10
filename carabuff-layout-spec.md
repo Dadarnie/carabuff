@@ -24,7 +24,9 @@ A gym app built around three ideas:
 
 **Hard rules:**
 - $0 budget. No accounts, no server, and all data stays on the phone.
-- General guidance only, not medical advice. Sharp pain means no workout. Users must be 18+.
+- General guidance only, not medical advice. Sharp pain means no workout. Users are 13+ (teens and adults); not for under-13. No 18+ gate.
+- Families-safe (Google Play Families policy): no data collection, no accounts, no ads or ad SDKs.
+- Body-image safety: no Kara voice mentions weight, body, food, or comparison; no calorie restriction or weight-loss pressure anywhere.
 - Streak, XP and rings are calculated from the log, never stored.
 
 **Two builds:**

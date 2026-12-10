@@ -5,9 +5,10 @@ import { toast, fx } from '../feedback.js';
 import { todayISO, splitFromPlan } from '../plan.js';
 import { planFromSplit } from '../engine/splits.js';
 import { coachPrompt, cleanChanges, applyChanges, describe, askCoach, localDraft, AI_MODEL } from '../engine/aicoach.js';
+import { AI_COACH } from '../v1.js';
 
 export default function Coach({ db, setProfile, update, onBack }) {
-  const key = db.profile.aiKey || '';
+  const key = AI_COACH ? db.profile.aiKey || '' : ''; // AI coach is out of v1: built-in plan check only
   const [draftKey, setDraftKey] = useState('');
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState(null); // { note, changes, split }
@@ -40,7 +41,7 @@ export default function Coach({ db, setProfile, update, onBack }) {
         <small className="muted">Works offline.</small>
         <Btn blocked={busy ? 'Thinking…' : null} onClick={() => run(true)}>Check my plan</Btn>
       </div>
-      {!key ? <div className="card white tight">
+      {AI_COACH && (!key ? <div className="card white tight">
         <b>Optional: smarter AI coach (your own key)</b>
         <small className="muted">Optional. Uses your own API key. Health answers are never sent.</small>
         <input className="field" type="password" autoComplete="off" placeholder="sk-ant-…" aria-label="Your Anthropic API key" value={draftKey} onChange={(e) => setDraftKey(e.target.value)} />
@@ -52,7 +53,7 @@ export default function Coach({ db, setProfile, update, onBack }) {
           <Btn blocked={busy ? 'Thinking…' : null} onClick={() => run(false)}>{busy ? 'Thinking…' : 'Ask the coach'}</Btn>
           {err && <small className="err" role="alert">{err}</small>}
         </div>
-      </>}
+      </>)}
       <>
         {res && <div className="card white tight">
           {res.note && <p>{res.note}</p>}

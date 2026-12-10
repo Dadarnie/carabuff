@@ -24,7 +24,6 @@ public partial class Flow
         ("Activity rings & streaks", "Progress tab", "activity", "rings move train streak history progress"),
         ("Badges", "Progress tab", "badges", "badge milestone trophy"),
         ("Ranks: family leaderboard", "Family tab", "leaders", "leaderboard rank friends compete race league score points"),
-        ("Flex poses & progress photos", "More", "flex", "photo camera pose progress body"),
         ("Notifications", "Bell", "inbox", "inbox alerts news"),
         ("Settings", "More", "settings", "options preferences"),
         ("Units: kg / lb", "Settings", "settings", "kg lb pounds kilos miles km plates units"),

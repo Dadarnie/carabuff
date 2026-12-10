@@ -55,7 +55,6 @@ public partial class Flow
         }), true));
 
         body.Add(Gap(10)); body.Add(LabelText("More")); body.Add(Gap(6));
-        body.Add(Btn("Flex poses and photos", Kind.Soft, FlexScreen, true)); body.Add(Gap(6));
         body.Add(Btn("Take a break", Kind.Soft, BreakScreen, true)); body.Add(Gap(6));
         body.Add(Btn("Import a plan from family", Kind.Soft, ImportScreen, true)); body.Add(Gap(6));
         body.Add(Btn("Avatar", Kind.Soft, OpenAvatar, true)); body.Add(Gap(6));

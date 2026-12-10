@@ -25,7 +25,7 @@ namespace Carabuff.Engine
             new("streak", "habit", "Unbroken", n => $"Reach a {n}-day streak", new long[] { 7, 30, 100 }, new[] { 60, 300, 1000 }, (db, best) => best),
             new("checkins", "habit", "Honest Check-in", n => $"Check in on {n} days", new long[] { 10, 60, 250 }, new[] { 40, 200, 600 }, (db, _) => db.checkins.Select(c => c.date).Distinct().Count()),
             new("missions", "habit", "Skip Saver", n => $"Turn {n} skips into 5-minute missions", new long[] { 3, 15, 50 }, new[] { 40, 150, 500 }, (db, _) => db.missions.Count),
-            new("photos", "habit", "Mirror, Mirror", n => $"Take {n} progress photos", new long[] { 1, 6, 24 }, new[] { 30, 120, 400 }, (db, _) => db.photoLog.Count),
+            // "photos" (Mirror, Mirror) removed 2026-12-10: progress photos are deferred out of v1 (body-image risk, 13+ audience).
             new("buildings", "town", "Town Planner", n => $"Build {n} buildings", new long[] { 4, 8, 11 }, new[] { 60, 200, 500 }, (db, _) => db.game.levels.Count),
             new("hq", "town", "Headquarters", n => $"Upgrade Gym HQ to level {n}", new long[] { 2, 4, 6 }, new[] { 80, 250, 700 }, (db, _) => db.game.levels.TryGetValue("gym", out var l) ? l : 1),
             new("quests", "town", "Quest Hunter", n => $"Finish {n} daily quests", new long[] { 10, 75, 300 }, new[] { 50, 200, 600 }, (db, _) => db.questLog.Values.Sum(ids => ids.Count)),

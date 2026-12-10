@@ -74,7 +74,7 @@ public partial class Flow : MonoBehaviour
     static VisualElement Spaced(VisualElement e, float right = 8, float bottom = 8) { e.style.marginRight = right; e.style.marginBottom = bottom; return e; }
 
     // ================= Onboarding (F1): 5 steps =================
-    static readonly (string id, string label, string sub)[] Goals = { ("consistent", "Show up consistently", "Build the habit first. Kara’s favorite."), ("muscle", "Build muscle", "Get bigger and stronger"), ("lose", "Lose weight", "Move more, keep muscle"), ("healthy", "Stay healthy", "Feel good, move well") };
+    static readonly (string id, string label, string sub)[] Goals = { ("consistent", "Show up consistently", "Build the habit first. Kara’s favorite."), ("muscle", "Build muscle", "Get bigger and stronger"), ("lose", "Get fitter", "Move more, feel stronger"), ("healthy", "Stay healthy", "Feel good, move well") };
     static readonly (string id, string label, string sub)[] Styles = { ("gym", "Gym", "Machines and free weights"), ("home", "Home basics", "Nothing, or a band and a chair"), ("cali", "Calisthenics", "Bodyweight skills, a bar helps") };
     static readonly (string id, string q)[] Screener = { ("heart", "Heart condition?"), ("bp", "High blood pressure?"), ("joint", "Joint or back problem?"), ("preg", "Pregnant?"), ("dizzy", "Dizziness or chest pain when active?") };
     static readonly Dictionary<string, string> Voice = new() { ["gentle"] = "Hi! We’ll go at your pace. Every bit of movement counts.", ["normal"] = "Hey! I’ll keep you showing up. Don’t you dare run.", ["savage"] = "Your couch is not your friend. I am. Let’s go." };

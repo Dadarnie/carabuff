@@ -98,6 +98,8 @@ public partial class Flow
         gpsDist.text = $"{CardioRules.ToDist(s.km, u):0.00}"; gpsTime.text = Gps.Clock(gpsElapsed); gpsPace.text = Gps.PaceText(s.seconds, CardioRules.ToDist(s.km, u));
     }
     void StopGps() { Input.location.Stop(); track = null; }
+    // Foreground-only GPS (13+ audience): leaving the app stops location, coming back restarts it. No background tracking.
+    void OnApplicationPause(bool paused) { if (track == null) return; if (paused) Input.location.Stop(); else Input.location.Start(5, 3); }
 
     void FinishGps()
     {

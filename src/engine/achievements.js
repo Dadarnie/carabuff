@@ -18,7 +18,7 @@ export const ACHIEVEMENTS = [
   { id: 'streak', group: 'habit', name: 'Unbroken', desc: (n) => `Reach a ${n}-day streak`, tiers: [7, 30, 100], coins: [60, 300, 1000], get: (db, ctx) => ctx.bestStreak || 0 },
   { id: 'checkins', group: 'habit', name: 'Honest Check-in', desc: (n) => `Check in on ${n} days`, tiers: [10, 60, 250], coins: [40, 200, 600], get: (db) => new Set((db.checkins || []).map((c) => c.date)).size },
   { id: 'missions', group: 'habit', name: 'Skip Saver', desc: (n) => `Turn ${n} skips into 5-minute missions`, tiers: [3, 15, 50], coins: [40, 150, 500], get: (db) => (db.missions || []).length },
-  { id: 'photos', group: 'habit', name: 'Mirror, Mirror', desc: (n) => `Take ${n} progress photos`, tiers: [1, 6, 24], coins: [30, 120, 400], get: (db) => (db.photoLog || []).length },
+  // 'photos' (Mirror, Mirror) removed 2026-12-10: progress photos are deferred out of v1 (body-image risk for a 13+ audience).
   { id: 'buildings', group: 'town', name: 'Town Planner', desc: (n) => `Build ${n} buildings`, tiers: [4, 8, 11], coins: [60, 200, 500], get: (db) => Object.keys(db.game?.levels || {}).length },
   { id: 'hq', group: 'town', name: 'Headquarters', desc: (n) => `Upgrade Gym HQ to level ${n}`, tiers: [2, 4, 6], coins: [80, 250, 700], get: (db) => db.game?.levels?.gym || 1 },
   { id: 'quests', group: 'town', name: 'Quest Hunter', desc: (n) => `Finish ${n} daily quests`, tiers: [10, 75, 300], coins: [50, 200, 600], get: (db) => Object.values(db.questLog || {}).reduce((n, ids) => n + ids.length, 0) },
