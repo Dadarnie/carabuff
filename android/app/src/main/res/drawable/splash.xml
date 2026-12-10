@@ -2,5 +2,5 @@
 <!-- Launch screen: deep green with Kara in the middle (Android 7–11). Android 12+ uses the theme attributes in styles.xml. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/ic_launcher_background" />
-    <item android:gravity="center" android:width="220dp" android:height="220dp" android:drawable="@drawable/ic_launcher_foreground" />
+    <item android:gravity="center" android:width="220dp" android:height="220dp" android:drawable="@mipmap/ic_launcher_foreground" />
 </layer-list>

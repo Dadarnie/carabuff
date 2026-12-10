@@ -242,5 +242,26 @@ export const DEMO = {
   backpack_carry: 'carry',
 };
 
+// Warm-up moves (F5). Ids start with wu_ and are mapped by name in Warmup.jsx.
+const QUAD = { hip: [72, 142], trunk: 92, hand: [150, 185], foot: [40, 184], knee: 'down' };
+const WARM = {
+  wu_march: { a: s({ hand: ['s', -14, 52] }), b: s({ foot2: [136, 140], knee2: 'up', hand: ['s', 22, 44] }) },
+  wu_arm_circles: { a: s({ hand: ['s', -36, -40] }), b: s({ hand: ['s', 40, 36] }) },
+  wu_arm_swings: { a: s({ hand: ['s', -34, 46] }), b: s({ hand: ['s', 30, -48] }) },
+  wu_shoulder_rolls: { a: s({ hand: ['s', 4, 58] }), b: s({ hand: ['s', -4, 50], head: 186 }) },
+  wu_chest_opener: { a: s({ hand: ['s', -30, 14] }), b: s({ hip: [118, 105], trunk: 172, hand: ['s', -52, -4] }), props: [{ type: 'wall', x: 40 }] },
+  wu_cat_cow: { a: { ...QUAD, trunk: 100, head: 120 }, b: { ...QUAD, trunk: 84, head: 60 } },
+  wu_leg_swings: { a: s({ foot2: [156, 158], hand: ['s', -6, 54] }), b: s({ foot2: [68, 160], hand: ['s', -6, 54] }), props: [{ type: 'wall', x: 30 }] },
+  wu_hip_circles: { a: s({ hip: [100, 106], trunk: 172, hand: ['h', 8, -6] }), b: s({ hip: [122, 106], trunk: 188, hand: ['h', 8, -6] }) },
+  wu_wrists: { a: s({ hand: ['s', 34, 12], elbow: 'down' }), b: s({ hand: ['s', 40, -6], elbow: 'down' }) },
+  wu_knee_circles: { a: s({ hip: [100, 132], trunk: 150, hand: ['s', 30, 38] }), b: s({ hip: [116, 132], trunk: 150, hand: ['s', 30, 38] }) },
+  wu_half_squat: { a: s({ hand: ['s', 26, 8] }), b: s({ hip: [96, 128], trunk: 160, hand: ['s', 30, 10] }) },
+  wu_pelvic_tilt: { a: { hip: [100, 178], trunk: -90, head: -90, hand: [134, 183], foot: [150, 185], knee: 'up' }, b: { hip: [100, 170], trunk: -80, head: -90, hand: [134, 183], foot: [150, 185], knee: 'up' } },
+  wu_wall_slides: { a: s({ hip: [70, 105], hand: ['s', 4, -24], elbow: 'up' }), b: s({ hip: [70, 105], hand: ['s', 4, -58] }), props: [{ type: 'wall', x: 46 }] },
+  wu_neck: { a: s({ head: 168 }), b: s({ head: 200 }) },
+};
+Object.assign(P, WARM);
+for (const k of Object.keys(WARM)) DEMO[k] = k;
+
 export const PATTERNS = { ...P, wall_handstand: wallHand };
 export const demoFor = (id) => PATTERNS[DEMO[id]] || null;

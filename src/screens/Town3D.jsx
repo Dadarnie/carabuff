@@ -35,7 +35,7 @@ export default function Town3D({ town, sizes, avatar = 'man', onPick, onFail, fu
       if (cancelled || !box.current) return;
       const q = pickQuality(navigator, window.devicePixelRatio || 1);
       let renderer;
-      try { renderer = new THREE.WebGLRenderer({ antialias: q.level !== 'low', alpha: true }); } catch { onFail(); return; }
+      try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { onFail(); return; }
       // Full screen fills the box; otherwise a near-square picture. Resizes (rotate, full screen) are handled below.
       const measure = () => { const w = box.current?.clientWidth || 340; return [w, fullRef.current ? (box.current?.clientHeight || w) : Math.round(w * 1.05)]; };
       let [W, H] = measure();

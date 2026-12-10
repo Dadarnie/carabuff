@@ -1,14 +1,14 @@
 {
   "CLAUDE.md": {
-    "mtime": 1795694359.820788,
-    "seen": 1795694365.8889117,
-    "ast_hash": "4d9c5d0026f7f1b7882311d0468cc8bb",
+    "mtime": 1796219621.4008355,
+    "seen": 1796220218.978047,
+    "ast_hash": "7eb514204e1234f0c04a2f442c37fed2",
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1796184616.9716094,
-    "seen": 1796184621.5340037,
-    "ast_hash": "4cd4690863caea13c2c36f3f7658e791",
+    "mtime": 1796184776.2251568,
+    "seen": 1796184779.7209618,
+    "ast_hash": "2b46c10bd178dbdc03decea985aec177",
     "semantic_hash": ""
   },
   "gym-app-plan.md": {
@@ -264,8 +264,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1796184480.6466086,
-    "seen": 1796184621.5340037,
+    "mtime": 1796185257.8320827,
+    "seen": 1796185263.140481,
     "ast_hash": "40ff4eb78cc563ba8310aef14d1256c5",
     "semantic_hash": ""
   },
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1796184480.6456065,
-    "seen": 1796184621.5340037,
+    "mtime": 1796185257.8320827,
+    "seen": 1796185263.140481,
     "ast_hash": "d70c5b5a81b7362527e6d71aea3bd487",
     "semantic_hash": ""
   },
@@ -432,9 +432,9 @@
     "semantic_hash": ""
   },
   "src/screens/Demo.jsx": {
-    "mtime": 1795697312.2352934,
-    "seen": 1795697377.694447,
-    "ast_hash": "9a5e66c039314e0c79d1005c101f915a",
+    "mtime": 1796185234.538675,
+    "seen": 1796185263.140481,
+    "ast_hash": "ae6588846a1e0e485134390ec0e35ef4",
     "semantic_hash": ""
   },
   "src/screens/DemoGallery.jsx": {
@@ -456,9 +456,9 @@
     "semantic_hash": ""
   },
   "src/screens/Demo3D.jsx": {
-    "mtime": 1795625705.0951097,
-    "seen": 1795674569.0322292,
-    "ast_hash": "9f1662a8258e5541dbdafd8042865464",
+    "mtime": 1796185136.7746315,
+    "seen": 1796185263.140481,
+    "ast_hash": "acedee2473f24825f6413d8a5fd521c7",
     "semantic_hash": ""
   },
   "src/engine/avatar.js": {
@@ -819,6 +819,78 @@
     "mtime": 1796183148.4728367,
     "seen": 1796183284.564855,
     "ast_hash": "a41938d83fbbd11a898425f294ae10f7",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_body.py": {
+    "mtime": 1796186378.4242933,
+    "seen": 1796212973.8888779,
+    "ast_hash": "d5a661c40650e5ec532021010f120dda",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_build.py": {
+    "mtime": 1796209044.1738303,
+    "seen": 1796212973.8888779,
+    "ast_hash": "8f2509073171d6f6e821316249a68f2d",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_graft.py": {
+    "mtime": 1796188102.6963677,
+    "seen": 1796212973.8888779,
+    "ast_hash": "0582b48d9992b85efb1d7b9670677d2a",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_head.py": {
+    "mtime": 1796209528.5649278,
+    "seen": 1796212973.8888779,
+    "ast_hash": "cc3d74ae71c0c7f8445b613da7441519",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_head_lp.py": {
+    "mtime": 1796209624.8550658,
+    "seen": 1796212973.8888779,
+    "ast_hash": "4a42287b50cc93a604667812ddb57563",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_hy.py": {
+    "mtime": 1796225471.510172,
+    "seen": 1796225500.0637906,
+    "ast_hash": "ecaf1c0a837b4bd3ef1ee9287f5b3c95",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_rig.py": {
+    "mtime": 1796212925.7119875,
+    "seen": 1796212973.8888779,
+    "ast_hash": "6a06f3534fc2570f8e55aba2915c2046",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-body-preview.png": {
+    "mtime": 1796186383.0693686,
+    "seen": 1796212973.8888779,
+    "ast_hash": "5964a518697a62f9fb5261a000e718a3",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-body-preview_back.png": {
+    "mtime": 1796186383.7447345,
+    "seen": 1796212973.8888779,
+    "ast_hash": "4c152913cc4740b3965c81b358cc5f67",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-body-preview_side.png": {
+    "mtime": 1796186383.4379227,
+    "seen": 1796212973.8888779,
+    "ast_hash": "99516d520760527d39a4ad0f5f27fdb3",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-front.png": {
+    "mtime": 1796186667.696298,
+    "seen": 1796212973.8888779,
+    "ast_hash": "4ff4ae09366f85834831da50cc65fcf7",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-sheet.webp": {
+    "mtime": 1796186580.3413293,
+    "seen": 1796212973.8888779,
+    "ast_hash": "5efe30dd4c1a03a70f1f6cf0b350ba8d",
     "semantic_hash": ""
   },
   "package-lock.json": {

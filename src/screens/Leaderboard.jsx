@@ -1,7 +1,7 @@
 // Ranks: a weekly friends leaderboard by share code (no server). Points come from showing up, so effort wins,
 // not kilos. Share your code in any chat; paste a friend's code to add them. A new week, a new code.
 import { useState } from 'react';
-import { Btn, TopBar, Kara } from '../ui.jsx';
+import { Btn, TopBar, KaraHead } from '../ui.jsx';
 import { Icon } from '../icons.jsx';
 import { toast, fx } from '../feedback.js';
 import { Avatar2D } from './Avatar2D.jsx';
@@ -30,7 +30,7 @@ export default function Leaderboard({ db, me, week, sizes, onBack, onName, onAdd
   if (!db.profile.name) return (
     <main className="screen">
       <TopBar onBack={onBack} title="Ranks" />
-      <div className="center-col stack"><Kara size={120} mood="cheering" label="" /><h1>Pick a name</h1><p className="sub">Friends see this on the board. Nothing else about you is shared.</p></div>
+      <div className="center-col stack"><KaraHead size={120} mood="cheering" label="" /><h1>Pick a name</h1><p className="sub">Only this shows on the board.</p></div>
       <input className="field big-field" placeholder="e.g. Juan" aria-label="Your name for the board" value={name} maxLength={20} onChange={(e) => setName(e.target.value)} />
       <div className="bottom"><Btn blocked={name.trim() ? null : 'Type a name first.'} onClick={() => onName(name.trim())}>Save name</Btn></div>
     </main>
@@ -51,12 +51,12 @@ export default function Leaderboard({ db, me, week, sizes, onBack, onName, onAdd
           </li>
         ))}
       </ol>
-      {ranked.length === 1 && <small className="muted">Just you so far. Share your code with friends or family to race this week.</small>}
+      {ranked.length === 1 && <small className="muted">Just you so far. Share your code.</small>}
       {stale.length > 0 && <small className="muted">Waiting for this week’s code from: {stale.map((f) => f.name).join(', ')}.</small>}
 
       <div className="card white tight">
         <b className="row-c"><Icon name="family" size={22} /> Race your friends</b>
-        <small className="muted">Send your code in any chat. Codes change every week, so share a fresh one on Monday.</small>
+        <small className="muted">New code every Monday.</small>
         <code className="share-code">{code}</code>
         <Btn onClick={share}>Share my code</Btn>
       </div>
@@ -66,7 +66,7 @@ export default function Leaderboard({ db, me, week, sizes, onBack, onName, onAdd
         {err && <small className="err" role="alert">{err}</small>}
         <Btn kind="soft" blocked={paste.trim() ? null : 'Paste a code first.'} onClick={add}>Add friend</Btn>
       </div>
-      <small className="muted">Honor system, like the rest of Carabuff. Online leagues come later.</small>
+      <small className="muted">Honor system.</small>
     </main>
   );
 }

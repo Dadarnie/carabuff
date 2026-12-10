@@ -9,6 +9,19 @@ import { dayFor, keyForWeekday, todayISO, weekStart, weekdayIndex } from './plan
 
 const native = () => { try { return Capacitor.isNativePlatform(); } catch { return false; } };
 
+// High-importance channel: pops up as a banner, shows on the lock screen and stays in the status bar.
+const CH = 'kara';
+let chReady;
+const channel = () => (chReady ||= LocalNotifications.createChannel({ id: CH, name: 'Kara reminders', description: 'Training days, streaks, family and town', importance: 5, visibility: 1, vibration: true }).catch(() => {}));
+const prep = (n) => ({ channelId: CH, smallIcon: 'ic_stat_kara', autoCancel: true, ...n, extra: { go: n.go || 'home' } });
+
+// Tapping a notification opens its screen: cb('checkin' | 'skip' | 'town' | ...).
+export function onNotificationTap(cb) {
+  if (!native()) return () => {};
+  const h = LocalNotifications.addListener('localNotificationActionPerformed', (e) => cb(e.notification?.extra?.go || 'home'));
+  return () => { h.then((x) => x.remove()).catch(() => {}); };
+}
+
 // Alerts for the bell, newest first: { id, title, body, go (screen), tone }.
 export function alerts(db, { st, milestone, backupDue, day, doneToday, now = new Date() }) {
   const out = [];
@@ -53,14 +66,21 @@ export async function scheduleReminders(db, now = new Date()) {
       if (!key) continue;
       const title = dayFor(key, db.sessions)?.title || 'Workout';
       const at = new Date(d); at.setHours(hh, mm, 0, 0);
-      if (at > now) list.push({ id: 1000 + i, title: `${title} today 💪`, body: 'Kara is waiting. Check in and start.', schedule: { at } });
+      if (at > now) list.push({ id: 1000 + i, title: `${title} today 💪`, body: 'Kara is waiting. Check in and start.', schedule: { at, allowWhileIdle: true }, go: 'checkin' });
       const save = new Date(d); save.setHours(20, 30, 0, 0);
       if (db.profile.streakNudge === false) continue;
-      if (save > now) list.push({ id: 2000 + i, title: 'Keep your streak', body: 'Not today? A 5-minute mission still counts.', schedule: { at: save } });
+      if (save > now) list.push({ id: 2000 + i, title: 'Keep your streak', body: 'Not today? A 5-minute mission still counts.', schedule: { at: save, allowWhileIdle: true }, go: 'skip' });
     }
     const job = db.game?.job; // G2: say when a build is done
-    if (job && job.endsAt > now.getTime()) list.push({ id: 3000, title: 'Build finished 🔨', body: 'Come see your town.', schedule: { at: new Date(job.endsAt) } });
-    if (list.length) await LocalNotifications.schedule({ notifications: list });
+    if (job && job.endsAt > now.getTime()) list.push({ id: 3000, title: 'Build finished 🔨', body: 'Come see your town.', schedule: { at: new Date(job.endsAt), allowWhileIdle: true }, go: 'town' });
+    await channel();
+    if (list.length) await LocalNotifications.schedule({ notifications: list.map(prep) });
     return list.length;
   } catch { return 0; }
+}
+
+// Show one phone notification right now (APK), or nothing on the web (the caller toasts instead).
+export async function notifyNow(id, title, body, go = 'home') {
+  if (!native()) return false;
+  try { await channel(); await LocalNotifications.schedule({ notifications: [prep({ id, title, body, go })] }); return true; } catch { return false; }
 }

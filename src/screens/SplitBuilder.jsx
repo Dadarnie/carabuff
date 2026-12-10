@@ -4,7 +4,7 @@
 // Switching starts today or next week; history, PRs and weights belong to the exercise, so they carry over.
 import { Icon } from '../icons.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Btn, TopBar, Sheet, Pill } from '../ui.jsx';
+import { Btn, TopBar, Sheet, Pill, askConfirm } from '../ui.jsx';
 import { toast, fx, speak } from '../feedback.js';
 import Demo, { MiniDemo } from './Demo.jsx';
 import ExerciseExtras from './ExerciseExtras.jsx';
@@ -59,7 +59,7 @@ export default function SplitBuilder({ db, onBack, onSaveSplit, onSaveExercise, 
         <Btn kind="soft" onClick={() => setEdit({ ...current, id: db.plan.splitId || uid('s'), order: current.order || Object.keys(current.days) })}>Edit this split</Btn>
       </div>
 
-      {splits.length > 0 && <span className="label">Saved splits · nothing is ever deleted unless you do it</span>}
+      {splits.length > 0 && <span className="label">Saved splits</span>}
       <div className="stack tight">
         {splits.map((s) => (
           <div key={s.id} className="card white tight">
@@ -80,7 +80,7 @@ export default function SplitBuilder({ db, onBack, onSaveSplit, onSaveExercise, 
         <div className="row-c wrap">{Object.keys(SPLITS).map((n) => <Pill key={n} onClick={() => setEdit(fromTemplate(n))}>{SPLITS[n].name}</Pill>)}</div>
         <span className="label">Home and basic movement templates</span>
         <div className="row-c wrap">{Object.keys(STYLE_T).map((k) => <Pill key={k} onClick={() => setEdit(styleTemplate(k, db.sessions))}><Icon name={{ home: 'home', cali: 'flex', gentle: 'chair' }[k]} size={18} /> {STYLE_T[k][0]}</Pill>)}</div>
-        <small className="muted">Built-in home and calisthenics plans level up your moves automatically (ladders). A copy keeps the moves you pick.</small>
+        <small className="muted">Built-in plans level up your moves for you.</small>
         <Btn kind="soft" onClick={onForSomeone}><Icon name="family" size={20} /> Make a plan for someone (mom, dad, a friend)</Btn>
         <Btn kind="soft" onClick={() => { const k = uid('c_'); setEdit({ id: uid('s'), name: 'My split', mode: 'week', days: { [k]: { name: 'Day 1', type: 'lift', items: [] } }, order: [k], week: [k, null, null, null, null, null, null] }); }}>Start blank</Btn>
       </div>
@@ -98,7 +98,7 @@ function UseSheet({ from, to, onClose, onUse }) {
         <b>Kara: here’s what changes</b>
         <small>{p.changes.length ? `Weekly sets: ${p.changes.join(', ')}.` : 'Weekly sets per muscle stay about the same.'}</small>
         {p.fresh.length > 0 && <small>New for you: {p.fresh.slice(0, 6).join(', ')}{p.fresh.length > 6 ? '…' : ''}. They start from an easy estimate.</small>}
-        <small className="muted">Your history, PRs, streak, XP and weights all carry over.</small>
+        <small className="muted">Your history carries over.</small>
       </div>
       <div className="row2">
         <Btn kind="soft" onClick={() => onUse('next')}>Next week</Btn>
@@ -142,13 +142,13 @@ function Editor({ split, setSplit, db, pick, setPick, make, setMake, onCancel, o
 
   return (
     <main className="screen split-editor">
-      <TopBar onBack={() => { if (window.confirm('Leave without saving?')) onCancel(); }} title="Edit split" />
+      <TopBar onBack={async () => { if (await askConfirm('Leave without saving?', 'Your changes to this split will be lost.', 'Leave', 'Stay')) onCancel(); }} title="Edit split" />
       <input className="field big-field" aria-label="Split name" value={split.name} onChange={(e) => set({ name: e.target.value })} />
       <div role="group" aria-label="Schedule type" className="seg wide">
         <button type="button" className={!rotation ? 'on' : ''} onClick={() => set({ mode: 'week', week: split.week.map((w, i) => (w ? order[i % order.length] || null : null)) })}>Fixed week</button>
         <button type="button" className={rotation ? 'on' : ''} onClick={() => set({ mode: 'rotation', week: split.week.map((w) => (w ? 'x' : null)) })}>Rotation</button>
       </div>
-      <small className="muted">{rotation ? 'Rotation: your training days take the next workout in order (A, B, C, A…).' : 'Fixed week: each weekday has its own workout.'}</small>
+      <small className="muted">{rotation ? 'Rotation: A, B, C, A…' : 'Fixed week: each weekday has its own workout.'}</small>
 
       {order.map((k, di) => {
         const d = split.days[k];
@@ -209,7 +209,7 @@ function Editor({ split, setSplit, db, pick, setPick, make, setMake, onCancel, o
       <div className="card white tight">
         <b>Weekly sets per muscle</b>
         <div className="vol-grid">{MUSCLES.map((m) => <span key={m} className={vol[m] < 10 ? 'low' : vol[m] > 22 ? 'high' : ''}><small>{m}</small><b>{Math.round(vol[m])}</b></span>)}</div>
-        <small className="muted">Aim for about 10–20 sets a week per muscle. Kara suggests, you decide.</small>
+        <small className="muted">Aim for 10–20 sets a week per muscle.</small>
       </div>
 
       {findings.length > 0 && <div className="stack tight">
@@ -286,7 +286,7 @@ function MakeExercise({ draft, setDraft, onClose, onSave }) {
         <Pill on={!!d.noJoints} onClick={() => set({ noJoints: !d.noJoints, stresses: [], unsure: false })}>none</Pill>
         <Pill on={d.unsure} onClick={() => set({ unsure: !d.unsure, stresses: [], noJoints: false })}>not sure</Pill>
       </div>
-      {d.unsure && <small className="muted">“Not sure” is safe: it’s never suggested as a swap for a sore joint.</small>}
+      {d.unsure && <small className="muted">“Not sure” is never used for sore joints.</small>}
       <div className="row-c wrap">
         <label className="mini-field">reps <input type="number" min="1" value={d.repRange[0]} onChange={(e) => set({ repRange: [+e.target.value, d.repRange[1]] })} />–<input type="number" min="1" value={d.repRange[1]} onChange={(e) => set({ repRange: [d.repRange[0], +e.target.value] })} /></label>
         <label className="mini-field">rest <select value={d.restSec} onChange={(e) => set({ restSec: +e.target.value })}>{[45, 60, 90, 120, 150, 180].map((s) => <option key={s} value={s}>{s}s</option>)}</select></label>

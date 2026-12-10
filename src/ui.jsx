@@ -4,6 +4,13 @@ import { useEffect, useState } from 'react';
 import { fx, toast, onToast, onReveal } from './feedback.js';
 
 // F8 moods: determined, cheering, resting, sad. ('happy' is an alias for cheering.)
+// Kara's 3D head (same model as Home), one face per voice: assets-src/kara_faces.py -> public/kara/.
+const MOOD_FACE = { cheering: 'gentle', happy: 'gentle', sad: 'sad', resting: 'resting', determined: 'normal' };
+export function KaraHead({ voice, mood, size = 120, label = 'Kara the carabao' }) {
+  const face = voice || MOOD_FACE[mood] || 'normal';
+  return <img className="kara-head" src={import.meta.env.BASE_URL + 'kara/kara-' + face + '.png'} width={size} height={size} alt={label} draggable="false" />;
+}
+
 export function Kara({ size = 120, mood = 'determined', label = 'Kara the carabao', level = 1 }) {
   const buff = level >= 8 ? 1.25 : level >= 3 ? 1 : 0;
   const m = mood === 'happy' ? 'cheering' : mood;
@@ -114,14 +121,31 @@ export const Chevron = () => <svg width="22" height="22" viewBox="0 0 24 24" fil
 export const Check = ({ size = 18 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>;
 
 // Toasts: short messages that slide in above the tab bar (what happened, or why you can't go on).
+// Styled yes/no question in the app's own sheet (instead of the phone's plain confirm box). Resolves true/false.
+let askListener = null;
+export const askConfirm = (title, text, ok = 'OK', cancel = 'Cancel') => new Promise((done) => (askListener ? askListener({ title, text, ok, cancel, done }) : done(window.confirm(text))));
+function Asker() {
+  const [q, setQ] = useState(null);
+  useEffect(() => { askListener = setQ; return () => { askListener = null; }; }, []);
+  if (!q) return null;
+  const close = (v) => { setQ(null); q.done(v); };
+  return (
+    <Sheet title={q.title} onClose={() => close(false)}>
+      <p className="muted">{q.text}</p>
+      <div className="row2"><Btn kind="soft" onClick={() => close(false)}>{q.cancel}</Btn><Btn onClick={() => close(true)}>{q.ok}</Btn></div>
+    </Sheet>
+  );
+}
+
 export function Toaster() {
   const [list, setList] = useState([]);
   useEffect(() => onToast((e) => setList((l) => (e.add ? [...l.slice(-2), e.add] : l.filter((x) => x.id !== e.remove)))), []);
-  return (
+  return (<>
     <div className="toaster" role="status" aria-live="polite">
       {list.map((t) => <div key={t.id} className={'toast ' + t.kind}>{t.kind === 'warn' ? '⚠️ ' : t.kind === 'success' ? '✓ ' : ''}{t.text}</div>)}
     </div>
-  );
+    <Asker />
+  </>);
 }
 
 // Game-style top bar: level badge with XP bar, and resource pills (Sweat, coins).
@@ -150,7 +174,7 @@ export function Revealer() {
     <button type="button" key={r.id} className="reveal" aria-label={`${r.title}. ${r.sub || ''} Tap to continue.`} onClick={() => { fx('tap'); setQ((x) => x.slice(1)); }}>
       {[1, 2, 3, 4].map((n) => <i key={n} className={'spark s' + n} aria-hidden="true">✦</i>)}
       <span className="game-title reveal-title">{r.title}</span>
-      <span className="reveal-item">{r.icon === 'kara' ? <Kara size={190} mood="cheering" level={r.level || 1} label="" /> : <Icon name={r.icon} size={150} className="reveal-icon" />}</span>
+      <span className="reveal-item">{r.icon === 'kara' ? <KaraHead size={190} mood="cheering" label="" /> : <Icon name={r.icon} size={150} className="reveal-icon" />}</span>
       {r.sub && <span className="reveal-sub">{r.sub}</span>}
       <b className="tap-go">Tap to continue</b>
     </button>

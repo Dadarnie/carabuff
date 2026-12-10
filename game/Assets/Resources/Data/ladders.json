@@ -1,0 +1,124 @@
+{
+ "items": [
+  {
+   "id": "home_squat",
+   "name": "Squat",
+   "steps": [
+    "chair_sit_to_stand",
+    "bodyweight_squat",
+    "split_squat",
+    "bulgarian_split_squat"
+   ]
+  },
+  {
+   "id": "home_push",
+   "name": "Push",
+   "steps": [
+    "wall_push_up",
+    "incline_push_up",
+    "knee_push_up",
+    "push_up"
+   ]
+  },
+  {
+   "id": "home_hinge",
+   "name": "Hinge",
+   "steps": [
+    "glute_bridge",
+    "single_leg_glute_bridge",
+    "backpack_hip_thrust"
+   ]
+  },
+  {
+   "id": "home_pull",
+   "name": "Pull",
+   "steps": [
+    "band_row",
+    "towel_door_row",
+    "inverted_row"
+   ]
+  },
+  {
+   "id": "home_core",
+   "name": "Core",
+   "steps": [
+    "dead_bug",
+    "plank",
+    "side_plank"
+   ]
+  },
+  {
+   "id": "home_balance",
+   "name": "Balance and carry",
+   "steps": [
+    "single_leg_stand",
+    "backpack_carry"
+   ]
+  },
+  {
+   "id": "cali_push",
+   "name": "Push",
+   "steps": [
+    "incline_push_up",
+    "push_up",
+    "diamond_push_up",
+    "archer_push_up",
+    "one_arm_push_up"
+   ]
+  },
+  {
+   "id": "cali_pull",
+   "name": "Pull",
+   "steps": [
+    "dead_hang",
+    "scapular_pull",
+    "negative_pull_up",
+    "band_assisted_pull_up",
+    "pull_up",
+    "chest_to_bar",
+    "muscle_up"
+   ]
+  },
+  {
+   "id": "cali_dip",
+   "name": "Dip",
+   "steps": [
+    "bench_dip",
+    "support_hold",
+    "negative_dip",
+    "dips"
+   ]
+  },
+  {
+   "id": "cali_legs",
+   "name": "Legs",
+   "steps": [
+    "bodyweight_squat",
+    "split_squat",
+    "bulgarian_split_squat",
+    "shrimp_squat",
+    "pistol_squat"
+   ]
+  },
+  {
+   "id": "cali_core",
+   "name": "Core",
+   "steps": [
+    "plank",
+    "hollow_hold",
+    "tuck_l_sit",
+    "l_sit"
+   ]
+  },
+  {
+   "id": "cali_handstand",
+   "name": "Handstand",
+   "steps": [
+    "wall_plank",
+    "wall_walk",
+    "wall_handstand",
+    "freestanding_handstand"
+   ]
+  }
+ ]
+}

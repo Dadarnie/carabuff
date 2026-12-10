@@ -1,7 +1,7 @@
 // F6: skipping is earned. A 5-min mission keeps the streak; a reason or "skip anyway" uses the token.
 import { toast } from '../feedback.js';
 import { useEffect, useState } from 'react';
-import { Btn, Kara, TopBar, Check } from '../ui.jsx';
+import { Btn, Kara, KaraHead, TopBar, Check } from '../ui.jsx';
 import Demo from './Demo.jsx';
 import { pickMissions } from '../data/missions.js';
 
@@ -13,8 +13,8 @@ export function SkipScreen({ checkin, profile, tokenLeft, firstTime, onBack, onM
     <main className="screen">
       <TopBar onBack={onBack} title="Skip today?" />
       <div className="card white row-c">
-        <Kara size={80} mood="sad" label="Kara, a bit sad" />
-        <p className="kara-line grow">{firstTime ? 'Skipping is earned here. Do a 5-minute mission instead and your streak stays.' : 'Five minutes. That’s all I ask.'}</p>
+        <KaraHead size={80} mood="sad" label="Kara, a bit sad" />
+        <p className="kara-line grow">{firstTime ? 'Do a 5-minute mission and your streak stays.' : 'Five minutes. That’s all I ask.'}</p>
       </div>
 
       <span className="label">Do a mini mission (keeps your streak)</span>
@@ -29,7 +29,7 @@ export function SkipScreen({ checkin, profile, tokenLeft, firstTime, onBack, onM
 
       <div className="card tint">
         <b>Rest counts too</b>
-        <small className="muted">Planned rest days and sharp-pain rest always count, with no token. Switch a future day to rest on your Plan.</small>
+        <small className="muted">Planned rest and pain rest always count.</small>
       </div>
 
       {reason === null ? (

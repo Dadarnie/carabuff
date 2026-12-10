@@ -25,7 +25,7 @@ export default function GymBackdrop3D({ onFail }) {
       if (cancelled || !box.current) return;
       const q = pickQuality(navigator, window.devicePixelRatio || 1);
       let renderer;
-      try { renderer = new THREE.WebGLRenderer({ antialias: q.level !== 'low' }); } catch { onFail?.(); return; }
+      try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch { onFail?.(); return; }
       const el = renderer.domElement;
       box.current.appendChild(el);
       renderer.setPixelRatio(q.pixelRatio);

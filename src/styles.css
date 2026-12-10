@@ -11,6 +11,10 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--base); color: var(--ink); font-family: Nunito, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+/* App feel: no long-press select/copy menu or image drag, except in text fields. */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img { -webkit-user-drag: none; }
 button { font-family: inherit; cursor: pointer; color: inherit; }
 button:disabled { cursor: default; }
 h1 { margin: 0; font-size: 30px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.05; }
@@ -932,3 +936,188 @@ html[data-dir] .screen > :not(.tabbar):not(.sheet-wrap):not(.reveal):not(.town-f
 .tabbar button.on:not(.plus)::after { animation: none; }
 .tabbar button.on:not(.plus)::after { display: none; } /* no horn curve over the active tab (owner) */
 .screen.with-tabs { padding-bottom: calc(140px + var(--sab)); } /* clear the taller tab bar + raised check-in plate */
+.game-tile .i3d, .itile .i3d { width: 100%; height: auto; } /* fill the tile, no spill into neighbours */
+/* Android WebView ignores paint-order on HTML text, so a thick text-stroke covers the letters.
+   Draw the outline with text-shadows instead (works everywhere). */
+.tabbar button span, .hud-badge, .hud-bar b, .pill-res, .widget b, .streak b {
+  -webkit-text-stroke: 0;
+  text-shadow: 2px 0 0 #141B3A, -2px 0 0 #141B3A, 0 2px 0 #141B3A, 0 -2px 0 #141B3A, 1.5px 1.5px 0 #141B3A, -1.5px 1.5px 0 #141B3A, 1.5px -1.5px 0 #141B3A, -1.5px -1.5px 0 #141B3A, 0 3px 0 #141B3A;
+}
+.tabbar button.on span { text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.hud-badge { text-shadow: none; } /* dark digit on volt: no outline */
+/* Shortcut rows: a 4-across grid that wraps, so 7+ buttons never squeeze together. */
+.game-row { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; row-gap: 14px; column-gap: 8px; }
+.game-label { font-size: 14px; text-align: center; line-height: 1.1; }
+.game-label { background: none !important; border: 0 !important; } /* tone-* classes add a card tint; not on labels */
+/* Shortcut buttons: 4 per row so 7+ never squeeze; icon fits inside its tile. */
+.game-row { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; gap: 14px 8px; }
+.game-tile .i3d, .itile .i3d { width: 100%; }
+.game-label { font-size: 14px; text-align: center; line-height: 1.1; }
+
+/* Achievements page: chunky tabs, light rows, gold stars, green progress bars. */
+.ach-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 16px; background: var(--card); }
+.ach-tabs button { position: relative; border: 0; border-radius: 12px; padding: 10px 4px; background: transparent; color: var(--muted); font: 800 14px Nunito, sans-serif; }
+.ach-tabs button.on { background: var(--volt); color: var(--on-volt); }
+.ach-dot { position: absolute; top: -6px; right: -2px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--reward); color: #fff; font: 900 11px/18px Nunito, sans-serif; font-style: normal; }
+.ach-list { display: grid; gap: 8px; }
+.ach-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; background: var(--card); border: 2px solid var(--line); box-shadow: var(--sh-1); }
+.ach-row.ready { border-color: var(--volt); background: linear-gradient(180deg, rgba(200,255,0,.10), var(--card)); }
+.ach-row.locked { opacity: .55; }
+.ach-row small { display: block; color: var(--muted); font-size: 13px; }
+.ach-ic { flex: none; display: grid; justify-items: center; gap: 4px; width: 52px; }
+.ach-name { display: flex; align-items: center; gap: 6px; font: 900 16px Nunito, sans-serif; color: var(--ink); }
+.ach-lv { font-style: normal; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--steel); color: var(--volt); }
+.ach-tiers { display: flex; gap: 3px; }
+.ach-tiers i { width: 12px; height: 5px; border-radius: 3px; background: var(--steel); }
+.ach-tiers i.on { background: var(--volt); }
+.ach-bar { position: relative; display: block; height: 16px; margin-top: 8px; border-radius: 8px; background: var(--steel); overflow: hidden; }
+.ach-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 8px; background: var(--volt); }
+.ach-bar em { position: relative; display: block; text-align: center; font: 800 11px/16px Nunito, sans-serif; font-style: normal; color: var(--ink); mix-blend-mode: difference; }
+.ach-reward { flex: none; text-align: right; color: var(--muted); }
+.ach-reward b { display: flex; align-items: center; gap: 4px; font-weight: 900; color: var(--ink); }
+.ach-claim { flex: none; display: grid; justify-items: center; gap: 2px; padding: 8px 12px; border-radius: 14px; border: 0; background: var(--volt); color: var(--on-volt); font: 900 14px Nunito, sans-serif; box-shadow: 0 0 16px rgba(200,255,0,.35); }
+.ach-claim b { font-size: 13px; }
+
+/* Onboarding: tappable week, tips, extra health options, Kara's 3D head. */
+.week-pick { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 6px 0; }
+.week-pick button { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: 12px; border: 2px solid #2A2F38; background: #1B1F26; color: #9AA3AE; font: inherit; }
+.week-pick button.on { background: var(--volt); color: #121418; border-color: var(--volt); }
+.week-pick small { font-weight: 900; font-size: 12px; }
+.week-pick i { font-style: normal; font-size: 18px; }
+.week-pick em { font-style: normal; font-size: 10px; font-weight: 800; }
+.tip { padding: 8px 10px; border-radius: 10px; font-size: 13px; background: #1B1F26; margin-top: 6px; }
+.tip.warn { background: rgba(255, 170, 40, .14); color: #FFD08A; }
+.tip.good { background: rgba(200, 255, 0, .1); color: #E6FF7A; }
+.extra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.choice.small { padding: 10px; }
+.choice.small b { font-size: 14px; }
+.choice.small span { font-size: 12px; }
+.kara-head { display: block; margin: 0 auto; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+/* Your plan: week strip, muscle chips, per-day Train / Rest switch. */
+.week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0 2px; }
+.week-strip span { text-align: center; padding: 6px 0; border-radius: 8px; background: #2A2F38; color: #9AA3AE; font-weight: 900; font-size: 13px; }
+.week-strip span.on { background: var(--volt); color: #121418; }
+.week-strip span.today { outline: 2px solid #fff; outline-offset: 1px; }
+.plan-row { display: flex; align-items: center; gap: 10px; }
+.muscle-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.muscle-chips i { font-style: normal; font-size: 11px; font-weight: 800; text-transform: capitalize; padding: 2px 7px; border-radius: 8px; background: rgba(200, 255, 0, .12); color: #E6FF7A; }
+.seg.mini { flex: none; }
+.seg.mini button { padding: 6px 10px; font-size: 13px; min-width: 0; }
+.choice.small.on { background: rgba(200, 255, 0, .1); }
+.choice.small.on b { color: #E6FF7A; } .choice.small.on span { color: #C9D0D8; }
+/* GPS cardio: map, live stats, share card. */
+.gps-start { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; }
+.gps-map { height: 46vh; border-radius: 20px; overflow: hidden; border: 2px solid var(--line); background: var(--card); }
+.gps-map.hide { display: none; }
+.gps-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; margin: 12px 0; }
+.gps-stats span { display: grid; background: var(--card); border-radius: 16px; padding: 10px 4px; }
+.gps-stats small { color: var(--muted); font-weight: 800; font-size: 12px; }
+.gps-stats b { font: 900 28px Nunito, sans-serif; color: var(--ink); }
+.gps-stats em { font-style: normal; color: var(--muted); font-size: 12px; }
+.gps-card { border-radius: 20px; overflow: hidden; }
+.gps-card.clear { background: repeating-conic-gradient(#2A2F38 0 25%, #1F232A 0 50%) 0 0 / 28px 28px; }
+.gps-card canvas { display: block; width: 100%; height: auto; }
+.gps-bg { margin: 10px auto 0; width: max-content; }
+.gps .bottom .btn { flex: 1; }
+.center { text-align: center; display: block; }
+.gps .bottom { display: flex; flex-direction: row; gap: 10px; }
+/* Workout logging (Hevy-style ideas, Carabuff look): live totals, previous column, done rows, rest bar. */
+.live-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px; border-radius: 16px; background: var(--card); margin: 6px 0; }
+.live-bar span { display: grid; }
+.live-bar small { color: var(--muted); font-size: 12px; font-weight: 800; }
+.live-bar b { font: 900 18px Nunito, sans-serif; }
+.volt { color: var(--volt); }
+.cap { text-transform: capitalize; }
+.set-row .prev { width: 52px; flex: none; color: var(--muted); font-size: 12px; font-weight: 700; text-align: center; }
+.set-row.done { outline: 0; background: linear-gradient(90deg, rgba(200,255,0,.22), rgba(200,255,0,.08)); }
+.set-row.ramp .set-n { color: var(--reward); }
+.rest-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; justify-items: center; gap: 6px; padding: 0 16px calc(14px + var(--sab)); background: #171A20; border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgba(0,0,0,.5); }
+.rest-progress { justify-self: stretch; height: 4px; margin: 0 -16px 6px; background: var(--steel); }
+.rest-progress i { display: block; height: 100%; background: var(--volt); transition: width 1s linear; }
+.rest-bar .rest-time { font: 900 48px Nunito, sans-serif; line-height: 1; }
+.rest-bar .row2 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; width: 100%; }
+.full-over { position: fixed; inset: 0; z-index: 30; background: var(--base); overflow-y: auto; }
+.ach-tabs.three { grid-template-columns: repeat(3, 1fr); }
+.ex-hero { justify-items: center; text-align: center; }
+.mini-select { width: auto; padding: 6px 10px; font-size: 13px; }
+.pill-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.pill-scroll .pill { flex: none; }
+.rec-row { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.rec-row:last-child { border: 0; }
+.hist-set { gap: 10px; padding: 4px 0; }
+.set-col { display: grid; justify-items: center; flex: none; width: 46px; gap: 2px; }
+.set-row .prev { width: auto; font-size: 10px; line-height: 1.1; white-space: nowrap; }
+.rest-bar .rest-time { margin: 0; font-size: 44px; position: static; }
+.rest-bar > small { margin-top: 2px; }
+.rest-bar .rest-time { height: auto; }
+.set-row { gap: 6px; }
+.set-row .stepper { min-width: 0; }
+.set-row .stepper button { width: 32px; flex: none; }
+.set-row .stepper b { font-size: 15px; overflow: hidden; text-overflow: clip; }
+.screen:has(.rest-bar) { padding-bottom: 220px; }
+/* Declutter: training tools as one compact row. */
+.tool-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
+.tool-grid .tool { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 10px 4px; min-height: 0; }
+.tool-grid .tool b { font-size: 12px; line-height: 1.15; }
+.small-details { font-size: 13px; } .small-details summary { font-weight: 800; color: var(--ink); cursor: pointer; }
+
+/* Concentric corners: inner radius = outer radius − border − padding (so nested shapes share a centre). */
+:root { --r-card: 24px; --r-row: 22px; --pad-row: 8px; }
+.plan-row { border-radius: var(--r-row); padding: var(--pad-row) 10px var(--pad-row) var(--pad-row); }
+.plan-row .badge { border-radius: calc(var(--r-row) - 3px - var(--pad-row)); }               /* 11px */
+.plan-row .seg { border-radius: calc(var(--r-row) - 3px - var(--pad-row)); }                 /* 11px */
+.plan-row .seg button { border-radius: calc(var(--r-row) - 3px - var(--pad-row) - 3px); }    /* 8px */
+.plan-row .chip { border-radius: calc(var(--r-row) - 3px - var(--pad-row)); }
+.set-row { border-radius: 20px; padding: 6px; }
+.set-row .stepper, .set-row .tick-btn { border-radius: 14px; }                               /* 20 − 6 */
+.card .tip, .card .week-pick button, .card .field, .card .stepper { border-radius: calc(var(--r-card) - 14px); } /* 10px */
+.card .seg { border-radius: 12px; } .card .seg button { border-radius: 9px; }
+.ach-tabs { border-radius: 18px; padding: 4px; } .ach-tabs button { border-radius: 14px; }  /* 18 − 4 */
+.ach-row { border-radius: 20px; } .ach-row .ach-claim { border-radius: 10px; }
+.live-bar, .gps-stats span { border-radius: 18px; }
+.tool-grid .tool { border-radius: 20px; } .tool-grid .tool .icon-tile, .tool-grid .tool img { border-radius: 12px; }
+
+/* Squircles (smooth, Apple-style corners) where the browser supports them; plain rounds elsewhere. */
+@supports (corner-shape: squircle) {
+  .card, .plan-row, .badge, .set-row, .stepper, .tick-btn, .choice, .choice-tile, .tool, .field, .tip,
+  .ach-row, .ach-tabs, .ach-tabs button, .live-bar, .gps-stats span, .gps-map, .gps-card, .week-pick button,
+  .plan-row .seg, .plan-row .seg button, .card .seg, .card .seg button, .ach-claim, .sheet, .round {
+    corner-shape: squircle;
+  }
+  /* A squircle at the same radius looks tighter, so bump the big containers a little. */
+  :root { --r-row: 26px; }
+}
+
+/* Check-in: one option style for mood, energy and pain. */
+.checkin .grid5, .checkin .grid3, .checkin .grid2 { gap: 8px; }
+.checkin .face, .checkin .choice-tile {
+  min-height: 76px; padding: 10px 4px; gap: 6px; border-radius: 14px; corner-shape: squircle;
+  border: 2px solid var(--line); background: var(--base); transform: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.checkin .face svg, .checkin .choice-tile svg, .checkin .choice-tile img { width: 32px; height: 32px; }
+.checkin .face b, .checkin .choice-tile b { font-size: 13px; font-weight: 900; color: var(--ink); line-height: 1.15; text-align: center; }
+.checkin .face.on, .checkin .choice-tile.on { border-color: var(--volt); background: rgba(200, 255, 0, 0.10); transform: none; }
+.checkin .face.on b, .checkin .choice-tile.on b { color: var(--volt); }
+.checkin .choice-tile.on.warn { border-color: var(--warn); background: rgba(255, 120, 80, 0.10); }
+.checkin .choice-tile.on.warn b { color: var(--warn); }
+.warm-row { padding: 6px 12px 6px 6px; gap: 10px; }
+.warm-demo { border: 0; padding: 0; background: none; flex-shrink: 0; }
+.warm-demo .mini-demo { border-radius: 12px; }
+.warm-tick { flex: 1; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; color: inherit; text-align: left; font: inherit; min-height: 52px; }
+.warm-tick .grow { display: grid; }
+.warm-timer { flex-shrink: 0; order: 3; display: grid; justify-items: center; min-width: 58px; padding: 6px 8px; border: 2px solid var(--line); border-radius: 12px; background: var(--base); color: var(--ink); font: 900 15px Nunito, sans-serif; font-variant-numeric: tabular-nums; }
+.warm-timer small { font-size: 10px; color: var(--muted); }
+.warm-timer.on { border-color: var(--volt); color: var(--volt); }
+.warm-row .warm-tick { order: 2; }
+.sheet .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.demo-wait { width: 100%; aspect-ratio: 1; border-radius: var(--r-row, 16px); background: var(--card); }
+
+/* Home side buttons: stand-alone game icons (no pill), thick outline + drop shadow, count on top like a badge. */
+.dash-side .widget { flex-direction: column; width: 62px; min-height: 0; padding: 0; gap: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; position: relative; transition: transform .12s; }
+.dash-side .widget:active { transform: scale(.9); }
+.dash-side .widget .w3d { width: 58px; height: 58px; margin: 0;
+  filter:
+          drop-shadow(2px 0 0 #141B3A) drop-shadow(-2px 0 0 #141B3A) drop-shadow(0 2px 0 #141B3A) drop-shadow(0 -2px 0 #141B3A) drop-shadow(0 4px 3px rgba(0,0,0,.5)); }
+.dash-side .widget b { margin-top: -14px; font-size: 16px; color: #fff; -webkit-text-stroke: 4px #141B3A; paint-order: stroke fill; z-index: 1; }
+.dash-side .widget small { display: block; margin-top: -2px; font: 11px 'Lilita One', Nunito, sans-serif; color: #fff; -webkit-text-stroke: 3px #141B3A; paint-order: stroke fill; letter-spacing: .3px; text-transform: uppercase; }

@@ -1,0 +1,356 @@
+{
+ "gentleDay": {
+  "name": "Gentle full body",
+  "items": [
+   {
+    "id": "chair_sit_to_stand",
+    "sets": 1
+   },
+   {
+    "id": "wall_push_up",
+    "sets": 1
+   },
+   {
+    "id": "band_row",
+    "sets": 1
+   },
+   {
+    "id": "band_overhead_press",
+    "sets": 1
+   },
+   {
+    "id": "heel_raise",
+    "sets": 1
+   },
+   {
+    "id": "single_leg_stand",
+    "sets": 1
+   }
+  ]
+ },
+ "days": {
+  "full_a": {
+   "name": "Full body A",
+   "title": "Full body",
+   "items": [
+    {
+     "id": "back_squat",
+     "sets": 3
+    },
+    {
+     "id": "bench_press",
+     "sets": 3
+    },
+    {
+     "id": "barbell_row",
+     "sets": 3
+    },
+    {
+     "id": "overhead_press",
+     "sets": 3
+    },
+    {
+     "id": "romanian_deadlift",
+     "sets": 2
+    },
+    {
+     "id": "db_curl",
+     "sets": 2
+    }
+   ]
+  },
+  "full_b": {
+   "name": "Full body B",
+   "title": "Full body",
+   "items": [
+    {
+     "id": "leg_press",
+     "sets": 3
+    },
+    {
+     "id": "db_bench_neutral",
+     "sets": 3
+    },
+    {
+     "id": "lat_pulldown",
+     "sets": 3
+    },
+    {
+     "id": "lateral_raise",
+     "sets": 3
+    },
+    {
+     "id": "hip_thrust",
+     "sets": 3
+    },
+    {
+     "id": "triceps_pushdown",
+     "sets": 2
+    }
+   ]
+  },
+  "upper_a": {
+   "name": "Upper A",
+   "title": "Upper day",
+   "items": [
+    {
+     "id": "bench_press",
+     "sets": 4
+    },
+    {
+     "id": "barbell_row",
+     "sets": 3
+    },
+    {
+     "id": "overhead_press",
+     "sets": 3
+    },
+    {
+     "id": "lat_pulldown",
+     "sets": 3
+    },
+    {
+     "id": "db_curl",
+     "sets": 2
+    }
+   ]
+  },
+  "upper_b": {
+   "name": "Upper B",
+   "title": "Upper day",
+   "items": [
+    {
+     "id": "db_bench_neutral",
+     "sets": 3
+    },
+    {
+     "id": "seated_cable_row",
+     "sets": 3
+    },
+    {
+     "id": "landmine_press",
+     "sets": 3
+    },
+    {
+     "id": "chest_press_machine",
+     "sets": 3
+    },
+    {
+     "id": "lateral_raise",
+     "sets": 3
+    },
+    {
+     "id": "triceps_pushdown",
+     "sets": 2
+    }
+   ]
+  },
+  "lower_a": {
+   "name": "Lower A",
+   "title": "Leg day",
+   "items": [
+    {
+     "id": "back_squat",
+     "sets": 3
+    },
+    {
+     "id": "romanian_deadlift",
+     "sets": 3
+    },
+    {
+     "id": "leg_press",
+     "sets": 2
+    },
+    {
+     "id": "leg_curl",
+     "sets": 2
+    },
+    {
+     "id": "heel_raise",
+     "sets": 2
+    }
+   ]
+  },
+  "lower_b": {
+   "name": "Lower B",
+   "title": "Leg day",
+   "items": [
+    {
+     "id": "deadlift",
+     "sets": 3
+    },
+    {
+     "id": "leg_press",
+     "sets": 2
+    },
+    {
+     "id": "hip_thrust",
+     "sets": 3
+    },
+    {
+     "id": "lunge",
+     "sets": 2
+    },
+    {
+     "id": "single_leg_heel_raise",
+     "sets": 2
+    }
+   ]
+  },
+  "push": {
+   "name": "Push",
+   "title": "Push day",
+   "items": [
+    {
+     "id": "bench_press",
+     "sets": 4
+    },
+    {
+     "id": "overhead_press",
+     "sets": 3
+    },
+    {
+     "id": "db_bench_neutral",
+     "sets": 3
+    },
+    {
+     "id": "lateral_raise",
+     "sets": 3
+    },
+    {
+     "id": "triceps_pushdown",
+     "sets": 3
+    }
+   ]
+  },
+  "pull": {
+   "name": "Pull",
+   "title": "Pull day",
+   "items": [
+    {
+     "id": "barbell_row",
+     "sets": 3
+    },
+    {
+     "id": "lat_pulldown",
+     "sets": 3
+    },
+    {
+     "id": "seated_cable_row",
+     "sets": 3
+    },
+    {
+     "id": "chest_supported_row",
+     "sets": 2
+    },
+    {
+     "id": "db_curl",
+     "sets": 2
+    }
+   ]
+  },
+  "legs": {
+   "name": "Legs",
+   "title": "Leg day",
+   "items": [
+    {
+     "id": "back_squat",
+     "sets": 3
+    },
+    {
+     "id": "romanian_deadlift",
+     "sets": 2
+    },
+    {
+     "id": "leg_press",
+     "sets": 2
+    },
+    {
+     "id": "leg_curl",
+     "sets": 2
+    },
+    {
+     "id": "heel_raise",
+     "sets": 2
+    }
+   ]
+  }
+ },
+ "splits": {
+  "2": {
+   "name": "Full body, 2 days",
+   "slots": [
+    0,
+    3
+   ],
+   "days": [
+    "full_a",
+    "full_b"
+   ]
+  },
+  "3": {
+   "name": "Full body, 3 days",
+   "slots": [
+    0,
+    2,
+    4
+   ],
+   "days": [
+    "full_a",
+    "full_b",
+    "full_a"
+   ]
+  },
+  "4": {
+   "name": "Upper / lower, 4 days",
+   "slots": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "days": [
+    "upper_a",
+    "lower_a",
+    "upper_b",
+    "lower_b"
+   ]
+  },
+  "5": {
+   "name": "Push / pull / legs + upper / lower",
+   "slots": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "days": [
+    "push",
+    "pull",
+    "legs",
+    "upper_a",
+    "lower_b"
+   ]
+  },
+  "6": {
+   "name": "Push / pull / legs, 6 days",
+   "slots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "days": [
+    "push",
+    "pull",
+    "legs",
+    "push",
+    "pull",
+    "legs"
+   ]
+  }
+ }
+}

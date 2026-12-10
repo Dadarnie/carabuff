@@ -1,4 +1,5 @@
 # Carabuff: Gym App Plan
+> v2 direction (2026-12-09): Carabuff becomes a base-building game in Unity where workouts fuel resources. See `game-plan.md`.
 
 Date: 2026-11-22. Research backing: `gym-app-research.md`.
 

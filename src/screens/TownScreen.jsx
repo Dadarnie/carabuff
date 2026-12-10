@@ -4,7 +4,7 @@
 // G4 (layer 2): "Edit town" to move buildings and place decorations, and the Protein shop for outfits and decor (coins).
 import { Icon, IconTile, GameButton } from '../icons.jsx';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Btn, Kara, Hud, Sheet } from '../ui.jsx';
+import { Btn, Kara, KaraHead, Hud, Sheet } from '../ui.jsx';
 import { OUTFITS, DECOR_SHOP, owns, unplaced } from '../engine/shop.js';
 import { DECOR } from '../engine/quests.js';
 import { Avatar2D, MuscleBars } from './Avatar2D.jsx';
@@ -54,17 +54,16 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
   if (!avatar) {
     return (
       <main className="screen center-col">
-        <Kara size={140} mood="cheering" label="Kara, your coach" />
+        <KaraHead size={150} label="Kara, your coach" />
         <h1>Who’s training?</h1>
-        <p className="sub">Pick your avatar. Kara is your coach. Your body grows from your real workouts.</p>
+        <p className="sub">Your body grows with your workouts.</p>
         <div className="grid2 avatar-pick">
           {['man', 'woman'].map((a) => (
             <button key={a} type="button" className="choice center-choice" onClick={() => onPickAvatar(a)}>
-              <Avatar2D sizes={sizes} avatar={a} size={80} /><b>{a === 'man' ? 'Man' : 'Woman'}</b>
+              <img src={import.meta.env.BASE_URL + 'avatars/' + a + '.png'} width={120} height={120} alt="" draggable="false" /><b>{a === 'man' ? 'Man' : 'Woman'}</b>
             </button>
           ))}
         </div>
-        <small className="muted">You can change this later in Settings.</small>
       </main>
     );
   }
@@ -114,7 +113,7 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
         <small className="muted">{sel?.building ? `Tap a free tile to move the ${t.list.find((x) => x.id === sel.building)?.name}.` : sel?.kind ? `Tap a free tile to place the ${DECOR_NAME[sel.kind].toLowerCase()}.` : sel?.decor != null ? 'Tap a free tile to move it, or put it away.' : 'Tap a building to move it, or pick a decoration below.'}</small>
         {sel?.decor != null && <button type="button" className="link" onClick={() => { onRemoveDecor(sel.decor); setSel(null); }}>Put it away</button>}
         <div className="row-c wrap">
-          {inventory.length === 0 && <small className="muted">No decorations yet. Weekly chests and the Protein shop have them.</small>}
+          {inventory.length === 0 && <small className="muted">No decorations yet.</small>}
           {[...new Set(inventory)].map((k) => <button key={k} type="button" className={'pill' + (sel?.kind === k ? ' on' : '')} onClick={() => setSel({ kind: k })}><Icon name={DECOR_ICON[k]} size={16} /> {DECOR_NAME[k]} ×{inventory.filter((x) => x === k).length}</button>)}
         </div>
       </div>}
@@ -149,18 +148,18 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
       {chest && <div className={'card tight chest' + (chest.ready ? ' ready' : '')}>
         <div className="row-sb"><b className="row-c"><Icon name="chest" size={22} /> Weekly chest</b><small>{chest.opened ? 'Opened this week' : `${Math.min(chest.good, chest.need)}/${chest.need} good days`}</small></div>
         {!chest.opened && <span className="xp-bar"><i style={{ width: `${Math.min(100, (chest.good / chest.need) * 100)}%` }} /></span>}
-        {chest.ready ? <Btn kind="lime" onClick={onChest}>Open your chest</Btn> : !chest.opened && <small className="muted">Training, a mission or a planned rest day each count. A new chest every Monday.</small>}
+        {chest.ready ? <Btn kind="lime" onClick={onChest}>Open your chest</Btn> : !chest.opened && <small className="muted">New chest every Monday.</small>}
       </div>}
       <div className="card white">
         <div className="row-c"><Avatar2D sizes={sizes} avatar={avatar} size={64} /><div className="grow"><b>Your muscles</b><small className="muted">{weak ? `Kara: your ${weak} could use some love.` : 'Kara: nicely balanced. Keep showing up.'}</small></div></div>
         <MuscleBars sizes={sizes} />
-        <small className="muted">From your real sets in the last 4 weeks. A break never drops you below half your best.</small>
+        <small className="muted">From your last 4 weeks of sets.</small>
       </div>
       {ready
         ? <Btn onClick={() => { onBuild(ready.id); setPickedId(null); }}>Build next: {ready.name}{ready.lvl ? ` (level ${ready.lvl + 1})` : ''} · <Icon name="sweat" size={18} /> {cost(ready.id, ready.lvl + 1)}</Btn>
         : <Btn onClick={onTrain}>{doneToday ? 'Done today. See you tomorrow' : 'Go train to earn Sweat'}</Btn>}
       {shop && <Sheet title="Protein shop" onClose={() => setShop(false)}>
-        <div className="row-sb"><small className="muted">Coins only. Cosmetic, never pay-to-win.</small><span className="pill-res"><Icon name="coin" size={18} line="#FFFFFF" /> {purse.coins}</span></div>
+        <div className="row-sb"><small className="muted">Coins only. Looks, not power.</small><span className="pill-res"><Icon name="coin" size={18} line="#FFFFFF" /> {purse.coins}</span></div>
         {Object.entries(OUTFITS).map(([slot, list]) => (
           <div key={slot} className="stack tight">
             <span className="label">{{ shirt: 'Shirt', shorts: 'Shorts', band: 'Headband' }[slot]}</span>

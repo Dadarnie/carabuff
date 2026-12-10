@@ -3,6 +3,7 @@
 // (db.game), so export → import restores the same town. One builder, like a first Clash base.
 import { XP, prEvents, honestRests } from './xp.js';
 import { bonusCoins } from './quests.js';
+import { achievementCoins } from './achievements.js';
 
 export const HQ = 'gym';
 export const HQ_MAX = 6;    // base grows 12 → 32 tiles per side
@@ -17,7 +18,7 @@ export const baseSize = (hq) => Math.min(32, 12 + 4 * (Math.max(1, hq) - 1));
 
 export function earned(db, today) {
   const sweat = (db.sessions || []).length * XP.session + (db.missions || []).length * XP.mission + new Set((db.cardio || []).map((c) => c.date)).size * XP.cardio + prEvents(db.sessions || []).length * XP.pr;
-  const coins = new Set((db.checkins || []).map((c) => c.date)).size * COIN.checkin + honestRests(db, today) * COIN.honestRest + bonusCoins(db); // G3: quests and weekly chests
+  const coins = new Set((db.checkins || []).map((c) => c.date)).size * COIN.checkin + honestRests(db, today) * COIN.honestRest + bonusCoins(db) + achievementCoins(db); // G3: quests and weekly chests
   return { sweat, coins };
 }
 

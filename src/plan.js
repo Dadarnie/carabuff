@@ -17,10 +17,11 @@ export function buildPlan(profile) {
   const style = mainStyle(profile);
   if (style === 'gym') {
     const s = SPLITS[n];
-    return { style, name: s.name, week: WEEKDAYS.map((_, i) => (s.slots.includes(i) ? s.days[s.slots.indexOf(i)] : null)) };
+    const slots = profile.slots?.length === n ? profile.slots : s.slots; // days the user picked in onboarding
+    return { style, name: s.name, week: WEEKDAYS.map((_, i) => (slots.includes(i) ? s.days[slots.indexOf(i)] : null)) };
   }
   // Home, calisthenics and gentle are full body: at most 3 days with a rest day between (F23).
-  const slots = SPLITS[Math.min(n, 3)].slots;
+  const slots = profile.slots?.length && profile.slots.length <= 3 ? profile.slots : SPLITS[Math.min(n, 3)].slots;
   const key = style;
   const name = { home: 'Home basics, full body', cali: 'Calisthenics, full body', gentle: 'Gentle full body' }[style] + `, ${slots.length} days`;
   return { style, name, week: WEEKDAYS.map((_, i) => (slots.includes(i) ? key : null)) };

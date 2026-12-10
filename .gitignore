@@ -22,3 +22,9 @@ Thumbs.db
 graphify-out/cache/
 graphify-out/.graphify_python
 graphify-out/.graphify_root
+
+# copied from node_modules by scripts/copy-mediapipe.mjs
+public/mediapipe/wasm/
+
+# Blender auto-backups
+*.blend1

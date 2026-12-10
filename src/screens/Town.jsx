@@ -21,7 +21,7 @@ export default function Town({ t, onBack }) {
     <main className="screen">
       <TopBar onBack={onBack} title="Your town" />
       <h1>{t.built} of {t.list.length} built</h1>
-      <p className="sub">Show up and it grows. Levels and streaks unlock new places.</p>
+      <p className="sub">Show up and it grows.</p>
       <svg viewBox="0 0 360 260" className="town" role="img" aria-label={`Town with ${t.built} buildings: ${t.list.filter((b) => b.open).map((b) => b.name).join(', ')}`}>
         <rect width="360" height="260" rx="24" fill="#E3F6CF" />
         <path d="M0 236 Q90 214 180 228 T360 222 V260 H0Z" fill="#BDE594" />

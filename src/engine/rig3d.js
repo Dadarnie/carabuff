@@ -68,7 +68,7 @@ export function pickQuality(nav = typeof navigator !== 'undefined' ? navigator :
   const mem = nav.deviceMemory || 4;
   if (cores >= 8 && mem >= 6) return { level: 'high', shadows: true, pixelRatio: Math.min(dpr, 2) };
   if (cores >= 4 && mem >= 3) return { level: 'mid', shadows: true, pixelRatio: Math.min(dpr, 1.5) };
-  return { level: 'low', shadows: false, pixelRatio: 1 };
+  return { level: 'low', shadows: false, pixelRatio: Math.min(dpr, 1.5) }; // 1 looked pixelated on 400+ dpi phones
 }
 
 // Highlight what the exercise works, in 2D and 3D: 'main' for the target muscle, 'helper' for secondary ones.

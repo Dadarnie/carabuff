@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="Carabuff.Engine.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Carabuff.Engine.Tests.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+</Solution>

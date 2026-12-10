@@ -1,0 +1,2457 @@
+{
+ "items": [
+  {
+   "id": "back_squat",
+   "name": "Back squat",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [
+    "knee",
+    "back"
+   ],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "barbell",
+   "swaps": [
+    "leg_press",
+    "glute_bridge"
+   ],
+   "progression": "linear",
+   "repRange": [
+    5,
+    8
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 150,
+   "easier": "leg_press",
+   "harder": null,
+   "how": [
+    "Bar on your upper back, feet shoulder-width.",
+    "Sit down and back until thighs are level.",
+    "Drive up through your whole foot."
+   ],
+   "cues": [
+    "Chest up, brace before each rep.",
+    "Knees track over your toes."
+   ],
+   "mistake": "Heels lifting off the floor."
+  },
+  {
+   "id": "leg_press",
+   "name": "Leg press",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [
+    "knee"
+   ],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "machine",
+   "swaps": [
+    "glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "bodyweight_squat",
+   "harder": "back_squat",
+   "how": [
+    "Sit back, feet mid-platform, shoulder-width.",
+    "Lower until knees reach about 90°.",
+    "Push back up without locking your knees."
+   ],
+   "cues": [
+    "Lower back stays on the pad.",
+    "Slow on the way down."
+   ],
+   "mistake": "Bouncing at the bottom."
+  },
+  {
+   "id": "lunge",
+   "name": "Lunge",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [
+    "knee"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "split_squat",
+   "harder": "bulgarian_split_squat",
+   "how": [
+    "Stand tall, step one foot forward.",
+    "Lower until the back knee nearly touches.",
+    "Push off the front foot back to standing."
+   ],
+   "cues": [
+    "Torso upright.",
+    "Front knee over the ankle."
+   ],
+   "mistake": "Steps that are too short."
+  },
+  {
+   "id": "romanian_deadlift",
+   "name": "Romanian deadlift",
+   "muscle": "legs",
+   "secondary": [
+    "back"
+   ],
+   "stresses": [
+    "back"
+   ],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "barbell",
+   "swaps": [
+    "hip_thrust",
+    "leg_curl",
+    "backpack_hip_thrust"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "hip_thrust",
+   "harder": null,
+   "how": [
+    "Hold the bar at your hips, knees soft.",
+    "Push your hips back, bar close to your legs.",
+    "Stop at mid-shin, squeeze glutes to stand."
+   ],
+   "cues": [
+    "Flat back the whole way.",
+    "Feel the stretch in your hamstrings."
+   ],
+   "mistake": "Rounding the lower back."
+  },
+  {
+   "id": "hip_thrust",
+   "name": "Hip thrust",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "barbell",
+   "swaps": [
+    "glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "glute_bridge",
+   "harder": null,
+   "how": [
+    "Upper back on a bench, bar over your hips.",
+    "Drive your hips up until your body is flat.",
+    "Pause, then lower slowly."
+   ],
+   "cues": [
+    "Chin tucked.",
+    "Push through your heels."
+   ],
+   "mistake": "Arching the lower back at the top."
+  },
+  {
+   "id": "glute_bridge",
+   "name": "Glute bridge",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [],
+   "level": "gentle",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": "single_leg_glute_bridge",
+   "how": [
+    "Lie on your back, knees bent, feet flat.",
+    "Squeeze your glutes and lift your hips.",
+    "Hold a second, lower slowly."
+   ],
+   "cues": [
+    "Ribs down.",
+    "Push through your heels."
+   ],
+   "mistake": "Lifting with the lower back."
+  },
+  {
+   "id": "single_leg_glute_bridge",
+   "name": "Single-leg glute bridge",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Bridge position, one leg straight up.",
+    "Lift your hips with the planted leg.",
+    "Lower slowly, switch sides after the set."
+   ],
+   "cues": [
+    "Hips stay level.",
+    "Slow and controlled."
+   ],
+   "mistake": "Letting one hip drop."
+  },
+  {
+   "id": "backpack_hip_thrust",
+   "name": "Backpack hip thrust",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "backpack",
+   "swaps": [
+    "glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 75,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Upper back on a couch, loaded backpack on your hips.",
+    "Drive your hips up until your body is flat.",
+    "Pause, then lower slowly."
+   ],
+   "cues": [
+    "Chin tucked.",
+    "Hold the bag steady."
+   ],
+   "mistake": "Arching the lower back at the top."
+  },
+  {
+   "id": "leg_curl",
+   "name": "Leg curl",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "machine",
+   "swaps": [
+    "glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": "glute_bridge",
+   "harder": null,
+   "how": [
+    "Set the pad just above your heels.",
+    "Curl your heels toward your glutes.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Hips stay on the pad.",
+    "Full range."
+   ],
+   "mistake": "Swinging the weight."
+  },
+  {
+   "id": "heel_raise",
+   "name": "Heel raise",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [],
+   "level": "gentle",
+   "place": [
+    "gym",
+    "home",
+    "chair"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": "single_leg_heel_raise",
+   "how": [
+    "Stand tall, hold a wall or chair.",
+    "Rise onto your toes.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Pause at the top.",
+    "Weight over the big toe."
+   ],
+   "mistake": "Bouncing fast."
+  },
+  {
+   "id": "single_leg_heel_raise",
+   "name": "Single-leg heel raise",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": "heel_raise",
+   "harder": null,
+   "how": [
+    "Stand on one foot on a step edge, hold the wall.",
+    "Rise as high as you can.",
+    "Lower below the step, switch sides."
+   ],
+   "cues": [
+    "Full range.",
+    "Slow on the way down."
+   ],
+   "mistake": "Bending the knee to cheat."
+  },
+  {
+   "id": "chair_sit_to_stand",
+   "name": "Chair sit-to-stand",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [],
+   "level": "gentle",
+   "place": [
+    "gym",
+    "home",
+    "chair"
+   ],
+   "equipment": "chair",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Sit on the front half of a chair, feet flat.",
+    "Lean forward and stand up.",
+    "Sit back down slowly."
+   ],
+   "cues": [
+    "Use your hands only if needed.",
+    "Knees over your toes."
+   ],
+   "mistake": "Dropping into the chair."
+  },
+  {
+   "id": "bodyweight_squat",
+   "name": "Bodyweight squat",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [
+    "knee"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    10,
+    20
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Feet shoulder-width, arms forward.",
+    "Sit down and back until thighs are level.",
+    "Stand up tall."
+   ],
+   "cues": [
+    "Chest up.",
+    "Knees follow your toes."
+   ],
+   "mistake": "Heels lifting."
+  },
+  {
+   "id": "split_squat",
+   "name": "Split squat",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [
+    "knee"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Stand in a long stride.",
+    "Drop the back knee toward the floor.",
+    "Push back up, both feet stay put."
+   ],
+   "cues": [
+    "Torso upright.",
+    "Front heel down."
+   ],
+   "mistake": "Front knee caving in."
+  },
+  {
+   "id": "bulgarian_split_squat",
+   "name": "Bulgarian split squat",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [
+    "knee"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "single_leg_glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 75,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Back foot on a chair, front foot forward.",
+    "Lower until the front thigh is level.",
+    "Drive up through the front heel."
+   ],
+   "cues": [
+    "Most weight on the front leg.",
+    "Slow down, fast up."
+   ],
+   "mistake": "Standing too close to the chair."
+  },
+  {
+   "id": "shrimp_squat",
+   "name": "Shrimp squat",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [
+    "knee"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "single_leg_glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    5,
+    8
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Stand on one leg, hold the other foot behind you.",
+    "Lower until the back knee touches the floor.",
+    "Stand back up."
+   ],
+   "cues": [
+    "Lean forward to balance.",
+    "Control the bottom."
+   ],
+   "mistake": "Dropping hard onto the knee."
+  },
+  {
+   "id": "pistol_squat",
+   "name": "Pistol squat",
+   "muscle": "legs",
+   "secondary": [],
+   "stresses": [
+    "knee"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "single_leg_glute_bridge"
+   ],
+   "progression": "double",
+   "repRange": [
+    3,
+    8
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Stand on one leg, other leg straight ahead.",
+    "Squat all the way down.",
+    "Stand up without touching down."
+   ],
+   "cues": [
+    "Arms forward to balance.",
+    "Heel stays down."
+   ],
+   "mistake": "Knee caving in."
+  },
+  {
+   "id": "deadlift",
+   "name": "Deadlift",
+   "muscle": "back",
+   "secondary": [
+    "legs"
+   ],
+   "stresses": [
+    "back"
+   ],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "barbell",
+   "swaps": [
+    "chest_supported_row",
+    "hip_thrust"
+   ],
+   "progression": "linear",
+   "repRange": [
+    3,
+    5
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 180,
+   "easier": "romanian_deadlift",
+   "harder": null,
+   "how": [
+    "Feet hip-width, bar over mid-foot.",
+    "Grip, flatten your back, push the floor away.",
+    "Stand tall, lower with control."
+   ],
+   "cues": [
+    "Bar stays close.",
+    "Brace hard first."
+   ],
+   "mistake": "Rounding the back off the floor."
+  },
+  {
+   "id": "barbell_row",
+   "name": "Bent-over row",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "back"
+   ],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "barbell",
+   "swaps": [
+    "chest_supported_row",
+    "seated_cable_row"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "chest_supported_row",
+   "harder": null,
+   "how": [
+    "Hinge forward, flat back, bar hanging.",
+    "Pull the bar to your lower ribs.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Elbows back, not out.",
+    "Torso stays still."
+   ],
+   "mistake": "Standing up as you pull."
+  },
+  {
+   "id": "chest_supported_row",
+   "name": "Chest-supported row",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "dumbbell",
+   "swaps": [
+    "band_row"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "band_row",
+   "harder": "barbell_row",
+   "how": [
+    "Lie face down on an incline bench.",
+    "Row the dumbbells to your ribs.",
+    "Lower with control."
+   ],
+   "cues": [
+    "Squeeze shoulder blades.",
+    "Chest stays on the pad."
+   ],
+   "mistake": "Shrugging up."
+  },
+  {
+   "id": "lat_pulldown",
+   "name": "Lat pulldown",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "machine",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "band_row",
+   "harder": "pull_up",
+   "how": [
+    "Grip a bit wider than shoulders.",
+    "Pull the bar to your upper chest.",
+    "Let it rise slowly."
+   ],
+   "cues": [
+    "Chest up.",
+    "Elbows down to your sides."
+   ],
+   "mistake": "Leaning far back."
+  },
+  {
+   "id": "seated_cable_row",
+   "name": "Seated cable row",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "machine",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "band_row",
+   "harder": "barbell_row",
+   "how": [
+    "Sit tall, knees soft, hold the handle.",
+    "Pull to your belly.",
+    "Return slowly with straight arms."
+   ],
+   "cues": [
+    "Shoulders down.",
+    "No rocking."
+   ],
+   "mistake": "Rounding forward on the return."
+  },
+  {
+   "id": "band_row",
+   "name": "Band row",
+   "muscle": "back",
+   "secondary": [],
+   "stresses": [],
+   "level": "gentle",
+   "place": [
+    "gym",
+    "home",
+    "chair"
+   ],
+   "equipment": "band",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": "towel_door_row",
+   "how": [
+    "Loop a band around a post or your feet.",
+    "Pull your elbows back.",
+    "Return slowly."
+   ],
+   "cues": [
+    "Sit or stand tall.",
+    "Squeeze shoulder blades."
+   ],
+   "mistake": "Shrugging the shoulders."
+  },
+  {
+   "id": "towel_door_row",
+   "name": "Towel door row",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "towel",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Shut a towel in a locked door, hold both ends.",
+    "Lean back, arms straight.",
+    "Pull your chest to the door."
+   ],
+   "cues": [
+    "Body in one line.",
+    "Walk feet forward to make it harder."
+   ],
+   "mistake": "Using an unlocked door."
+  },
+  {
+   "id": "inverted_row",
+   "name": "Table row",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "table",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Lie under a sturdy table, grip the edge.",
+    "Pull your chest up to it.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Body straight like a plank.",
+    "Elbows close."
+   ],
+   "mistake": "Hips sagging."
+  },
+  {
+   "id": "dead_hang",
+   "name": "Dead hang",
+   "muscle": "back",
+   "secondary": [],
+   "stresses": [
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bar",
+   "swaps": [
+    "band_row"
+   ],
+   "progression": "double",
+   "repRange": [
+    20,
+    40
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Grip a bar shoulder-width.",
+    "Hang with straight arms.",
+    "Breathe and hold."
+   ],
+   "cues": [
+    "Shoulders active, not shrugged up to ears.",
+    "Feet off the floor."
+   ],
+   "mistake": "Letting go suddenly."
+  },
+  {
+   "id": "scapular_pull",
+   "name": "Scapular pull",
+   "muscle": "back",
+   "secondary": [],
+   "stresses": [
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bar",
+   "swaps": [
+    "band_row"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Dead hang from the bar.",
+    "Pull your shoulder blades down, arms straight.",
+    "Relax back to the hang."
+   ],
+   "cues": [
+    "Small movement.",
+    "Chest rises a little."
+   ],
+   "mistake": "Bending the elbows."
+  },
+  {
+   "id": "negative_pull_up",
+   "name": "Negative pull-up",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bar",
+   "swaps": [
+    "band_row",
+    "inverted_row"
+   ],
+   "progression": "double",
+   "repRange": [
+    3,
+    6
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Jump or step up so your chin is over the bar.",
+    "Lower yourself over 3–5 seconds.",
+    "Reset and repeat."
+   ],
+   "cues": [
+    "Slow the whole way.",
+    "Body still."
+   ],
+   "mistake": "Dropping the last half."
+  },
+  {
+   "id": "band_assisted_pull_up",
+   "name": "Band-assisted pull-up",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bar",
+   "swaps": [
+    "band_row",
+    "inverted_row"
+   ],
+   "progression": "double",
+   "repRange": [
+    5,
+    10
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Loop a band on the bar, one knee in it.",
+    "Pull your chin over the bar.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Lead with the chest.",
+    "Full hang at the bottom."
+   ],
+   "mistake": "Half reps."
+  },
+  {
+   "id": "pull_up",
+   "name": "Pull-up",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bar",
+   "swaps": [
+    "lat_pulldown",
+    "inverted_row"
+   ],
+   "progression": "double",
+   "repRange": [
+    5,
+    10
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hang from the bar, hands shoulder-width.",
+    "Pull until your chin passes the bar.",
+    "Lower to a full hang."
+   ],
+   "cues": [
+    "Elbows to your ribs.",
+    "No kicking."
+   ],
+   "mistake": "Stopping short of a full hang."
+  },
+  {
+   "id": "chest_to_bar",
+   "name": "Chest-to-bar pull-up",
+   "muscle": "back",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bar",
+   "swaps": [
+    "lat_pulldown",
+    "inverted_row"
+   ],
+   "progression": "double",
+   "repRange": [
+    3,
+    8
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hang from the bar.",
+    "Pull hard until your chest touches.",
+    "Lower to a full hang."
+   ],
+   "cues": [
+    "Lean back a little at the top.",
+    "Squeeze shoulder blades."
+   ],
+   "mistake": "Swinging to get up."
+  },
+  {
+   "id": "muscle_up",
+   "name": "Muscle-up",
+   "muscle": "back",
+   "secondary": [
+    "chest",
+    "arms"
+   ],
+   "stresses": [
+    "shoulder",
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bar",
+   "swaps": [
+    "lat_pulldown",
+    "inverted_row"
+   ],
+   "progression": "double",
+   "repRange": [
+    1,
+    5
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 150,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Explosive pull to your lower chest.",
+    "Turn the wrists and lean over the bar.",
+    "Press up to straight arms."
+   ],
+   "cues": [
+    "Pull high before you turn.",
+    "Control the way down."
+   ],
+   "mistake": "Chicken-winging one arm over."
+  },
+  {
+   "id": "bench_press",
+   "name": "Bench press",
+   "muscle": "chest",
+   "secondary": [
+    "shoulders",
+    "arms"
+   ],
+   "stresses": [
+    "shoulder",
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "barbell",
+   "swaps": [
+    "chest_press_machine",
+    "db_bench_neutral"
+   ],
+   "progression": "linear",
+   "repRange": [
+    5,
+    8
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 150,
+   "easier": "db_bench_neutral",
+   "harder": null,
+   "how": [
+    "Lie down, eyes under the bar, feet flat.",
+    "Lower the bar to mid-chest.",
+    "Press up to straight arms."
+   ],
+   "cues": [
+    "Shoulder blades pinched.",
+    "Wrists stacked over elbows."
+   ],
+   "mistake": "Bouncing the bar off the chest."
+  },
+  {
+   "id": "db_bench_neutral",
+   "name": "Neutral-grip dumbbell press",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "dumbbell",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "chest_press_machine",
+   "harder": "bench_press",
+   "how": [
+    "Lie on a bench, palms facing each other.",
+    "Lower the dumbbells beside your chest.",
+    "Press up."
+   ],
+   "cues": [
+    "Elbows about 45° from the body.",
+    "Control the bottom."
+   ],
+   "mistake": "Flaring the elbows wide."
+  },
+  {
+   "id": "chest_press_machine",
+   "name": "Chest press machine",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "machine",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": "db_bench_neutral",
+   "how": [
+    "Set the handles at mid-chest.",
+    "Press forward.",
+    "Return slowly."
+   ],
+   "cues": [
+    "Back on the pad.",
+    "Shoulders down."
+   ],
+   "mistake": "Locking out hard."
+  },
+  {
+   "id": "band_chest_press",
+   "name": "Band chest press",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [],
+   "level": "gentle",
+   "place": [
+    "gym",
+    "home",
+    "chair"
+   ],
+   "equipment": "band",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": "wall_push_up",
+   "harder": "incline_push_up",
+   "how": [
+    "Band behind your back, one end in each hand.",
+    "Press forward to straight arms.",
+    "Return slowly."
+   ],
+   "cues": [
+    "Wrists straight.",
+    "Sit or stand tall."
+   ],
+   "mistake": "Shrugging up."
+  },
+  {
+   "id": "wall_push_up",
+   "name": "Wall push-up",
+   "muscle": "chest",
+   "secondary": [],
+   "stresses": [],
+   "level": "gentle",
+   "place": [
+    "gym",
+    "home",
+    "chair"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hands on a wall at chest height.",
+    "Bend your elbows, chest to the wall.",
+    "Push back."
+   ],
+   "cues": [
+    "Body in one line.",
+    "Step back to make it harder."
+   ],
+   "mistake": "Hips sticking out."
+  },
+  {
+   "id": "incline_push_up",
+   "name": "Incline push-up",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "table",
+   "swaps": [
+    "band_chest_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hands on a table or bench edge.",
+    "Lower your chest to the edge.",
+    "Push back up."
+   ],
+   "cues": [
+    "Body in one line.",
+    "Elbows about 45°."
+   ],
+   "mistake": "Sagging hips."
+  },
+  {
+   "id": "knee_push_up",
+   "name": "Knee push-up",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "band_chest_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hands under shoulders, knees down.",
+    "Lower your chest to the floor.",
+    "Push up."
+   ],
+   "cues": [
+    "Line from knees to head.",
+    "Full range."
+   ],
+   "mistake": "Hips up in the air."
+  },
+  {
+   "id": "push_up",
+   "name": "Push-up",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "band_chest_press",
+    "db_bench_neutral"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hands under shoulders, body straight.",
+    "Lower until your chest nearly touches.",
+    "Push up."
+   ],
+   "cues": [
+    "Squeeze glutes.",
+    "Fists or handles if wrists hurt."
+   ],
+   "mistake": "Head dropping first."
+  },
+  {
+   "id": "diamond_push_up",
+   "name": "Diamond push-up",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "band_chest_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    6,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hands together under your chest.",
+    "Lower with elbows close.",
+    "Push up."
+   ],
+   "cues": [
+    "Elbows brush your sides.",
+    "Body straight."
+   ],
+   "mistake": "Flaring the elbows."
+  },
+  {
+   "id": "archer_push_up",
+   "name": "Archer push-up",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "wrist",
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "band_chest_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    4,
+    8
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Very wide hands.",
+    "Shift down over one arm, the other goes straight.",
+    "Push up, switch sides."
+   ],
+   "cues": [
+    "Working elbow close.",
+    "Hips level."
+   ],
+   "mistake": "Rushing the shift."
+  },
+  {
+   "id": "one_arm_push_up",
+   "name": "One-arm push-up",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "wrist",
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "band_chest_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    1,
+    5
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Wide feet, one hand under your chest.",
+    "Lower under control.",
+    "Press up."
+   ],
+   "cues": [
+    "Squeeze everything.",
+    "Small twist is fine."
+   ],
+   "mistake": "Hips twisting a lot."
+  },
+  {
+   "id": "bench_dip",
+   "name": "Bench dip",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "shoulder",
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "chair",
+   "swaps": [
+    "band_chest_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    8,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hands on a chair edge behind you.",
+    "Bend your elbows to about 90°.",
+    "Push back up."
+   ],
+   "cues": [
+    "Back close to the chair.",
+    "Shoulders down."
+   ],
+   "mistake": "Going too deep."
+  },
+  {
+   "id": "support_hold",
+   "name": "Support hold",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "shoulder",
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "dip_bars",
+   "swaps": [
+    "band_chest_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    15,
+    30
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Jump up onto dip bars or two chairs.",
+    "Lock your arms straight.",
+    "Hold."
+   ],
+   "cues": [
+    "Shoulders down, away from ears.",
+    "Body still."
+   ],
+   "mistake": "Shrugging up."
+  },
+  {
+   "id": "negative_dip",
+   "name": "Negative dip",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "shoulder",
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "dip_bars",
+   "swaps": [
+    "band_chest_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    3,
+    6
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Start in a support hold.",
+    "Lower over 3–5 seconds.",
+    "Step back up and repeat."
+   ],
+   "cues": [
+    "Lean a little forward.",
+    "Stop at 90°."
+   ],
+   "mistake": "Dropping at the bottom."
+  },
+  {
+   "id": "dips",
+   "name": "Dips",
+   "muscle": "chest",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "shoulder",
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "dip_bars",
+   "swaps": [
+    "chest_press_machine",
+    "band_chest_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    5,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Support hold on the bars.",
+    "Lower until elbows reach 90°.",
+    "Press back up."
+   ],
+   "cues": [
+    "Slight forward lean.",
+    "Controlled tempo."
+   ],
+   "mistake": "Going too deep."
+  },
+  {
+   "id": "overhead_press",
+   "name": "Overhead press",
+   "muscle": "shoulders",
+   "secondary": [
+    "arms"
+   ],
+   "stresses": [
+    "shoulder",
+    "back"
+   ],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "barbell",
+   "swaps": [
+    "landmine_press",
+    "lateral_raise"
+   ],
+   "progression": "linear",
+   "repRange": [
+    5,
+    8
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": "landmine_press",
+   "harder": null,
+   "how": [
+    "Bar at your collarbone, grip shoulder-width.",
+    "Press straight up, head moves back a little.",
+    "Lower to the collarbone."
+   ],
+   "cues": [
+    "Squeeze glutes.",
+    "Bar over mid-foot at the top."
+   ],
+   "mistake": "Leaning far back."
+  },
+  {
+   "id": "landmine_press",
+   "name": "Landmine press",
+   "muscle": "shoulders",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "barbell",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": "lateral_raise",
+   "harder": "overhead_press",
+   "how": [
+    "Hold the bar end at your shoulder.",
+    "Press up and forward.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Brace your core.",
+    "Stand tall."
+   ],
+   "mistake": "Twisting the torso."
+  },
+  {
+   "id": "lateral_raise",
+   "name": "Lateral raise (light)",
+   "muscle": "shoulders",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "dumbbell",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    12,
+    15
+   ],
+   "unit": "reps",
+   "increment": 1,
+   "restSec": 60,
+   "easier": null,
+   "harder": "landmine_press",
+   "how": [
+    "Light dumbbells at your sides.",
+    "Raise them out to shoulder height.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Lead with elbows.",
+    "Small bend in the arms."
+   ],
+   "mistake": "Swinging heavy weight."
+  },
+  {
+   "id": "band_overhead_press",
+   "name": "Seated band press",
+   "muscle": "shoulders",
+   "secondary": [],
+   "stresses": [],
+   "level": "gentle",
+   "place": [
+    "gym",
+    "home",
+    "chair"
+   ],
+   "equipment": "band",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": "lateral_raise",
+   "how": [
+    "Sit on the band, ends at your shoulders.",
+    "Press up.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Back tall.",
+    "Stop if it pinches."
+   ],
+   "mistake": "Arching the back."
+  },
+  {
+   "id": "wall_plank",
+   "name": "Wall plank",
+   "muscle": "shoulders",
+   "secondary": [],
+   "stresses": [
+    "wrist",
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "lateral_raise",
+    "band_overhead_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    20,
+    40
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Plank with feet on the wall, hands on the floor.",
+    "Walk feet up a little.",
+    "Hold."
+   ],
+   "cues": [
+    "Push the floor away.",
+    "Tight core."
+   ],
+   "mistake": "Sagging in the middle."
+  },
+  {
+   "id": "wall_walk",
+   "name": "Wall walk",
+   "muscle": "shoulders",
+   "secondary": [],
+   "stresses": [
+    "wrist",
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "lateral_raise",
+    "band_overhead_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    2,
+    5
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Start in a plank, feet against the wall.",
+    "Walk feet up and hands in.",
+    "Walk back down slowly."
+   ],
+   "cues": [
+    "Go only as close as feels safe.",
+    "Eyes between your hands."
+   ],
+   "mistake": "Rushing down."
+  },
+  {
+   "id": "wall_handstand",
+   "name": "Chest-to-wall handstand",
+   "muscle": "shoulders",
+   "secondary": [],
+   "stresses": [
+    "wrist",
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "lateral_raise",
+    "band_overhead_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    15,
+    45
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Wall walk up until your chest faces the wall.",
+    "Stack hips over shoulders.",
+    "Hold, walk down."
+   ],
+   "cues": [
+    "Arms locked.",
+    "Squeeze legs together."
+   ],
+   "mistake": "Banana back."
+  },
+  {
+   "id": "freestanding_handstand",
+   "name": "Freestanding handstand",
+   "muscle": "shoulders",
+   "secondary": [],
+   "stresses": [
+    "wrist",
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "lateral_raise",
+    "band_overhead_press"
+   ],
+   "progression": "double",
+   "repRange": [
+    5,
+    30
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 120,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Kick up with control.",
+    "Balance with your fingers.",
+    "Cartwheel out if you tip."
+   ],
+   "cues": [
+    "Practice the bail first.",
+    "Stacked line."
+   ],
+   "mistake": "No safe way to fall out."
+  },
+  {
+   "id": "db_curl",
+   "name": "Dumbbell curl",
+   "muscle": "arms",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "dumbbell",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 1,
+   "restSec": 60,
+   "easier": "band_row",
+   "harder": null,
+   "how": [
+    "Dumbbells at your sides, palms forward.",
+    "Curl them up.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Elbows pinned.",
+    "No swinging."
+   ],
+   "mistake": "Leaning back."
+  },
+  {
+   "id": "triceps_pushdown",
+   "name": "Triceps pushdown",
+   "muscle": "arms",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym"
+   ],
+   "equipment": "machine",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    10,
+    15
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": "dips",
+   "how": [
+    "Grip the rope at chest height.",
+    "Push down to straight arms.",
+    "Let it rise slowly."
+   ],
+   "cues": [
+    "Elbows at your sides.",
+    "Spread the rope at the bottom."
+   ],
+   "mistake": "Elbows drifting forward."
+  },
+  {
+   "id": "dead_bug",
+   "name": "Dead bug",
+   "muscle": "core",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    8,
+    12
+   ],
+   "unit": "reps",
+   "increment": 2.5,
+   "restSec": 45,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Lie on your back, arms up, knees over hips.",
+    "Lower the opposite arm and leg.",
+    "Return, switch sides."
+   ],
+   "cues": [
+    "Lower back pressed down.",
+    "Breathe out as you reach."
+   ],
+   "mistake": "Back arching off the floor."
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "muscle": "core",
+   "secondary": [],
+   "stresses": [
+    "wrist",
+    "shoulder",
+    "back"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "dead_bug"
+   ],
+   "progression": "double",
+   "repRange": [
+    20,
+    60
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 45,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Forearms down, elbows under shoulders.",
+    "Lift your body into a line.",
+    "Hold."
+   ],
+   "cues": [
+    "Squeeze glutes.",
+    "Look at the floor."
+   ],
+   "mistake": "Hips sagging."
+  },
+  {
+   "id": "side_plank",
+   "name": "Side plank",
+   "muscle": "core",
+   "secondary": [],
+   "stresses": [
+    "shoulder"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [
+    "dead_bug"
+   ],
+   "progression": "double",
+   "repRange": [
+    15,
+    45
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 45,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Lie on your side, elbow under shoulder.",
+    "Lift your hips.",
+    "Hold, switch sides."
+   ],
+   "cues": [
+    "Straight line head to feet.",
+    "Top hip forward."
+   ],
+   "mistake": "Hips dropping."
+  },
+  {
+   "id": "hollow_hold",
+   "name": "Hollow hold",
+   "muscle": "core",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    15,
+    40
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 45,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Lie on your back, arms overhead.",
+    "Lift shoulders and legs a little.",
+    "Hold."
+   ],
+   "cues": [
+    "Lower back pressed down.",
+    "Bend knees to make it easier."
+   ],
+   "mistake": "Back lifting off the floor."
+  },
+  {
+   "id": "tuck_l_sit",
+   "name": "Tuck L-sit",
+   "muscle": "core",
+   "secondary": [],
+   "stresses": [
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "dip_bars",
+   "swaps": [
+    "hollow_hold"
+   ],
+   "progression": "double",
+   "repRange": [
+    10,
+    20
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hands on two chairs or the floor.",
+    "Push up, knees tucked to chest.",
+    "Hold."
+   ],
+   "cues": [
+    "Shoulders down.",
+    "Arms locked."
+   ],
+   "mistake": "Shrugging up."
+  },
+  {
+   "id": "l_sit",
+   "name": "L-sit",
+   "muscle": "core",
+   "secondary": [],
+   "stresses": [
+    "wrist"
+   ],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "dip_bars",
+   "swaps": [
+    "hollow_hold"
+   ],
+   "progression": "double",
+   "repRange": [
+    5,
+    20
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 90,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Hands on two chairs or bars.",
+    "Push up, legs straight out.",
+    "Hold."
+   ],
+   "cues": [
+    "Point your toes.",
+    "Push the floor away."
+   ],
+   "mistake": "Legs drooping."
+  },
+  {
+   "id": "single_leg_stand",
+   "name": "Single-leg stand",
+   "muscle": "core",
+   "secondary": [],
+   "stresses": [],
+   "level": "gentle",
+   "place": [
+    "gym",
+    "home",
+    "chair"
+   ],
+   "equipment": "bodyweight",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    15,
+    30
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 30,
+   "easier": null,
+   "harder": "backpack_carry",
+   "how": [
+    "Stand near a wall or chair.",
+    "Lift one foot off the floor.",
+    "Hold, switch sides."
+   ],
+   "cues": [
+    "Eyes on one spot.",
+    "Touch the wall if you wobble."
+   ],
+   "mistake": "Holding your breath."
+  },
+  {
+   "id": "backpack_carry",
+   "name": "Backpack carry",
+   "muscle": "core",
+   "secondary": [],
+   "stresses": [],
+   "level": "normal",
+   "place": [
+    "gym",
+    "home"
+   ],
+   "equipment": "backpack",
+   "swaps": [],
+   "progression": "double",
+   "repRange": [
+    30,
+    60
+   ],
+   "unit": "s",
+   "increment": 2.5,
+   "restSec": 60,
+   "easier": null,
+   "harder": null,
+   "how": [
+    "Load a backpack, wear it on your front or one shoulder.",
+    "Walk tall.",
+    "Switch sides halfway."
+   ],
+   "cues": [
+    "Ribs down.",
+    "Short, steady steps."
+   ],
+   "mistake": "Leaning to one side."
+  }
+ ]
+}

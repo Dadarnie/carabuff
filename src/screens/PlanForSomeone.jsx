@@ -33,9 +33,9 @@ export default function PlanForSomeone({ maker, onBack }) {
       {findings.slice(0, 3).map((f) => (
         <div key={f.id} className="card tint tight finding"><small>{f.text}</small>{f.fix && <button type="button" className="pill on" onClick={() => setSplit(f.fix(split))}>Fix it</button>}</div>
       ))}
-      <small className="muted">When they open the file in Carabuff, it asks them its own quick safety check first. Their answers stay on their phone.</small>
+      <small className="muted">They do their own safety check when they open it.</small>
       <div className="bottom">
-        <Btn onClick={() => { download(`carabuff-plan-${(p.name || 'family').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`, planFile(split, { from: maker, to: p.name }), 'application/json'); fx('success'); toast('Plan file saved. Send it to them, then they open it in Carabuff › Settings › Import a plan.', 'success', 4500); }}>Share plan file</Btn>
+        <Btn onClick={() => { download(`carabuff-plan-${(p.name || 'family').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`, planFile(split, { from: maker, to: p.name }), 'application/json'); fx('success'); toast('Saved. They open it in Settings › Import a plan.', 'success', 4500); }}>Share plan file</Btn>
       </div>
     </main>
   );
@@ -47,7 +47,7 @@ export default function PlanForSomeone({ maker, onBack }) {
       <input className="field" placeholder="Their name, e.g. Mom" aria-label="Their name" value={p.name} onChange={(e) => set({ name: e.target.value })} />
       <span className="label">Age</span>
       <div className="row-c wrap">{AGES.map(([id, l]) => <Pill key={id} on={p.age === id} onClick={() => set({ age: id })}>{l}</Pill>)}</div>
-      {gentle && <small className="muted">60+: gentle mode is on by default, with balance work (WHO advice).</small>}
+      {gentle && <small className="muted">60+: gentle mode with balance work.</small>}
       <span className="label">Days a week</span>
       <div className="row-c wrap">{[2, 3, 4].map((n) => <Pill key={n} on={p.days === n} onClick={() => set({ days: n })}>{n} days</Pill>)}</div>
       <span className="label">Where</span>

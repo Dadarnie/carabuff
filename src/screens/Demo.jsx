@@ -12,8 +12,6 @@ const Demo3D = lazy(() => import('./Demo3D.jsx'));
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 
 const PROP = '#9AA39A', LIME = '#A6E07A';
-// Trial: detailed carabao body on Back squat only, for the owner to review before it goes on every demo.
-const RICH_DEMO = demoFor('back_squat');
 const line = (a, b, w, c) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={c} strokeWidth={w} strokeLinecap="round" />;
 
 function Prop({ p, j }) {
@@ -35,15 +33,15 @@ function Prop({ p, j }) {
     case 'pullbar': return <>{line([60, p.y], [170, p.y], 5, '#2B2E33')}{line([60, p.y], [60, 0], 4, PROP)}{line([170, p.y], [170, 0], 4, PROP)}</>;
     case 'dipbars': return <>{line([96, p.y], [140, p.y], 6, '#2B2E33')}{line([136, p.y], [136, GROUND], 4, PROP)}</>;
     case 'blocks': return <rect x={p.x - 10} y={p.y} width="20" height={GROUND - p.y} rx="2" fill={PROP} />;
-    case 'band': return <path d={`M${p.from[0]} ${p.from[1]} L${at[0]} ${at[1]}`} stroke={LIME} strokeWidth="3" strokeDasharray="5 3" />;
-    case 'cable': return <path d={`M${p.from[0]} ${p.from[1]} L${at[0]} ${at[1]}`} stroke="#2B2E33" strokeWidth="2" />;
+    case 'band': return <><circle cx={p.from[0]} cy={p.from[1]} r="4" fill="#2B2E33" /><path d={`M${p.from[0]} ${p.from[1]} L${at[0]} ${at[1]}`} stroke="#E0663A" strokeWidth="4" strokeLinecap="round" /></>;
+    case 'cable': return <><rect x={p.from[0]} y="0" width="12" height={GROUND} rx="3" fill={PROP} /><circle cx={p.from[0]} cy={p.from[1]} r="4" fill="#2B2E33" /><path d={`M${p.from[0]} ${p.from[1]} L${at[0]} ${at[1]}`} stroke="#2B2E33" strokeWidth="2" /></>;
     case 'landmine': return line(p.from, at, 5, '#2B2E33');
     default: return null;
   }
 }
 
-// Main muscle in lime, helpers in pale lime (the legend says so). Far-side limbs are lighter, like they're further away.
-const COL = { main: '#7CC24E', helper: '#C9E8A6', near: '#4A4E55', far: '#9A9EA4', mainFar: '#B4DC8C', helperFar: '#E1F2CF' };
+// Main muscle in red, helpers in pale red (the legend says so). Far-side limbs are lighter, like they're further away.
+const COL = { main: '#E5372B', helper: '#F4A39B', near: '#3A3D43', far: '#6A6E75', mainFar: '#EF8A82', helperFar: '#F9D3CF' };
 const JOINTS = ['hand', 'hip', 'foot', 'shoulder'];
 
 // The joint that travels the most shows the motion arrow.
@@ -126,7 +124,6 @@ export function Figure({ demo, t, size = 220, hl, guide = false }) {
   const behind = props.filter((p) => !p.at || p.type === 'band' || p.type === 'cable' || p.type === 'landmine' || p.type === 'backpack');
   const front = props.filter((p) => !behind.includes(p));
   const m = guide ? mover(demo) : null;
-  const ghostJ = guide ? solve(demo.a, demo.b, t < 0.5 ? 1 : 0) : null;
   const to = t < 0.5 ? m?.b : m?.a;
   const from = t < 0.5 ? m?.a : m?.b;
   return (
@@ -134,9 +131,8 @@ export function Figure({ demo, t, size = 220, hl, guide = false }) {
       <defs><marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#0F5C45" /></marker></defs>
       <rect x="-20" y={GROUND} width="260" height="40" fill="#D9E8C8" />
       {behind.map((p, i) => <Prop key={'b' + i} p={p} j={j} />)}
-      {ghostJ && <Body j={ghostJ} ghost />}
       {m && m.d > 12 && <path d={`M${from[0]} ${from[1]} L${to[0]} ${to[1]}`} stroke="#0F5C45" strokeWidth="3" strokeDasharray="5 4" fill="none" markerEnd="url(#arrow)" />}
-      <Body j={j} hl={hl} rich={demo === RICH_DEMO} />
+      <Body j={j} hl={hl} rich />
       {front.map((p, i) => <Prop key={'f' + i} p={p} j={j} />)}
     </svg>
   );
@@ -162,8 +158,7 @@ export default function Demo({ id }) {
   const [t, setT] = useState(0);
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(!reduce);
-  const [mode, setMode] = useState('2d');
-  const [can3d] = useState(webgl);
+  const [mode, setMode] = useState(() => (webgl() ? '3d' : '2d')); // 3D always; 2D only if the phone can't draw 3D
   const start = useRef(null);
   useEffect(() => {
     if (!playing) return undefined;
@@ -187,15 +182,14 @@ export default function Demo({ id }) {
         <span className="demo-legend"><i style={{ background: COL.main }} />Main muscle {Object.values(hl).includes('helper') && <><i style={{ background: COL.helper }} />Helpers</>}</span>
       </div>
       {mode === '3d'
-        ? <Suspense fallback={<Figure demo={demo} t={t} hl={hl} />}><Demo3D id={id} demo={demo} t={t} hl={hl} onFail={() => setMode('2d')} /></Suspense>
+        ? <Suspense fallback={<div className="demo-wait" aria-label="Loading 3D" />}><Demo3D id={id} demo={demo} t={t} hl={hl} onFail={() => setMode('2d')} /></Suspense>
         : <Figure demo={demo} t={t} hl={hl} guide />}
-      {mode === '2d' && <small className="muted">The faint figure shows where the move goes.</small>}
+      {mode === '2d' && <small className="muted">The arrow shows where the move goes.</small>}
       <input type="range" min="0" max="1000" value={Math.round(t * 1000)} aria-label="Scrub through the rep" onChange={(e) => stop(e.target.value / 1000)} />
       <div className="demo-btns">
         <button type="button" onClick={() => stop(0)}>Start</button>
         <button type="button" onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
         <button type="button" onClick={() => stop(1)}>End</button>
-        {can3d && <button type="button" aria-pressed={mode === '3d'} onClick={() => setMode(mode === '3d' ? '2d' : '3d')}>{mode === '3d' ? '2D' : '3D'}</button>}
       </div>
     </div>
   );

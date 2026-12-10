@@ -2,7 +2,7 @@
 // top: HUD, greeting, streak, bell, settings. Right: small widgets (week, town, avatar). Middle: open, so the gym shows.
 // Bottom: Kara's line, then today's card with the one main action. Backup reminders live in the bell.
 import { lazy, Suspense, useState } from 'react';
-import { Btn, Kara, Check, Bell, Hud, Sheet, Icon3D } from '../ui.jsx';
+import { Btn, Kara, KaraHead, Check, Bell, Hud, Sheet, Icon3D } from '../ui.jsx';
 import { BreakCard } from './Settings.jsx';
 import { fx } from '../feedback.js';
 import { WEEKDAYS, minutes, weekdayIndex, todayISO } from '../plan.js';
@@ -77,13 +77,13 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
       {/* Burnout check: three tough check-ins in a row. One tap makes today a planned rest day (streak-safe). */}
       {tired && state === 'train' && <div className="card white tight tired-card tone-rest pop-in" role="status">
         <b>Kara: you’ve felt low 3 days in a row.</b>
-        <small className="muted">Rest is training too. Make today a rest day? It still counts for your streak.</small>
+        <small className="muted">Rest today? It still counts.</small>
         <div className="row2"><Btn kind="soft" onClick={onNotTired}>I’m okay</Btn><Btn kind="lime" onClick={onRestToday}>Rest today</Btn></div>
       </div>}
       {/* Kara talks from the gym: a speech bubble over the 3D Kara (with a small 2D Kara when there's no 3D). Tap for another line. */}
       <div className={'kara-bubble' + (milestone ? ' celebrate' : '')}>
         {!use3d && <button type="button" className="kara-pet" aria-label="Tap Kara" title="Tap Kara" onClick={() => { setPets((n) => n + 1); fx('pop'); }}>
-          <span key={pets} className={'kara-body' + (pets ? ' hop' : '')}><Kara size={48} mood={mood} level={lvl.level} label="" /></span>
+          <span key={pets} className={'kara-body' + (pets ? ' hop' : '')}><KaraHead size={48} mood={mood} label="" /></span>
         </button>}
         <div className="grow" role={use3d ? 'button' : undefined} tabIndex={use3d ? 0 : undefined} aria-label={use3d ? 'Kara says. Tap for another line.' : undefined}
           onClick={use3d && !milestone ? () => { setPets((n) => n + 1); fx('pop'); } : undefined}>
@@ -110,7 +110,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
             return (
               <span key={d} className={(i === today ? 'today ' : '') + 's-' + s}>
                 <small>{d[0]}</small>
-                <i>{['train', 'mission'].includes(s) ? <Kara size={22} mood="cheering" label="" /> : s === 'token' ? <small>T</small> : null}</i>
+                <i>{['train', 'mission'].includes(s) ? <KaraHead size={22} mood="cheering" label="" /> : s === 'token' ? <small>T</small> : null}</i>
               </span>
             );
           })}

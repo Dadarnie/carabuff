@@ -1,48 +1,70 @@
-// F2: this week's plan. Tap a future day to switch it between training and planned rest.
+// F2: this week's plan. Each future day has its own Train / Rest switch; each row says which muscles it works,
+// and tips under the week point out overlap and too many days in a row.
 import { Icon, IconTile } from '../icons.jsx';
-import { toast } from '../feedback.js';
 import { useState } from 'react';
 import { Btn, Check } from '../ui.jsx';
 import { buildICS } from '../io.js';
 import { download } from './Settings.jsx';
+import { BY_ID } from '../data/exercises.js';
+import { weekTips } from '../engine/weektips.js';
 import { WEEKDAYS, dayFor, minutes, keyForWeekday, weekdayIndex } from '../plan.js';
 
-export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, first, onSplits, onCardio, onForSomeone, onFind }) {
+const musclesOf = (day) => [...new Set((day?.items || []).map((i) => BY_ID[i.id]?.muscle).filter(Boolean))];
+// Muscles a day really trains (2+ exercises), so one deadlift on leg day doesn't count as a back day.
+const mainMuscles = (day) => { const n = {}; for (const i of day?.items || []) { const m = BY_ID[i.id]?.muscle; if (m) n[m] = (n[m] || 0) + 1; } return Object.keys(n).filter((m) => n[m] >= 2); };
+
+export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, first, onSplits, onCoach, onCardio, onForSomeone, onFind }) {
   const today = weekdayIndex();
   const [time, setTime] = useState('18:00');
   const [saved, setSaved] = useState(false);
   const ov = db.overrides[weekKey] || {};
+  const days = WEEKDAYS.map((wd, i) => { const key = keyForWeekday(db.plan, i, ov); return { wd, i, key, day: dayFor(key, db.sessions) }; });
+  const train = days.filter((d) => d.day);
+  const byKey = Object.fromEntries(train.map((d) => [d.key, mainMuscles(d.day)]));
+  const tips = weekTips(train.map((d) => d.i), train.map((d) => d.key), (k) => byKey[k] || []);
+
   return (
     <main className="screen with-tabs">
       <div className="row-sb">
         <div><span className="label">This week</span><h1>Your plan</h1></div>
-        <span className="row-c"><span className="chip ink">{db.plan.name}</span><button type="button" className="round" aria-label="Find anything" title="Find anything" onClick={onFind}><Icon name="search" size={24} /></button></span>
+        <button type="button" className="round" aria-label="Find anything" title="Find anything" onClick={onFind}><Icon name="search" size={24} /></button>
       </div>
-      {/* Training tools in one place: big, labelled tiles instead of buttons spread over screens. */}
-      {!first && <div className="tool-grid" role="navigation" aria-label="Training tools">
-        <button type="button" className="tool" onClick={onSplits}><IconTile name="splits" size={24} /><b>My splits</b><small>Edit or build your own</small></button>
-        <button type="button" className="tool" onClick={onCardio}><IconTile name="run" size={24} /><b>Log cardio</b><small>Walk, run, ride</small></button>
-        <button type="button" className="tool" onClick={onForSomeone}><IconTile name="family" size={24} /><b>Plan for family</b><small>Mom, dad, a friend</small></button>
-        <button type="button" className="tool" onClick={() => document.getElementById('remind-time')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}><IconTile name="calendar" size={24} /><b>Calendar</b><small>Add reminders</small></button>
-      </div>}
+      <div className="card white tight">
+        <div className="row-sb"><b>{db.plan.name}</b><small className="muted">{train.length} training · {7 - train.length} rest</small></div>
+        <div className="week-strip" aria-hidden="true">{days.map((d) => <span key={d.i} className={(d.day ? 'on' : '') + (d.i === today ? ' today' : '')}>{d.wd[0]}</span>)}</div>
+        {tips.map((t) => <div key={t.text} className={'tip ' + t.kind}>{t.kind === 'good' ? '✅' : t.kind === 'warn' ? '⚠️' : '💡'} {t.text}</div>)}
+      </div>
+
       <div className="stack tight">
-        {WEEKDAYS.map((wd, i) => {
-          const key = keyForWeekday(db.plan, i, ov);
-          const day = dayFor(key, db.sessions);
-          const done = doneDays.has(i);
-          const future = i > today;
-          const rest = !day;
+        {days.map(({ wd, i, day }) => {
+          const done = doneDays.has(i), future = i > today, rest = !day;
           return (
-            <button key={wd} type="button" className={'plan-row' + (rest ? ' rest' : '') + (i === today ? ' today' : '')} aria-disabled={!future} onClick={() => { if (!future) { toast(i === today ? 'Today can’t be switched. Check in, or use “Can’t today?” on Home.' : 'Past days can’t change.', 'info'); return; } onToggle(i, rest ? 'train' : 'rest'); toast(`${wd} is now ${rest ? 'a training day' : 'a rest day'}.`, 'success'); }} aria-label={`${wd}: ${rest ? 'Rest day' : day.title}${future ? ', tap to switch' : ''}`}>
+            <div key={wd} className={'plan-row' + (rest ? ' rest' : '') + (i === today ? ' today' : '')}>
               <span className="badge">{wd}</span>
-              <span className="grow"><b>{rest ? 'Rest day' : day.title}</b><small>{rest ? 'Planned rest · counts for streak' : `${day.items.length} exercises · ${minutes(day)} min`}</small></span>
-              {done && <span className="done-dot"><Check size={16} /></span>}
+              <span className="grow">
+                <b>{rest ? 'Rest day' : day.title}</b>
+                {!rest && <small>{day.items.length} exercises · {minutes(day)} min</small>}
+                {!rest && <span className="muscle-chips">{musclesOf(day).map((m) => <i key={m}>{m}</i>)}</span>}
+              </span>
+              {done && <span className="done-dot" aria-label="Done"><Check size={16} /></span>}
               {i === today && !done && <span className="chip green">Today</span>}
-            </button>
+              {future && <div role="group" aria-label={`${wd}: train or rest`} className="seg mini">
+                <button type="button" aria-pressed={!rest} className={!rest ? 'on' : ''} onClick={() => rest && onToggle(i, 'train')}>Train</button>
+                <button type="button" aria-pressed={rest} className={rest ? 'on' : ''} onClick={() => !rest && onToggle(i, 'rest')}>Rest</button>
+              </div>}
+            </div>
           );
         })}
       </div>
-      <small className="muted">Tap a future day to switch it between training and rest.</small>
+
+      {/* Training tools in one place: big, labelled tiles. */}
+      {!first && <div className="tool-grid" role="navigation" aria-label="Training tools">
+        <button type="button" className="tool" onClick={onSplits}><IconTile name="splits" size={24} /><b>My splits</b></button>
+        <button type="button" className="tool" onClick={onCoach}><IconTile name="star" size={24} /><b>Coach</b></button>
+        <button type="button" className="tool" onClick={onCardio}><IconTile name="run" size={24} /><b>Log cardio</b></button>
+        <button type="button" className="tool" onClick={onForSomeone}><IconTile name="family" size={24} /><b>For family</b></button>
+      </div>}
+
       <div className="card white">
         <b>Reminders</b>
         <div className="row-c wrap">
@@ -50,7 +72,7 @@ export default function PlanScreen({ db, weekKey, doneDays, onToggle, onHome, fi
           <input id="remind-time" type="time" className="time-input" value={time} onChange={(e) => setTime(e.target.value)} />
         </div>
         <Btn kind="soft" onClick={() => { download('carabuff-plan.ics', buildICS(db.plan, weekKey, time), 'text/calendar'); setSaved(true); }}>Add reminders to my calendar</Btn>
-        {saved && <small className="coach" role="status">Open the downloaded file to add it to your calendar. It reminds you 1 hour before.</small>}
+        {saved && <small className="coach" role="status">Open the file to add it. Reminds you 1 hour before.</small>}
       </div>
       {first && <div className="bottom"><Btn onClick={onHome}>Looks good, go home</Btn></div>}
     </main>

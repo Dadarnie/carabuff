@@ -18,9 +18,9 @@ import { adaptWorkout } from './engine/adapt.js';
 import { prefill, rampSets, isPR } from './engine/session.js';
 import { BY_ID, registerCustom } from './data/exercises.js';
 import { DAYS } from './data/splits.js';
-import { Btn, Kara, TabBar, Toaster, Revealer, installPressFeedback } from './ui.jsx';
+import { Btn, Kara, KaraHead, TabBar, Toaster, askConfirm, Revealer, installPressFeedback } from './ui.jsx';
 import { fx, toast, reveal, setFeedbackPrefs } from './feedback.js';
-import { alerts, unreadCount, scheduleReminders } from './notify.js';
+import { alerts, unreadCount, scheduleReminders, notifyNow, onNotificationTap } from './notify.js';
 import Inbox from './screens/Inbox.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import PlanScreen from './screens/PlanScreen.jsx';
@@ -41,6 +41,13 @@ import { initGame, settle, wallet, whyNot, startBuild, rush, earned, buildHours,
 import TownScreen from './screens/TownScreen.jsx';
 import { muscleSizes } from './engine/avatar.js';
 import DemoGallery from './screens/DemoGallery.jsx';
+import Stats from './screens/Stats.jsx';
+import Coach from './screens/Coach.jsx';
+import FormCheck from './screens/FormCheck.jsx';
+import Family from './screens/Family.jsx';
+import Achievements from './screens/Achievements.jsx';
+import { progress as achProgress, claimable } from './engine/achievements.js';
+import { block, deloadSets } from './engine/stats.js';
 
 // F25: the user's own exercises join the library; re-registered only when the list changes.
 let registered = null;
@@ -100,6 +107,17 @@ export default function App() {
   }, [!!db.profile, !!db.game, doneJob?.endsAt]); // eslint-disable-line react-hooks/exhaustive-deps
   setFeedbackPrefs({ sound: db.profile?.sound !== false, haptics: db.profile?.haptics !== false, speech: db.profile?.speech !== false });
   // Re-plan phone reminders when the log or the plan changes (no-op in the browser).
+  useEffect(() => { // F16: hearts and nudges from family since last open
+    const p = db.profile; if (!p?.sbUrl || !p.sbKey) return;
+    import('./family.js').then(({ newCheers }) => newCheers(p.sbUrl, p.sbKey, p.cheerSeen)).then(async ({ rows, last }) => {
+      if (!rows.length) return;
+      const hearts = rows.filter((c) => c.kind === 'heart').length, nudges = rows.length - hearts;
+      const body = [hearts && `${hearts} heart${hearts > 1 ? 's' : ''}`, nudges && `${nudges} nudge${nudges > 1 ? 's' : ''}`].filter(Boolean).join(' and ') + ` from ${[...new Set(rows.map((c) => c.from))].join(', ')}`;
+      if (!(await notifyNow(4000, nudges ? 'Your family is cheering you on 👋' : 'Family love ❤️', body, 'family'))) toast(body, 'info', 4000);
+      setProfile({ cheerSeen: last });
+    }).catch(() => {});
+  }, [db.profile?.sbUrl]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => onNotificationTap((go) => setScreen(go)), []); // tap a phone notification → its screen
   useEffect(() => { scheduleReminders(db); }, [db.sessions.length, db.missions.length, db.profile?.reminders, db.profile?.remindTime, db.plan, db.overrides, db.game?.job?.endsAt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (typeof location !== 'undefined' && location.hash === '#demos') return <DemoGallery />;
@@ -209,17 +227,18 @@ export default function App() {
     const lowerWeight = (id) => !!db.profile.advanced && checkin.energy === 'low' && (historyFor(id, db.sessions)[0]?.sets || []).some((s) => s.rpe >= 9);
     // A split's own rep range and rest per exercise (F25) win over the library defaults.
     const own = (id) => d0?.items?.find((x) => x.id === id) || {};
-    const items = w.exercises.map((e, i) => sessionItem(e.id, e.sets, e.why, own(e.id).restSec || e.restSec, db.sessions, i === heavy, { lowerWeight: lowerWeight(e.id), units: db.profile.units, repRange: own(e.id).reps }));
+    const dl = block(db.sessions, db.checkins, date).deload; // F17: deload weeks trim sets
+    const items = w.exercises.map((e, i) => sessionItem(e.id, dl ? deloadSets(e.sets) : e.sets, e.why, own(e.id).restSec || e.restSec, db.sessions, i === heavy, { lowerWeight: lowerWeight(e.id), units: db.profile.units, repRange: own(e.id).reps }));
     update(() => ({ active: { date, startedAt: new Date().toISOString(), dayKey: key, title: dayFor(key).title, place, checkin, notes: w.notes, extraSet: w.optionalExtraSet, items, index: 0 } }));
     setScreen('warmup');
   };
 
-  const finish = () => {
+  const finish = async () => {
     const a = db.active;
     const exercises = a.items.map((it) => ({ id: it.id, target: it.target, sets: it.sets.filter((s) => s.done).map(({ reps, weight, rpe }) => (rpe ? { reps, weight, rpe } : { reps, weight })) })).filter((e) => e.sets.length);
     const sets = exercises.reduce((t, e) => t + e.sets.length, 0);
     if (!sets) {
-      if (!window.confirm('No sets are ticked yet, so nothing will be saved. End this workout?')) return;
+      if (!(await askConfirm('End this workout?', 'No sets are ticked yet, so nothing will be saved.', 'End workout', 'Keep going'))) return;
       update(() => ({ active: null })); setScreen('home'); toast('Workout ended. Nothing was saved.', 'info'); return;
     }
     const prs = exercises.filter((e) => e.sets.some((s) => isPR(e.id, s, db.sessions))).length;
@@ -230,7 +249,10 @@ export default function App() {
     const next = { ...db, sessions: [...db.sessions, session] };
     const g = gain(next);
     const rushed = r.rushed && { name: TOWN.find((b) => b.id === r.rushed.id).name, to: r.rushed.to };
-    setSummary({ title: a.title, minutes: mins, sets, prs, weekDone: new Set([...doneDays, today]).size, weekPlanned: plannedDays.size, streak: streak(next, date).current, rushed, ...g });
+    const u = db.profile.units === 'lb' ? 'lb' : 'kg', k = u === 'lb' ? 2.20462 : 1;
+    const volume = Math.round(exercises.reduce((t, e) => t + e.sets.reduce((n, x) => n + (x.weight || 0) * x.reps, 0), 0) * k);
+    const lifts = exercises.map((e) => { const b = e.sets.reduce((m, x) => ((x.weight || 0) * x.reps > (m.weight || 0) * m.reps ? x : m), e.sets[0]); return { id: e.id, name: BY_ID[e.id].name, best: b.weight ? `${Math.round(b.weight * k * 10) / 10} ${u} × ${b.reps}` : `${b.reps} reps`, pr: e.sets.some((x) => isPR(e.id, x, db.sessions)) }; });
+    setSummary({ title: a.title, date: a.date, volume, unit: u, lifts, minutes: mins, sets, prs, weekDone: new Set([...doneDays, today]).size, weekPlanned: plannedDays.size, streak: streak(next, date).current, rushed, ...g });
     celebrate(g, `${a.title} done`);
     if (rushed) { logEvent(`${rushed.name} built`, 'Your workout finished the build.'); reveal({ title: 'Build finished!', icon: 'hammer', sub: `Your workout finished it: ${rushed.name}${rushed.to > 1 ? ` is now level ${rushed.to}` : ' is ready'}.` }); }
     setScreen('finish');
@@ -308,14 +330,30 @@ export default function App() {
         toast(`${entry.minutes} min logged. It counts for your streak.`, 'success');
         setScreen(from === 'cardio' ? 'home' : from);
       }} />;
+    case 'family':
     case 'leaders': {
       const wp = weekPoints(db, wk, date);
       const me = { id: db.profile.friendId || 'me', name: db.profile.name, week: wk, points: wp.points, days: wp.days, streak: st.current, level: lvl.level, avatar: db.profile.avatar };
+      // F16/F19: the family screen; gentle users only ever see the family co-op view, never the points board.
+      if (screen === 'family' || db.profile.gentleMode) return <Family db={db} me={{ ...me, date, town: { // G5: small snapshot so family can visit this town in 3D
+        buildings: tw.list.filter((b) => b.open).map((b) => b.name), base: tw.base,
+        list: tw.list.map((b) => ({ id: b.id, lvl: b.lvl, open: b.open })), place: game.place || {}, decor: game.decor || [],
+        outfit: townEdit.outfitColors, avatar: db.profile.avatar || 'man',
+        sizes: Object.fromEntries(Object.entries(muscleSizes(db.sessions, date)).map(([g, v]) => [g, { size: v.size }])) } }} setProfile={setProfile} onMove={() => open('cardio')} onBack={() => setScreen(from === screen ? 'activity' : from)} />;
       return <Leaderboard db={db} me={me} week={wk} sizes={muscleSizes(db.sessions, date)} onBack={() => setScreen(from === 'leaders' ? 'town' : from)}
         onName={(name) => setProfile({ name, friendId: db.profile.friendId || 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) })}
         onAdd={(f) => update((d) => ({ friends: [...(d.friends || []).filter((x) => !(x.id === f.id && x.week <= f.week)), f] }))}
         onRemove={(id) => update((d) => ({ friends: (d.friends || []).filter((x) => x.id !== id) }))} />;
     }
+    case 'coach':
+      return <Coach db={db} setProfile={setProfile} update={update} onBack={() => setScreen('plan')} />;
+    case 'badges':
+      return <Achievements db={db} ctx={{ bestStreak: st.best }} badges={badges(db, date)} onBack={() => setScreen('activity')}
+        onClaim={(r) => { update((d) => ({ achieved: { ...(d.achieved || {}), [r.id]: (d.achieved?.[r.id] || 0) + 1 } })); fx('success'); toast(`${r.name}: +${r.reward} coins`, 'success'); }} />;
+    case 'form':
+      return <FormCheck onBack={() => setScreen('activity')} />;
+    case 'stats':
+      return <Stats db={db} onBack={() => setScreen('activity')} />;
     case 'flex':
       return <FlexPoses db={db} onBack={() => setScreen('activity')} onShot={(entry) => update((d) => ({ photoLog: [...(d.photoLog || []), entry] }))} />;
     case 'forSomeone':
@@ -349,7 +387,7 @@ export default function App() {
         }} />;
     case 'plan':
       return <>
-        <PlanScreen db={db} weekKey={wk} doneDays={doneDays} first={firstPlan} onSplits={() => setScreen('splits')} onCardio={() => open('cardio')} onForSomeone={() => setScreen('forSomeone')} onFind={() => setFinding(true)} onHome={() => { setFirstPlan(false); setScreen('home'); }}
+        <PlanScreen db={db} weekKey={wk} doneDays={doneDays} first={firstPlan} onCoach={() => setScreen('coach')} onSplits={() => setScreen('splits')} onCardio={() => open('cardio')} onForSomeone={() => setScreen('forSomeone')} onFind={() => setFinding(true)} onHome={() => { setFirstPlan(false); setScreen('home'); }}
           onToggle={(i, v) => update((d) => ({ overrides: { ...d.overrides, [wk]: { ...(d.overrides[wk] || {}), [i]: v } } }))} />
         {!firstPlan && tabs('plan')}
       </>;
@@ -358,7 +396,7 @@ export default function App() {
     case 'rest':
       return (
         <main className="screen center-col">
-          <Kara size={160} mood="sad" label="Kara, worried" />
+          <KaraHead size={160} mood="sad" label="Kara, worried" />
           <h1>Rest counts too.</h1>
           <p className="sub">{restNote}</p>
           <p className="sub">No token used, no guilt. Your streak is safe.</p>
@@ -380,7 +418,7 @@ export default function App() {
         onBackedUp={() => update(() => ({ lastBackup: new Date().toISOString() }))}
         onRestore={(data) => update(() => ({ ...data, active: null }))} onImportPlan={(f) => { setPlanIn(f); setScreen('importPlan'); }} onBreak={restBreak.onBreak} onEndBreak={restBreak.onEndBreak} />;
     case 'activity':
-      return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onCardio={() => open('cardio')} onFlex={() => setScreen('flex')} onTown={goTown} />{tabs('activity')}</>;
+      return <><Activity db={db} lvl={lvl} xp={xp} tw={tw} badges={badges(db, date)} onCardio={() => open('cardio')} onFlex={() => setScreen('flex')} onStats={() => setScreen('stats')} onForm={() => setScreen('form')} onFamily={() => open('family')} onBadges={() => setScreen('badges')} achReady={claimable(achProgress(db, { bestStreak: st.best }))} onTown={goTown} />{tabs('activity')}</>;
     case 'town':
       return <><TownScreen t={tw} game={game} purse={purse} onLeaders={() => open('leaders')} {...townEdit} {...townTools} quests={quests} onTick={tickQuest} chest={chest} onChest={openChest} canBuild={(id) => whyNot(game, id, buildCtx)} onBuild={build} sizes={muscleSizes(db.sessions, date)} avatar={db.profile.avatar} lvl={lvl} onPickAvatar={(a) => { setProfile({ avatar: a }); fx('success'); }}
         onTrain={() => setScreen(doneToday ? 'home' : 'checkin')} doneToday={doneToday} />{db.profile.avatar && tabs('town')}</>;

@@ -34,5 +34,5 @@ test('tap a body part: says whether this exercise works it', () => {
 test('quality level by device', () => {
   assert.equal(pickQuality({ hardwareConcurrency: 8, deviceMemory: 8 }, 3).level, 'high');
   assert.equal(pickQuality({ hardwareConcurrency: 4, deviceMemory: 4 }, 3).pixelRatio, 1.5);
-  assert.deepEqual(pickQuality({ hardwareConcurrency: 2, deviceMemory: 2 }, 3), { level: 'low', shadows: false, pixelRatio: 1 });
+  assert.deepEqual(pickQuality({ hardwareConcurrency: 2, deviceMemory: 2 }, 3), { level: 'low', shadows: false, pixelRatio: 1.5 });
 });

@@ -9,6 +9,8 @@ import { gearTip, withPro } from '../engine/gear.js';
 import { loadType, LOAD_TYPES, toUnit, fromUnit, stepFor, platesText } from '../engine/load.js';
 import Demo, { MiniDemo } from './Demo.jsx';
 import ExerciseExtras from './ExerciseExtras.jsx';
+import ExerciseDetail from './ExerciseDetail.jsx';
+import { liveTotals, previousSets } from '../engine/lifts.js';
 
 const BW = ['bodyweight', 'band', 'chair', 'towel', 'table', 'bar', 'dip_bars'];
 
@@ -16,6 +18,7 @@ export default function Session({ active, sessions, profile, update, onFinish, o
   const [rest, setRest] = useState(null); // { left, total }
   const [sheet, setSheet] = useState(null); // 'how' | 'swap'
   const [elapsed, setElapsed] = useState(0);
+  const [detail, setDetail] = useState(false);
   const item = active.items[active.index];
   const ex = BY_ID[item.id];
   // F25: load type decides what the numbers mean; weights are stored in kg and shown in the user's unit.
@@ -36,6 +39,7 @@ export default function Session({ active, sessions, profile, update, onFinish, o
   useEffect(() => {
     if (!rest) return undefined;
     if (rest.left <= 0) { setRest(null); fx('timer'); toast('Rest done. Next set!', 'info'); return undefined; }
+    if (rest.paused) return undefined;
     const t = setTimeout(() => setRest((r) => r && { ...r, left: r.left - 1 }), 1000);
     return () => clearTimeout(t);
   }, [rest]);
@@ -60,14 +64,18 @@ export default function Session({ active, sessions, profile, update, onFinish, o
   const mm = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, '0')}`;
   const opts = swapOptions(item.id, { sore: Object.keys(active.checkin?.pain || {}), gentleMode: profile.gentleMode, place: active.place, exclude: active.items.map((i) => i.id) }).slice(0, 3);
   const v = variants(item.id);
+  const live = liveTotals(active.items);
+  const prev = previousSets(sessions, item.id);
+  const k = u === 'lb' ? 2.20462 : 1;
   const tip = withPro(gearTip(item.id, { pain: active.checkin?.pain, place: active.place, sessions }));
 
   const row = (kind, s, i) => (
     <div key={kind + i} className={'set-row' + (s.done ? ' done' : '') + (kind === 'ramp' ? ' ramp' : '')}>
-      <span className="set-n">{kind === 'ramp' ? `${s.pct}%` : i + 1}</span>
+      <span className="set-col"><span className="set-n">{kind === 'ramp' ? 'W' : i + 1}</span>
+      {kind === 'sets' && <small className="prev" title="Last time">{prev[i] ? (prev[i].weight ? `${Math.round(prev[i].weight * k * 10) / 10}×${prev[i].reps}` : `${prev[i].reps}${unit}`) : '–'}</small>}</span>
       {showWeight && <span className="stepper">
         <button type="button" aria-label={type === 'assisted' ? 'Less assistance' : 'Less weight'} onClick={() => editSet(kind, i, { weight: bump(s.weight, -1) })}>−</button>
-        <b>{wLabel}{shown(s.weight)} {u}{type === 'dumbbell' ? ' each' : ''}</b>
+        <b>{wLabel}{Math.round(shown(s.weight) * 10) / 10}<small> {u}{type === 'dumbbell' ? ' ea' : ''}</small></b>
         <button type="button" aria-label={type === 'assisted' ? 'More assistance' : 'More weight'} onClick={() => editSet(kind, i, { weight: bump(s.weight, 1) })}>+</button>
       </span>}
       <span className="stepper">
@@ -85,22 +93,27 @@ export default function Session({ active, sessions, profile, update, onFinish, o
   return (
     <main className="screen">
       <div className="row-sb">
-        <div><b>{active.title}</b><br /><small className="muted">Exercise {active.index + 1} of {active.items.length} · {mm}</small></div>
+        <div><b>{active.title}</b><br /><small className="muted">Exercise {active.index + 1} of {active.items.length}</small></div>
         <Btn kind="small" onClick={onFinish}>Finish</Btn>
+      </div>
+      <div className="live-bar" aria-label="Workout so far">
+        <span><small>Time</small><b className="volt">{mm}</b></span>
+        <span><small>Volume</small><b>{Math.round(live.volume * k).toLocaleString()} {u}</b></span>
+        <span><small>Sets</small><b>{live.sets}</b></span>
       </div>
 
       {/* The exercise block animates in: a slide for next/back, a flip when you swap to another variation. */}
       <div key={item.id + '-' + active.index} className={'ex-swap ' + anim}>
       <div className="row-c ex-head">
         <button type="button" className="ex-demo" aria-label={`Show how to do ${ex.name}`} onClick={() => setSheet('how')}><MiniDemo id={item.id} size={76} /></button>
-        <button type="button" className="ex-name grow" onClick={() => setSheet('how')}>{ex.name} <span className="chip">How to</span></button>
+        <button type="button" className="ex-name grow" onClick={() => setDetail(true)}>{ex.name} <span className="chip">Progress</span></button>
         <button type="button" className="round" aria-label="Swap exercise" onClick={() => setSheet('swap')}>⋯</button>
       </div>
       {item.why && <small className="why">{item.why}</small>}
-      {active.index === 0 && active.extraSet && <small className="why">Feeling strong: one extra set is optional today.</small>}
+      {active.index === 0 && active.extraSet && <small className="why">+1 set optional today</small>}
       {active.index === 0 && active.notes?.map((n) => <small key={n} className="muted">{n}</small>)}
       <div className="card white tight">
-        <small className="muted">{item.last ? `Last time: ${item.last}` : 'First time on this one.'}</small>
+        <small className="muted">{item.last ? `Last: ${item.last}` : 'First time'}</small>
         <small className="coach">{item.coachWhy}</small>
       </div>
       {tip && <div className="tip"><b>Gear tip</b> {tip}</div>}
@@ -126,16 +139,18 @@ export default function Session({ active, sessions, profile, update, onFinish, o
       </div>
 
       {rest && (
-        <div className="rest-overlay" role="timer" aria-live="polite">
-          <svg viewBox="0 0 120 120" width="180" height="180" aria-hidden="true">
-            <circle cx="60" cy="60" r="52" fill="none" stroke="#1E7158" strokeWidth="10" />
-            <circle cx="60" cy="60" r="52" fill="none" stroke="#A6E07A" strokeWidth="10" strokeLinecap="round" strokeDasharray={326.7} strokeDashoffset={326.7 * (1 - rest.left / rest.total)} transform="rotate(-90 60 60)" />
-          </svg>
+        <div className="rest-bar" role="timer" aria-live="polite">
+          <span className="rest-progress"><i style={{ width: `${100 * (1 - rest.left / rest.total)}%` }} /></span>
+          
           <b className="rest-time">{Math.floor(rest.left / 60)}:{String(rest.left % 60).padStart(2, '0')}</b>
-          <p>Rest. Breathe. Drink water.</p>
-          <Btn kind="soft" onClick={() => setRest(null)}>Skip rest</Btn>
+          <div className="row2">
+            <Btn kind="soft" onClick={() => setRest((x) => ({ ...x, left: Math.max(0, x.left - 15) }))}>−15</Btn>
+            <Btn kind="soft" onClick={() => setRest((x) => ({ ...x, left: x.left + 15, total: x.total + 15 }))}>+15</Btn>
+            <Btn onClick={() => setRest(null)}>Skip</Btn>
+          </div>
         </div>
       )}
+      {detail && <div className="full-over"><ExerciseDetail id={item.id} sessions={sessions} units={u} onBack={() => setDetail(false)} /></div>}
 
       {sheet === 'how' && (
         <Sheet title={ex.name} onClose={() => setSheet(null)}>
@@ -149,7 +164,7 @@ export default function Session({ active, sessions, profile, update, onFinish, o
       )}
       {sheet === 'swap' && (
         <Sheet title="Swap this exercise" onClose={() => setSheet(null)}>
-          <p className="muted">Machine taken, or it hurts? Pick one that trains the same muscle.</p>
+          <p className="muted">Same muscle, different move.</p>
           {opts.length === 0 && <p>No safe swap here. Do fewer sets, or skip it.</p>}
           <div className="stack tight">{opts.map((o) => <Btn key={o.id} kind="soft" onClick={() => { setAnim('flip'); onSwap(o.id); setSheet(null); fx('pop'); }}>{o.name}</Btn>)}</div>
         </Sheet>

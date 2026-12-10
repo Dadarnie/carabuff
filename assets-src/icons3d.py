@@ -71,6 +71,13 @@ def calendar():
     for x in (-0.55, 0.55): cyl(0.13, 0.5, (x, -0.05, 1.12), STEEL, rot=(0, 0, 0), metal=0.15)
     tube([(-0.5, -0.32, -0.3), (-0.12, -0.32, -0.65), (0.6, -0.32, 0.12)], 0.11, VOLT, emit=0.5)
     dumbbell((-0.45, -0.75, -1.05), (0, 18, -12), 0.85)
+    # detail: binder rings through the header, date squares, a red circled day
+    for x in (-0.55, 0.55): torus(0.17, 0.05, (x, -0.05, 0.95), STEEL, rot=(0, math.pi / 2, 0), metal=0.3)
+    for r_, z in enumerate((0.12, -0.12)):
+        for c_, x in enumerate((-0.6, -0.3, 0.0, 0.3, 0.6)):
+            if not (r_ == 1 and c_ == 4): box(0.18, 0.05, 0.14, (x, -0.3, z), STEELDARK if (r_ + c_) % 2 else '#AFC0DA', bevel=0.02)
+    torus(0.15, 0.035, (0.6, -0.33, -0.12), '#FF3B3B', emit=0.4)
+    for x in (-0.8, 0.8): sph(0.08, (x, -0.27, 0.78), '#FFFFFF', emit=0.3)
     return (6, 0, 14)
 def house():
     box(1.9, 1.4, 1.6, (0, 0, -0.35), CREAM)
@@ -86,6 +93,14 @@ def house():
     box(1.2, 0.32, 0.3, (-0.15, -0.95, 0.15), VOLT, rot=(0, 0, 0), bevel=0.06, emit=0.4)
     cyl(0.32, 0.5, (-0.95, -1.0, -0.85), CHARCOAL, verts=32)
     tube([(-1.15, -1.0, -0.62), (-1.1, -1.0, -0.42), (-0.8, -1.0, -0.42), (-0.75, -1.0, -0.62)], 0.06, CHARCOAL)
+    # detail: window cross and sill, door knob and step, roof ridge cap, bushes, smoke puff
+    box(0.05, 0.12, 0.45, (-0.45, -0.9, -0.2), CHARCOAL, bevel=0.01); box(0.5, 0.12, 0.05, (-0.45, -0.9, -0.2), CHARCOAL, bevel=0.01)
+    box(0.62, 0.16, 0.08, (-0.45, -0.92, -0.46), ORANGE, bevel=0.02)
+    sph(0.06, (0.5, -0.92, -0.62), VOLT, emit=0.5)
+    box(0.75, 0.3, 0.1, (0.35, -0.85, -1.1), STEELDARK, bevel=0.03)
+    cyl(0.07, 2.35, (0, 0, 1.25), '#E0601A', rot=(0, math.pi / 2, 0), verts=24)
+    for x, r_ in ((0.95, 0.32), (1.2, 0.24)): sph(r_, (x, -0.75, -1.0), '#4CC46A', emit=0.25)
+    for i, (x, z, r_) in enumerate(((0.62, 1.7, 0.14), (0.78, 1.92, 0.11))): sph(r_, (x, 0.3, z), '#DCE4F2', emit=0.3)
     return (10, 0, -30)
 def clipboard():
     box(1.8, 2.4, 0.25, (0, 0, 0), CHARCOAL)
@@ -95,6 +110,12 @@ def clipboard():
         tube([(-0.55, -0.22, z), (-0.42, -0.22, z - 0.13), (-0.2, -0.22, z + 0.12)], 0.06, VOLT if i < 2 else STEELDARK, emit=0.4)
         box(0.65, 0.1, 0.05, (0.25, -0.2, z), STEELDARK, bevel=0.02)
     box(0.18, 1.5, 0.18, (0.75, -0.45, -0.45), ORANGE, rot=(0, -35, 0), bevel=0.04, emit=0.3)
+    # detail: pencil tip and eraser, clip hole, gold star sticker, title bar
+    cone(0.09, 0.0, 0.25, (1.17, -0.45, -1.05), CREAM, rot=(0, math.radians(145), 0))
+    box(0.2, 0.2, 0.2, (0.33, -0.45, 0.15), '#FF8FB0', rot=(0, -35, 0), bevel=0.05)
+    cyl(0.08, 0.36, (0, -0.02, 1.2), CHARCOAL, rot=FACE, verts=24, bevel=0)
+    spiky(0.2, 0.08, (-0.5, -0.25, 0.92), '#FFCC33', 10, 0.5, emit=0.4)
+    box(0.7, 0.06, 0.1, (0.15, -0.21, 0.88), ORANGE, bevel=0.02, emit=0.3)
     return (8, -10, 18)
 def stopwatch():
     cyl(1.05, 0.45, (0, 0, -0.1), CHARCOAL, rot=(math.pi / 2, 0, 0), verts=64)
@@ -106,6 +127,12 @@ def stopwatch():
     for a in range(0, 360, 30):
         t = math.radians(a); cyl(0.045, 0.04, (0.66 * math.sin(t), -0.3, -0.1 + 0.66 * math.cos(t)), VOLT if a % 90 == 0 else STEELDARK, rot=(math.pi / 2, 0, 0), verts=12, bevel=0)
     box(0.28, 0.14, 0.25, (0.75, 0, 0.75), VOLT, rot=(0, -40, 0), emit=0.5)
+    # detail: metal bezel ring, left button, small lap dial, orange progress arc
+    torus(0.9, 0.07, (0, -0.27, -0.1), STEEL, metal=0.35)
+    box(0.28, 0.14, 0.25, (-0.75, 0, 0.75), ORANGE, rot=(0, 40, 0), emit=0.4)
+    cyl(0.2, 0.04, (0, -0.31, -0.45), '#DCE4F2', rot=FACE, verts=32, bevel=0); torus(0.2, 0.025, (0, -0.32, -0.45), STEELDARK)
+    tube([(0, -0.33, -0.45), (0.1, -0.33, -0.35)], 0.025, '#FF3B3B')
+    tube([(0.82 * math.sin(math.radians(a)), -0.29, -0.1 + 0.82 * math.cos(math.radians(a))) for a in range(0, 130, 10)], 0.05, ORANGE, emit=0.5)
     return (14, 18, -16)
 
 GOLD, GOLDDARK, BLUE, YELLOW = '#FFCC33', '#FF9F1A', '#3FB4FF', '#FFEA61'
@@ -207,8 +234,201 @@ def target():
     tube([(0.68, -0.5, 0.68), (1.0, -0.56, 1.0)], 0.16, SKY, emit=0.3)  # chunky blue arrow tail
     return (6, 22, -8)
 
-TILT = {'plus': plus, 'city': city, 'target': target, 'calendar': calendar, 'house': house, 'clipboard': clipboard, 'stopwatch': stopwatch, 'flame': flame, 'search': search, 'bell': bell,
-        'gear': gear, 'drop': drop, 'coin': coin, 'rings': rings}[NAME]()
+# --- more icons in the same toy style (whole app, not just Home) ---
+PINK, PURPLE, BROWN, TAN = '#FF5C8A', '#9B6BFF', '#B5733A', '#F2C48D'
+def star():
+    pts = [(math.sin(math.radians(a)) * (1.0 if i % 2 == 0 else 0.45), math.cos(math.radians(a)) * (1.0 if i % 2 == 0 else 0.45), 1) for i, a in enumerate(range(0, 360, 36))]
+    flat(pts, 1.0, (0, 0, 0), GOLD, emit=0.4); shine(0.12, (-0.3, -0.35, 0.35), (1.4, 0.5, 1))
+    return (6, 0, 10)
+def heart():
+    pts = [(0, -1.0, 1), (0.85, -0.15, 0), (0.95, 0.45, 0), (0.5, 0.85, 0), (0, 0.45, 1), (-0.5, 0.85, 0), (-0.95, 0.45, 0), (-0.85, -0.15, 0)]
+    flat(pts, 1.0, (0, 0, 0), PINK, emit=0.45); shine(0.12, (-0.5, -0.35, 0.45), (1.4, 0.5, 1))
+    return (6, 0, -8)
+def family():
+    heart(); sph(0.3, (-0.75, -0.4, -0.75), CREAM); sph(0.22, (0.8, -0.4, -0.8), TAN)
+    return (6, 0, -8)
+def bolt():
+    pts = [(0.2, 1.1, 1), (-0.6, -0.05, 1), (-0.05, -0.05, 1), (-0.3, -1.1, 1), (0.6, 0.2, 1), (0.05, 0.2, 1)]
+    flat(pts, 1.0, (0, 0, 0), VOLT, emit=0.55)
+    return (6, 0, 10)
+def check():
+    cyl(1.0, 0.3, (0, 0.1, 0), GREEN, rot=FACE, verts=64, emit=0.3)
+    tube([(-0.45, -0.2, 0.02), (-0.1, -0.2, -0.35), (0.5, -0.2, 0.4)], 0.13, PAPER, emit=0.5)
+    return (8, 0, -14)
+def lock():
+    box(1.5, 1.2, 0.6, (0, 0, -0.35), GOLD, bevel=0.12, emit=0.25)
+    torus(0.48, 0.14, (0, 0.0, 0.35), STEEL, rot=(math.pi / 2, 0, 0), metal=0.2)
+    box(1.6, 0.5, 0.7, (0, 0, 0.12), GOLD, bevel=0.1, emit=0.25)  # hides the lower half of the shackle
+    cyl(0.15, 0.1, (0, -0.32, -0.3), CHARCOAL, rot=FACE, bevel=0); box(0.1, 0.3, 0.1, (0, -0.32, -0.5), CHARCOAL, bevel=0.02)
+    return (8, 0, -16)
+def chest():
+    box(2.0, 1.0, 1.2, (0, 0, -0.4), BROWN, bevel=0.08)
+    cyl(0.62, 2.0, (0, 0, 0.1), BROWN, rot=(0, math.pi / 2, 0), verts=32)
+    for x in (-0.75, 0.75): box(0.18, 1.6, 1.3, (x, 0, -0.1), GOLD, bevel=0.04, emit=0.3)
+    box(0.36, 0.42, 0.2, (0, -0.65, -0.05), GOLD, bevel=0.06, emit=0.35)
+    return (10, 0, -20)
+def badge():
+    for r, c, y in ((1.0, GOLD, 0), (0.72, GOLDDARK, -0.06)): cyl(r, 0.25, (0, y, 0.25), c, rot=FACE, verts=64, emit=0.3)
+    for x, rot in ((-0.35, 15), (0.35, -15)): box(0.42, 1.0, 0.1, (x, 0.12, -0.85), RED if x < 0 else SKY, rot=(0, rot, 0), bevel=0.04)
+    flat([(math.sin(math.radians(a)) * (0.42 if i % 2 == 0 else 0.19), math.cos(math.radians(a)) * (0.42 if i % 2 == 0 else 0.19), 1) for i, a in enumerate(range(0, 360, 36))], 1.0, (0, -0.25, 0.25), YELLOW, depth=0.05, puff=0.05)
+    return (6, 0, 10)
+def camera():
+    box(2.2, 1.4, 0.8, (0, 0, -0.1), CHARCOAL, bevel=0.14)
+    box(0.7, 0.35, 0.6, (-0.5, 0, 0.7), CHARCOAL, bevel=0.08)
+    cyl(0.55, 0.4, (0, -0.45, -0.1), STEELDARK, rot=FACE); cyl(0.38, 0.45, (0, -0.5, -0.1), GLASS, rot=FACE, emit=0.4, bevel=0.02)
+    shine(0.09, (-0.15, -0.75, 0.05)); box(0.3, 0.2, 0.2, (0.75, -0.2, 0.55), ORANGE, emit=0.4)
+    return (8, 0, -14)
+def hammer():
+    box(0.24, 1.9, 0.24, (0, 0, -0.3), BROWN, bevel=0.06)
+    box(1.4, 0.55, 0.55, (0, 0, 0.75), STEELDARK, bevel=0.1, metal=0.2); box(0.3, 0.6, 0.6, (-0.7, 0, 0.75), STEEL, bevel=0.08)
+    return (8, 0, -35)
+def bandage():
+    box(2.4, 0.8, 0.18, (0, 0, 0), TAN, bevel=0.3); box(0.9, 0.62, 0.22, (0, -0.02, 0), CREAM, bevel=0.1)
+    for x in (-0.18, 0.18):
+        for z in (-0.12, 0.12): cyl(0.05, 0.05, (x, -0.13, z), BROWN, rot=FACE, verts=12, bevel=0)
+    return (6, 0, -35)
+def chair():
+    box(1.4, 0.2, 1.3, (0, 0, -0.1), BROWN, bevel=0.06); box(1.4, 1.3, 0.2, (0, 0.55, 0.55), BROWN, bevel=0.06)
+    for x in (-0.6, 0.6):
+        for y in (-0.5, 0.5): box(0.16, 1.1, 0.16, (x, y, -0.7), BROWN, bevel=0.04)
+    return (14, 0, -30)
+def pencil():
+    box(0.42, 1.9, 0.42, (0, 0, 0), ORANGE, bevel=0.06, emit=0.3); box(0.44, 0.3, 0.44, (0, 0, 1.05), PINK, bevel=0.08)
+    box(0.46, 0.14, 0.46, (0, 0, 0.88), STEEL, bevel=0.02, metal=0.3)
+    cone(0.3, 0.0, 0.6, (0, 0, -1.25), TAN, rot=(math.pi, 0, 0)); cone(0.1, 0.0, 0.2, (0, 0, -1.47), CHARCOAL, rot=(math.pi, 0, 0))
+    return (8, 0, -40)
+def bag():
+    box(1.7, 1.6, 0.9, (0, 0, -0.3), PURPLE, bevel=0.12, emit=0.3)
+    torus(0.45, 0.09, (0, 0, 0.6), CHARCOAL, rot=FACE)
+    box(1.72, 0.2, 0.92, (0, 0, 0.42), VOLT, bevel=0.05, emit=0.4)
+    return (8, 0, -14)
+def shoe():
+    box(1.9, 0.7, 0.85, (0.05, 0, -0.2), SKY, bevel=0.2, emit=0.3); box(0.9, 0.7, 0.8, (-0.45, 0, 0.35), SKY, bevel=0.22, emit=0.3)
+    box(2.05, 0.25, 0.92, (0.05, 0, -0.62), PAPER, bevel=0.08)
+    for x in (-0.2, 0.15, 0.5): box(0.08, 0.08, 0.5, (x, -0.45, 0.05), PAPER, bevel=0.02)
+    return (10, 0, -28)
+def kettlebell():
+    sph(0.95, (0, 0, -0.35), CHARCOAL, (1, 1, 0.92)); box(1.3, 0.25, 0.9, (0, 0, -1.2), CHARCOAL, bevel=0.1)
+    torus(0.55, 0.17, (0, 0, 0.6), STEELDARK, rot=FACE); box(0.9, 0.3, 0.2, (0, -0.85, -0.3), VOLT, bevel=0.08, emit=0.45)
+    shine(0.12, (-0.45, -0.75, 0.0), (1.4, 0.5, 1))
+    return (8, 0, -14)
+def cup():
+    cyl(0.7, 1.1, (0, 0, -0.2), PAPER, verts=48); cyl(0.6, 0.1, (0, 0, 0.32), BROWN, verts=48, bevel=0)
+    torus(0.32, 0.1, (0.78, 0, -0.2), PAPER, rot=FACE)
+    for x in (-0.2, 0.2): tube([(x, 0, 0.55), (x + 0.12, 0, 0.85), (x - 0.05, 0, 1.15)], 0.06, STEEL, emit=0.5)
+    return (10, 0, -10)
+def ruler():
+    box(2.6, 0.55, 0.16, (0, 0, 0), GOLD, bevel=0.06, emit=0.3)
+    for i in range(9): box(0.05, 0.25 if i % 2 else 0.38, 0.06, (-1.1 + i * 0.275, -0.1, 0.12), CHARCOAL, bevel=0.01)
+    return (8, 0, -30)
+def lamp():
+    box(1.0, 0.18, 0.6, (0, 0, -1.1), CHARCOAL, bevel=0.05); box(0.12, 1.5, 0.12, (0, 0, -0.35), STEELDARK, bevel=0.03)
+    cone(0.75, 0.35, 0.8, (0, 0, 0.6), YELLOW, emit=0.5)
+    return (6, 0, 10)
+def chart():
+    for x, h, c in ((-0.75, 0.8, SKY), (0, 1.35, ORANGE), (0.75, 1.9, VOLT)): box(0.55, h, 0.55, (x, 0, -1.0 + h / 2), c, bevel=0.08, emit=0.35)
+    tube([(-0.9, -0.4, 0.0), (0.0, -0.4, 0.6), (0.9, -0.4, 1.25)], 0.08, RED, emit=0.4)
+    return (12, 0, -22)
+def alert():
+    flat([(0, 1.0, 1), (1.05, -0.8, 1), (-1.05, -0.8, 1)], 1.0, (0, 0, 0), GOLD, emit=0.35)
+    box(0.2, 0.75, 0.12, (0, -0.5, 0.05), CHARCOAL, bevel=0.06); sph(0.13, (0, -0.5, -0.55), CHARCOAL)
+    return (6, 0, 8)
+def splits():
+    for i, (c, z) in enumerate(((SKY, -0.75), (ORANGE, 0), (VOLT, 0.75))): box(2.0 - i * 0.25, 0.55, 1.0, (0, 0, z), c, bevel=0.1, emit=0.3)
+    return (12, 0, -20)
+def battery():
+    box(1.1, 2.0, 0.7, (0, 0, -0.1), CHARCOAL, bevel=0.14); box(0.45, 0.22, 0.35, (0, 0, 1.0), STEEL, bevel=0.05)
+    for z in (-0.65, -0.15, 0.35): box(0.8, 0.38, 0.12, (0, -0.34, z), VOLT, bevel=0.05, emit=0.5)
+    return (6, 0, -12)
+
+MODELS = {'plus': plus, 'city': city, 'target': target, 'calendar': calendar, 'house': house, 'clipboard': clipboard, 'stopwatch': stopwatch, 'flame': flame, 'search': search, 'bell': bell,
+          'gear': gear, 'drop': drop, 'coin': coin, 'rings': rings,
+          'star': star, 'heart': heart, 'family': family, 'bolt': bolt, 'check': check, 'lock': lock, 'chest': chest, 'badge': badge, 'camera': camera, 'hammer': hammer,
+          'bandage': bandage, 'chair': chair, 'pencil': pencil, 'bag': bag, 'shoe': shoe, 'kettlebell': kettlebell, 'cup': cup, 'ruler': ruler, 'lamp': lamp,
+          'chart': chart, 'alert': alert, 'splits': splits, 'battery': battery}
+def bike():
+    for x in (-0.85, 0.85): torus(0.6, 0.1, (x, 0, -0.4), CHARCOAL); cyl(0.12, 0.25, (x, 0, -0.4), STEEL, rot=FACE, bevel=0)
+    tube([(-0.85, -0.05, -0.4), (-0.1, -0.05, -0.4), (0.4, -0.05, 0.35), (-0.4, -0.05, 0.35), (-0.1, -0.05, -0.4)], 0.07, ORANGE, emit=0.35)
+    tube([(0.4, -0.05, 0.35), (0.85, -0.05, -0.4)], 0.07, ORANGE, emit=0.35); tube([(0.4, -0.05, 0.35), (0.5, -0.05, 0.7), (0.75, -0.05, 0.7)], 0.07, CHARCOAL)
+    box(0.45, 0.14, 0.2, (-0.45, -0.05, 0.5), CHARCOAL, bevel=0.05)
+    return (6, 0, -8)
+def goggles():
+    for x in (-0.55, 0.55): torus(0.42, 0.13, (x, 0, 0), SKY, emit=0.3); cyl(0.38, 0.1, (x, 0, 0), GLASS, rot=FACE, emit=0.45, bevel=0)
+    tube([(-0.15, -0.05, 0.05), (0.15, -0.05, 0.05)], 0.08, SKY); tube([(-0.95, 0.05, 0), (-1.3, 0.3, 0)], 0.08, CHARCOAL); tube([(0.95, 0.05, 0), (1.3, 0.3, 0)], 0.08, CHARCOAL)
+    shine(0.08, (-0.7, -0.15, 0.15)); shine(0.08, (0.4, -0.15, 0.15))
+    return (10, 0, -10)
+def oar():
+    box(0.16, 2.4, 0.16, (0, 0, 0.3), BROWN, bevel=0.05); box(0.6, 0.9, 0.12, (0, 0, -1.1), SKY, bevel=0.2, emit=0.3)
+    box(0.24, 0.4, 0.24, (0, 0, 1.4), CHARCOAL, bevel=0.06)
+    return (8, 0, -40)
+def jumprope():
+    for x in (-0.8, 0.8): box(0.26, 0.8, 0.26, (x, 0, -0.6), ORANGE, bevel=0.1, emit=0.3)
+    tube([(-0.8, 0, -0.2), (-0.8, 0, 0.3), (-0.6, 0, 1.0), (0, 0, 1.25), (0.6, 0, 1.0), (0.8, 0, 0.3), (0.8, 0, -0.2)], 0.07, VOLT, emit=0.45)
+    return (6, 0, -8)
+def mountain():
+    cone(1.1, 0.0, 1.9, (-0.3, 0.1, 0), GREENDARK)
+    cone(0.42, 0.0, 0.72, (-0.3, -0.02, 0.6), PAPER); cone(0.8, 0.0, 1.3, (0.7, -0.2, -0.3), GREEN)
+    box(2.6, 0.2, 1.2, (0, 0, -0.95), GREEN, bevel=0.06)
+    return (10, 0, -10)
+def ball():
+    sph(1.0, (0, 0, 0), ORANGE, emit=0.3)
+    torus(1.0, 0.04, (0, 0, 0), CHARCOAL, rot=(0, 0, 0)); torus(1.0, 0.04, (0, 0, 0), CHARCOAL, rot=(0, math.pi / 2, 0)); torus(1.0, 0.04, (0, 0, 0), CHARCOAL, rot=FACE)
+    shine(0.14, (-0.45, -0.75, 0.45), (1.4, 0.5, 1))
+    return (10, 20, -10)
+def cloud():
+    for x, z, r in ((-0.6, -0.15, 0.55), (0.0, 0.2, 0.75), (0.6, -0.1, 0.6)): sph(r, (x, 0, z), SKY, emit=0.3)
+    box(1.9, 0.6, 0.9, (0, 0, -0.45), SKY, bevel=0.28, emit=0.3)
+    tube([(0, -0.8, -0.55), (0, -0.8, 0.25)], 0.11, PAPER, emit=0.5); cone(0.28, 0.0, 0.35, (0, -0.8, 0.38), PAPER, emit=0.5)
+    return (6, 0, -8)
+def folder():
+    box(2.1, 1.5, 0.4, (0, 0, -0.2), GOLD, bevel=0.1, emit=0.25); box(0.8, 0.3, 0.38, (-0.6, 0.05, 0.6), GOLD, bevel=0.08, emit=0.25)
+    tube([(0, -0.35, 0.6), (0, -0.35, -0.2)], 0.12, VOLT, emit=0.5); cone(0.3, 0.0, 0.38, (0, -0.35, -0.38), VOLT, rot=(math.pi, 0, 0), emit=0.5)
+    return (8, 0, -12)
+def person():
+    sph(0.5, (0, 0, 0.75), TAN); sph(0.52, (0, 0.05, 0.92), BROWN, (1, 1, 0.55))
+    box(1.4, 1.2, 0.8, (0, 0, -0.45), VOLT, bevel=0.35, emit=0.35)
+    return (6, 0, -10)
+def mic():
+    sph(0.55, (0, 0, 0.75), STEELDARK); cyl(0.55, 0.7, (0, 0, 0.4), STEELDARK); sph(0.55, (0, 0, 0.05), STEELDARK)
+    tube([(-0.8, 0, 0.3), (-0.75, 0, -0.35), (0, 0, -0.7), (0.75, 0, -0.35), (0.8, 0, 0.3)], 0.08, CHARCOAL)
+    box(0.18, 0.5, 0.18, (0, 0, -0.95), CHARCOAL, bevel=0.05); box(0.9, 0.15, 0.5, (0, 0, -1.2), CHARCOAL, bevel=0.05)
+    for z in (0.75, 0.45, 0.15): box(0.9, 0.06, 0.05, (0, -0.55, z), VOLT, bevel=0.02, emit=0.5)
+    return (6, 0, -12)
+def skipicon():
+    for x in (-0.45, 0.45): flat([(-0.5, 0.65, 1), (0.55, 0.0, 1), (-0.5, -0.65, 1)], 1.0, (x, 0, 0), SKY, emit=0.4)
+    box(0.22, 1.3, 0.3, (1.15, 0, 0), SKY, bevel=0.08, emit=0.4)
+    return (6, 0, -8)
+def flower():
+    for a in range(0, 360, 60):
+        t = math.radians(a); sph(0.42, (0.55 * math.cos(t), 0.05, 0.35 + 0.55 * math.sin(t)), PINK, (1, 0.5, 1), emit=0.35)
+    sph(0.32, (0, -0.15, 0.35), YELLOW, emit=0.45)
+    tube([(0, 0.05, -0.1), (0.1, 0.05, -1.3)], 0.08, GREENDARK); sph(0.28, (0.35, 0.05, -0.7), GREEN, (1.4, 0.5, 0.6))
+    return (6, 0, -8)
+def bench():
+    box(2.4, 0.22, 0.8, (0, 0, 0), CHARCOAL, bevel=0.08); box(2.6, 0.18, 0.9, (0, 0, 0.18), ORANGE, bevel=0.07, emit=0.3)
+    for x in (-0.9, 0.9): box(0.2, 0.9, 0.7, (x, 0, -0.5), STEELDARK, bevel=0.05)
+    return (16, 0, -22)
+def flag():
+    cyl(0.07, 2.6, (-0.8, 0, 0), STEEL, metal=0.2); sph(0.14, (-0.8, 0, 1.35), GOLD)
+    flat([(0, 0.5, 1), (1.6, 0.3, 0), (1.5, -0.45, 1), (0, -0.4, 1)], 1.0, (-0.75, 0, 0.6), RED, emit=0.4)
+    box(0.8, 0.2, 0.6, (-0.8, 0, -1.3), CHARCOAL, bevel=0.05)
+    return (8, 0, -14)
+def fountain():
+    cyl(1.15, 0.4, (0, 0, -0.9), STEEL, verts=48); cyl(0.95, 0.12, (0, 0, -0.68), SKY, verts=48, emit=0.4, bevel=0)
+    cyl(0.16, 1.0, (0, 0, -0.2), STEEL); cyl(0.6, 0.2, (0, 0, 0.3), STEEL, verts=48); cyl(0.48, 0.1, (0, 0, 0.42), SKY, verts=48, emit=0.4, bevel=0)
+    for a in (-1, 1): tube([(0, 0, 0.5), (0.35 * a, -0.1, 0.95), (0.7 * a, -0.1, 0.5)], 0.06, SKY, emit=0.6)
+    sph(0.18, (0, 0, 0.75), SKY, emit=0.5)
+    return (16, 0, -10)
+def trophy():
+    cone(0.75, 0.3, 1.0, (0, 0, 0.35), GOLD, rot=(math.pi, 0, 0), emit=0.3)
+    for x in (-1, 1): torus(0.3, 0.08, (x * 0.75, 0, 0.45), GOLD, emit=0.3)
+    cyl(0.12, 0.5, (0, 0, -0.35), GOLDDARK); box(1.0, 0.4, 0.6, (0, 0, -0.8), CHARCOAL, bevel=0.08)
+    flat([(math.sin(math.radians(a)) * (0.3 if i % 2 == 0 else 0.13), math.cos(math.radians(a)) * (0.3 if i % 2 == 0 else 0.13), 1) for i, a in enumerate(range(0, 360, 36))], 1.0, (0, -0.72, 0.45), YELLOW, depth=0.05, puff=0.05)
+    shine(0.09, (-0.4, -0.6, 0.65), (1, 0.5, 1.6))
+    return (6, 0, -8)
+MODELS.update({'bike': bike, 'goggles': goggles, 'oar': oar, 'jumprope': jumprope, 'mountain': mountain, 'ball': ball, 'cloud': cloud, 'folder': folder,
+               'person': person, 'mic': mic, 'skip': skipicon, 'flower': flower, 'bench': bench, 'flag': flag, 'fountain': fountain, 'trophy': trophy})
+TILT = MODELS[NAME]()
 
 root = bpy.data.objects.new('icon', None); sc.collection.objects.link(root)
 for o in list(sc.objects):

@@ -1,6 +1,6 @@
 // Notifications inbox (the bell): what needs you now, then recent wins. Tap one to go there.
 import { Icon, IconTile } from '../icons.jsx';
-import { TopBar, Kara } from '../ui.jsx';
+import { TopBar, Kara, KaraHead } from '../ui.jsx';
 
 const ICON = { warn: 'flame', info: 'voice', reward: 'star' };
 
@@ -11,7 +11,7 @@ export default function Inbox({ list, onBack, onGo }) {
       <TopBar onBack={onBack} title="Notifications" />
       {list.length === 0 && (
         <div className="center-col empty">
-          <Kara size={110} mood="resting" label="Kara resting" />
+          <KaraHead size={110} mood="resting" label="Kara resting" />
           <b>All caught up</b>
           <small className="muted">Reminders, badges and level-ups show up here.</small>
         </div>

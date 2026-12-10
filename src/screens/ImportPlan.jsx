@@ -1,7 +1,7 @@
 // F28: open a plan someone made for you. Your own quick safety check runs first (answers stay on this phone),
 // then the plan becomes your split. Any "yes" turns on gentle mode, like in onboarding.
 import { useState } from 'react';
-import { Btn, TopBar, Kara } from '../ui.jsx';
+import { Btn, TopBar, KaraHead } from '../ui.jsx';
 import { BY_ID } from '../data/exercises.js';
 import { SCREENER } from './Onboarding.jsx';
 
@@ -13,7 +13,7 @@ export default function ImportPlan({ file, onBack, onApply }) {
   return (
     <main className="screen">
       <TopBar onBack={onBack} title="A plan for you" />
-      <div className="card tint row-c"><Kara size={64} mood="cheering" label="" /><div className="grow"><b>{file.from} made you a plan</b><small>{s.name} · {Object.values(s.days).filter((d) => d.type !== 'cardio').length} strength days{Object.values(s.days).some((d) => d.type === 'cardio') ? ' + walking' : ''}</small></div></div>
+      <div className="card tint row-c"><KaraHead size={64} mood="cheering" label="" /><div className="grow"><b>{file.from} made you a plan</b><small>{s.name} · {Object.values(s.days).filter((d) => d.type !== 'cardio').length} strength days{Object.values(s.days).some((d) => d.type === 'cardio') ? ' + walking' : ''}</small></div></div>
       <small className="muted">{Object.values(s.days).flatMap((d) => d.items.map((i) => BY_ID[i.id]?.name)).filter(Boolean).slice(0, 6).join(', ')}…</small>
       <h1>Quick safety check</h1>
       <p className="sub">Just for you. Your answers stay on this phone and are never sent to {file.from}.</p>

@@ -48,3 +48,10 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Blender work (Kara and other 3D assets)
+Act as senior Blender technical artist. Pipeline: references and scene first, then modeling, sculpting, materials, look-dev (lights, AgX, camera), rigging, animation, render, QA, delivery (organized files, backups, exports).
+- Inspect before modifying. Fix with targeted changes; never rebuild what can be fixed.
+- Use the installed Blender skills (`~/.claude/skills`, e.g. `blender-core`, `blender-asset-qa`).
+- Verify every important change with a render or scene inspection; never report done unverified.
+- Back up a `.blend` before overwriting it.

@@ -42,7 +42,7 @@ export default function FlexPoses({ db, onBack, onShot }) {
       <TopBar onBack={onBack} title="Flex poses" />
       <div className="card tint tight">
         <b>{last ? (since >= RESHOOT_DAYS ? 'Time for new photos!' : `Next photos in ${RESHOOT_DAYS - since} days`) : 'Your first progress photos'}</b>
-        <small>Kara: same spot, same light, same time of day. That way the change you see is real. Photos stay on this phone.</small>
+        <small>Same spot, same light. Photos stay on this phone.</small>
       </div>
       {poses.map((p) => {
         const shots = log.filter((l) => l.pose === p.id);
@@ -104,7 +104,7 @@ function Camera({ pose, onClose, onPhoto }) {
   };
   return (
     <div className="camera" role="dialog" aria-modal="true" aria-label={`Photo: ${pose.name}`}>
-      {live ? <video ref={video} playsInline muted className="cam-video" /> : <div className="cam-video cam-off">Live camera isn’t available here. Use your phone’s camera instead.</div>}
+      {live ? <video ref={video} playsInline muted className="cam-video" /> : <div className="cam-video cam-off">No live camera here. Use your phone’s camera.</div>}
       {count > 0 && <b className="cam-count" aria-live="assertive">{count}</b>}
       <div className="cam-bar">
         <b>{pose.name} · {pose.view} view</b>

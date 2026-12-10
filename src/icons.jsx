@@ -93,7 +93,21 @@ export const toneOf = (name, tone) => TONES[tone || AREA[name] || 'neutral'];
 const LINEY = new Set(['run', 'walk', 'swim', 'rope', 'flower', 'row', 'bike', 'lamp', 'bench', 'hike', 'hammer', 'flag', 'fountain']);
 
 // tone: an area name to override the default; line: a forced outline colour; flat: no gloss (plain duotone).
+// 3D game icons (Blender, assets-src/icons3d.py, public/icons3d/): the same look as Home, used everywhere one exists.
+// App icon name -> 3D render. Names not listed keep the drawn SVG. flat = force the SVG (small inline uses).
+export const ICON3D = {
+  sweat: 'drop', coin: 'coin', flame: 'flame', calendar: 'calendar', town: 'city', quests: 'clipboard', star: 'star', reward: 'star',
+  family: 'family', bell: 'bell', inbox: 'bell', gear: 'gear', search: 'search', check: 'check', lock: 'lock', chest: 'chest', badge: 'badge',
+  camera: 'camera', hammer: 'hammer', bandage: 'bandage', chair: 'chair', edit: 'pencil', shop: 'bag', run: 'shoe', cardio: 'shoe', walk: 'shoe',
+  flex: 'kettlebell', train: 'dumbbell', dumbbell: 'dumbbell', thumb: 'check', break: 'cup', rest: 'cup', units: 'ruler', lamp: 'lamp', progress: 'chart',
+  alert: 'alert', splits: 'splits', battery: 'battery', bolt: 'bolt', clock: 'stopwatch', home: 'house', rings: 'rings', plus: 'plus',
+  bike: 'bike', swim: 'goggles', row: 'oar', rope: 'jumprope', hike: 'mountain', ball: 'ball', backup: 'cloud', import: 'folder', person: 'person',
+  voice: 'mic', skip: 'skip', flower: 'flower', bench: 'bench', flag: 'flag', fountain: 'fountain', statue: 'trophy',
+};
+
 export function Icon({ name, size = 22, label, className = '', tone, line, flat = false }) {
+  const i3 = !flat && !line && ICON3D[name];
+  if (i3) return <img className={'icon i3d ' + className} src={import.meta.env.BASE_URL + 'icons3d/' + i3 + '.png'} width={size} height={size} alt={label || ''} aria-hidden={label ? undefined : true} draggable="false" />;
   const body = ICONS[name];
   if (!body) return null;
   const key = tone || AREA[name] || 'neutral';

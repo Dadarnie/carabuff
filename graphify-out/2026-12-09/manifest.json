@@ -1,0 +1,2186 @@
+{
+  ".claude/launch.json": {
+    "mtime": 1795618661.4024992,
+    "seen": 1796793858.6846879,
+    "ast_hash": "9a13ba2c2e5c5cab540ba4eb09775572",
+    "semantic_hash": ""
+  },
+  ".claude/settings.json": {
+    "mtime": 1795525170.2602875,
+    "seen": 1796793858.6846879,
+    "ast_hash": "d961adff3aa026c669f99e79e8cf3c63",
+    "semantic_hash": ""
+  },
+  "android/app/build.gradle": {
+    "mtime": 1795620594.5536568,
+    "seen": 1796793858.6846879,
+    "ast_hash": "f7cafe0d72b9675cee748ec845799046",
+    "semantic_hash": ""
+  },
+  "android/app/capacitor.build.gradle": {
+    "mtime": 1796810146.3376646,
+    "seen": 1796816373.0406792,
+    "ast_hash": "6eb4366ca03d3403f7736b954c0d8bdc",
+    "semantic_hash": ""
+  },
+  "android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java": {
+    "mtime": 1794507063.0,
+    "seen": 1796793858.6846879,
+    "ast_hash": "fbaf7cc870c663eb52dcf218531c439d",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/java/app/carabuff/MainActivity.java": {
+    "mtime": 1796183655.8462424,
+    "seen": 1796793858.6846879,
+    "ast_hash": "36eaab7d489ffa05ba217ccde47e9f93",
+    "semantic_hash": ""
+  },
+  "android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java": {
+    "mtime": 1794507063.0,
+    "seen": 1796793858.6846879,
+    "ast_hash": "e91b4501c14da821682fa5c26a16d616",
+    "semantic_hash": ""
+  },
+  "android/build.gradle": {
+    "mtime": 1794507063.0,
+    "seen": 1796793858.6846879,
+    "ast_hash": "682315a426653617c6a74fc12bef55b6",
+    "semantic_hash": ""
+  },
+  "android/capacitor.settings.gradle": {
+    "mtime": 1796810146.3376646,
+    "seen": 1796816373.0411923,
+    "ast_hash": "78a30735835714ee623ab7ee10180034",
+    "semantic_hash": ""
+  },
+  "android/gradlew": {
+    "mtime": 1794507063.0,
+    "seen": 1796793858.6846879,
+    "ast_hash": "794669d78aef1dd5c7d889ef618b311a",
+    "semantic_hash": ""
+  },
+  "android/settings.gradle": {
+    "mtime": 1794507063.0,
+    "seen": 1796793858.6846879,
+    "ast_hash": "f6cd925b3f859e23c3d819fe2459e0e4",
+    "semantic_hash": ""
+  },
+  "android/variables.gradle": {
+    "mtime": 1794507063.0,
+    "seen": 1796793858.6846879,
+    "ast_hash": "4b3fce8ea2a515a9d2e47e74757172ec",
+    "semantic_hash": ""
+  },
+  "assets-src/build_kara_body.py": {
+    "mtime": 1795691749.3572104,
+    "seen": 1796793858.6846879,
+    "ast_hash": "92c80ffa9efcd41b491b0b4a4df0f670",
+    "semantic_hash": ""
+  },
+  "assets-src/icon_dumbbell.py": {
+    "mtime": 1796183082.112322,
+    "seen": 1796793858.6846879,
+    "ast_hash": "e3a980838822c9c0152ce9f75bc093f9",
+    "semantic_hash": ""
+  },
+  "assets-src/icons3d.py": {
+    "mtime": 1796810094.2454581,
+    "seen": 1796816373.0421975,
+    "ast_hash": "dcc853386085d9c6615f1c4bfc756622",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_body.py": {
+    "mtime": 1796186378.4242933,
+    "seen": 1796793858.6846879,
+    "ast_hash": "d5a661c40650e5ec532021010f120dda",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_build.py": {
+    "mtime": 1796209044.1738303,
+    "seen": 1796793858.6846879,
+    "ast_hash": "8f2509073171d6f6e821316249a68f2d",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_graft.py": {
+    "mtime": 1796188102.6963677,
+    "seen": 1796793858.6846879,
+    "ast_hash": "0582b48d9992b85efb1d7b9670677d2a",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_head.py": {
+    "mtime": 1796209528.5649278,
+    "seen": 1796793858.6846879,
+    "ast_hash": "cc3d74ae71c0c7f8445b613da7441519",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_head_lp.py": {
+    "mtime": 1796209624.8550658,
+    "seen": 1796793858.6846879,
+    "ast_hash": "4a42287b50cc93a604667812ddb57563",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_hy.py": {
+    "mtime": 1796231601.973832,
+    "seen": 1796793858.6846879,
+    "ast_hash": "11299a26767b6f5ad99b1545982097ed",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_rig.py": {
+    "mtime": 1796803110.1751237,
+    "seen": 1796804842.6928308,
+    "ast_hash": "04e9f846990f8619b4ef77ab98a5d294",
+    "semantic_hash": ""
+  },
+  "assets-src/svg2png.py": {
+    "mtime": 1795694275.5057752,
+    "seen": 1796793858.6846879,
+    "ast_hash": "00ff4c43d40781d8c978781230fc63f9",
+    "semantic_hash": ""
+  },
+  "capacitor.config.json": {
+    "mtime": 1795620592.858041,
+    "seen": 1796793858.6846879,
+    "ast_hash": "0bf931da64fa1108c69bf9d711dc7412",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1796798159.853835,
+    "seen": 1796798437.104501,
+    "ast_hash": "05fe416a3a8ccee4ce41c99fac713bdc",
+    "semantic_hash": ""
+  },
+  "public/sw.js": {
+    "mtime": 1795694295.264981,
+    "seen": 1796793858.6846879,
+    "ast_hash": "5d5e2d03b6f2e514406bc87d937c119d",
+    "semantic_hash": ""
+  },
+  "scripts/copy-mediapipe.mjs": {
+    "mtime": 1796785220.7069597,
+    "seen": 1796793858.6846879,
+    "ast_hash": "4d58cab7fab030d4296b3b4d9786e9dd",
+    "semantic_hash": ""
+  },
+  "scripts/kara-icons.ps1": {
+    "mtime": 1795621105.7940335,
+    "seen": 1796793858.6846879,
+    "ast_hash": "1476f6794eabcb6e70d47bd84d032a4e",
+    "semantic_hash": ""
+  },
+  "src/App.jsx": {
+    "mtime": 1796809450.9193387,
+    "seen": 1796809532.0757623,
+    "ast_hash": "4d4ca8eccb52aff498f23530ab32e324",
+    "semantic_hash": ""
+  },
+  "src/data/demos.js": {
+    "mtime": 1796802024.2058344,
+    "seen": 1796802063.1469355,
+    "ast_hash": "a38b7997e393012ae5ee5c6ebadc3255",
+    "semantic_hash": ""
+  },
+  "src/data/exercises.js": {
+    "mtime": 1795693181.9371612,
+    "seen": 1796793858.6846879,
+    "ast_hash": "5838deb236e004fe8f20a26b267c8cea",
+    "semantic_hash": ""
+  },
+  "src/data/flex.js": {
+    "mtime": 1795694174.1575048,
+    "seen": 1796793858.6846879,
+    "ast_hash": "7ccc8d9b2e21545c4b61b04c298bb289",
+    "semantic_hash": ""
+  },
+  "src/data/kara.js": {
+    "mtime": 1795620307.4255705,
+    "seen": 1796793858.6846879,
+    "ast_hash": "1833b7fd7c5b3410bd01cdaaacd96d41",
+    "semantic_hash": ""
+  },
+  "src/data/ladders.js": {
+    "mtime": 1795618913.2403033,
+    "seen": 1796793858.6846879,
+    "ast_hash": "0691328938cfe72829cfa1ece4efdcd8",
+    "semantic_hash": ""
+  },
+  "src/data/library.test.js": {
+    "mtime": 1795618957.6658978,
+    "seen": 1796793858.6846879,
+    "ast_hash": "8a111b515bdd2bf86045dda610b1df13",
+    "semantic_hash": ""
+  },
+  "src/data/missions.js": {
+    "mtime": 1795618913.0064573,
+    "seen": 1796793858.6846879,
+    "ast_hash": "0da129420f5909274ae1ee50e2cef830",
+    "semantic_hash": ""
+  },
+  "src/data/splits.js": {
+    "mtime": 1795620307.7055807,
+    "seen": 1796793858.6846879,
+    "ast_hash": "f0828f5e53da721e92cd954b55d8fd0b",
+    "semantic_hash": ""
+  },
+  "src/engine/achievements.js": {
+    "mtime": 1796793801.473679,
+    "seen": 1796793858.6846879,
+    "ast_hash": "c7bca0ec7b8ea823f837410cf0c717e8",
+    "semantic_hash": ""
+  },
+  "src/engine/achievements.test.js": {
+    "mtime": 1796793801.8337681,
+    "seen": 1796793858.6846879,
+    "ast_hash": "17f0748f7702c22ac88bb702d6202dc0",
+    "semantic_hash": ""
+  },
+  "src/engine/adapt.js": {
+    "mtime": 1795618630.0594263,
+    "seen": 1796793858.6846879,
+    "ast_hash": "ed241d5d88b183df05c0f95d371ba262",
+    "semantic_hash": ""
+  },
+  "src/engine/aicoach.js": {
+    "mtime": 1796785196.0997458,
+    "seen": 1796793858.6846879,
+    "ast_hash": "087fbeba91a6687c4e6b5fd6fd885d28",
+    "semantic_hash": ""
+  },
+  "src/engine/aicoach.test.js": {
+    "mtime": 1796785184.8970177,
+    "seen": 1796793858.6846879,
+    "ast_hash": "be68d8eef478c72fd899a4a70cf4d004",
+    "semantic_hash": ""
+  },
+  "src/engine/avatar.js": {
+    "mtime": 1795674366.4292774,
+    "seen": 1796793858.6846879,
+    "ast_hash": "2d796f3c956252308625ec3176018e51",
+    "semantic_hash": ""
+  },
+  "src/engine/build.js": {
+    "mtime": 1796793835.3616266,
+    "seen": 1796793858.6846879,
+    "ast_hash": "8c8d61aa6da76ceb337d1b247f5471e9",
+    "semantic_hash": ""
+  },
+  "src/engine/cardio.js": {
+    "mtime": 1795697312.231755,
+    "seen": 1796793858.6846879,
+    "ast_hash": "c949eec8255d63e0ed116d37d733465e",
+    "semantic_hash": ""
+  },
+  "src/engine/coach.js": {
+    "mtime": 1795693181.938161,
+    "seen": 1796793858.6846879,
+    "ast_hash": "b9970c6c24f0cab6abb274415cd73648",
+    "semantic_hash": ""
+  },
+  "src/engine/engine.test.js": {
+    "mtime": 1795619155.1366222,
+    "seen": 1796793858.6846879,
+    "ast_hash": "628e67901fbceebf62844a65da83250e",
+    "semantic_hash": ""
+  },
+  "src/engine/f25.test.js": {
+    "mtime": 1796050957.3116336,
+    "seen": 1796793858.6846879,
+    "ast_hash": "726cf8b69c061371e17b9705021a7624",
+    "semantic_hash": ""
+  },
+  "src/engine/family.js": {
+    "mtime": 1796781054.1909735,
+    "seen": 1796793858.6846879,
+    "ast_hash": "ef45a774cf819fb4ec2942bbe7b59193",
+    "semantic_hash": ""
+  },
+  "src/engine/family.test.js": {
+    "mtime": 1796781054.3934789,
+    "seen": 1796793858.6846879,
+    "ast_hash": "84515bdc75f1785ff01e8530a1357d8d",
+    "semantic_hash": ""
+  },
+  "src/engine/forSomeone.js": {
+    "mtime": 1795694136.0883682,
+    "seen": 1796793858.6846879,
+    "ast_hash": "10972c1b6e9a2c81826529e2f061af13",
+    "semantic_hash": ""
+  },
+  "src/engine/formcheck.js": {
+    "mtime": 1796780354.6036973,
+    "seen": 1796793858.6846879,
+    "ast_hash": "a480c3a323adbe9761dbab14b0af1d6d",
+    "semantic_hash": ""
+  },
+  "src/engine/formcheck.test.js": {
+    "mtime": 1796780372.3233225,
+    "seen": 1796793858.6846879,
+    "ast_hash": "3f97508ee071e9dcd372f881cb09658b",
+    "semantic_hash": ""
+  },
+  "src/engine/game.test.js": {
+    "mtime": 1795693818.842492,
+    "seen": 1796793858.6846879,
+    "ast_hash": "cf2015c5314e506cbcd4924f43af390f",
+    "semantic_hash": ""
+  },
+  "src/engine/gear.js": {
+    "mtime": 1796050969.8904178,
+    "seen": 1796793858.6846879,
+    "ast_hash": "8a268fa0e22bf457c0c34dae4155ddfe",
+    "semantic_hash": ""
+  },
+  "src/engine/ladder.js": {
+    "mtime": 1795618913.4810975,
+    "seen": 1796793858.6846879,
+    "ast_hash": "0a147e824d86f22160bdfec2deb43e11",
+    "semantic_hash": ""
+  },
+  "src/engine/ladder.test.js": {
+    "mtime": 1795885915.1124442,
+    "seen": 1796793858.6846879,
+    "ast_hash": "2ff5faf984673878e231d24fefe93d20",
+    "semantic_hash": ""
+  },
+  "src/engine/leaders.js": {
+    "mtime": 1796050787.577954,
+    "seen": 1796793858.6846879,
+    "ast_hash": "50e86af5800750329c7c3c3069d11a19",
+    "semantic_hash": ""
+  },
+  "src/engine/load.js": {
+    "mtime": 1795693155.5886595,
+    "seen": 1796793858.6846879,
+    "ast_hash": "12ff9fa76f6f2a79695fbc67f474cc04",
+    "semantic_hash": ""
+  },
+  "src/engine/quests.js": {
+    "mtime": 1795693661.9940925,
+    "seen": 1796793858.6846879,
+    "ast_hash": "43ed7008439e16f3d0b4abe3a5a330a1",
+    "semantic_hash": ""
+  },
+  "src/engine/rig.js": {
+    "mtime": 1795625916.0039544,
+    "seen": 1796793858.6846879,
+    "ast_hash": "9ae301d818ae225c8fc2d8e39ebee36c",
+    "semantic_hash": ""
+  },
+  "src/engine/rig.test.js": {
+    "mtime": 1795625925.5121915,
+    "seen": 1796793858.6846879,
+    "ast_hash": "7cd33b4f48d08ebafd5a7b69f09345e1",
+    "semantic_hash": ""
+  },
+  "src/engine/rig3d.js": {
+    "mtime": 1796788115.710402,
+    "seen": 1796793858.6846879,
+    "ast_hash": "20cd4d5a02eb4fa841868d3212ea5b54",
+    "semantic_hash": ""
+  },
+  "src/engine/rig3d.test.js": {
+    "mtime": 1796788123.394178,
+    "seen": 1796793858.6846879,
+    "ast_hash": "89de12f54a95a19934cde5761e6818a7",
+    "semantic_hash": ""
+  },
+  "src/engine/session.js": {
+    "mtime": 1795693429.7582984,
+    "seen": 1796793858.6846879,
+    "ast_hash": "2a176f69cf8579be2c52c9216135dc7d",
+    "semantic_hash": ""
+  },
+  "src/engine/session.test.js": {
+    "mtime": 1795619198.1130486,
+    "seen": 1796793858.6846879,
+    "ast_hash": "f75f9a25ccc48fca3258e7e774d4bb5d",
+    "semantic_hash": ""
+  },
+  "src/engine/shop.js": {
+    "mtime": 1795693811.5760696,
+    "seen": 1796793858.6846879,
+    "ast_hash": "d24a3d333b3f1a1d2da16089a9511e30",
+    "semantic_hash": ""
+  },
+  "src/engine/splitcheck.js": {
+    "mtime": 1795696260.5838027,
+    "seen": 1796793858.6846879,
+    "ast_hash": "6b2ca272c27b799379629e59c09965d8",
+    "semantic_hash": ""
+  },
+  "src/engine/splits.js": {
+    "mtime": 1795693226.8275568,
+    "seen": 1796793858.6846879,
+    "ast_hash": "0a2706cd577033787867a6f22b364145",
+    "semantic_hash": ""
+  },
+  "src/engine/stats.js": {
+    "mtime": 1796745234.0161963,
+    "seen": 1796793858.6846879,
+    "ast_hash": "97fbcde4e7e219bd7165a14b692e9717",
+    "semantic_hash": ""
+  },
+  "src/engine/stats.test.js": {
+    "mtime": 1796745234.195812,
+    "seen": 1796793858.6846879,
+    "ast_hash": "85afcd3c5d96cd02e1c38a6ec4ff9ca4",
+    "semantic_hash": ""
+  },
+  "src/engine/streak.js": {
+    "mtime": 1795696572.2892034,
+    "seen": 1796793858.6846879,
+    "ast_hash": "9f13dfb2e4504b1ff5f63aa8fcf32884",
+    "semantic_hash": ""
+  },
+  "src/engine/streak.test.js": {
+    "mtime": 1795625400.6492083,
+    "seen": 1796793858.6846879,
+    "ast_hash": "ac8f0544037022a6114300e42dbbeb04",
+    "semantic_hash": ""
+  },
+  "src/engine/townLayout.js": {
+    "mtime": 1795693793.1845431,
+    "seen": 1796793858.6846879,
+    "ast_hash": "d87734202b2154c352f6cf1d432e198b",
+    "semantic_hash": ""
+  },
+  "src/engine/xp.js": {
+    "mtime": 1795693793.1835828,
+    "seen": 1796793858.6846879,
+    "ast_hash": "2acdc022d9672d7585b2e9276e6320aa",
+    "semantic_hash": ""
+  },
+  "src/engine/xp.test.js": {
+    "mtime": 1795693793.1835828,
+    "seen": 1796793858.6846879,
+    "ast_hash": "460c5e017ed292f9f30fa6e4b263581f",
+    "semantic_hash": ""
+  },
+  "src/family.js": {
+    "mtime": 1796785245.1316216,
+    "seen": 1796793858.6846879,
+    "ast_hash": "fa96eef8f148720687eda3f9459280e4",
+    "semantic_hash": ""
+  },
+  "src/feedback.js": {
+    "mtime": 1796050910.1686442,
+    "seen": 1796793858.6846879,
+    "ast_hash": "269d86402a9875fb55dae05848b3f1ef",
+    "semantic_hash": ""
+  },
+  "src/icons.jsx": {
+    "mtime": 1796787293.1489942,
+    "seen": 1796793858.6846879,
+    "ast_hash": "387f2d6b22dc52f154b3a78eea4081da",
+    "semantic_hash": ""
+  },
+  "src/io.js": {
+    "mtime": 1795620183.0039108,
+    "seen": 1796793858.6846879,
+    "ast_hash": "e83e81a286f5e25b0c84f99fca63dc26",
+    "semantic_hash": ""
+  },
+  "src/io.test.js": {
+    "mtime": 1795620183.3290389,
+    "seen": 1796793858.6846879,
+    "ast_hash": "ec41691d62618817be3ddc7821f4553c",
+    "semantic_hash": ""
+  },
+  "src/main.jsx": {
+    "mtime": 1795694295.431827,
+    "seen": 1796793858.6846879,
+    "ast_hash": "6c44460f4c6b60bb4271741cfd69883a",
+    "semantic_hash": ""
+  },
+  "src/notify.js": {
+    "mtime": 1796798133.1907723,
+    "seen": 1796798437.1142526,
+    "ast_hash": "5aa16aab84dad34ee42701e3eec79620",
+    "semantic_hash": ""
+  },
+  "src/photos.js": {
+    "mtime": 1795694174.444023,
+    "seen": 1796793858.6846879,
+    "ast_hash": "ccaaf19d0c14b82280c8575e13695210",
+    "semantic_hash": ""
+  },
+  "src/plan.js": {
+    "mtime": 1796794466.2563226,
+    "seen": 1796794673.106382,
+    "ast_hash": "39c52c9f461ded26d21384c729c6191b",
+    "semantic_hash": ""
+  },
+  "src/plan.test.js": {
+    "mtime": 1795619124.1442988,
+    "seen": 1796793858.6846879,
+    "ast_hash": "c0dadab97cd66864ff48c9344ed38f1c",
+    "semantic_hash": ""
+  },
+  "src/screens/Achievements.jsx": {
+    "mtime": 1796798427.5455697,
+    "seen": 1796798437.1142526,
+    "ast_hash": "5fe91a120aaf773fe3d6f26363fad852",
+    "semantic_hash": ""
+  },
+  "src/screens/Activity.jsx": {
+    "mtime": 1796799337.345173,
+    "seen": 1796799383.412818,
+    "ast_hash": "13c8b0fab1f0b9dd2b1ba9922f1aac62",
+    "semantic_hash": ""
+  },
+  "src/screens/Avatar2D.jsx": {
+    "mtime": 1795674470.087917,
+    "seen": 1796793858.6846879,
+    "ast_hash": "4d37e40ae6b2fe6b85fad31224b73d73",
+    "semantic_hash": ""
+  },
+  "src/screens/CardioLog.jsx": {
+    "mtime": 1796799337.3436677,
+    "seen": 1796799383.412818,
+    "ast_hash": "213d4f3b41aaab8d453c96537ac74469",
+    "semantic_hash": ""
+  },
+  "src/screens/CheckIn.jsx": {
+    "mtime": 1796801852.9913702,
+    "seen": 1796801873.858862,
+    "ast_hash": "47e24ef8aab986fc83621abfe8930b0f",
+    "semantic_hash": ""
+  },
+  "src/screens/Coach.jsx": {
+    "mtime": 1796799782.9010036,
+    "seen": 1796799795.4664013,
+    "ast_hash": "8a08066f812119f068d09319546b4a4f",
+    "semantic_hash": ""
+  },
+  "src/screens/Demo.jsx": {
+    "mtime": 1796809487.8856294,
+    "seen": 1796809532.0918703,
+    "ast_hash": "bd2c3d85d504f80f255269943ef4ab01",
+    "semantic_hash": ""
+  },
+  "src/screens/Demo3D.jsx": {
+    "mtime": 1796809471.3893313,
+    "seen": 1796809532.0918703,
+    "ast_hash": "3b67be6359703802f302f745af2a0867",
+    "semantic_hash": ""
+  },
+  "src/screens/DemoGallery.jsx": {
+    "mtime": 1795697218.3902028,
+    "seen": 1796793858.6846879,
+    "ast_hash": "59d1903771536c4e13a02cf4f126c547",
+    "semantic_hash": ""
+  },
+  "src/screens/ExerciseExtras.jsx": {
+    "mtime": 1796050743.1044445,
+    "seen": 1796793858.6846879,
+    "ast_hash": "acd009eac622882482568347961ab725",
+    "semantic_hash": ""
+  },
+  "src/screens/Family.jsx": {
+    "mtime": 1796799789.447366,
+    "seen": 1796799795.4674008,
+    "ast_hash": "c1caad0c8409ae46f38bcd6066602860",
+    "semantic_hash": ""
+  },
+  "src/screens/FindAnything.jsx": {
+    "mtime": 1796050822.1687121,
+    "seen": 1796793858.6846879,
+    "ast_hash": "8da56c93467ef26cf85bdc259e337306",
+    "semantic_hash": ""
+  },
+  "src/screens/Finish.jsx": {
+    "mtime": 1796801348.7353375,
+    "seen": 1796801369.648864,
+    "ast_hash": "2393f419517cf350afc293fa676c4020",
+    "semantic_hash": ""
+  },
+  "src/screens/FlexPoses.jsx": {
+    "mtime": 1796799782.8979423,
+    "seen": 1796799795.4683979,
+    "ast_hash": "f0fc7429ca59619bb36787a6406d1dc8",
+    "semantic_hash": ""
+  },
+  "src/screens/FormCheck.jsx": {
+    "mtime": 1796799782.8979423,
+    "seen": 1796799795.4683979,
+    "ast_hash": "435624cf1ae80d0406819436995fa2f3",
+    "semantic_hash": ""
+  },
+  "src/screens/GymBackdrop3D.jsx": {
+    "mtime": 1796788157.6639886,
+    "seen": 1796793858.6846879,
+    "ast_hash": "1e2c503b1d5fbf317765839245fe349d",
+    "semantic_hash": ""
+  },
+  "src/screens/GymScene.jsx": {
+    "mtime": 1795829805.3284657,
+    "seen": 1796793858.6846879,
+    "ast_hash": "de7fdc494a4ee75c58dae42ca906be00",
+    "semantic_hash": ""
+  },
+  "src/screens/Home.jsx": {
+    "mtime": 1796801348.736337,
+    "seen": 1796801369.6503685,
+    "ast_hash": "6937ea688d98cf54f904cb2c62beacb8",
+    "semantic_hash": ""
+  },
+  "src/screens/ImportPlan.jsx": {
+    "mtime": 1796801362.7997613,
+    "seen": 1796801369.6503685,
+    "ast_hash": "705beec8424c1c7796500743519b9609",
+    "semantic_hash": ""
+  },
+  "src/screens/Inbox.jsx": {
+    "mtime": 1796801348.7375436,
+    "seen": 1796801369.6503685,
+    "ast_hash": "9d0f26c97b27bdbe835429566c4b30e1",
+    "semantic_hash": ""
+  },
+  "src/screens/Leaderboard.jsx": {
+    "mtime": 1796801363.2489712,
+    "seen": 1796801369.6503685,
+    "ast_hash": "a197d5562effa24ca2e5ae10d69eaeab",
+    "semantic_hash": ""
+  },
+  "src/screens/Onboarding.jsx": {
+    "mtime": 1796799349.8582447,
+    "seen": 1796799383.417333,
+    "ast_hash": "ad9663e8061a22ed55592c8215bca8b0",
+    "semantic_hash": ""
+  },
+  "src/screens/PlanForSomeone.jsx": {
+    "mtime": 1796799782.8989432,
+    "seen": 1796799795.4693975,
+    "ast_hash": "9a15992be3aba34028a9a8bfe4c90b53",
+    "semantic_hash": ""
+  },
+  "src/screens/PlanScreen.jsx": {
+    "mtime": 1796799377.979974,
+    "seen": 1796799383.417333,
+    "ast_hash": "8c8230cd3005aac9bf7a36a600a2c9f6",
+    "semantic_hash": ""
+  },
+  "src/screens/Session.jsx": {
+    "mtime": 1796799337.3426685,
+    "seen": 1796799383.417333,
+    "ast_hash": "6e66f40ab1d6a8aef34224eacef50752",
+    "semantic_hash": ""
+  },
+  "src/screens/Settings.jsx": {
+    "mtime": 1796809450.9193387,
+    "seen": 1796809532.0953794,
+    "ast_hash": "9722e2c82da125154ae3cf14731043d9",
+    "semantic_hash": ""
+  },
+  "src/screens/Skip.jsx": {
+    "mtime": 1796801348.7385454,
+    "seen": 1796801369.651377,
+    "ast_hash": "4ee01f9e083f9fc4ef7c58fc8e84f977",
+    "semantic_hash": ""
+  },
+  "src/screens/SplitBuilder.jsx": {
+    "mtime": 1796809450.9193387,
+    "seen": 1796809532.0953794,
+    "ast_hash": "104f665ba5a018298bbd22dbcf7adf4e",
+    "semantic_hash": ""
+  },
+  "src/screens/Stats.jsx": {
+    "mtime": 1796799782.9000032,
+    "seen": 1796799795.4703975,
+    "ast_hash": "a8d925b1c5883588a93c255bbda30cd0",
+    "semantic_hash": ""
+  },
+  "src/screens/Town.jsx": {
+    "mtime": 1796799349.882539,
+    "seen": 1796799383.417333,
+    "ast_hash": "30ad91cb5b3282b48e1de14a547624f8",
+    "semantic_hash": ""
+  },
+  "src/screens/Town3D.jsx": {
+    "mtime": 1796788157.6866238,
+    "seen": 1796793858.6846879,
+    "ast_hash": "a920f67c25b28fa8ce602fe141f3bbd2",
+    "semantic_hash": ""
+  },
+  "src/screens/TownScreen.jsx": {
+    "mtime": 1796799782.9010036,
+    "seen": 1796799795.4703975,
+    "ast_hash": "71fceed7b0084e4c299b0a958b599dbf",
+    "semantic_hash": ""
+  },
+  "src/screens/Warmup.jsx": {
+    "mtime": 1796802125.0016,
+    "seen": 1796802140.7155974,
+    "ast_hash": "05c2c95e226f5bfce48acb757b5a1b07",
+    "semantic_hash": ""
+  },
+  "src/screens/karaModel.js": {
+    "mtime": 1795691777.1963265,
+    "seen": 1796793858.6846879,
+    "ast_hash": "51952d6c0ff86eb5558b8b3754ed5dac",
+    "semantic_hash": ""
+  },
+  "src/screens/toon.js": {
+    "mtime": 1795692545.43271,
+    "seen": 1796793858.6846879,
+    "ast_hash": "f8a289ed7f96c7720f7e0a4bf49dbcce",
+    "semantic_hash": ""
+  },
+  "src/store.js": {
+    "mtime": 1796050822.1687121,
+    "seen": 1796793858.6846879,
+    "ast_hash": "9f00fbf88b54bf03227e15419f2fb4a6",
+    "semantic_hash": ""
+  },
+  "src/ui.jsx": {
+    "mtime": 1796809450.9183314,
+    "seen": 1796809532.0973802,
+    "ast_hash": "888c8ece760af59044611ba89c9e3d6c",
+    "semantic_hash": ""
+  },
+  "vite.config.js": {
+    "mtime": 1795618563.153616,
+    "seen": 1796793858.6846879,
+    "ast_hash": "78219f514d62c127e0ef8307d00bdc7e",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796219621.4008355,
+    "seen": 1796793858.6846879,
+    "ast_hash": "7eb514204e1234f0c04a2f442c37fed2",
+    "semantic_hash": ""
+  },
+  "HANDOFF.md": {
+    "mtime": 1795625451.2623494,
+    "seen": 1796793858.6846879,
+    "ast_hash": "60ed20e07677bf5c1f84f35dcafc7856",
+    "semantic_hash": ""
+  },
+  "assets-src/README.md": {
+    "mtime": 1796051776.031532,
+    "seen": 1796793858.6846879,
+    "ast_hash": "792ba9883e9cd02c7a414907e1f1e31b",
+    "semantic_hash": ""
+  },
+  "core-features.md": {
+    "mtime": 1796827487.5419054,
+    "seen": 1796827497.1031256,
+    "ast_hash": "e4d71497d7f8739d8a5f8bd2e36005c7",
+    "semantic_hash": ""
+  },
+  "game-mode-plan.md": {
+    "mtime": 1795695633.5353415,
+    "seen": 1796793858.6846879,
+    "ast_hash": "36446034dc3697719a8e6a3ec107791f",
+    "semantic_hash": ""
+  },
+  "gym-app-plan.md": {
+    "mtime": 1796810394.5275626,
+    "seen": 1796816373.065751,
+    "ast_hash": "6ccca1ec91e8ddd7013e69c85226770c",
+    "semantic_hash": ""
+  },
+  "gym-app-research.md": {
+    "mtime": 1795599262.9872615,
+    "seen": 1796793858.6846879,
+    "ast_hash": "7207666833e6f0314e1b7a6eac910ba1",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796801762.2087262,
+    "seen": 1796801767.4266148,
+    "ast_hash": "96a402d3236c0fc5a9cee05f3a220b51",
+    "semantic_hash": ""
+  },
+  "ux-principles.md": {
+    "mtime": 1795686578.791792,
+    "seen": 1796793858.6846879,
+    "ast_hash": "8aede6fb9befe324d8874544ffe9fc5e",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+    "mtime": 1796801742.6567285,
+    "seen": 1796801767.4266148,
+    "ast_hash": "d613a70e020c5a7782398ea8beb15d43",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png": {
+    "mtime": 1796801742.660728,
+    "seen": 1796801767.4266148,
+    "ast_hash": "560bb38eeb8dc1ac82d6f3710e9ddc5a",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+    "mtime": 1796801742.6426916,
+    "seen": 1796801767.4266148,
+    "ast_hash": "d7958f8a3acb4d8cfaaba95aae1955d3",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png": {
+    "mtime": 1796801742.6446877,
+    "seen": 1796801767.4266148,
+    "ast_hash": "b0359e6c3ed4d68bba955b78bb1ed0f8",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+    "mtime": 1796801742.6753216,
+    "seen": 1796801767.4266148,
+    "ast_hash": "300caf98d8f7b95842ad193dc1e67220",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": {
+    "mtime": 1796801742.6790986,
+    "seen": 1796801767.4266148,
+    "ast_hash": "0e2605b60d4379ba012bf1e622ffa833",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+    "mtime": 1796801742.6961672,
+    "seen": 1796801767.4266148,
+    "ast_hash": "7a09019809bc5c98d24261bf93bb197f",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": {
+    "mtime": 1796801742.7001927,
+    "seen": 1796801767.4266148,
+    "ast_hash": "6c912a14420feb6104b3da757cd9d130",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+    "mtime": 1796801742.723771,
+    "seen": 1796801767.4266148,
+    "ast_hash": "78e573f592f7ba15cc9dd264589a49f4",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": {
+    "mtime": 1796801742.7290485,
+    "seen": 1796801767.4266148,
+    "ast_hash": "7208d0b59982fa58b3597f2e7708bee1",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-body-preview.png": {
+    "mtime": 1796186383.0693686,
+    "seen": 1796793858.6846879,
+    "ast_hash": "5964a518697a62f9fb5261a000e718a3",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-body-preview_back.png": {
+    "mtime": 1796186383.7447345,
+    "seen": 1796793858.6846879,
+    "ast_hash": "4c152913cc4740b3965c81b358cc5f67",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-body-preview_side.png": {
+    "mtime": 1796186383.4379227,
+    "seen": 1796793858.6846879,
+    "ast_hash": "99516d520760527d39a4ad0f5f27fdb3",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-front.png": {
+    "mtime": 1796186667.696298,
+    "seen": 1796793858.6846879,
+    "ast_hash": "4ff4ae09366f85834831da50cc65fcf7",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-sheet.webp": {
+    "mtime": 1796186580.3413293,
+    "seen": 1796793858.6846879,
+    "ast_hash": "5efe30dd4c1a03a70f1f6cf0b350ba8d",
+    "semantic_hash": ""
+  },
+  "public/icons3d/alert.png": {
+    "mtime": 1796786788.0817766,
+    "seen": 1796793858.6846879,
+    "ast_hash": "53e1557e11572b9bf1750927ac992e12",
+    "semantic_hash": ""
+  },
+  "public/icons3d/badge.png": {
+    "mtime": 1796786725.1569138,
+    "seen": 1796793858.6846879,
+    "ast_hash": "460403dc399da7bcf25286e7df06c73b",
+    "semantic_hash": ""
+  },
+  "public/icons3d/bag.png": {
+    "mtime": 1796786753.7881174,
+    "seen": 1796793858.6846879,
+    "ast_hash": "f652a09c945a891a7fd474ebb2e21519",
+    "semantic_hash": ""
+  },
+  "public/icons3d/ball.png": {
+    "mtime": 1796787292.3558877,
+    "seen": 1796793858.6846879,
+    "ast_hash": "2ff87be020000b6b7806537ada4b3764",
+    "semantic_hash": ""
+  },
+  "public/icons3d/bandage.png": {
+    "mtime": 1796786739.2660434,
+    "seen": 1796793858.6846879,
+    "ast_hash": "3ceae3f280340fb62765e171b4bdc745",
+    "semantic_hash": ""
+  },
+  "public/icons3d/battery.png": {
+    "mtime": 1796786798.2909176,
+    "seen": 1796793858.6846879,
+    "ast_hash": "41705dbd6afc8ab246a43da0f15b209f",
+    "semantic_hash": ""
+  },
+  "public/icons3d/bell.png": {
+    "mtime": 1796183198.7549162,
+    "seen": 1796793858.6846879,
+    "ast_hash": "02f110588942a63cba2945a54987ae75",
+    "semantic_hash": ""
+  },
+  "public/icons3d/bench.png": {
+    "mtime": 1796787292.4088178,
+    "seen": 1796793858.6846879,
+    "ast_hash": "5dd1930efdf9970b95542856bfe2cdec",
+    "semantic_hash": ""
+  },
+  "public/icons3d/bike.png": {
+    "mtime": 1796787292.4638858,
+    "seen": 1796793858.6846879,
+    "ast_hash": "870df32e387907cc1c28c88242460ddb",
+    "semantic_hash": ""
+  },
+  "public/icons3d/bolt.png": {
+    "mtime": 1796786706.2251604,
+    "seen": 1796793858.6846879,
+    "ast_hash": "afab80746c259833db5ef65ded2026f7",
+    "semantic_hash": ""
+  },
+  "public/icons3d/calendar.png": {
+    "mtime": 1796810102.3948464,
+    "seen": 1796816373.0727704,
+    "ast_hash": "e7ec9e20b1e16dd586b65b451d2358f2",
+    "semantic_hash": ""
+  },
+  "public/icons3d/camera.png": {
+    "mtime": 1796786729.8741825,
+    "seen": 1796793858.6846879,
+    "ast_hash": "9ca5a20d2c121a364d298970efcdace6",
+    "semantic_hash": ""
+  },
+  "public/icons3d/chair.png": {
+    "mtime": 1796786743.8325353,
+    "seen": 1796793858.6846879,
+    "ast_hash": "e8592398508d9b64afc2656e7cb0d9bd",
+    "semantic_hash": ""
+  },
+  "public/icons3d/chart.png": {
+    "mtime": 1796786782.9945607,
+    "seen": 1796793858.6846879,
+    "ast_hash": "42468722ecb9f52fd2a57a3b26a88d90",
+    "semantic_hash": ""
+  },
+  "public/icons3d/check.png": {
+    "mtime": 1796786711.0255592,
+    "seen": 1796793858.6846879,
+    "ast_hash": "d4ea2ceb30f414767c9bbfcf103c99e9",
+    "semantic_hash": ""
+  },
+  "public/icons3d/chest.png": {
+    "mtime": 1796786720.4980948,
+    "seen": 1796793858.6846879,
+    "ast_hash": "7b27c617f0d747c2bd615cb74a3ff290",
+    "semantic_hash": ""
+  },
+  "public/icons3d/city.png": {
+    "mtime": 1796183095.5234735,
+    "seen": 1796793858.6846879,
+    "ast_hash": "aa39309cbdc04779ce69c2ad8771dbe5",
+    "semantic_hash": ""
+  },
+  "public/icons3d/clipboard.png": {
+    "mtime": 1796810118.2145276,
+    "seen": 1796816373.0727704,
+    "ast_hash": "504e4cbc839d1bcb3ba8929617173094",
+    "semantic_hash": ""
+  },
+  "public/icons3d/cloud.png": {
+    "mtime": 1796787292.509277,
+    "seen": 1796793858.6846879,
+    "ast_hash": "9eb1b061471431b7bb653cfa24076e21",
+    "semantic_hash": ""
+  },
+  "public/icons3d/coin.png": {
+    "mtime": 1796183215.0947323,
+    "seen": 1796793858.6846879,
+    "ast_hash": "aaa901c7c6bf6acc0fff36422245bbea",
+    "semantic_hash": ""
+  },
+  "public/icons3d/cup.png": {
+    "mtime": 1796786768.2984915,
+    "seen": 1796793858.6846879,
+    "ast_hash": "a6a086748ada65aae4ce160b896afac9",
+    "semantic_hash": ""
+  },
+  "public/icons3d/drop.png": {
+    "mtime": 1796183208.2716718,
+    "seen": 1796793858.6846879,
+    "ast_hash": "5243a1e26e16e788b0545fd98ec647f7",
+    "semantic_hash": ""
+  },
+  "public/icons3d/dumbbell.png": {
+    "mtime": 1796183107.1672988,
+    "seen": 1796793858.6846879,
+    "ast_hash": "1e5238a4172ef376930b4c95cad4ef7e",
+    "semantic_hash": ""
+  },
+  "public/icons3d/family.png": {
+    "mtime": 1796786701.0747979,
+    "seen": 1796793858.6846879,
+    "ast_hash": "cba5cfe5b2f3c80874637b09c172122f",
+    "semantic_hash": ""
+  },
+  "public/icons3d/flag.png": {
+    "mtime": 1796787292.5544753,
+    "seen": 1796793858.6846879,
+    "ast_hash": "1dedaae6f532ed674531afdeca945496",
+    "semantic_hash": ""
+  },
+  "public/icons3d/flame.png": {
+    "mtime": 1796183184.7784915,
+    "seen": 1796793858.6846879,
+    "ast_hash": "4d0d2ea9761cea5f2fd6aa6bb895321d",
+    "semantic_hash": ""
+  },
+  "public/icons3d/flower.png": {
+    "mtime": 1796787292.6011684,
+    "seen": 1796793858.6846879,
+    "ast_hash": "44eb494bdf18f0e87c039bec4e95cdf8",
+    "semantic_hash": ""
+  },
+  "public/icons3d/folder.png": {
+    "mtime": 1796787292.64488,
+    "seen": 1796793858.6846879,
+    "ast_hash": "57f71568fed5909e262e33e01085e97d",
+    "semantic_hash": ""
+  },
+  "public/icons3d/fountain.png": {
+    "mtime": 1796787292.6917129,
+    "seen": 1796793858.6846879,
+    "ast_hash": "8afa509110544394728488ed6fababf6",
+    "semantic_hash": ""
+  },
+  "public/icons3d/gear.png": {
+    "mtime": 1796183203.8593407,
+    "seen": 1796793858.6846879,
+    "ast_hash": "633ebb21e48213cc4d3f42eb1c87e308",
+    "semantic_hash": ""
+  },
+  "public/icons3d/goggles.png": {
+    "mtime": 1796787292.7368329,
+    "seen": 1796793858.6846879,
+    "ast_hash": "60f401113c11d86305ce797391989875",
+    "semantic_hash": ""
+  },
+  "public/icons3d/hammer.png": {
+    "mtime": 1796786734.6965187,
+    "seen": 1796793858.6846879,
+    "ast_hash": "d7f400bed55e43f8692277bde2658823",
+    "semantic_hash": ""
+  },
+  "public/icons3d/house.png": {
+    "mtime": 1796810110.4566698,
+    "seen": 1796816373.075771,
+    "ast_hash": "c090526551e16a2bc110f8b4c831d8db",
+    "semantic_hash": ""
+  },
+  "public/icons3d/jumprope.png": {
+    "mtime": 1796787292.7832713,
+    "seen": 1796793858.6846879,
+    "ast_hash": "20864a5448ea60b9024a4fb67c026507",
+    "semantic_hash": ""
+  },
+  "public/icons3d/kettlebell.png": {
+    "mtime": 1796786763.3116512,
+    "seen": 1796793858.6846879,
+    "ast_hash": "e8aaa14aff26f614fd2de048b708a331",
+    "semantic_hash": ""
+  },
+  "public/icons3d/lamp.png": {
+    "mtime": 1796786778.2086687,
+    "seen": 1796793858.6846879,
+    "ast_hash": "08e2d7db69cec3dbb099f4b1fe726db2",
+    "semantic_hash": ""
+  },
+  "public/icons3d/lock.png": {
+    "mtime": 1796786715.7888625,
+    "seen": 1796793858.6846879,
+    "ast_hash": "d902a9890429f208082460de791ecf11",
+    "semantic_hash": ""
+  },
+  "public/icons3d/mic.png": {
+    "mtime": 1796787292.831126,
+    "seen": 1796793858.6846879,
+    "ast_hash": "aa4b12b3dd562161ed3213a293fae5d0",
+    "semantic_hash": ""
+  },
+  "public/icons3d/mountain.png": {
+    "mtime": 1796787292.881913,
+    "seen": 1796793858.6846879,
+    "ast_hash": "ce2e2992ed0c75a8634d9e4c32a63134",
+    "semantic_hash": ""
+  },
+  "public/icons3d/oar.png": {
+    "mtime": 1796787292.9347641,
+    "seen": 1796793858.6846879,
+    "ast_hash": "e45ed143535e258986f514adcade6a78",
+    "semantic_hash": ""
+  },
+  "public/icons3d/pencil.png": {
+    "mtime": 1796786748.8130617,
+    "seen": 1796793858.6846879,
+    "ast_hash": "47dad363f4a92f2aa31fa73e64fe8c26",
+    "semantic_hash": ""
+  },
+  "public/icons3d/person.png": {
+    "mtime": 1796787292.9914505,
+    "seen": 1796793858.6846879,
+    "ast_hash": "a65beb55d61f81316b9e462db549c518",
+    "semantic_hash": ""
+  },
+  "public/icons3d/plus.png": {
+    "mtime": 1796183088.5821216,
+    "seen": 1796793858.6846879,
+    "ast_hash": "e2f3ee5853434a42c4ada743cf695b29",
+    "semantic_hash": ""
+  },
+  "public/icons3d/rings.png": {
+    "mtime": 1796183221.9334447,
+    "seen": 1796793858.6846879,
+    "ast_hash": "43b0af13557d25f11ce03d6536f22188",
+    "semantic_hash": ""
+  },
+  "public/icons3d/ruler.png": {
+    "mtime": 1796786773.2097154,
+    "seen": 1796793858.6846879,
+    "ast_hash": "3851c55d8025b780e43d2359d5158b9c",
+    "semantic_hash": ""
+  },
+  "public/icons3d/search.png": {
+    "mtime": 1796183191.2847528,
+    "seen": 1796793858.6846879,
+    "ast_hash": "27e70fd508ebd12fb8b34c281a74133a",
+    "semantic_hash": ""
+  },
+  "public/icons3d/shoe.png": {
+    "mtime": 1796786758.4412737,
+    "seen": 1796793858.6846879,
+    "ast_hash": "b400a1811160ee5b11f95c13a704d947",
+    "semantic_hash": ""
+  },
+  "public/icons3d/skip.png": {
+    "mtime": 1796787293.0679846,
+    "seen": 1796793858.6846879,
+    "ast_hash": "1bd02e0120df5b8b937b5374dac90030",
+    "semantic_hash": ""
+  },
+  "public/icons3d/splits.png": {
+    "mtime": 1796786793.1033287,
+    "seen": 1796793858.6846879,
+    "ast_hash": "7e151d5e753e45f4387fbe8ad76601b8",
+    "semantic_hash": ""
+  },
+  "public/icons3d/star.png": {
+    "mtime": 1796786696.1162298,
+    "seen": 1796793858.6846879,
+    "ast_hash": "83ebd6534c572d3164b32ea32a7a4fa2",
+    "semantic_hash": ""
+  },
+  "public/icons3d/stopwatch.png": {
+    "mtime": 1796810126.0092237,
+    "seen": 1796816373.0787706,
+    "ast_hash": "41b351026f5f0f46b902f2b38e976f2a",
+    "semantic_hash": ""
+  },
+  "public/icons3d/target.png": {
+    "mtime": 1796183148.4728367,
+    "seen": 1796793858.6846879,
+    "ast_hash": "a41938d83fbbd11a898425f294ae10f7",
+    "semantic_hash": ""
+  },
+  "public/icons3d/trophy.png": {
+    "mtime": 1796787293.1234045,
+    "seen": 1796793858.6846879,
+    "ast_hash": "d4b5214d74206358aa61812ea8cb919e",
+    "semantic_hash": ""
+  },
+  "public/icons/icon-192.png": {
+    "mtime": 1796801742.7601085,
+    "seen": 1796801767.4361424,
+    "ast_hash": "78e573f592f7ba15cc9dd264589a49f4",
+    "semantic_hash": ""
+  },
+  "public/icons/icon-512.png": {
+    "mtime": 1796801742.7502217,
+    "seen": 1796801767.4361424,
+    "ast_hash": "c816320f381a53a5ed3f4cfee634fbfd",
+    "semantic_hash": ""
+  },
+  "public/icons/icon.svg": {
+    "mtime": 1795694275.4819198,
+    "seen": 1796793858.6846879,
+    "ast_hash": "646fea5ffb0d905c751ec94c64cd717c",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_faces.py": {
+    "mtime": 1796801735.7468212,
+    "seen": 1796801767.4053743,
+    "ast_hash": "09bccc159cb7576ca1701d5a2376e028",
+    "semantic_hash": ""
+  },
+  "src/engine/weektips.js": {
+    "mtime": 1796794505.887512,
+    "seen": 1796794673.1053739,
+    "ast_hash": "bb5868d4489a3563cbde1c6dc0ccd105",
+    "semantic_hash": ""
+  },
+  "src/engine/weektips.test.js": {
+    "mtime": 1796794327.5252287,
+    "seen": 1796794673.1053739,
+    "ast_hash": "4a5194fb266059305d24f070d32d5069",
+    "semantic_hash": ""
+  },
+  "public/kara/kara-gentle.png": {
+    "mtime": 1796801325.7988346,
+    "seen": 1796801369.6710045,
+    "ast_hash": "66d435b7d224a8b03cbbd7ab2cc018e5",
+    "semantic_hash": ""
+  },
+  "public/kara/kara-normal.png": {
+    "mtime": 1796801326.3930573,
+    "seen": 1796801369.6710045,
+    "ast_hash": "d527cdd45b38b205c292ced64fd4eb06",
+    "semantic_hash": ""
+  },
+  "public/kara/kara-savage.png": {
+    "mtime": 1796801327.030668,
+    "seen": 1796801369.6710045,
+    "ast_hash": "4f35c9ff0c971de8a86cb4c93875ad4d",
+    "semantic_hash": ""
+  },
+  "assets-src/avatars3d.py": {
+    "mtime": 1796798080.5711055,
+    "seen": 1796798437.102502,
+    "ast_hash": "f0bcba5a741f8c9b93a01a145b561b73",
+    "semantic_hash": ""
+  },
+  "src/engine/gps.js": {
+    "mtime": 1796798203.846674,
+    "seen": 1796798437.1087196,
+    "ast_hash": "9b0a7d1f6864b3bc2bcabfc2aec20d87",
+    "semantic_hash": ""
+  },
+  "src/engine/gps.test.js": {
+    "mtime": 1796798199.3675625,
+    "seen": 1796798437.1087196,
+    "ast_hash": "c8e70f9a5f9f6d99e0998a90b23e226c",
+    "semantic_hash": ""
+  },
+  "src/location.js": {
+    "mtime": 1796798628.079653,
+    "seen": 1796798723.0425925,
+    "ast_hash": "857ed673f1da9b1232b73029c24248cb",
+    "semantic_hash": ""
+  },
+  "src/screens/CardioTrack.jsx": {
+    "mtime": 1796799782.8959422,
+    "seen": 1796799795.4664013,
+    "ast_hash": "58827efbe00808ff89ee097267b735e9",
+    "semantic_hash": ""
+  },
+  "public/avatars/man.png": {
+    "mtime": 1796798084.452362,
+    "seen": 1796798437.123793,
+    "ast_hash": "88fc5f4c691e03fe67c46d365c48aef2",
+    "semantic_hash": ""
+  },
+  "public/avatars/woman.png": {
+    "mtime": 1796798084.9403815,
+    "seen": 1796798437.123793,
+    "ast_hash": "475e0fd52fa423c37900ae94663bd917",
+    "semantic_hash": ""
+  },
+  "src/engine/lifts.js": {
+    "mtime": 1796798775.6880283,
+    "seen": 1796798968.9639378,
+    "ast_hash": "c8b47dfaf332c4ba938370634103c632",
+    "semantic_hash": ""
+  },
+  "src/engine/lifts.test.js": {
+    "mtime": 1796798775.9222796,
+    "seen": 1796798968.9639378,
+    "ast_hash": "4d193281af25f020957e50429be80481",
+    "semantic_hash": ""
+  },
+  "src/screens/ExerciseDetail.jsx": {
+    "mtime": 1796798841.7801766,
+    "seen": 1796798968.9719396,
+    "ast_hash": "14ccd2c984b18e962ba43a8c4eebc94d",
+    "semantic_hash": ""
+  },
+  "src/shareCard.js": {
+    "mtime": 1796798805.7115643,
+    "seen": 1796798968.9754584,
+    "ast_hash": "aa34af27c2b3007e824175e21c15ebc2",
+    "semantic_hash": ""
+  },
+  "public/kara/kara-resting.png": {
+    "mtime": 1796801328.2072008,
+    "seen": 1796801369.6710045,
+    "ast_hash": "f4285b50d5d68497cd4d756643eb2825",
+    "semantic_hash": ""
+  },
+  "public/kara/kara-sad.png": {
+    "mtime": 1796801327.6221406,
+    "seen": 1796801369.6710045,
+    "ast_hash": "6b710c9f9d348a419a5cac8783b02555",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png": {
+    "mtime": 1796801742.6506755,
+    "seen": 1796801767.4266148,
+    "ast_hash": "72f994a75d0bb659f47767b3d3658b9e",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": {
+    "mtime": 1796801742.6361766,
+    "seen": 1796801767.4266148,
+    "ast_hash": "dc9f5c9de8994251b440a0dbd6e3ad94",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png": {
+    "mtime": 1796801742.6678083,
+    "seen": 1796801767.4266148,
+    "ast_hash": "aa8cd43326befc4bd4beb5e654333d3e",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1796801742.6886518,
+    "seen": 1796801767.4266148,
+    "ast_hash": "f2a502489efecad163a7e8a309e9368b",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1796801742.7127628,
+    "seen": 1796801767.4266148,
+    "ast_hash": "7b9f1341d6d35555d01a26fa9fb41c4e",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_demo_rig.py": {
+    "mtime": 1796802577.8879235,
+    "seen": 1796802734.1993096,
+    "ast_hash": "4b27d45a9c507e263387e5422bc404c5",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_export_rig.py": {
+    "mtime": 1796804613.5101109,
+    "seen": 1796804842.6908238,
+    "ast_hash": "a2eb5670a40c1e7016668563f987ab57",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_fix_hems.py": {
+    "mtime": 1796803519.240264,
+    "seen": 1796804842.691832,
+    "ast_hash": "475dd9a6d4017d53a885b7c338efaeef",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_pose_test.py": {
+    "mtime": 1796803309.467471,
+    "seen": 1796804842.6928308,
+    "ast_hash": "2fd4927ea5094be489263eb736a9a596",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_tank_top.py": {
+    "mtime": 1796804045.1119394,
+    "seen": 1796804842.6928308,
+    "ast_hash": "a5bb373ab67625dfac0439ca15a3e413",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_tank_views.py": {
+    "mtime": 1796803739.34521,
+    "seen": 1796804842.6928308,
+    "ast_hash": "ec3a35d7b83332539ee6280e48dd461c",
+    "semantic_hash": ""
+  },
+  "assets-src/kara-pose-test.png": {
+    "mtime": 1796804367.6071484,
+    "seen": 1796804842.7241478,
+    "ast_hash": "eaf8fce6a0daa698984abc5211d048a9",
+    "semantic_hash": ""
+  },
+  "assets-src/gym_equipment.py": {
+    "mtime": 1796813918.4643836,
+    "seen": 1796816373.0421975,
+    "ast_hash": "1bbafe5dfc08c4eb75751ea0145bf421",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Data/exercises.json": {
+    "mtime": 1796814267.5986204,
+    "seen": 1796816373.0457036,
+    "ast_hash": "fdbb4bf4e1765f038d16dc4968e20960",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Data/flex.json": {
+    "mtime": 1796814267.6021314,
+    "seen": 1796816373.0457036,
+    "ast_hash": "10378ca12e726f4bbf79582a83b1e54e",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Data/ladders.json": {
+    "mtime": 1796814267.600627,
+    "seen": 1796816373.0457036,
+    "ast_hash": "853d98a22aca918e85ceb5a3dfc6e6e8",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Data/missions.json": {
+    "mtime": 1796814267.600627,
+    "seen": 1796816373.0457036,
+    "ast_hash": "937d27bdf49c61c2f41926d7bb18525b",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Data/splits.json": {
+    "mtime": 1796814267.600627,
+    "seen": 1796816373.0457036,
+    "ast_hash": "43a9d9b3d7a8fe2f1ec294ee4cb34cfb",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Bank.cs": {
+    "mtime": 1796810613.8799574,
+    "seen": 1796816373.0457036,
+    "ast_hash": "7a0880adfaf817c4c2584911a979b384",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/BuildingDefs.cs": {
+    "mtime": 1796813783.344143,
+    "seen": 1796816373.0457036,
+    "ast_hash": "d4edc964e44178f376085f599ea22300",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Achievements.cs": {
+    "mtime": 1796814812.7245865,
+    "seen": 1796816373.0457036,
+    "ast_hash": "a713bcdd0fc702f37ff77a07abc390a1",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Adapt.cs": {
+    "mtime": 1796814662.9014845,
+    "seen": 1796816373.0457036,
+    "ast_hash": "ef6894c0e89b58d1c1affa89e1f21ecb",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/CardioRules.cs": {
+    "mtime": 1796814910.080076,
+    "seen": 1796816373.0457036,
+    "ast_hash": "204d9058ee78fdf7ed15b8446c51933c",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Coach.cs": {
+    "mtime": 1796814662.8779824,
+    "seen": 1796816373.0457036,
+    "ast_hash": "45018f2a005656aa6a352861403c4765",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Dates.cs": {
+    "mtime": 1796814397.0118673,
+    "seen": 1796816373.0457036,
+    "ast_hash": "c1e158f0db5ffe30da6651a0aac2a468",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Db.cs": {
+    "mtime": 1796826733.6950512,
+    "seen": 1796827497.076977,
+    "ast_hash": "47e03df2f73b587be52b7a868882758e",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Exercise.cs": {
+    "mtime": 1796826498.690335,
+    "seen": 1796827497.076977,
+    "ast_hash": "96c1fdf8fa41d0eae00d890ef6829671",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Family.cs": {
+    "mtime": 1796814940.6120121,
+    "seen": 1796816373.0457036,
+    "ast_hash": "01aefbfc6992c09d7c6b7aaa10e2a47c",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Gear.cs": {
+    "mtime": 1796814910.1038296,
+    "seen": 1796816373.0457036,
+    "ast_hash": "f2a471c9ee7ac818632de0c07f638093",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/IsExternalInit.cs": {
+    "mtime": 1796814437.407134,
+    "seen": 1796816373.0457036,
+    "ast_hash": "88fdf9141806a9ed03bf2d2d03091311",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Js.cs": {
+    "mtime": 1796814623.7436757,
+    "seen": 1796816373.0457036,
+    "ast_hash": "1dc84225b99f7b7a81a7fa52c3f31af1",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Load.cs": {
+    "mtime": 1796814545.8820384,
+    "seen": 1796816373.0457036,
+    "ast_hash": "f49dcd24f1756d17f938e4bfb8b2aaf7",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/PlanBuilder.cs": {
+    "mtime": 1796814623.7911053,
+    "seen": 1796816373.0457036,
+    "ast_hash": "563806cb033e01125a69347e86127e38",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/PlanRules.cs": {
+    "mtime": 1796814397.0344265,
+    "seen": 1796816373.0457036,
+    "ast_hash": "43db5188e7c28519b41e042b8928050f",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Quests.cs": {
+    "mtime": 1796814812.6981072,
+    "seen": 1796816373.0457036,
+    "ast_hash": "1b9351e78711c4b21504827a2a7f5b86",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/SessionRules.cs": {
+    "mtime": 1796814662.9224093,
+    "seen": 1796816373.0457036,
+    "ast_hash": "4fd3a8d99b2fca22cfdf0c2c78a9ddc0",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Shop.cs": {
+    "mtime": 1796814940.589789,
+    "seen": 1796816373.0457036,
+    "ast_hash": "30417ee4f3d8ac289343ea17279502a4",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Splits.cs": {
+    "mtime": 1796814623.7686622,
+    "seen": 1796816373.0457036,
+    "ast_hash": "5d18820c86511e8925052f5aad2d53a4",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Stats.cs": {
+    "mtime": 1796814812.7496312,
+    "seen": 1796816373.0457036,
+    "ast_hash": "8305f66b1a73606cce4def9e31605f72",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Streak.cs": {
+    "mtime": 1796814432.4339595,
+    "seen": 1796816373.0457036,
+    "ast_hash": "55496521b262dea38b57a30ae2297644",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/WeekTips.cs": {
+    "mtime": 1796814910.1268833,
+    "seen": 1796816373.0457036,
+    "ast_hash": "c398a954fa0583f55d54a793b9192330",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Xp.cs": {
+    "mtime": 1796814545.9042163,
+    "seen": 1796816373.0457036,
+    "ast_hash": "393792756e27e635d6ee1283c7358cbe",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Hud.cs": {
+    "mtime": 1796829267.725029,
+    "seen": 1796829458.812157,
+    "ast_hash": "fca5c7d41198644c92c682f572a92420",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/SaveData.cs": {
+    "mtime": 1796814098.1051238,
+    "seen": 1796816373.0457036,
+    "ast_hash": "5f3b3026956c539b212f1ef338f20bff",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Town.cs": {
+    "mtime": 1796828507.6257257,
+    "seen": 1796828642.2519174,
+    "ast_hash": "87c549fee70494e5c4b4f27245414636",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/WorkoutRewards.cs": {
+    "mtime": 1796810613.9040334,
+    "seen": 1796816373.0457036,
+    "ast_hash": "169d1ba464e1b5427f35c8ecae7f2444",
+    "semantic_hash": ""
+  },
+  "game/Assets/Tests/EditMode/EngineTests.cs": {
+    "mtime": 1796814706.159258,
+    "seen": 1796816373.0457036,
+    "ast_hash": "a1a230f625d0d83d539761d0835d820e",
+    "semantic_hash": ""
+  },
+  "game/Assets/Tests/EditMode/ProgressTests.cs": {
+    "mtime": 1796814841.7241569,
+    "seen": 1796816373.0457036,
+    "ast_hash": "82eb71053c8cedf31e5a7655e7d85e8b",
+    "semantic_hash": ""
+  },
+  "game/Assets/Tests/EditMode/StreakTests.cs": {
+    "mtime": 1796814432.458577,
+    "seen": 1796816373.0457036,
+    "ast_hash": "8574c8cd8d480c1e5fc6b95e1899a316",
+    "semantic_hash": ""
+  },
+  "game/Assets/Tests/EditMode/TestLib.cs": {
+    "mtime": 1796814706.1131277,
+    "seen": 1796816373.0457036,
+    "ast_hash": "0101ad109c03809670de9e37661ec13e",
+    "semantic_hash": ""
+  },
+  "game/Assets/Tests/EditMode/TipsTests.cs": {
+    "mtime": 1796814940.6351452,
+    "seen": 1796816373.0457036,
+    "ast_hash": "6d86bd00a4ca6b0652a7d26ce1418e94",
+    "semantic_hash": ""
+  },
+  "game/Assets/Tests/EditMode/XpTests.cs": {
+    "mtime": 1796814706.136698,
+    "seen": 1796816373.0457036,
+    "ast_hash": "15425881d0c6cc633586711c9c140425",
+    "semantic_hash": ""
+  },
+  "game/Packages/manifest.json": {
+    "mtime": 1796818839.1398869,
+    "seen": 1796827497.0809972,
+    "ast_hash": "772fcb0d226024cf4a8649fe4d88c306",
+    "semantic_hash": ""
+  },
+  "game/Packages/packages-lock.json": {
+    "mtime": 1796818848.3821363,
+    "seen": 1796827497.0809972,
+    "ast_hash": "26a4e9442a43cc3ec3f7132d52545448",
+    "semantic_hash": ""
+  },
+  "scripts/export-unity-data.mjs": {
+    "mtime": 1796814267.5330882,
+    "seen": 1796816373.0457036,
+    "ast_hash": "884a5ef15488ac01b3ca6849301ffac8",
+    "semantic_hash": ""
+  },
+  "game-plan.md": {
+    "mtime": 1796827487.5388923,
+    "seen": 1796827497.104629,
+    "ast_hash": "39ceb860d301eac61a58b51f2d05abf1",
+    "semantic_hash": ""
+  },
+  "game/ProjectSettings/ProjectVersion.txt": {
+    "mtime": 1796813614.1250474,
+    "seen": 1796816373.065751,
+    "ast_hash": "118e812c6ba4f64eda74027efa4eed8f",
+    "semantic_hash": ""
+  },
+  "game/README.md": {
+    "mtime": 1796810643.0454178,
+    "seen": 1796816373.065751,
+    "ast_hash": "6e541299686665feb6b945bcc1fc2a34",
+    "semantic_hash": ""
+  },
+  "assets-src/icons3d-backup/calendar.png": {
+    "mtime": 1796810071.3305151,
+    "seen": 1796816373.069261,
+    "ast_hash": "1ba1cf53c79d2078d5cc67ef9067e1f1",
+    "semantic_hash": ""
+  },
+  "assets-src/icons3d-backup/clipboard.png": {
+    "mtime": 1796810071.333575,
+    "seen": 1796816373.069261,
+    "ast_hash": "eb4c4a85ff1755c282108945dd14fb2d",
+    "semantic_hash": ""
+  },
+  "assets-src/icons3d-backup/house.png": {
+    "mtime": 1796810071.3315227,
+    "seen": 1796816373.069261,
+    "ast_hash": "7be09f318690886fd1e0add74dcdf254",
+    "semantic_hash": ""
+  },
+  "assets-src/icons3d-backup/stopwatch.png": {
+    "mtime": 1796810071.333575,
+    "seen": 1796816373.069261,
+    "ast_hash": "1f5cea2cbf027ff71ec10a6302cd1885",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/badge.png": {
+    "mtime": 1796814053.0043015,
+    "seen": 1796816373.070765,
+    "ast_hash": "460403dc399da7bcf25286e7df06c73b",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/bag.png": {
+    "mtime": 1796814053.074747,
+    "seen": 1796816373.070765,
+    "ast_hash": "f652a09c945a891a7fd474ebb2e21519",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/bolt.png": {
+    "mtime": 1796814046.0622845,
+    "seen": 1796816373.070765,
+    "ast_hash": "afab80746c259833db5ef65ded2026f7",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/calendar.png": {
+    "mtime": 1796814045.946138,
+    "seen": 1796816373.070765,
+    "ast_hash": "e7ec9e20b1e16dd586b65b451d2358f2",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/chart.png": {
+    "mtime": 1796814046.1713152,
+    "seen": 1796816373.070765,
+    "ast_hash": "42468722ecb9f52fd2a57a3b26a88d90",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/clipboard.png": {
+    "mtime": 1796814045.9688406,
+    "seen": 1796816373.070765,
+    "ast_hash": "504e4cbc839d1bcb3ba8929617173094",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/coin.png": {
+    "mtime": 1796814046.0405478,
+    "seen": 1796816373.070765,
+    "ast_hash": "aaa901c7c6bf6acc0fff36422245bbea",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/cup.png": {
+    "mtime": 1796814046.2411149,
+    "seen": 1796816373.070765,
+    "ast_hash": "a6a086748ada65aae4ce160b896afac9",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/dumbbell.png": {
+    "mtime": 1796814046.087093,
+    "seen": 1796816373.070765,
+    "ast_hash": "1e5238a4172ef376930b4c95cad4ef7e",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/family.png": {
+    "mtime": 1796814046.1322665,
+    "seen": 1796816373.070765,
+    "ast_hash": "cba5cfe5b2f3c80874637b09c172122f",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/flame.png": {
+    "mtime": 1796814046.0156968,
+    "seen": 1796816373.070765,
+    "ast_hash": "4d0d2ea9761cea5f2fd6aa6bb895321d",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/gear.png": {
+    "mtime": 1796814046.1099608,
+    "seen": 1796816373.070765,
+    "ast_hash": "633ebb21e48213cc4d3f42eb1c87e308",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/hammer.png": {
+    "mtime": 1796814053.027392,
+    "seen": 1796816373.070765,
+    "ast_hash": "d7f400bed55e43f8692277bde2658823",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/house.png": {
+    "mtime": 1796814046.1946197,
+    "seen": 1796816373.070765,
+    "ast_hash": "c090526551e16a2bc110f8b4c831d8db",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/star.png": {
+    "mtime": 1796814046.2183912,
+    "seen": 1796816373.070765,
+    "ast_hash": "83ebd6534c572d3164b32ea32a7a4fa2",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/stopwatch.png": {
+    "mtime": 1796814045.9915743,
+    "seen": 1796816373.070765,
+    "ast_hash": "41b351026f5f0f46b902f2b38e976f2a",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/trophy.png": {
+    "mtime": 1796814053.0505745,
+    "seen": 1796816373.070765,
+    "ast_hash": "d4b5214d74206358aa61812ea8cb919e",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Ui.cs": {
+    "mtime": 1796829094.282776,
+    "seen": 1796829458.8131595,
+    "ast_hash": "f5d94f6e122391a5517113c74c2b0c7e",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Flow.cs": {
+    "mtime": 1796827474.6689203,
+    "seen": 1796827497.0799923,
+    "ast_hash": "3bdfb470c7f102dc2c0d4571beadff78",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Store.cs": {
+    "mtime": 1796826620.1263115,
+    "seen": 1796827497.0799923,
+    "ast_hash": "deeb7c3b02dff6621fc45c8f351b3f1b",
+    "semantic_hash": ""
+  },
+  "assets-src/kara_export_rig_fbx.py": {
+    "mtime": 1796817994.0519965,
+    "seen": 1796818031.5206215,
+    "ast_hash": "0c1cbf62ee69b89dab743f33ff5758db",
+    "semantic_hash": ""
+  },
+  "game/Assets/Editor/DemoSnapshot.cs": {
+    "mtime": 1796817908.0877945,
+    "seen": 1796818031.523133,
+    "ast_hash": "21c5db99b72ffcd224dcebb2bfec6240",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Data/demos.json": {
+    "mtime": 1796818663.0947134,
+    "seen": 1796827497.0739794,
+    "ast_hash": "0fea36dab137f85e9ba98fb9aa79f9de",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/DemoStage.cs": {
+    "mtime": 1796818670.496129,
+    "seen": 1796827497.0759783,
+    "ast_hash": "29a7f432868a083c7e4225a0c38a058c",
+    "semantic_hash": ""
+  },
+  "scripts/export-unity-demos.mjs": {
+    "mtime": 1796818662.9974084,
+    "seen": 1796827497.082502,
+    "ast_hash": "3a77b06f966414c885c79f697d186400",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Models/kara_skin.png": {
+    "mtime": 1796817998.2598782,
+    "seen": 1796818031.5578947,
+    "ast_hash": "50278de75e5b39ddd12b5f7fba97d876",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Flow.Progress.cs": {
+    "mtime": 1796818338.3712046,
+    "seen": 1796818367.4201052,
+    "ast_hash": "cdcf1217f58ff165eb42d6a3a5b92949",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/.cmake/api/v1/reply/cache-v2-dda0fcc05da2e83f919b.json": {
+    "mtime": 1796823272.8402936,
+    "seen": 1796827497.0739794,
+    "ast_hash": "91bf4709c4acf98e6b9c944f5d16a4dc",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/.cmake/api/v1/reply/cmakeFiles-v1-1b1b6deead642a96d6b4.json": {
+    "mtime": 1796823272.8450994,
+    "seen": 1796827497.0739794,
+    "ast_hash": "2e01e3835611a0a874b2ff2f578446ce",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/.cmake/api/v1/reply/codemodel-v2-227f32999bad2383f478.json": {
+    "mtime": 1796823272.854184,
+    "seen": 1796827497.0739794,
+    "ast_hash": "c3e5cafca4bc81c08e5c405d1928db10",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/.cmake/api/v1/reply/directory-.-RelWithDebInfo-d0094a50bb2071803777.json": {
+    "mtime": 1796823272.850647,
+    "seen": 1796827497.0739794,
+    "ast_hash": "9f40cd23d42f6f64a253672a38c7ce57",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/.cmake/api/v1/reply/directory-FramePacing-RelWithDebInfo-7f9c8865fd027a154c90.json": {
+    "mtime": 1796823272.8516471,
+    "seen": 1796827497.0739794,
+    "ast_hash": "e1b996f8721379cb17b2a282cf0bc7d2",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/.cmake/api/v1/reply/directory-GameActivity-RelWithDebInfo-3edf2ef9e25ca0503118.json": {
+    "mtime": 1796823272.8516471,
+    "seen": 1796827497.0739794,
+    "ast_hash": "db917eb4136c4a97e2bff4eabb7fa762",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/.cmake/api/v1/reply/index-2026-12-09T13-34-32-0855.json": {
+    "mtime": 1796823272.8557045,
+    "seen": 1796827497.0739794,
+    "ast_hash": "4aefc65c7f71bba81950ff85d69d195d",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/.cmake/api/v1/reply/target-game-RelWithDebInfo-86a43ce1cf457b957bb8.json": {
+    "mtime": 1796823272.8471365,
+    "seen": 1796827497.0739794,
+    "ast_hash": "2beb208ac7e68124519f99d1cea82949",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/.cmake/api/v1/reply/target-swappywrapper-RelWithDebInfo-807318775e894beb65e2.json": {
+    "mtime": 1796823272.8486412,
+    "seen": 1796827497.0739794,
+    "ast_hash": "c0f12e11b0b729a605d7b6ec8d94d990",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/CMakeFiles/3.22.1-g37088a8-dirty/CompilerIdCXX/CMakeCXXCompilerId.cpp": {
+    "mtime": 1796823271.72761,
+    "seen": 1796827497.0739794,
+    "ast_hash": "493a7cc5e29a3cf2b0d95a50ee58d987",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/CMakeFiles/3.22.1-g37088a8-dirty/CompilerIdC/CMakeCCompilerId.c": {
+    "mtime": 1796823271.3620417,
+    "seen": 1796827497.0739794,
+    "ast_hash": "245b894a1d9b5e1b569506b0cfe5d36b",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/android_gradle_build.json": {
+    "mtime": 1796823272.9457684,
+    "seen": 1796827497.0739794,
+    "ast_hash": "3e6c184a60de1fe091db559cd16b21cb",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/android_gradle_build_mini.json": {
+    "mtime": 1796823272.9927475,
+    "seen": 1796827497.0739794,
+    "ast_hash": "e5959ef914908b517ff1466cc1f2a6f9",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/compile_commands.json": {
+    "mtime": 1796823272.8213606,
+    "seen": 1796827497.0739794,
+    "ast_hash": "e0e30d8131fcebc188c8bfb8b15d057f",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/prefab_config.json": {
+    "mtime": 1796823272.9997745,
+    "seen": 1796827497.0739794,
+    "ast_hash": "fd41487b20f29c7c866b3c5bac2a060c",
+    "semantic_hash": ""
+  },
+  "game/.utmp/tools/release/arm64-v8a/compile_commands.json": {
+    "mtime": 1796823272.8213606,
+    "seen": 1796827497.0739794,
+    "ast_hash": "e0e30d8131fcebc188c8bfb8b15d057f",
+    "semantic_hash": ""
+  },
+  "game/Assets/Editor/BuildApk.cs": {
+    "mtime": 1796823781.4482784,
+    "seen": 1796827497.0739794,
+    "ast_hash": "48310cc203a946b12b60068610b4702d",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Data/kara.json": {
+    "mtime": 1796826404.3308322,
+    "seen": 1796827497.0739794,
+    "ast_hash": "87ada0a4291d6bf9087c618dc5566e80",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/FormRules.cs": {
+    "mtime": 1796818498.547294,
+    "seen": 1796827497.076977,
+    "ast_hash": "a9663256739612b79bdddaeee5c2e1d0",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Gps.cs": {
+    "mtime": 1796818498.5267289,
+    "seen": 1796827497.076977,
+    "ast_hash": "4515c22f15d5a8eb791c7ff9d745c716",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Ics.cs": {
+    "mtime": 1796818693.1628325,
+    "seen": 1796827497.076977,
+    "ast_hash": "88ef6f2523529fcd5482c3260bf3b8db",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/MySplits.cs": {
+    "mtime": 1796826610.3576882,
+    "seen": 1796827497.076977,
+    "ast_hash": "2bb338777a8266c5cda4cab1b4546379",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Engine/Social.cs": {
+    "mtime": 1796826733.794258,
+    "seen": 1796827497.0784802,
+    "ast_hash": "509615b0ec20accf74c03a359e801bce",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/FamilyClient.cs": {
+    "mtime": 1796818593.8215375,
+    "seen": 1796827497.0799923,
+    "ast_hash": "fa21049d3a2fee1c7bea3e3aa7c37e9c",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Flow.Cardio.cs": {
+    "mtime": 1796818535.702438,
+    "seen": 1796827497.0799923,
+    "ast_hash": "799914cbd1b5242295c679445657098f",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Flow.Extras.cs": {
+    "mtime": 1796826785.785411,
+    "seen": 1796827497.0799923,
+    "ast_hash": "f70a947284943afb2ead92b516ea9264",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Flow.Family.cs": {
+    "mtime": 1796826785.785411,
+    "seen": 1796827497.0799923,
+    "ast_hash": "d52223162e1de603c4789d8ae0c28378",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Flow.Find.cs": {
+    "mtime": 1796826532.9275658,
+    "seen": 1796827497.0799923,
+    "ast_hash": "595b5a4e5b4de4f3d64fc3ec350d2e1e",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Flow.Home.cs": {
+    "mtime": 1796827778.890379,
+    "seen": 1796827995.510454,
+    "ast_hash": "49894d3223d7999fb2c9d19262c3a172",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Flow.Plans.cs": {
+    "mtime": 1796826687.8539805,
+    "seen": 1796827497.0799923,
+    "ast_hash": "ce377a7b63ff4663ffce5d4a8796c0f0",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Flow.Social.cs": {
+    "mtime": 1796827474.867656,
+    "seen": 1796827497.0799923,
+    "ast_hash": "5c41582d6b227230be7f47a6ea1f3415",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/PoseRunner.cs": {
+    "mtime": 1796818721.923657,
+    "seen": 1796827497.0799923,
+    "ast_hash": "474bb7411f066176e288ad815be53e7d",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Reminders.cs": {
+    "mtime": 1796818713.5461946,
+    "seen": 1796827497.0799923,
+    "ast_hash": "4b1e0cbb1e8deebc08a3a4940e3742ed",
+    "semantic_hash": ""
+  },
+  "game/Assets/Scripts/Share.cs": {
+    "mtime": 1796818713.5259926,
+    "seen": 1796827497.0799923,
+    "ast_hash": "da164b6d996d72b9707a697478eeda66",
+    "semantic_hash": ""
+  },
+  "game/Assets/Tests/EditMode/CardioFormTests.cs": {
+    "mtime": 1796818498.5680897,
+    "seen": 1796827497.0799923,
+    "ast_hash": "be6b42228c2f487abd674c4b8b0e49b0",
+    "semantic_hash": ""
+  },
+  "game/Assets/Tests/EditMode/IcsTests.cs": {
+    "mtime": 1796818693.1828935,
+    "seen": 1796827497.0809972,
+    "ast_hash": "e9a871acc9f29b4517d20c39a392636f",
+    "semantic_hash": ""
+  },
+  "game/ProjectSettings/SceneTemplateSettings.json": {
+    "mtime": 1796822628.9913702,
+    "seen": 1796827497.0809972,
+    "ast_hash": "eeb26e313b89cd9334b828428a4847ef",
+    "semantic_hash": ""
+  },
+  "game/game.slnx": {
+    "mtime": 1796822600.136044,
+    "seen": 1796827497.0809972,
+    "ast_hash": "b23243568ad0a195dd9dfb6e6b439940",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/CMakeCache.txt": {
+    "mtime": 1796823272.7580962,
+    "seen": 1796827497.104629,
+    "ast_hash": "0dd7a79cf9c5a82c9c2b4aa413e5e3f6",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/CMakeFiles/TargetDirectories.txt": {
+    "mtime": 1796823272.8158405,
+    "seen": 1796827497.104629,
+    "ast_hash": "1d7bdc202903e3b9a740759acce82842",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/additional_project_files.txt": {
+    "mtime": 1796823272.9318106,
+    "seen": 1796827497.104629,
+    "ast_hash": "3d5f787137db50017c3564d395303a21",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/build_file_index.txt": {
+    "mtime": 1796823273.0013008,
+    "seen": 1796827497.104629,
+    "ast_hash": "fb049d6c2a3d9ad4610bef16286ee5aa",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/metadata_generation_command.txt": {
+    "mtime": 1796823272.9992664,
+    "seen": 1796827497.104629,
+    "ast_hash": "eb87f60ec04530e93c2bd0586a10b8b6",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/arm64-v8a/symbol_folder_index.txt": {
+    "mtime": 1796823272.9997745,
+    "seen": 1796827497.104629,
+    "ast_hash": "0a6077fc1581cd3ce45bdf8511a1125c",
+    "semantic_hash": ""
+  },
+  "game/.utmp/RelWithDebInfo/3r2e5036/hash_key.txt": {
+    "mtime": 1796823273.0712476,
+    "seen": 1796827497.104629,
+    "ast_hash": "28fa8ec078468a1dae09e8e536cf44dd",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/bell.png": {
+    "mtime": 1796827717.9102297,
+    "seen": 1796827995.553357,
+    "ast_hash": "02f110588942a63cba2945a54987ae75",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/city.png": {
+    "mtime": 1796827717.9865036,
+    "seen": 1796827995.5538607,
+    "ast_hash": "aa39309cbdc04779ce69c2ad8771dbe5",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/drop.png": {
+    "mtime": 1796827718.011225,
+    "seen": 1796827995.5538607,
+    "ast_hash": "5243a1e26e16e788b0545fd98ec647f7",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/plus.png": {
+    "mtime": 1796827717.9361892,
+    "seen": 1796827995.5548663,
+    "ast_hash": "e2f3ee5853434a42c4ada743cf695b29",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/search.png": {
+    "mtime": 1796827717.8834426,
+    "seen": 1796827995.5548663,
+    "ast_hash": "27e70fd508ebd12fb8b34c281a74133a",
+    "semantic_hash": ""
+  },
+  "game/Assets/Resources/Icons/target.png": {
+    "mtime": 1796827717.9629564,
+    "seen": 1796827995.5548663,
+    "ast_hash": "a41938d83fbbd11a898425f294ae10f7",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1796798159.8985524,
+    "seen": 1796798437.1333067,
+    "ast_hash": "4da69e49dcecc52c372593ae24e0236e",
+    "semantic_hash": ""
+  }
+}
