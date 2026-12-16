@@ -19,7 +19,7 @@ const ART = {
 export default function Town({ t, onBack }) {
   return (
     <main className="screen">
-      <TopBar onBack={onBack} title="Your town" />
+      <TopBar onBack={onBack} title="Your gym" />
       <h1>{t.built} of {t.list.length} built</h1>
       <p className="sub">Show up and it grows.</p>
       <svg viewBox="0 0 360 260" className="town" role="img" aria-label={`Town with ${t.built} buildings: ${t.list.filter((b) => b.open).map((b) => b.name).join(', ')}`}>

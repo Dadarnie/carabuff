@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: bell</title>
+<style>
+  body { margin: 0; background: #1B1E24; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  canvas { width: 320px; height: 320px; }
+  button { padding: 8px 14px; border: 0; border-radius: 12px; background: #C8FF00; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="col">
+  <canvas id="c"></canvas>
+  <button id="save">Save PNG (512)</button>
+</div>
+<script type="module">
+// Chunky stopwatch in Carabuff colours: slate-blue case, lime bezel, dots and crown, orange hand, navy face.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(512, 512, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+const mat = (c, r = 0.35) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+const CASE = mat(0x9AA4B5), CASE_D = mat(0x6F798C), LIME = mat(0xC8FF00), LIME_D = mat(0xA6D400),
+      FACE = mat(0xFFFFFF, 0.4), ORANGE = mat(0xFF7A1A), STEEL = mat(0x34406A, 0.3);
+CASE.envMapIntensity = CASE_D.envMapIntensity = 0.35; FACE.envMapIntensity = 0.6;
+const icon = new THREE.Group(); scene.add(icon);
+const add = (geo, m, x = 0, y = 0, z = 0, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); icon.add(o); return o; };
+const disc = (r, h) => new THREE.CylinderGeometry(r, r, h, 64);
+const UP = Math.PI / 2; // cylinders stand on Y; rotate to face camera (Z)
+
+// bell: lathe dome, lime rim band, lime clapper, little top loop
+// yellow toy bell (reference colours): dome, thick rolled lip, orange clapper, top loop, red "1" badge
+const YEL = mat(0xFFC21A, 0.3), YEL_D = mat(0xF2A50C, 0.3), CLAP = mat(0xF59A1B, 0.35), RED = mat(0xE8212B, 0.3);
+const prof = new THREE.SplineCurve([[0.001, 0.8], [0.34, 0.76], [0.55, 0.58], [0.62, 0.3], [0.64, 0.0], [0.7, -0.26], [0.84, -0.44]]
+  .map(([x, y]) => new THREE.Vector2(x, y))).getPoints(40);
+prof.push(new THREE.Vector2(0.84, -0.5), new THREE.Vector2(0.6, -0.5), new THREE.Vector2(0.55, 0.0), new THREE.Vector2(0.001, 0.6));
+const dome = new THREE.Mesh(new THREE.LatheGeometry(prof, 72), YEL); dome.material.side = THREE.DoubleSide; icon.add(dome);
+add(new THREE.TorusGeometry(0.84, 0.12, 24, 72), YEL_D, 0, -0.48, 0, Math.PI / 2);     // rolled lip
+add(new THREE.SphereGeometry(0.26, 32, 20), CLAP, 0, -0.56, 0);                          // clapper
+add(new THREE.TorusGeometry(0.15, 0.065, 16, 32), YEL_D, 0, 0.94, 0);                     // loop
+// red badge with a white "1"
+const cv = document.createElement('canvas'); cv.width = cv.height = 128; const cx = cv.getContext('2d');
+cx.fillStyle = '#E8212B'; cx.fillRect(0, 0, 128, 128); cx.fillStyle = '#fff'; cx.font = '900 92px Nunito, Arial Black, sans-serif';
+cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('1', 64, 70);
+const badge = new THREE.Group(); badge.position.set(0.6, 0.66, 0.62); badge.scale.setScalar(1.25); icon.add(badge);
+badge.add(new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.12, 48), RED)).rotation.x = Math.PI / 2;
+const face = new THREE.Mesh(new THREE.CircleGeometry(0.22, 48), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv) }));
+face.material.map.colorSpace = THREE.SRGBColorSpace; face.position.z = 0.1; badge.add(face);
+icon.rotation.set(-0.35, -0.25, -0.22); badge.quaternion.copy(icon.quaternion.clone().invert()); badge.visible = !location.search.includes('nobadge'); // the app draws its own live count
+icon.position.y = -0.18;
+
+const cam = new THREE.OrthographicCamera(-1.6, 1.6, 1.6, -1.6, 0.1, 50); cam.position.set(0, 0, 10);
+const L = (x, y, z, i, c = 0xffffff) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); };
+L(-4, 6, 6, 0.9); L(5, -2, 3, 0.45, 0xDDE6FF); L(2, 4, -5, 0.8, 0xE8FFB0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+(function tick() { renderer.render(scene, cam); requestAnimationFrame(tick); })();
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'bell.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
+</script>
+</body>
+</html>

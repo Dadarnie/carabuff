@@ -25,7 +25,7 @@ public partial class Flow
     public void OpenInbox()
     {
         var (body, bottom) = Frame("Notifications", Close); var list = Alerts();
-        if (list.Count == 0) { body.Add(H1("All caught up")); body.Add(Sub("Reminders, awards and quests show up here.")); return; }
+        if (list.Count == 0) { CenterBody(body); body.Add(Empty("You're all caught up.", "Reminders, awards and quests show up here.", "inbox_empty")); return; }
         body.Add(LabelText("Now")); body.Add(Gap(6));
         foreach (var (t, b, go) in list) body.Add(Choice(t + "  ›", b, false, () => Go(go)));
     }
@@ -43,7 +43,9 @@ public partial class Flow
         var db = Store.Db; var (body, bottom) = Frame("Ranks", Close);
         if (string.IsNullOrWhiteSpace(db.profile.name))
         {
-            string name = ""; body.Add(H1("Pick a name")); body.Add(Sub("Only this shows on the board.")); body.Add(Gap(8)); body.Add(Field("Name", "", v => name = v));
+            CenterBody(body); var ns = Icon("name_badge", 64); ns.style.alignSelf = Align.Center; body.Add(ns); body.Add(Gap(12));
+            string name = ""; var nc = Card(false, true); nc.Add(H1("Pick a name")); nc.Add(Sub("Only this shows on the board.")); nc.Add(Gap(8)); nc.Add(Field("Name", "", v => name = v)); body.Add(nc); body.Add(Gap(8));
+            var nh = Sub("Friends see this name with your weekly points, streak and level."); nh.style.unityTextAlign = TextAnchor.MiddleCenter; body.Add(nh);
             bottom.Add(Btn("Save name", Kind.Primary, () => { if (string.IsNullOrWhiteSpace(name)) return; db.profile.name = name.Trim(); Store.Save(); OpenLeaders(); }));
             return;
         }
@@ -55,7 +57,7 @@ public partial class Flow
             var r = Row(); r.Add(Spaced(Game(rank.ToString(), 20), 10, 0));
             var col = new VisualElement(); col.style.flexGrow = 1; col.Add(Para(you ? $"{f.name} (you)" : f.name, 15)); col.Add(Sub($"{f.days}/7 days · level {f.level} · {f.streak}-day streak")); r.Add(col);
             r.Add(Game(f.points.ToString(), 20));
-            if (!you) r.Add(Spaced(Round("✕", () => { db.friends.RemoveAll(x => x.id == f.id); Store.Save(); OpenLeaders(); }), 0, 0));
+            if (!you) r.Add(Spaced(Round("×", () => { db.friends.RemoveAll(x => x.id == f.id); Store.Save(); OpenLeaders(); }), 0, 0));
             c.Add(r); body.Add(c);
         }
         if (ranked.Count == 1) body.Add(Sub("Just you so far. Share your code."));
@@ -88,22 +90,22 @@ public partial class Flow
     // ---- Shop: Kara's outfits for coins ----
     public void OpenShop()
     {
-        var db = Store.Db; var g = db.game; var bank = town.data.bank; var (body, bottom) = Frame("Shop", Close);
-        var head = Row(); var h = H1("Kara’s outfits"); h.style.flexGrow = 1; head.Add(h); head.Add(Chip($"{bank.coins} coins", true)); body.Add(head);
-        body.Add(Sub("Coins come from check-ins, honest rest, quests and awards.")); body.Add(Gap(8));
+        var db = Store.Db; var g = db.game; int coins = Gym.Coins(db); var (body, bottom) = Frame("Shop", Close);
+        var head = Row(); var h = H1("Kara’s outfits"); h.style.flexGrow = 1; head.Add(h); head.Add(Chip($"{coins} coins", true)); body.Add(head);
+        body.Add(Sub("Coins come from check-ins, quests and awards. They only buy outfits.")); body.Add(Gap(8));
         foreach (var (slot, items) in Shop.Outfits)
         {
             body.Add(LabelText(slot == "band" ? "Headband" : char.ToUpper(slot[0]) + slot[1..])); var w = Wrap(); w.style.marginTop = 6; w.style.marginBottom = 10;
             foreach (var (name, price, color) in items)
             {
                 bool owns = Shop.Owns(g.owned, slot, name); bool worn = (g.outfit.TryGetValue(slot, out var cur) ? cur : items[0].name) == name;
-                var p = Pill(worn ? $"✓ {name}" : owns ? name : $"{name} · {price}", worn, () =>
+                var p = Pill(worn ? name : owns ? name : $"{name} · {price}", worn, () =>
                 {
                     if (owns) { g.outfit[slot] = name; Store.Save(); OpenShop(); return; }
-                    var why = Shop.WhyNotBuy(bank.coins, price, true); if (why != null) { toaster.Show(why, ToastKind.Warn); return; }
+                    var why = Shop.WhyNotBuy(coins, price, true); if (why != null) { toaster.Show(why, ToastKind.Warn); return; }
                     Confirm(root, $"Buy {name} {slot}?", $"{price} coins.", "Buy", "Not now", ok =>
                     {
-                        if (!ok) return; bank.coins -= price; g.owned.Add($"{slot}:{name}"); g.outfit[slot] = name; Store.Save(); town.data.Save(); town.RefreshHud();
+                        if (!ok) return; g.coinsSpent += price; g.owned.Add($"{slot}:{name}"); g.outfit[slot] = name; Store.Save(); town.RefreshHud();
                         toaster.Show("Kara loves it!", ToastKind.Success); OpenShop();
                     });
                 });

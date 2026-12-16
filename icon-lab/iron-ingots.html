@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: iron ingots</title>
+<style>
+  body { margin: 0; background: #1B1E24; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  canvas { width: 320px; height: 320px; }
+  button { padding: 8px 14px; border: 0; border-radius: 12px; background: #C8FF00; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="col">
+  <canvas id="c"></canvas>
+  <button id="save">Save PNG (512)</button>
+</div>
+<script type="module">
+// Chunky stopwatch in Carabuff colours: slate-blue case, lime bezel, dots and crown, orange hand, navy face.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(512, 512, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+const mat = (c, r = 0.35) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+const CASE = mat(0x9AA4B5), CASE_D = mat(0x6F798C), LIME = mat(0xC8FF00), LIME_D = mat(0xA6D400),
+      FACE = mat(0xFFFFFF, 0.4), ORANGE = mat(0xFF7A1A), STEEL = mat(0x34406A, 0.3);
+CASE.envMapIntensity = CASE_D.envMapIntensity = 0.35; FACE.envMapIntensity = 0.6;
+const icon = new THREE.Group(); scene.add(icon);
+const add = (geo, m, x = 0, y = 0, z = 0, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); icon.add(o); return o; };
+const disc = (r, h) => new THREE.CylinderGeometry(r, r, h, 64);
+const UP = Math.PI / 2; // cylinders stand on Y; rotate to face camera (Z)
+
+// three stacked iron ingots: bottom bar + two bars resting on top, crossed. Dark steel sides, bright top faces.
+const IRON = new THREE.MeshPhysicalMaterial({ color: 0x5A6378, metalness: 0.2, roughness: 0.35, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 0.3 });
+const IRON_D = IRON.clone(); IRON_D.color.set(0x454D60);
+function ingot(len) {
+  const sh = new THREE.Shape();                // cross-section: wide bottom, narrow top
+  sh.moveTo(-0.4, 0); sh.lineTo(0.4, 0); sh.lineTo(0.3, 0.32); sh.lineTo(-0.3, 0.32); sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 4, curveSegments: 4 });
+  g.translate(0, 0, -len / 2);
+  const p = g.attributes.position;             // top narrower along length too (cast ingot)
+  for (let i = 0; i < p.count; i++) if (p.getY(i) > 0.2) p.setZ(i, p.getZ(i) * 0.88);
+  g.computeVertexNormals(); return g;
+}
+const NAVY = new THREE.MeshBasicMaterial({ color: 0x141B3A, side: THREE.BackSide });
+const EDGE = new THREE.LineBasicMaterial({ color: 0x141B3A });
+function bar(x, y, z, ry, rz, m) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.set(0, ry, rz); icon.add(g);
+  const geo = ingot(1.4); g.add(new THREE.Mesh(geo, m));
+  const shell = geo.clone(), p = shell.attributes.position, n = shell.attributes.normal;   // silhouette stroke
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * 0.035, p.getY(i) + n.getY(i) * 0.035, p.getZ(i) + n.getZ(i) * 0.035);
+  g.add(new THREE.Mesh(shell, NAVY));
+  g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), EDGE));                   // crease lines
+}
+// top of a bar sits at y + 0.38
+// classic stack: two bars side by side, one on top across the gap
+bar(0, -0.55, -0.46, Math.PI / 2, 0, IRON_D);
+bar(0, -0.55, 0.46, Math.PI / 2, 0, IRON_D);
+bar(0, -0.17, 0, Math.PI / 2, 0, IRON);
+icon.rotation.set(0.5, -0.55, 0);
+icon.position.y = 0.2;
+
+const cam = new THREE.OrthographicCamera(-1.4, 1.4, 1.4, -1.4, 0.1, 50); cam.position.set(0, 0, 10);
+const L = (x, y, z, i, c = 0xffffff) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); };
+L(-2, 8, 3, 1.6); L(6, 1, 4, 0.35, 0xDDE6FF); L(2, 3, -6, 0.9, 0xE8FFB0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+(function tick() { renderer.render(scene, cam); requestAnimationFrame(tick); })();
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'iron-ingots.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
+</script>
+</body>
+</html>

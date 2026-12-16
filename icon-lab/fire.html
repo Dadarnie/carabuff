@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: fire</title>
+<style>
+  body { margin: 0; background: #1B1E24; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  canvas { width: 360px; height: 360px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// Living flame: a shader-drawn flame shape (soft glossy edge, red -> orange -> yellow core) whose outline
+// flows upward with scrolling noise, plus a cloud of tiny embers that rise, drift and fade.
+import * as THREE from 'three';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true, canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setSize(360, 360, false); renderer.setClearColor(0, 0);
+const scene = new THREE.Scene();
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10); cam.position.z = 5;
+
+const NOISE = `
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+  return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+float fbm(vec2 p){ float v = 0., a = .5; for (int k = 0; k < 5; k++) { v += a*n(p); p *= 2.03; a *= .5; } return v; }`;
+
+// one flame layer: teardrop mask distorted by rising noise
+const flameMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: { t: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: NOISE + `
+    varying vec2 vUv; uniform float t;
+    // teardrop: round bottom, pointed top. returns >0 inside
+    float drop(vec2 p, float s){
+      p /= s; p.y += .35;
+      float r = .62 * smoothstep(1.25, -.1, p.y) * (0.75 + .25*smoothstep(-.3, .25, p.y));
+      return r - length(vec2(p.x, min(p.y, 0.) * 1.1));
+    }
+    void main(){
+      vec2 p = vUv * 2. - 1.;
+      float up = clamp(p.y * .5 + .5, 0., 1.);
+      // flowing distortion, stronger toward the tip
+      vec2 q = vec2(fbm(p * 1.6 + vec2(0., -t * .7)), fbm(p * 1.6 + vec2(5.2, -t * .8)));
+      vec2 d = p + (q - .5) * vec2(.1, .06) * (.2 + up);
+      d.x += sin(t * 1.6 + p.y * 2.) * .035 * up;
+      float outer = drop(d, 1.0), mid = drop(d + vec2(0., .1), .72), core = drop(d + vec2(0., .22), .45);
+      // side tongues that flicker up
+      float tongue = fbm(vec2(p.x * 3., p.y * 2. - t * 2.5));
+      outer = max(outer, outer + 0.);
+      float aO = smoothstep(0., .025, outer), aM = smoothstep(0., .06, mid), aC = smoothstep(0., .09, core);
+      vec3 red = vec3(.93, .18, .07), orange = vec3(1., .5, .05), yellow = vec3(1., .86, .25), white = vec3(1., .98, .8);
+      vec3 col = mix(red, orange, aM);
+      col = mix(col, yellow, aC);
+      col = mix(col, white, smoothstep(.0, .25, core) * .6);
+      // glossy rim shading like the 2.5D icons: lighter top-left edge, darker bottom-right
+      float rim = smoothstep(.12, 0., outer) * aO;
+      col = mix(col, vec3(.7, .07, .05), rim * .45 * smoothstep(-.6, .6, p.x - p.y));
+      col += rim * .25 * smoothstep(.3, -.5, p.x - p.y);
+      gl_FragColor = vec4(col, aO);
+    }`
+});
+const flame = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), flameMat); flame.position.y = 0.02; scene.add(flame);
+
+// soft glow behind
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform float t; void main(){ float d = length((vUv - vec2(.5, .42)) * vec2(1., .85));
+    float a = smoothstep(.5, 0., d) * (.28 + .05 * sin(t * 9.)); gl_FragColor = vec4(1., .45, .1, a); }`
+})); glow.position.z = -0.1; scene.add(glow);
+
+// embers: tiny particles rising and swirling up, fading out
+const N = 14, pos = new Float32Array(N * 3), seed = new Float32Array(N);
+for (let i = 0; i < N; i++) seed[i] = Math.random();
+const pg = new THREE.BufferGeometry();
+pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
+const emberMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, px: { value: renderer.getPixelRatio() } },
+  vertexShader: `attribute float seed; uniform float t, px; varying float vA; varying float vS;
+    void main(){
+      float life = fract(t * (.35 + seed * .35) + seed * 7.);           // 0 -> 1 then respawn
+      float x = (fract(seed * 91.7) - .5) * .7;
+      vec3 p = vec3(x + sin(t * 3. + seed * 30.) * .08 * life + x * life * .6, -.45 + life * 1.55, .1);
+      vA = sin(life * 3.1416) * (1. - life * .4); vS = seed;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
+      gl_PointSize = (10. + seed * 6.) * (1. - life * .45) * px;
+    }`,
+  fragmentShader: `varying float vA; varying float vS; void main(){
+      float d = length(gl_PointCoord - .5); if (d > .5) discard;
+      vec3 c = mix(vec3(1., .35, .05), vec3(1., .85, .3), vS);
+      gl_FragColor = vec4(c, vA * smoothstep(.5, .38, d)); }`
+});
+const embers = new THREE.Points(pg, emberMat); embers.frustumCulled = false; scene.add(embers);
+
+const clock = new THREE.Clock();
+(function tick() {
+  const t = clock.getElapsedTime();
+  flameMat.uniforms.t.value = glow.material.uniforms.t.value = emberMat.uniforms.t.value = t;
+  flame.scale.set(1 + Math.sin(t * 3) * 0.01, 1 + Math.sin(t * 2.4) * 0.015, 1);   // breathing
+  renderer.render(scene, cam); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

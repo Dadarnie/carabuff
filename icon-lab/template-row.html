@@ -1,0 +1,188 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: template row</title>
+<style>
+  body { margin: 0; background: #fff; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  body.dark { background: #1B1E24; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .row canvas { width: 150px; height: 150px; cursor: pointer; }
+  .bar { display: flex; gap: 8px; }
+  button { padding: 8px 14px; border: 0; border-radius: 12px; background: #C8FF00; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="row" id="row"></div><div class="row" id="row2"></div>
+  <div class="bar"><button id="bg">Dark / light background</button><button id="save">Save row PNG</button><button id="each">Export all (512 + 1024)</button></div>
+  <small id="log"></small><div></div>
+</div>
+<script type="module">
+// Check-in icons: 5 mood faces, 3 batteries, bandaid. Same pipeline as icon-row.html.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { TessellateModifier } from 'three/examples/jsm/modifiers/TessellateModifier.js';
+const PX = 2048;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(PX, PX, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.NoToneMapping;
+const ENV = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const glossy = (c, metal = 0.25, rough = 0.25) => new THREE.MeshPhysicalMaterial({ color: c, roughness: rough, metalness: metal, clearcoat: 0.35, clearcoatRoughness: 0.35, envMapIntensity: 0.3 }); // toned down to match the Home set
+const flat = (c, op = 1) => new THREE.MeshBasicMaterial({ color: c, transparent: op < 1, opacity: op, depthWrite: op === 1 });
+const put = (p, o, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); p.add(o); return o; };
+const circle = (r) => { const s = new THREE.Shape(); s.absarc(0, 0, r, 0, Math.PI * 2, false); return s; };
+const ext = (shape, depth, bevel = 0.1) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSegments: 6, bevelSize: bevel, bevelThickness: bevel, curveSegments: 48 }); g.center(); return g; };
+
+// Workout-template icons: Gym (dumbbell), Home (house), Calisthenics (rings), Gentle (rolled yoga mat).
+const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+const cylX = (r, l, m, seg = 48) => { const g = new THREE.CylinderGeometry(r, r, l, seg); g.rotateZ(Math.PI / 2); return new THREE.Mesh(g, m); };
+const SILV = () => glossy(0xB9C3D2, 0.45, 0.25), GOLD = () => glossy(0xFFB300, 0.4);
+
+function gym() {
+  const g = new THREE.Group(), B = glossy(0x2F78D6, 0.15, 0.25), S = SILV();
+  g.add(cylX(0.09, 1.5, S));
+  for (const sd of [-1, 1]) {
+    put(g, cylX(0.5, 0.2, B), sd * 0.42, 0, 0); put(g, cylX(0.38, 0.16, B), sd * 0.6, 0, 0);
+    put(g, new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.035, 10, 48), S), sd * 0.31, 0, 0).rotation.y = Math.PI / 2;
+    put(g, cylX(0.13, 0.12, S), sd * 0.27, 0, 0); put(g, cylX(0.12, 0.16, S), sd * 0.76, 0, 0);
+  }
+  g.rotation.set(0, 0.55, 0.12); return g;
+}
+function home() {
+  const g = new THREE.Group(), s = new THREE.Shape();
+  s.moveTo(-0.7, -0.6); s.lineTo(0.7, -0.6); s.lineTo(0.7, 0.25); s.lineTo(0, 0.85); s.lineTo(-0.7, 0.25); s.closePath();
+  g.add(new THREE.Mesh(ext(s, 1.0, 0.05).translate(0, 0.125, 0), glossy(0xF2B65A, 0, 0.35)));   // undo ext() centering so walls keep their coords
+  const ROOF = glossy(0xD9452B, 0, 0.3), a = Math.atan2(0.6, 0.7);
+  for (const sd of [-1, 1]) { const r = put(g, box(1.18, 0.16, 1.3, ROOF), sd * 0.4, 0.62, 0); r.rotation.z = -sd * a; }
+  put(g, box(0.22, 0.42, 0.22, glossy(0xE59A55, 0, 0.35)), 0.38, 0.78, -0.2);
+  put(g, box(0.28, 0.07, 0.28, glossy(0xD9452B, 0, 0.3)), 0.38, 1.0, -0.2);
+  const d = new THREE.Shape(); d.moveTo(-0.19, -0.6); d.lineTo(0.19, -0.6); d.lineTo(0.19, -0.2); d.absarc(0, -0.2, 0.19, 0, Math.PI, false); d.closePath();
+  const door = put(g, new THREE.Mesh(ext(d, 0.04, 0.02), glossy(0x9A5A2E, 0, 0.35)), 0, -0.3, 0.57);
+  put(g, new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), GOLD()), 0.11, -0.36, 0.61);
+  put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 32), glossy(0x8FD3FF, 0, 0.1)), 0, 0.33, 0.56).rotation.x = Math.PI / 2;
+  put(g, new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.035, 10, 32), glossy(0x9A5A2E, 0, 0.35)), 0, 0.33, 0.58);
+  put(g, box(0.03, 0.3, 0.02, glossy(0x9A5A2E)), 0, 0.33, 0.58); put(g, box(0.3, 0.03, 0.02, glossy(0x9A5A2E)), 0, 0.33, 0.58);
+  g.rotation.y = -0.3; return g;
+}
+function calisthenics() {
+  const g = new THREE.Group(), B = glossy(0x2F6FD6, 0.15, 0.25), S = SILV(), G = GOLD(), ROPE = glossy(0xC08A55, 0, 0.5);
+  put(g, cylX(0.05, 2.1, S), 0, 0.72, 0);
+  for (const sd of [-1, 1]) {
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.6, 24), B), sd * 0.9, 0, 0);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.12, 24), G), sd * 0.9, 0.72, 0);
+    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 12), B), sd * 0.9, 0.82, 0);
+    put(g, box(0.16, 0.06, 0.7, B), sd * 0.9, -0.8, 0.05);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.012 + 0.018, 0.03, 0.6, 12), ROPE), sd * 0.28, 0.4, 0);
+    put(g, new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.04, 14, 40), S), sd * 0.28, -0.07, 0);
+  }
+  return g;
+}
+function gentle() {                                    // rolled yoga mat on a flat mat, lime roll + teal mat + purple strap
+  const g = new THREE.Group(), LIME = glossy(0xFF9A3C, 0, 0.35), LIME2 = glossy(0xD9701E, 0, 0.35), TEAL = glossy(0xFFB96B, 0, 0.35);
+  const m = new THREE.Shape(), w = 0.85, h = 0.6, r = 0.12;
+  m.moveTo(-w + r, -h); m.lineTo(w - r, -h); m.quadraticCurveTo(w, -h, w, -h + r); m.lineTo(w, h - r); m.quadraticCurveTo(w, h, w - r, h); m.lineTo(-w + r, h); m.quadraticCurveTo(-w, h, -w, h - r); m.lineTo(-w, -h + r); m.quadraticCurveTo(-w, -h, -w + r, -h);
+  const mat = put(g, new THREE.Mesh(ext(m, 0.05, 0.03), TEAL), 0, -0.52, 0.15); mat.rotation.x = -Math.PI / 2;
+  const roll = new THREE.Group(); roll.position.set(0, 0, 0); g.add(roll);
+  roll.add(cylX(0.48, 1.2, LIME, 64));
+  const sp = []; for (let i = 0; i <= 160; i++) { const t = i / 160, a = t * Math.PI * 2 * 3.2, rr = 0.05 + t * 0.38; sp.push(V(0.605, Math.sin(a) * rr, Math.cos(a) * rr)); }
+  put(roll, new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp), 200, 0.03, 8), LIME2));
+  const sp2 = sp.map(p => V(-p.x, p.y, p.z)); roll.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp2), 200, 0.03, 8), LIME2));
+  roll.add(cylX(0.5, 0.22, glossy(0x8E6BD8, 0, 0.3), 64));
+  g.rotation.y = -0.85; return g;
+}
+const ICONS = { 'tpl-gym': gym, 'tpl-home': home, 'tpl-calisthenics': calisthenics, 'tpl-gentle': gentle };
+const ANGLE = new THREE.Euler(0.2, 0, 0);              // standard: front-facing, slight top-down tilt
+const ANGLE_34 = new THREE.Euler(0.22, -0.42, 0);      // iron ingots and the gear use the 3/4 angle
+const FILL = 0.78, HALF = 1.3;                         // largest side fills 78% of the frame
+const cam = new THREE.OrthographicCamera(-HALF, HALF, HALF, -HALF, 0.1, 50); cam.position.z = 10;
+const shadowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(20,20,40,.35)'); g.addColorStop(1, 'rgba(20,20,40,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const items = [];
+for (const [name, fn] of Object.entries(ICONS)) {
+  const scene = new THREE.Scene(); scene.environment = ENV;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3f5c, 1.0));
+  const key = new THREE.DirectionalLight(0xfff5e4, 1.6); key.position.set(-5, 8, 6); scene.add(key);   // same top-left key
+  const rim = new THREE.DirectionalLight(0x88ccff, 0.8); rim.position.set(5, -3, -5); scene.add(rim);
+  const wrap = new THREE.Group(); wrap.rotation.copy(ANGLE); scene.add(wrap); // gear front-facing again (Home gear button)
+  wrap.add(fn());
+  // normalize: uniform scale so the largest side = FILL of the frame, then centre (no X/Y stretch)
+  wrap.updateMatrixWorld(true);
+  const box = new THREE.Box3(); wrap.traverse(o => { if (o.isMesh) { o.geometry.computeBoundingBox(); box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } });
+  const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+  const k = (2 * HALF * FILL) / Math.max(size.x, size.y);
+  wrap.scale.setScalar(k); wrap.position.set(-mid.x * k, -mid.y * k + 0.05, 0);
+  // same soft contact shadow under every icon
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  sh.position.set(0, -size.y * k / 2 + 0.03, -5); scene.add(sh);
+  const view = document.createElement('canvas'); view.width = view.height = 300; document.getElementById("row").appendChild(view);
+  const it = { name, scene, wrap, shadow: sh, view, base: wrap.position.y, bounce: -9 };
+  view.onclick = () => (it.bounce = performance.now() / 1000);   // tap-bounce only, no idle motion
+  items.push(it);
+}
+const MASK = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+const OUTLINE = 0x141B3A, OUT_PX = 28;                 // constant outline: 28px at 2048 = 14 @1024 = 7 @512
+function pass(it, icon) {                               // render only the icon, or only the shadow
+  it.wrap.visible = icon; it.shadow.visible = !icon; renderer.render(it.scene, cam);
+  const c = document.createElement('canvas'); c.width = c.height = PX; c.getContext('2d').drawImage(renderer.domElement, 0, 0); return c;
+}
+function compose(it, out) {
+  const icon = pass(it, true), shadow = pass(it, false);
+  it.scene.overrideMaterial = MASK; const mask = pass(it, true); it.scene.overrideMaterial = null;   // opaque silhouette (glass included)
+  it.wrap.visible = it.shadow.visible = true;
+  // outline: stamp the alpha mask around a filled disc of radius OUT_PX (dilation), then tint navy
+  const ol = document.createElement('canvas'); ol.width = ol.height = PX; const o = ol.getContext('2d');
+  for (const r of [OUT_PX, OUT_PX * 0.66, OUT_PX * 0.33]) for (let i = 0; i < 32; i++) {
+    const a = i / 32 * Math.PI * 2; o.drawImage(mask, Math.cos(a) * r, Math.sin(a) * r);
+  }
+  o.globalCompositeOperation = 'source-in'; o.fillStyle = '#' + OUTLINE.toString(16).padStart(6, '0'); o.fillRect(0, 0, PX, PX);
+  o.globalCompositeOperation = 'destination-out'; o.drawImage(mask, 0, 0);   // no navy behind see-through glass
+  const full = document.createElement('canvas'); full.width = full.height = PX; const f = full.getContext('2d');
+  f.drawImage(shadow, 0, 0); f.drawImage(ol, 0, 0); f.drawImage(icon, 0, 0);
+  const c = document.createElement('canvas'); c.width = c.height = out; const x = c.getContext('2d');
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(full, 0, 0, out, out); return c;
+}
+function draw(it) { const x = it.view.getContext('2d'); x.clearRect(0, 0, 300, 300); x.drawImage(compose(it, 300), 0, 0); }
+(function tick() {
+  const now = performance.now() / 1000;
+  for (const it of items) {
+    const t = now - it.bounce, k = it.wrap.scale.x;
+    if (t < 0.9) {                                       // squash, hop, settle (uniform in X/Z vs Y, restored after)
+      const hop = t < 0.35 ? Math.sin(t / 0.35 * Math.PI) * 0.25 : 0, sq = 1 - 0.08 * Math.exp(-7 * t) * Math.cos(20 * t);
+      it.wrap.position.y = it.base + hop; it.wrap.scale.set(k, k, k); it.wrap.children[0].scale.set(2 - sq, sq, 2 - sq);
+      draw(it); it.dirty = true;
+    } else if (it.dirty || !it.drawn) { it.wrap.position.y = it.base; it.wrap.children[0].scale.set(1, 1, 1); draw(it); it.dirty = false; it.drawn = true; }
+  }
+  requestAnimationFrame(tick);
+})();
+
+document.getElementById('bg').onclick = () => document.body.classList.toggle('dark');
+const dl = (url, name) => { const a = document.createElement('a'); a.download = name; a.href = url; a.click(); };
+function still(it, px) {                                // clean still at px, no bounce
+  it.wrap.position.y = it.base; it.wrap.children[0].scale.set(1, 1, 1);
+  return compose(it, px).toDataURL('image/png');
+}
+function sheet() {                                    // faces on top, batteries + bandaid below
+  const c = document.createElement('canvas'); c.width = 4 * 256; c.height = 256; const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  items.forEach((it, i) => x.drawImage(compose(it, 256), i * 256, 0));
+  return c;
+}
+document.getElementById('save').onclick = () => {
+  const c = sheet(), x = null;
+  dl(c.toDataURL('image/png'), 'template-row.png');
+};
+const post = (name, data) => fetch('/__icon-save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, data }) }).then(r => { if (!r.ok) throw new Error(r.status); });
+document.getElementById('each').onclick = async () => {   // writes assets-src/icons/row-<name>.png and @2x (dev server)
+  const log = document.getElementById('log'); log.textContent = 'exporting...';
+  try { for (const it of items) { await post(`row-${it.name}.png`, still(it, 512)); await post(`row-${it.name}@2x.png`, still(it, 1024)); }
+    await post('template-row-sheet.png', sheet().toDataURL('image/png'));
+    log.textContent = `saved ${items.length * 2} files to assets-src/icons/`; window.__exported = true; }
+  catch (e) { log.textContent = 'export failed: ' + e.message; window.__exported = 'fail ' + e.message; }
+};
+</script>
+</body>
+</html>

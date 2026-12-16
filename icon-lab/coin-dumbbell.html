@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: dumbbell coin</title>
+<style>
+  body { margin: 0; background: #1B1E24; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  canvas { width: 320px; height: 320px; }
+  button { padding: 8px 14px; border: 0; border-radius: 12px; background: #C8FF00; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="col">
+  <canvas id="c"></canvas>
+  <button id="save">Save PNG (512)</button>
+</div>
+<script type="module">
+// Chunky stopwatch in Carabuff colours: slate-blue case, lime bezel, dots and crown, orange hand, navy face.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(512, 512, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+const mat = (c, r = 0.35) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+const CASE = mat(0x9AA4B5), CASE_D = mat(0x6F798C), LIME = mat(0xC8FF00), LIME_D = mat(0xA6D400),
+      FACE = mat(0xFFFFFF, 0.4), ORANGE = mat(0xFF7A1A), STEEL = mat(0x34406A, 0.3);
+CASE.envMapIntensity = CASE_D.envMapIntensity = 0.35; FACE.envMapIntensity = 0.6;
+const icon = new THREE.Group(); scene.add(icon);
+const add = (geo, m, x = 0, y = 0, z = 0, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); icon.add(o); return o; };
+const disc = (r, h) => new THREE.CylinderGeometry(r, r, h, 64);
+const UP = Math.PI / 2; // cylinders stand on Y; rotate to face camera (Z)
+
+// gold coin: thick rim, sunken orange centre, raised gold dumbbell emblem
+const G = mat(0xFFC928, 0.28), G_D = mat(0xE88A1A, 0.32), G_L = mat(0xFFDC4A, 0.25), EDGE = mat(0xC9631A, 0.35);
+for (const m of [G, G_D, G_L, EDGE]) { m.metalness = 0.35; }
+add(disc(1.0, 0.26), EDGE, 0, 0, -0.02, UP);                       // coin side (darker band)
+add(new THREE.TorusGeometry(0.88, 0.14, 32, 96), G, 0, 0, 0.1);         // raised outer rim
+add(disc(0.9, 0.2), G, 0, 0, 0.02, UP);
+add(disc(0.7, 0.06), G_D, 0, 0, 0.11, UP);                          // sunken centre
+add(new THREE.TorusGeometry(0.71, 0.03, 16, 96), EDGE, 0, 0, 0.13);     // centre groove
+// dumbbell emblem, raised
+const db = new THREE.Group(); db.position.z = 0.17; db.rotation.z = 0.35; db.scale.setScalar(1.12); icon.add(db);
+const piece = (geo, m, x) => { const o = new THREE.Mesh(geo, m); o.position.x = x; db.add(o); };
+piece(new RoundedBoxGeometry(0.62, 0.11, 0.1, 3, 0.04), G_L, 0);       // bar
+for (const sd of [-1, 1]) {
+  piece(new RoundedBoxGeometry(0.13, 0.5, 0.14, 4, 0.05), G_L, sd * 0.3);   // inner plate
+  piece(new RoundedBoxGeometry(0.11, 0.34, 0.12, 4, 0.04), G_L, sd * 0.43); // outer plate
+}
+icon.rotation.set(0.1, -0.35, 0);
+icon.position.y = 0;
+
+const cam = new THREE.OrthographicCamera(-1.25, 1.25, 1.25, -1.25, 0.1, 50); cam.position.set(0, 0, 10);
+const L = (x, y, z, i, c = 0xffffff) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); };
+L(-4, 6, 6, 0.9); L(5, -2, 3, 0.45, 0xDDE6FF); L(2, 4, -5, 0.8, 0xE8FFB0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+(function tick() { renderer.render(scene, cam); requestAnimationFrame(tick); })();
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'coin-dumbbell.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
+</script>
+</body>
+</html>

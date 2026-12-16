@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Carabuff icon lab</title>
+<style>
+  body{font-family:Nunito,system-ui,sans-serif;background:#F4F4F6;padding:32px 40px;color:#232A4D}
+  h1{margin:0 0 4px} h2{margin:28px 0 10px;font-size:18px} p{margin:0 0 8px;color:#5B6275}
+  .grid{display:flex;flex-wrap:wrap;gap:12px} a.tile{display:flex;flex-direction:column;align-items:center;gap:6px;width:128px;padding:10px;background:#fff;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.06);text-decoration:none;color:#232A4D;font-weight:800;font-size:13px;text-align:center}
+  a.tile img{width:96px;height:96px;object-fit:contain} a.plain{display:block;margin:6px 0;font-size:16px;font-weight:800;color:#232A4D}
+  .export{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:14px;background:#C8FF00;color:#121418;font-weight:900;text-decoration:none;box-shadow:0 3px 0 #8FC400}
+</style></head>
+<body>
+<h1>Carabuff icon lab</h1>
+<p>Soft-glossy house style (three.js): clearcoat plastic, room reflections, soft contact shadow, one 3/4 camera. Each page saves a 512 PNG and a 1024 @2x PNG.</p>
+<a class="export" href="export.html">Export every icon to assets-src/icons</a>
+<div id="groups"></div>
+<h2>Earlier experiments</h2>
+<a class="plain" href="dumbbell.html">Dumbbell (toon, outlined, bouncy)</a>
+<a class="plain" href="bench-press.html">Bench press rack (glossy reference)</a>
+<a class="plain" href="kara-squat.html">Kara squatting (orbit viewer)</a>
+<a class="plain" href="set-2.html">Set 2: gear, trophy, fire, stopwatch</a>
+<!-- Every icon page is linked below, grouped; previews come from the exported PNGs when they exist. -->
+<noscript>
+  <a href="iron.html">Iron</a> <a href="coins.html">Coins</a> <a href="xp.html">XP star</a> <a href="streak.html">Streak flame</a>
+  <a href="nav-home.html">Home</a> <a href="nav-plan.html">Plan</a> <a href="nav-checkin.html">Check-in</a> <a href="nav-gym.html">Gym</a> <a href="nav-activity.html">Activity</a>
+  <a href="chest.html">Chest</a> <a href="trophy.html">Trophy</a> <a href="target.html">Target</a>
+  <a href="gym-squat-rack.html">Squat rack</a> <a href="gym-bench.html">Bench</a> <a href="gym-dumbbell-rack.html">Dumbbell rack</a> <a href="gym-cable-machine.html">Cable machine</a> <a href="gym-pullup-station.html">Pull-up station</a>
+  <a href="bandaid.html">Bandaid</a> <a href="lightning.html">Lightning</a> <a href="calendar.html">Calendar</a>
+  <a href="battery-low.html">Battery low</a> <a href="battery-okay.html">Battery okay</a> <a href="battery-high.html">Battery high</a>
+  <a href="mood-awful.html">Mood awful</a> <a href="mood-low.html">Mood low</a> <a href="mood-okay.html">Mood okay</a> <a href="mood-good.html">Mood good</a> <a href="mood-great.html">Mood great</a>
+</noscript>
+<script type="module">
+import { GROUPS, ICONS } from './icons.js';
+const host = document.getElementById('groups');
+for (const [name, ids] of GROUPS) {
+  host.insertAdjacentHTML('beforeend', `<h2>${name}</h2><div class="grid">${ids.map(id =>
+    `<a class="tile" href="${id}.html"><img src="/assets-src/icons/${id}.png" onerror="this.style.visibility='hidden'" alt="">${ICONS[id].title}</a>`).join('')}</div>`);
+}
+</script>
+</body></html>

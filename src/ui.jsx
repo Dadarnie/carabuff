@@ -87,7 +87,7 @@ export function TabBar({ tab, go }) {
     ['home', 'Home', 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],
     ['plan', 'Plan', 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4'],
     ['checkin', 'Check in', 'M12 5v14M5 12h14'],
-    ['town', 'Town', 'M3 21h18M5 21V10l4-3 4 3v11M13 21V6l4-3 4 3v15M8 14h2M16 10h2M16 14h2'],
+    ['town', 'Gym', 'M3 21h18M5 21V10l4-3 4 3v11M13 21V6l4-3 4 3v15M8 14h2M16 10h2M16 14h2'],
     ['activity', 'Activity', 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z'],
   ];
   return (
@@ -157,7 +157,7 @@ export function Hud({ lvl, sweat, coins, onLevel }) {
         <span className="hud-bar"><i style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} /><b>{lvl.into}/{lvl.need}</b></span>
       </button>
       <div className="hud-pills">
-        <span className="pill-res" title="Sweat: from workouts, builds your town"><Icon3D name="drop" size={22} /> {sweat}</span>
+        <span className="pill-res" title="Sweat: from workouts, builds your gym"><Icon3D name="drop" size={22} /> {sweat}</span>
         <span className="pill-res" title="Coins: from check-ins and honest rest"><Icon3D name="coin" size={22} /> {coins}</span>
       </div>
     </div>

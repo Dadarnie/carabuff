@@ -9,8 +9,8 @@ namespace Carabuff.Engine
     {
         public static readonly (string id, string label, string icon)[] Activities =
         {
-            ("walk", "Walk", "walk"), ("run", "Run", "run"), ("bike", "Bike", "bike"), ("swim", "Swim", "swim"), ("row", "Row", "row"),
-            ("rope", "Jump rope", "rope"), ("hike", "Hike", "hike"), ("sports", "Sports", "ball"), ("other", "Other", "star"),
+            ("walk", "Walk", "cardio_walk"), ("run", "Run", "cardio_run"), ("bike", "Bike", "cardio_bike"), ("swim", "Swim", "cardio_swim"), ("row", "Row", "cardio_row"),
+            ("rope", "Jump rope", "cardio_rope"), ("hike", "Hike", "cardio_hike"), ("sports", "Sports", "cardio_ball"), ("other", "Other", "cardio_other"),
         };
         public const double KmPerMi = 1.609344;
         public static readonly int[] Who = { 150, 300 }; // moderate minutes a week (WHO); hard minutes count double

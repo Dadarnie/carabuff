@@ -10,7 +10,7 @@ namespace Carabuff.Engine
 
     public static class Achievements
     {
-        public static readonly (string id, string name)[] Groups = { ("training", "Training"), ("habit", "Habit"), ("town", "Town") };
+        public static readonly (string id, string name)[] Groups = { ("training", "Training"), ("habit", "Habit"), ("town", "Gym") };
         static long Sets(Db db) => db.sessions.Sum(s => s.exercises.Sum(e => (long)e.sets.Count));
         static long Kg(Db db) => (long)Js.Round(db.sessions.Sum(s => s.exercises.Sum(e => e.sets.Sum(x => x.reps * (double)(x.weight ?? 0)))));
         static string Thousands(long n) => n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
@@ -26,8 +26,8 @@ namespace Carabuff.Engine
             new("checkins", "habit", "Honest Check-in", n => $"Check in on {n} days", new long[] { 10, 60, 250 }, new[] { 40, 200, 600 }, (db, _) => db.checkins.Select(c => c.date).Distinct().Count()),
             new("missions", "habit", "Skip Saver", n => $"Turn {n} skips into 5-minute missions", new long[] { 3, 15, 50 }, new[] { 40, 150, 500 }, (db, _) => db.missions.Count),
             // "photos" (Mirror, Mirror) removed 2026-12-10: progress photos are deferred out of v1 (body-image risk, 13+ audience).
-            new("buildings", "town", "Town Planner", n => $"Build {n} buildings", new long[] { 4, 8, 11 }, new[] { 60, 200, 500 }, (db, _) => db.game.levels.Count),
-            new("hq", "town", "Headquarters", n => $"Upgrade Gym HQ to level {n}", new long[] { 2, 4, 6 }, new[] { 80, 250, 700 }, (db, _) => db.game.levels.TryGetValue("gym", out var l) ? l : 1),
+            new("buildings", "town", "Gym Builder", n => $"Place {n} pieces in your gym", new long[] { 5, 8, 11 }, new[] { 60, 200, 500 }, (db, _) => Gym.Built(db)),
+            new("hq", "town", "Fully Loaded", n => $"Max out {n} {(n == 1 ? "piece" : "pieces")}", new long[] { 1, 3, 6 }, new[] { 80, 250, 700 }, (db, _) => Gym.Maxed(db)),
             new("quests", "town", "Quest Hunter", n => $"Finish {n} daily quests", new long[] { 10, 75, 300 }, new[] { 50, 200, 600 }, (db, _) => db.questLog.Values.Sum(ids => ids.Count)),
         };
 

@@ -4,7 +4,7 @@
 PlayerSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 30
-  productGUID: c3482b600282bd3448c387c5b7089d9f
+  productGUID: 78f7fc2c87e67394db010aa628009166
   AndroidProfiler: 0
   AndroidFilterTouchesWhenObscured: 0
   AndroidEnableSustainedPerformanceMode: 0
@@ -630,8 +630,7 @@ PlayerSettings:
   webEnableSubmoduleStrippingCompatibility: 0
   webProgressiveAssetLoading: 0
   scriptingDefineSymbols:
-    Android: APP_UI_EDITOR_ONLY;SENTIS_ANALYTICS_ENABLED
-    Standalone: APP_UI_EDITOR_ONLY
+    Android: SENTIS_ANALYTICS_ENABLED
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

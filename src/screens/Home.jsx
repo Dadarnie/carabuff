@@ -62,7 +62,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
           <img className="w3d" src={W3D + 'calendar.png'} alt="" /><b>{doneWeek}/{Math.max(weekPlanned, doneWeek)}</b><small>week</small>
         </button>
         <button type="button" className="widget" onClick={onTown} aria-label={`Town: ${tw.built} of ${tw.list.length} built`}>
-          <img className="w3d" src={W3D + 'house.png'} alt="" /><b>{tw.built}/{tw.list.length}</b><small>town</small>
+          <img className="w3d" src={W3D + 'house.png'} alt="" /><b>{tw.built}/{tw.list.length}</b><small>gym</small>
         </button>
         <button type="button" className="widget" onClick={onTown} aria-label={`Quests: ${quests.filter((q) => q.done).length} of 3 done`}>
           <img className="w3d" src={W3D + 'clipboard.png'} alt="" /><b>{quests.filter((q) => q.done).length}/3</b><small>quests</small>
@@ -102,7 +102,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
         {state === 'train' && <><b className="big">{p.gentleMode ? 'Today’s movement' : day.title}</b><span className="on-green">{day.type === 'cardio' ? 'Cardio day: walk, run, ride or swim. Any of it counts.' : `${day.items.length} ${p.gentleMode ? 'easy moves' : 'exercises'} · Kara adapts it to how you feel`}</span></>}
         {state === 'pause' && <><b className="big">On a break</b><span className="on-green">Rest up. Your streak is frozen until {pause.to}, and Kara stays quiet.</span></>}
         {state === 'rest' && <><b className="big">Rest day</b><span className="on-green">Recovery is training too. It counts for your streak.</span></>}
-        {state === 'done' && <><b className="big">Done for today <Check /></b><span className="on-green">{missionToday ? 'Mission done, streak saved.' : 'Workout logged. Your town grew.'}</span></>}
+        {state === 'done' && <><b className="big">Done for today <Check /></b><span className="on-green">{missionToday ? 'Mission done, streak saved.' : 'Workout logged. Your gym grew.'}</span></>}
         {state === 'skipped' && <><b className="big">Skipped today</b><span className="on-green">That’s okay. Tomorrow we go again.</span></>}
         <div className="week-strip" aria-label="This week">
           {WEEKDAYS.map((d, i) => {
@@ -126,7 +126,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
         {state === 'pause' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onEndBreak}>I’m back, end the break</Btn></div>}
         {state === 'rest' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onStart}>Train anyway</Btn></div>}
         {state === 'skipped' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onStart}>Changed my mind, let’s train</Btn></div>}
-        {state === 'done' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onTown}>See your town</Btn></div>}
+        {state === 'done' && <div className="hero-actions"><Btn kind="lime-soft" onClick={onTown}>See your gym</Btn></div>}
       </section>
       {breakOpen && <Sheet title="Take a break" onClose={() => setBreakOpen(false)}><BreakCard db={db} onBreak={(n) => { onBreak(n); setBreakOpen(false); }} onEndBreak={() => { onEndBreak(); setBreakOpen(false); }} /></Sheet>}
     </main>

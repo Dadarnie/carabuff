@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: magnifying glass</title>
+<style>
+  body { margin: 0; background: #1B1E24; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  canvas { width: 320px; height: 320px; }
+  button { padding: 8px 14px; border: 0; border-radius: 12px; background: #C8FF00; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="col">
+  <canvas id="c"></canvas>
+  <button id="save">Save PNG (512)</button>
+</div>
+<script type="module">
+// Chunky stopwatch in Carabuff colours: slate-blue case, lime bezel, dots and crown, orange hand, navy face.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(512, 512, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+const mat = (c, r = 0.35) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+const CASE = mat(0x9AA4B5), CASE_D = mat(0x6F798C), LIME = mat(0xC8FF00), LIME_D = mat(0xA6D400),
+      FACE = mat(0xFFFFFF, 0.4), ORANGE = mat(0xFF7A1A), STEEL = mat(0x34406A, 0.3);
+CASE.envMapIntensity = CASE_D.envMapIntensity = 0.35; FACE.envMapIntensity = 0.6;
+const icon = new THREE.Group(); scene.add(icon);
+const add = (geo, m, x = 0, y = 0, z = 0, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); icon.add(o); return o; };
+const disc = (r, h) => new THREE.CylinderGeometry(r, r, h, 64);
+const UP = Math.PI / 2; // cylinders stand on Y; rotate to face camera (Z)
+
+// magnifying glass: thick ring, glassy lens with shine, chunky lime handle
+const lens = new THREE.Group(); lens.position.set(-0.22, 0.25, 0); icon.add(lens);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.15, 32, 80), mat(0xF4F6FA, 0.3)); lens.add(ring);
+const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.08, 64), new THREE.MeshPhysicalMaterial({ color: 0x4FC3F7, roughness: 0.08, clearcoat: 1, emissive: 0x3AA8E8, emissiveIntensity: 0.25 }));
+glass.rotation.x = Math.PI / 2; lens.add(glass);
+const shine = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.045, 12, 40, Math.PI * 0.45), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+shine.position.z = 0.06; shine.rotation.z = Math.PI * 0.55; lens.add(shine);
+const h = new THREE.Group(); h.position.set(0.28, -0.28, 0); h.rotation.z = Math.PI / 4; icon.add(h);
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.3, 32), mat(0xD5DAE2, 0.3)); neck.position.y = -0.1; h.add(neck);
+const grip = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.9, 0.42, 5, 0.2), LIME); grip.position.y = -0.66; h.add(grip);
+const cap = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), LIME_D); cap.position.y = -1.08; h.add(cap);
+icon.rotation.set(0.1, -0.3, 0);
+icon.position.y = -0.18;
+
+const cam = new THREE.OrthographicCamera(-1.6, 1.6, 1.6, -1.6, 0.1, 50); cam.position.set(0, 0, 10);
+const L = (x, y, z, i, c = 0xffffff) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); };
+L(-4, 6, 6, 0.9); L(5, -2, 3, 0.45, 0xDDE6FF); L(2, 4, -5, 0.8, 0xE8FFB0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+(function tick() { renderer.render(scene, cam); requestAnimationFrame(tick); })();
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'magnifier.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
+</script>
+</body>
+</html>

@@ -15,7 +15,7 @@ namespace Carabuff.Engine
         static int n;
         public static string Uid(string p) => p + DateTime.UtcNow.Ticks.ToString("x") + (n++ % 1000);
         public static Split Clone(Split s) => new() { id = s.id, name = s.name, mode = s.mode, gentle = s.gentle, order = s.order.ToList(), week = s.week.ToArray(),
-            days = s.days.ToDictionary(k => k.Key, k => new Day { name = k.Value.name, title = k.Value.title, type = k.Value.type, items = k.Value.items.Select(i => new DayItem { id = i.id, sets = i.sets }).ToList() }) };
+            days = s.days.ToDictionary(k => k.Key, k => new Day { name = k.Value.name, title = k.Value.title, type = k.Value.type, items = k.Value.items.Select(i => new DayItem { id = i.id, sets = i.sets, ladderId = i.ladderId, reps = i.reps?.ToArray(), restSec = i.restSec }).ToList() }) };
 
         public static List<string> Order(Split s) => (s.order.Count > 0 ? s.order : s.days.Keys.ToList()).Where(s.days.ContainsKey).ToList();
 

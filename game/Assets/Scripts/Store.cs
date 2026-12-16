@@ -19,6 +19,7 @@ public static class Store
             try { db = File.Exists(Path) ? JsonConvert.DeserializeObject<Db>(File.ReadAllText(Path), Opts) : null; }
             catch (System.Exception e) { Debug.LogWarning("Save unreadable, starting fresh: " + e.Message); File.Copy(Path, Path + ".bad", true); }
             db ??= new Db { profile = null };
+            Gym.Migrate(db); ImportOldGym();
             if (db.pendingPlan != null && string.CompareOrdinal(Dates.Today(), db.pendingPlan.from) >= 0) { db.plan = db.pendingPlan.plan; db.pendingPlan = null; }
             Sync(); return db;
         }
@@ -26,7 +27,7 @@ public static class Store
     public static bool Onboarded => Db.profile?.createdAt != null;
 
     // Custom split days (F25) are looked up by PlanBuilder.DayFor.
-    static void Sync() => PlanBuilder.Custom = db?.plan?.days ?? new System.Collections.Generic.Dictionary<string, Day>();
+    static void Sync() { PlanBuilder.Custom = db?.plan?.days ?? new System.Collections.Generic.Dictionary<string, Day>(); Library.RegisterCustom(db?.customExercises); }
 
     public static void Save()
     {
@@ -48,6 +49,26 @@ public static class Store
         Db d;
         try { d = j["data"].ToObject<Db>(JsonSerializer.Create(Opts)); } catch { throw new System.Exception("The backup file is damaged."); }
         if (d?.profile == null || d.plan?.week == null) throw new System.Exception("The backup file is damaged.");
-        db = d; Save();
+        db = Gym.Migrate(d); Save();
+    }
+
+    // One-time move of the G-0 prototype save (gym.json: placed equipment) into the log's db.game.gym. Its stored
+    // Iron/Energy/Gems are dropped: Iron is now derived from training. Placed pieces count as already paid for.
+    static void ImportOldGym()
+    {
+        var old = System.IO.Path.Combine(Application.persistentDataPath, "gym.json"); if (!File.Exists(old)) return;
+        try
+        {
+            var j = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(old)); var today = Dates.Today();
+            foreach (var b in j["buildings"] ?? new Newtonsoft.Json.Linq.JArray())
+            {
+                var id = (string)b["id"]; var e = Gym.Get(id); if (e == null || Gym.Piece(db, id) != null) continue;
+                db.game.gym.Add(new GymPiece { id = id, x = (int)b["x"], y = (int)b["y"], level = System.Math.Clamp((int?)b["level"] ?? 1, 1, Gym.MaxLevel) });
+                db.game.ironSpent += System.Math.Min(e.cost, System.Math.Max(0, Gym.Iron(db, today)));
+            }
+        }
+        catch (System.Exception e) { Debug.LogWarning("Old gym save skipped: " + e.Message); }
+        if (File.Exists(old + ".imported")) File.Delete(old + ".imported");
+        File.Move(old, old + ".imported"); Save();
     }
 }

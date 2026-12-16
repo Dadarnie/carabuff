@@ -55,7 +55,10 @@ namespace Carabuff.Engine
                 used.Add(pick.id);
                 int sets = lowEnergy ? Math.Max(1, (int)Js.Round(item.sets * 0.7)) : item.sets;
                 int rest = profile.gentleMode ? (int)Js.Round(pick.restSec * 1.5) : pick.restSec;
-                w.exercises.Add(Row(pick, sets, pick == orig ? null : orig, reason != null && pick != orig ? $"{orig.name} swapped for {pick.name} ({reason})" : null, rest));
+                if (pick == orig && item.restSec is int own) rest = profile.gentleMode ? (int)Js.Round(own * 1.5) : own; // the split's own rest
+                var row = Row(pick, sets, pick == orig ? null : orig, reason != null && pick != orig ? $"{orig.name} swapped for {pick.name} ({reason})" : null, rest);
+                if (pick == orig && item.reps is { Length: 2 }) row.repRange = item.reps;
+                w.exercises.Add(row);
             }
             w.optionalExtraSet = checkin.energy == "high" && !lowEnergy;
             return w;

@@ -68,7 +68,7 @@ export default function Family({ db, me, setProfile, onMove, onBack }) {
       <TopBar onBack={onBack} title="Family" />
       <div className="card white tight">
         <b>Connect your family server</b>
-        <details className="muted small-details"><summary>How to set up</summary>One person makes a free Supabase project, runs supabase/schema.sql in its SQL Editor and turns on anonymous sign-ins. Paste the Project URL and anon key (Settings → API). Only weekly stats, a face check-in and your town are shared.</details>
+        <details className="muted small-details"><summary>How to set up</summary>One person makes a free Supabase project, runs supabase/schema.sql in its SQL Editor and turns on anonymous sign-ins. Paste the Project URL and anon key (Settings → API). Only weekly stats, a face check-in and your gym are shared.</details>
         <input className="field" placeholder="https://xxxx.supabase.co" aria-label="Supabase project URL" value={url} onChange={(e) => setUrl(e.target.value.trim())} />
         <input className="field" placeholder="anon public key" aria-label="Supabase anon key" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value.trim())} />
         <Btn blocked={/^https:\/\/.+/.test(url) && key.length > 20 ? null : 'Paste the URL and key'} onClick={() => setProfile({ sbUrl: url, sbKey: key })}>Connect</Btn>
@@ -118,7 +118,7 @@ export default function Family({ db, me, setProfile, onMove, onBack }) {
         <button type="button" className="tool" aria-label={`Send a heart to ${m.name}`} onClick={() => act(() => cheer(sb, fam.code, m.id, 'heart'), `Heart sent to ${m.name}`)}>❤️</button>
         <button type="button" className="tool" aria-label={`Nudge ${m.name}`} onClick={() => act(() => cheer(sb, fam.code, m.id, 'nudge'), `Nudged ${m.name}`)}>👋</button>
       </>}
-      <button type="button" className="tool" aria-label={`Visit ${m.name}'s town`} onClick={() => setVisit(m)}>🏠</button>
+      <button type="button" className="tool" aria-label={`Visit ${m.name}'s gym`} onClick={() => setVisit(m)}>🏠</button>
     </div>
   );
 
@@ -158,16 +158,16 @@ export default function Family({ db, me, setProfile, onMove, onBack }) {
       </div>
 
       {visit && <div className="card white tight">
-        <b>{visit.name}’s town</b>
+        <b>{visit.name}’s gym</b>
         <small className="muted">Level {visit.level}</small>
         {visit.town?.list && !no3d
-          ? <Suspense fallback={<p>Loading town…</p>}><Town3D town={visit.town} sizes={visit.town.sizes || {}} avatar={visit.town.avatar} place={visit.town.place} decor={visit.town.decor} outfit={visit.town.outfit || {}} onPick={() => {}} onFail={() => setNo3d(true)} /></Suspense>
+          ? <Suspense fallback={<p>Loading gym…</p>}><Town3D town={visit.town} sizes={visit.town.sizes || {}} avatar={visit.town.avatar} place={visit.town.place} decor={visit.town.decor} outfit={visit.town.outfit || {}} onPick={() => {}} onFail={() => setNo3d(true)} /></Suspense>
           : <p>{visit.town?.buildings?.length ? visit.town.buildings.join(' · ') : 'Nothing built yet.'}</p>}
         <Btn kind="soft" onClick={() => setVisit(null)}>Close</Btn>
       </div>}
 
       <div className="card white tight">
-        <b>Family town</b>
+        <b>Family gym</b>
         <p>{members.map((m) => `🏠 ${m.name} (Lv ${m.level})`).join('   ')}</p>
       </div>
 

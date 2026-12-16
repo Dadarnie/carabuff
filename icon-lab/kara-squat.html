@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: Kara squat</title>
+<style>
+  body { margin: 0; background: #F4F4F6; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  .card { background: #fff; border-radius: 28px; padding: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.06); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  canvas { width: 520px; height: 520px; touch-action: none; cursor: grab; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 520px; }
+  button { padding: 8px 14px; border: 0; border-radius: 12px; background: #ECEAF5; color: #2B2350; font-weight: 800; cursor: pointer; }
+  button.on { background: #6CC51A; color: #10240A; }
+  small { color: #8A86A0; }
+</style>
+</head>
+<body>
+<div class="card">
+  <canvas id="c"></canvas>
+  <div class="bar">
+    <button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button>
+    <button data-view="other">Other side</button><button data-view="top">Top</button><button data-view="hero">3/4</button>
+  </div>
+  <div class="bar">
+    <button id="spin" class="on">Auto-rotate</button><button id="squat" class="on">Squat</button><button id="save">Save PNG</button>
+  </div>
+  <small>Drag to orbit · scroll or pinch to zoom · tap Kara to bounce</small>
+</div>
+<script type="module">
+// Kara the carabao doing a back squat, in the soft 2.5D icon style (glossy rounded plastic,
+// purple + lime gym kit, soft studio light, contact shadow). Orbit freely or jump to a side.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const W = 1024, canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, W, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.85;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+const controls = new OrbitControls(cam, canvas);
+controls.target.set(0, 1.35, 0); controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.6;
+controls.minDistance = 4; controls.maxDistance = 16; controls.enablePan = false;
+cam.position.set(6, 3.6, 7.5);
+
+const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-4, 9, 6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 8; Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
+scene.add(key, new THREE.HemisphereLight(0xffffff, 0xb9a8d8, 0.7));
+const ground = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.ShadowMaterial({ opacity: 0.18 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+// ---------- materials (same palette as the gym icons) ----------
+const mat = (c, rough = 0.38, cc = 0.6) => new THREE.MeshPhysicalMaterial({ color: c, roughness: rough, clearcoat: cc, clearcoatRoughness: 0.25 });
+const HIDE = mat(0x4B5068), HIDE_L = mat(0x6A7088), MUZZLE = mat(0xF3A9B8, 0.45), HORN = mat(0xEADCB8, 0.4),
+      HOOF = mat(0x2A2D3A, 0.5), LIME = mat(0x6CC51A), LIME_D = mat(0x4E9A0E), PURPLE = mat(0x5A2BD6), PURPLE_D = mat(0x3E1FA0),
+      SHORTS = mat(0x1F8A5B), WHITE = mat(0xFFFFFF, 0.2), BLACK = mat(0x15161C, 0.2), STEEL = mat(0xC9CDD8, 0.25), ORANGE = mat(0xF08A24);
+function mesh(geo, m, parent, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1) {
+  const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+}
+const sph = (r = 1) => new THREE.SphereGeometry(r, 48, 32);
+const cap = (r, len) => new THREE.CapsuleGeometry(r, len, 10, 32);
+const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 40);
+const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+
+// ---------- rig ----------
+const kara = group(scene);
+const L1 = 0.62, L2 = 0.6, FOOT = 0.16;                       // thigh, shin, hoof height
+const hips = group(kara);                                       // moved each frame
+mesh(sph(0.62), SHORTS, hips, 0, 0.05, 0, 1.15, 0.78, 0.95);   // shorts / pelvis
+mesh(new THREE.TorusGeometry(0.55, 0.06, 12, 48), LIME, hips, 0, 0.28, 0, 1.15, 0.9, 1).rotation.x = Math.PI / 2; // waistband
+const torso = group(hips, 0, 0.25, 0);
+mesh(sph(0.72), HIDE, torso, 0, 0.62, 0, 1.12, 1.05, 0.9);       // chest/body
+mesh(sph(0.5), HIDE_L, torso, 0, 0.5, 0.38, 1.05, 1.05, 0.55);   // lighter belly
+// head
+const head = group(torso, 0, 1.45, 0.12);
+mesh(sph(0.5), HIDE, head, 0, 0, 0, 1.05, 0.95, 1);
+mesh(sph(0.34), MUZZLE, head, 0, -0.16, 0.36, 1.25, 0.85, 0.9);
+for (const s of [-1, 1]) {
+  mesh(sph(0.055), BLACK, head, s * 0.12, -0.1, 0.66, 1, 0.7, 0.6);            // nostrils
+  mesh(sph(0.1), WHITE, head, s * 0.2, 0.12, 0.42);                            // eyes
+  mesh(sph(0.055), BLACK, head, s * 0.21, 0.13, 0.51);
+  mesh(sph(0.018), WHITE, head, s * 0.19, 0.16, 0.555);                        // eye shine
+  const ear = mesh(sph(0.14), HIDE_L, head, s * 0.5, 0.08, -0.02, 1.4, 0.6, 0.8); ear.rotation.z = s * -0.4;
+  // curved horn: tube along a sweeping curve
+  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(s * 0.36, 0.28, -0.05), new THREE.Vector3(s * 0.78, 0.42, -0.12),
+    new THREE.Vector3(s * 0.98, 0.72, -0.12), new THREE.Vector3(s * 0.86, 0.96, -0.02)]);
+  const horn = new THREE.TubeGeometry(curve, 40, 0.09, 20, false);
+  const pos = horn.attributes.position; // taper toward the tip
+  for (let i = 0; i < pos.count; i++) { const t = Math.floor(i / 21) / 40, c = curve.getPoint(t); const k = 1 - 0.8 * t;
+    pos.setXYZ(i, c.x + (pos.getX(i) - c.x) * k, c.y + (pos.getY(i) - c.y) * k, c.z + (pos.getZ(i) - c.z) * k); }
+  horn.computeVertexNormals(); mesh(horn, HORN, head);
+  mesh(sph(0.09), HORN, head, s * 0.36, 0.28, -0.05);
+}
+mesh(new THREE.TorusGeometry(0.46, 0.075, 16, 64), LIME, head, 0, 0.2, 0, 1.04, 1, 1.0).rotation.x = Math.PI / 2 - 0.12; // headband
+// barbell across the upper back
+const bar = group(torso, 0, 1.08, -0.5);
+mesh(cyl(0.05, 3.4), STEEL, bar).rotation.z = Math.PI / 2;
+for (const s of [-1, 1]) {
+  mesh(cyl(0.07, 0.07), ORANGE, bar, s * 1.18, 0, 0).rotation.z = Math.PI / 2;
+  mesh(cyl(0.36, 0.11), PURPLE_D, bar, s * 1.28, 0, 0).rotation.z = Math.PI / 2;
+  mesh(cyl(0.48, 0.18), LIME, bar, s * 1.42, 0, 0).rotation.z = Math.PI / 2;
+  mesh(cyl(0.17, 0.19), LIME_D, bar, s * 1.42, 0, 0).rotation.z = Math.PI / 2;
+}
+// arms: shoulder -> elbow down/back -> hands gripping the bar
+const arms = [];
+for (const s of [-1, 1]) {
+  const sh = group(torso, s * 0.78, 0.98, -0.05);
+  mesh(sph(0.26), HIDE, sh);                                     // shoulder
+  const upper = mesh(cap(0.17, 0.42), HIDE, sh, 0, 0, 0); arms.push({ sh, upper, s });
+  const hand = mesh(sph(0.15), HIDE_L, torso, s * 0.72, 1.08, -0.5);
+  arms[arms.length - 1].hand = hand;
+}
+// legs
+const legs = [];
+for (const s of [-1, 1]) {
+  const hip = group(hips, s * 0.42, -0.05, 0);
+  const thigh = group(hip); mesh(cap(0.24, L1 - 0.1), HIDE, thigh, 0, -L1 / 2, 0);
+  const knee = group(thigh, 0, -L1, 0); mesh(sph(0.2), HIDE, knee);
+  const shin = group(knee); mesh(cap(0.19, L2 - 0.1), HIDE, shin, 0, -L2 / 2, 0);
+  const ankle = group(shin, 0, -L2, 0);
+  mesh(new RoundedBoxGeometry(0.36, FOOT, 0.46, 4, 0.06), HOOF, ankle, 0, -FOOT / 2 + 0.02, 0.06); // hoof
+  mesh(new RoundedBoxGeometry(0.38, 0.06, 0.5, 2, 0.03), LIME, ankle, 0, -FOOT + 0.03, 0.06);     // lime sole
+  legs.push({ hip, thigh, knee, shin, ankle, s });
+}
+// tail
+mesh(cap(0.05, 0.4), HIDE, hips, 0, 0.0, -0.62).rotation.x = 0.6;
+mesh(sph(0.09), BLACK, hips, 0, -0.2, -0.78);
+
+// ---------- squat pose ----------
+let squatOn = true, depthNow = 0;
+function pose(d) { // d: 0 standing, 1 deep squat
+  const th = d * 1.25, ph = d * 0.55;                          // thigh forward, shin forward lean
+  const hipY = FOOT + L2 * Math.cos(ph) + L1 * Math.cos(th);
+  const hipZ = -(L1 * Math.sin(th) - L2 * Math.sin(ph)) * 0.95;   // hips sit back
+  hips.position.set(0, hipY, hipZ);
+  torso.rotation.x = d * 0.55;                                   // lean forward to stay balanced
+  head.rotation.x = -d * 0.4;                                    // eyes forward
+  for (const l of legs) {
+    l.hip.rotation.y = l.s * d * 0.25;                           // knees track out a little
+    l.thigh.rotation.x = -th; l.shin.rotation.x = th + ph; l.ankle.rotation.x = -ph;
+  }
+  for (const a of arms) { // aim each upper arm from shoulder to its hand
+    const from = a.sh.position, to = a.hand.position, dir = to.clone().sub(from);
+    a.upper.position.copy(dir.clone().multiplyScalar(0.5));
+    a.upper.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  }
+}
+
+// ---------- views ----------
+const views = { front: [0, 2.2, 9], side: [9, 2.2, 0], back: [0, 2.2, -9], other: [-9, 2.2, 0], top: [0.01, 11, 0.6], hero: [6, 3.6, 7.5] };
+let fly = null;
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
+  controls.autoRotate = false; document.getElementById('spin').classList.remove('on');
+  fly = { from: cam.position.clone(), to: new THREE.Vector3(...views[b.dataset.view]), t: 0 };
+});
+const spinBtn = document.getElementById('spin'), squatBtn = document.getElementById('squat');
+spinBtn.onclick = () => { controls.autoRotate = !controls.autoRotate; spinBtn.classList.toggle('on', controls.autoRotate); };
+squatBtn.onclick = () => { squatOn = !squatOn; squatBtn.classList.toggle('on', squatOn); };
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'kara-squat.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
+let bounceT = -10; const ray = new THREE.Raycaster();
+canvas.addEventListener('pointerup', (e) => {
+  const r = canvas.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
+  if (ray.intersectObject(kara, true).length) bounceT = performance.now() / 1000;
+});
+
+// ---------- loop ----------
+const clock = new THREE.Clock(); let time = 0;
+function tick() {
+  const dt = clock.getDelta(); time += dt;
+  const target = squatOn ? (1 - Math.cos(time * 1.6)) / 2 : 0;   // smooth down-up rep
+  depthNow += (target - depthNow) * Math.min(1, dt * 8); pose(depthNow);
+  const bt = performance.now() / 1000 - bounceT; let sy = 1, by = 0;
+  if (bt < 0.4) { by = Math.sin(bt / 0.4 * Math.PI) * 0.35; sy = 1.06; }
+  else { const k = bt - 0.4; sy = 1 - 0.1 * Math.exp(-7 * k) * Math.cos(22 * k); }
+  kara.scale.set(2 - sy, sy, 2 - sy); kara.position.y = by;
+  if (fly) { fly.t = Math.min(1, fly.t + dt * 1.6); const e = 1 - Math.pow(1 - fly.t, 3);
+    const p = fly.from.clone().lerp(fly.to, e).sub(controls.target).setLength(fly.from.distanceTo(controls.target) * (1 - e) + fly.to.length() * e);
+    cam.position.copy(controls.target).add(p); if (fly.t >= 1) fly = null; }
+  controls.update(); renderer.render(scene, cam); requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>

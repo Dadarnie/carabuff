@@ -42,7 +42,7 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
         <GameButton icon="run" label="Cardio" onClick={onCardio} />
         <GameButton icon="progress" label="Stats" onClick={onStats} />
         <GameButton icon="camera" label="Form tips" onClick={onForm} />
-        <GameButton icon="town" label="Town" onClick={onTown} />
+        <GameButton icon="town" label="Gym" onClick={onTown} />
         <GameButton icon="badge" label="Badges" onClick={onBadges} badge={achReady || null} />
       </div>
       <div role="tablist" aria-label="Pick a day" className="date-strip">
@@ -97,7 +97,7 @@ export default function Activity({ db, lvl, xp, tw, badges, onTown, onCardio, on
       {next && <small className="muted">{next.day - st.best} to “{next.name}”</small>}
 
       <button type="button" className="card hero town-card" onClick={onTown}>
-        <span className="eyebrow light">Your town</span>
+        <span className="eyebrow light">Your gym</span>
         <b className="big2">{tw.built} of {tw.list.length} built</b>
         <span className="on-green small">Level {lvl.level} · {lvl.title} · {xp} XP total ›</span>
       </button>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: bench press</title>
+<style>
+  body { margin: 0; background: #F4F4F6; display: grid; place-items: center; min-height: 100vh; font-family: Nunito, sans-serif; }
+  .card { background: #fff; border-radius: 28px; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.06); display: flex; flex-direction: column; align-items: center; }
+  canvas { width: 384px; height: 384px; cursor: pointer; }
+  button { margin-top: 8px; padding: 10px 18px; border: 0; border-radius: 14px; background: #7ED321; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="card">
+  <canvas id="c"></canvas>
+  <button id="save">Save PNG (512)</button>
+</div>
+<script type="module">
+// Soft 2.5D icon (like the reference gym pack): glossy rounded plastic, purple + lime, no outline,
+// soft studio light with reflections, isometric-ish 3/4 view, tap to bounce.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+const SIZE = 512, canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(SIZE, SIZE, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.82;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.OrthographicCamera(-2.2, 2.2, 2.2, -2.2, 0.1, 60);
+cam.position.set(7, 6.2, 9); cam.lookAt(0.1, 1.45, 0);
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-4, 9, 6); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6; Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
+scene.add(key, new THREE.HemisphereLight(0xffffff, 0xb9a8d8, 0.6));
+
+const mat = (c, rough = 0.35) => new THREE.MeshPhysicalMaterial({ color: c, roughness: rough, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+const PURPLE = mat(0x5A2BD6), PURPLE_D = mat(0x3E1FA0), LIME = mat(0x6CC51A), LIME_D = mat(0x4E9A0E),
+      NAVY = mat(0x232A4D, 0.5), STEEL = mat(0xC9CDD8, 0.25), ORANGE = mat(0xF08A24);
+const icon = new THREE.Group(); scene.add(icon);
+function add(geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
+  const mesh = new THREE.Mesh(geo, m); mesh.position.set(x, y, z); mesh.rotation.set(rx, ry, rz);
+  mesh.castShadow = true; mesh.receiveShadow = true; icon.add(mesh); return mesh;
+}
+const box = (w, h, d, r = 0.06) => new RoundedBoxGeometry(w, h, d, 4, r);
+const cyl = (r, h, seg = 40) => new THREE.CylinderGeometry(r, r, h, seg);
+const plate = (r, t) => { // rounded weight plate
+  const g = new THREE.TorusGeometry(r - t / 2, t / 2, 16, 48); return g;
+};
+
+// --- rack: two purple A-frame uprights joined at the top, lime feet ---
+for (const z of [-0.95, 0.95]) {
+  add(box(0.22, 2.3, 0.22, 0.09), PURPLE, -0.35, 1.25, z, 0, 0, -0.16);   // front leg leaning in
+  add(box(0.22, 2.3, 0.22, 0.09), PURPLE, 0.35, 1.25, z, 0, 0, 0.16);     // back leg leaning in
+  add(box(0.5, 0.16, 0.16), PURPLE, 0, 1.0, z);                     // brace
+  add(box(0.34, 0.14, 0.3, 0.06), LIME, -0.55, 0.07, z);             // feet
+  add(box(0.34, 0.14, 0.3, 0.06), LIME, 0.55, 0.07, z);
+  add(box(0.12, 0.1, 0.18, 0.03), ORANGE, -0.08, 1.92, z * 0.93);    // J-hook
+}
+add(box(0.22, 0.22, 2.06, 0.09), PURPLE_D, 0, 2.36, 0);                    // top crossbar
+
+// --- barbell on the hooks: steel bar, purple inner plates, lime outer plates, orange collars ---
+const barY = 2.02, barX = -0.08;
+add(cyl(0.06, 3.0), STEEL, barX, barY, 0, Math.PI / 2);
+for (const s of [-1, 1]) {
+  add(cyl(0.07, 0.06), ORANGE, barX, barY, s * 1.12, Math.PI / 2);
+  add(cyl(0.36, 0.1), PURPLE_D, barX, barY, s * 1.2, Math.PI / 2);
+  const p = add(cyl(0.5, 0.2), LIME, barX, barY, s * 1.33, Math.PI / 2);
+  add(cyl(0.18, 0.17), LIME_D, barX, barY, s * 1.33, Math.PI / 2);   // plate hub
+}
+
+// --- bench: navy pad on purple legs with lime feet, sticking out front ---
+add(box(1.7, 0.26, 0.7, 0.11), NAVY, 0.25, 0.86, 0, 0, 0, 0);
+add(box(0.16, 0.62, 0.16, 0.06), PURPLE, -0.35, 0.45, 0);
+add(box(0.16, 0.62, 0.16, 0.06), PURPLE, 0.85, 0.45, 0);
+add(box(0.16, 0.1, 0.6, 0.04), LIME, -0.35, 0.07, 0);
+add(box(0.16, 0.1, 0.6, 0.04), LIME, 0.85, 0.07, 0);
+
+icon.rotation.y = -Math.PI / 2 - 0.25; // bench points toward the viewer, rack behind
+// soft contact shadow
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.18 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+// tap to bounce (same feel as the dumbbell)
+let t0 = -10; canvas.addEventListener('pointerdown', () => { t0 = performance.now() / 1000; });
+function tick() {
+  const t = performance.now() / 1000 - t0; let sx = 1, sy = 1, y = 0, r = 0;
+  if (t < 0.08) { const k = t / 0.08; sx = 1 + 0.12 * k; sy = 1 - 0.15 * k; }
+  else if (t < 0.48) { const k = (t - 0.08) / 0.4; y = Math.sin(k * Math.PI) * 0.5; sx = 0.94; sy = 1.08; r = Math.sin(k * Math.PI) * 0.12; }
+  else { const k = t - 0.48, w = Math.exp(-7 * k) * Math.cos(22 * k); sx = 1 + 0.12 * w; sy = 1 - 0.12 * w; }
+  icon.scale.set(sx, sy, sx); icon.position.y = y; icon.rotation.z = r;
+  renderer.render(scene, cam); requestAnimationFrame(tick);
+}
+tick();
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'bench-press.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
+</script>
+</body>
+</html>

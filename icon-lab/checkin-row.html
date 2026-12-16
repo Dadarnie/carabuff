@@ -1,0 +1,227 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: check-in row</title>
+<style>
+  body { margin: 0; background: #fff; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  body.dark { background: #1B1E24; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .row canvas { width: 150px; height: 150px; cursor: pointer; }
+  .bar { display: flex; gap: 8px; }
+  button { padding: 8px 14px; border: 0; border-radius: 12px; background: #C8FF00; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="row" id="row"></div><div class="row" id="row2"></div>
+  <div class="bar"><button id="bg">Dark / light background</button><button id="save">Save row PNG</button><button id="each">Export all (512 + 1024)</button></div>
+  <small id="log"></small><div></div>
+</div>
+<script type="module">
+// Check-in icons: 5 mood faces, 3 batteries, bandaid. Same pipeline as icon-row.html.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { TessellateModifier } from 'three/examples/jsm/modifiers/TessellateModifier.js';
+const PX = 2048;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(PX, PX, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.NoToneMapping;
+const ENV = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const glossy = (c, metal = 0.25, rough = 0.25) => new THREE.MeshPhysicalMaterial({ color: c, roughness: rough, metalness: metal, clearcoat: 0.35, clearcoatRoughness: 0.35, envMapIntensity: 0.3 }); // toned down to match the Home set
+const flat = (c, op = 1) => new THREE.MeshBasicMaterial({ color: c, transparent: op < 1, opacity: op, depthWrite: op === 1 });
+const put = (p, o, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); p.add(o); return o; };
+const circle = (r) => { const s = new THREE.Shape(); s.absarc(0, 0, r, 0, Math.PI * 2, false); return s; };
+const ext = (shape, depth, bevel = 0.1) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSegments: 6, bevelSize: bevel, bevelThickness: bevel, curveSegments: 48 }); g.center(); return g; };
+
+// ---------- faces: features hug the sphere surface ----------
+const R = 1, surf = (x, y, off) => Math.sqrt(Math.max(0, R * R - x * x - y * y)) + off;
+const FEAT = 0x3A1E14;
+function decal(shape, mat, off = 0.02) {                 // flat shape bent onto the sphere front
+  // tessellate first: long flat triangles would dip under the sphere and let the face poke through (notched mouths)
+  const g = new TessellateModifier(0.03, 10).modify(new THREE.ShapeGeometry(shape, 32)), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) p.setZ(i, surf(p.getX(i), p.getY(i), off));
+  g.computeVertexNormals(); return new THREE.Mesh(g, mat);
+}
+function stroke(pts, r = 0.045, c = FEAT) {             // rounded line along the surface
+  const g = new THREE.Group(), P = pts.map(([x, y]) => V(x, y, surf(x, y, 0.02))), m = flat(c);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 40, r, 10), m));
+  for (const e of [P[0], P[P.length - 1]]) put(g, new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), m), e.x, e.y, e.z);
+  return g;
+}
+const ell = (x, y, rx, ry, a0 = 0, a1 = Math.PI * 2) => { const s = new THREE.Shape(); s.absellipse(x, y, rx, ry, a0, a1, false, 0); return s; };
+function eyes(g, ry = 0.15) {
+  for (const sd of [-1, 1]) { g.add(decal(ell(sd * 0.3, 0.1, 0.1, ry), flat(FEAT))); g.add(decal(ell(sd * 0.3 - 0.03, 0.1 + ry * 0.4, 0.035, 0.035), flat(0xffffff), 0.03)); }
+}
+function star(x, y, r) { const s = new THREE.Shape(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * 0.28 : r, a = i / 8 * Math.PI * 2 + Math.PI / 2; (i ? s.lineTo : s.moveTo).call(s, x + Math.cos(a) * q, y + Math.sin(a) * q); } return s; }
+function face(color, kind) {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), new THREE.MeshPhysicalMaterial({ color, roughness: 0.5, clearcoat: 0.15, clearcoatRoughness: 0.5, envMapIntensity: 0.1 })));
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.01, 48, 16, 1.45 - 0.6, 1.2, 0.3, 0.38), flat(0xffffff, 0.28)));   // top gloss
+  const M = (x0, y0, xm, ym) => [[x0, y0], [xm, ym], [-x0, y0]].map(([x, y], i) => i === 2 ? [Math.abs(x0), y0] : [x, y]);
+  if (kind === 'awful') {
+    eyes(g, 0.1);
+    for (const sd of [-1, 1]) g.add(stroke([[sd * 0.52, 0.42], [sd * 0.34, 0.33], [sd * 0.14, 0.27]], 0.05));
+    g.add(stroke([[-0.3, -0.45], [0, -0.3], [0.3, -0.45]], 0.05));
+    for (const sd of [-1, 1]) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.08, 20, 14), glossy(0x8FD3FF, 0, 0.05)); d.scale.set(1, 1.4, 0.6); put(g, d, sd * 0.42, -0.1, surf(sd * 0.42, -0.1, 0.03)); }
+  } else if (kind === 'low') {
+    eyes(g, 0.13);
+    for (const sd of [-1, 1]) g.add(stroke([[sd * 0.5, 0.33], [sd * 0.33, 0.38], [sd * 0.16, 0.44]]));
+    g.add(stroke([[-0.24, -0.44], [0, -0.33], [0.24, -0.44]]));
+  } else if (kind === 'okay') {
+    eyes(g, 0.14);
+    for (const sd of [-1, 1]) g.add(stroke([[sd * 0.46, 0.38], [sd * 0.3, 0.39], [sd * 0.16, 0.38]]));
+    g.add(stroke([[-0.24, -0.36], [0, -0.36], [0.24, -0.36]]));
+  } else if (kind === 'good') {
+    eyes(g, 0.15);
+    for (const sd of [-1, 1]) g.add(stroke([[sd * 0.46, 0.36], [sd * 0.3, 0.42], [sd * 0.16, 0.38]], 0.04));
+    g.add(decal(ell(0, -0.22, 0.3, 0.24, Math.PI, Math.PI * 2), flat(FEAT), 0.04));
+    g.add(decal(ell(0, -0.38, 0.15, 0.07), flat(0xF0657A), 0.05));
+    for (const sd of [-1, 1]) g.add(decal(ell(sd * 0.56, -0.14, 0.13, 0.08), flat(0xFF8FA3, 0.8), 0.025)); // pink blush (0.5 over green read as tan)
+  } else {
+    for (const sd of [-1, 1]) g.add(stroke([[sd * 0.44, 0.08], [sd * 0.3, 0.22], [sd * 0.16, 0.08]], 0.05));
+    for (const sd of [-1, 1]) g.add(stroke([[sd * 0.48, 0.42], [sd * 0.3, 0.5], [sd * 0.14, 0.44]], 0.04));
+    g.add(decal(ell(0, -0.12, 0.44, 0.4, Math.PI, Math.PI * 2), flat(FEAT), 0.06));
+    const teeth = new THREE.Shape(); teeth.moveTo(-0.4, -0.15); teeth.lineTo(0.4, -0.15); teeth.quadraticCurveTo(0.36, -0.24, 0.3, -0.25); teeth.lineTo(-0.3, -0.25); teeth.quadraticCurveTo(-0.36, -0.24, -0.4, -0.15);
+    g.add(decal(teeth, flat(0xffffff), 0.07));
+    g.add(decal(ell(0, -0.42, 0.2, 0.08), flat(0xF0657A), 0.07));
+    for (const sd of [-1, 1]) g.add(decal(star(sd * 0.68, 0.08, 0.1), flat(0xffffff), 0.03));
+  }
+  return g;
+}
+const moodAwful = () => face(0xB81E3A, 'awful'), moodLow = () => face(0xE0531D, 'low'), moodOkay = () => face(0xE8AC14, 'okay'),
+  moodGood = () => face(0x74C236, 'good'), moodGreat = () => face(0x1FA851, 'great');
+
+// ---------- batteries: silver caps + terminal, glass body, charge fill with bolt ----------
+function boltShape(h) { const s = new THREE.Shape(), k = h / 2; s.moveTo(0.1 * k, k); s.lineTo(-0.35 * k, -0.05 * k); s.lineTo(-0.02 * k, -0.05 * k); s.lineTo(-0.12 * k, -k); s.lineTo(0.35 * k, 0.1 * k); s.lineTo(0.02 * k, 0.1 * k); s.closePath(); return s; }
+function battery(level, color) {
+  const g = new THREE.Group(), SIL = glossy(0xB9C3D2, 0.45, 0.25), BOT = -0.62, H = 1.24;
+  put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.26, 64), SIL), 0, BOT - 0.1, 0);
+  put(g, new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.05, 12, 64), SIL), 0, BOT - 0.23, 0).rotation.x = Math.PI / 2;
+  put(g, new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.06, 12, 64), SIL), 0, BOT + 0.03, 0).rotation.x = Math.PI / 2;
+  put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.24, 64), SIL), 0, -BOT + 0.1, 0);
+  put(g, new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.06, 12, 64), SIL), 0, -BOT - 0.02, 0).rotation.x = Math.PI / 2;
+  put(g, new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.05, 12, 64), SIL), 0, -BOT + 0.22, 0).rotation.x = Math.PI / 2;
+  put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.56, 0.12, 64), SIL), 0, -BOT + 0.28, 0);
+  put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.18, 48), glossy(0xA3AEBF, 0.5, 0.2)), 0, -BOT + 0.42, 0);
+  put(g, new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.03, 10, 48), SIL), 0, -BOT + 0.51, 0).rotation.x = Math.PI / 2;
+  const fh = H * level;
+  put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, fh, 64), new THREE.MeshStandardMaterial({ color, roughness: 0.4, emissive: color, emissiveIntensity: 0.18 })), 0, BOT + fh / 2, 0); // rich, slightly self-lit charge
+  const bolt = new THREE.Mesh(new THREE.ShapeGeometry(boltShape(Math.min(0.5, fh * 0.8))), flat(0xffffff, 0.92));
+  put(g, bolt, 0, BOT + fh / 2, 0.51);
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xDDEFFF, roughness: 0.2, clearcoat: 0.3, transparent: true, opacity: 0.08, depthWrite: false, envMapIntensity: 0.35 });
+  const gb = put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, H, 64, 1, true), glass), 0, 0, 0); gb.renderOrder = 2;
+  const hl = put(g, new THREE.Mesh(new THREE.PlaneGeometry(0.08, H * 0.85), flat(0xffffff, 0.35)), -0.32, 0, 0.47); hl.renderOrder = 3;
+  return g;
+}
+const batteryLow = () => battery(0.28, 0xD9152E), batteryOkay = () => battery(0.6, 0xF59200), batteryHigh = () => battery(1.0, 0x12A847); // same palette as the faces
+
+// ---------- bandaid ----------
+function bandaid() {
+  const g = new THREE.Group(), L = 1.0, W = 0.36, s = new THREE.Shape();
+  s.moveTo(-L, -W); s.lineTo(L, -W); s.absarc(L, 0, W, -Math.PI / 2, Math.PI / 2, false); s.lineTo(-L, W); s.absarc(-L, 0, W, Math.PI / 2, Math.PI * 1.5, false);
+  g.add(new THREE.Mesh(ext(s, 0.1, 0.05), glossy(0xEFC08F, 0, 0.35)));
+  const p = new THREE.Shape(), a = 0.36, b = 0.3, r = 0.08;
+  p.moveTo(-a + r, -b); p.lineTo(a - r, -b); p.quadraticCurveTo(a, -b, a, -b + r); p.lineTo(a, b - r); p.quadraticCurveTo(a, b, a - r, b); p.lineTo(-a + r, b); p.quadraticCurveTo(-a, b, -a, b - r); p.lineTo(-a, -b + r); p.quadraticCurveTo(-a, -b, -a + r, -b);
+  put(g, new THREE.Mesh(ext(p, 0.06, 0.04), glossy(0xE2A46C, 0, 0.35)), 0, 0, 0.1);
+  for (const sd of [-1, 1]) for (const [dx, dy] of [[0.55, 0.15], [0.55, -0.15], [0.75, 0], [0.95, 0.15], [0.95, -0.15], [1.15, 0]])
+    put(g, new THREE.Mesh(new THREE.CircleGeometry(0.035, 16), flat(0xB57A4A)), sd * dx, dy, 0.106);
+  g.rotation.z = 0.62; return g;
+}
+
+const ICONS = { 'mood-awful': moodAwful, 'mood-low': moodLow, 'mood-okay': moodOkay, 'mood-good': moodGood, 'mood-great': moodGreat,
+  'battery-low': batteryLow, 'battery-okay': batteryOkay, 'battery-high': batteryHigh, bandaid };
+const ANGLE = new THREE.Euler(0.2, 0, 0);              // standard: front-facing, slight top-down tilt
+const ANGLE_34 = new THREE.Euler(0.22, -0.42, 0);      // iron ingots and the gear use the 3/4 angle
+const FILL = 0.78, HALF = 1.3;                         // largest side fills 78% of the frame
+const cam = new THREE.OrthographicCamera(-HALF, HALF, HALF, -HALF, 0.1, 50); cam.position.z = 10;
+const shadowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(20,20,40,.35)'); g.addColorStop(1, 'rgba(20,20,40,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const items = [];
+for (const [name, fn] of Object.entries(ICONS)) {
+  const scene = new THREE.Scene(); scene.environment = ENV;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3f5c, 1.0));
+  const key = new THREE.DirectionalLight(0xfff5e4, 1.6); key.position.set(-5, 8, 6); scene.add(key);   // same top-left key
+  const rim = new THREE.DirectionalLight(0x88ccff, 0.8); rim.position.set(5, -3, -5); scene.add(rim);
+  const wrap = new THREE.Group(); wrap.rotation.copy(ANGLE); scene.add(wrap); // gear front-facing again (Home gear button)
+  wrap.add(fn());
+  // normalize: uniform scale so the largest side = FILL of the frame, then centre (no X/Y stretch)
+  wrap.updateMatrixWorld(true);
+  const box = new THREE.Box3(); wrap.traverse(o => { if (o.isMesh) { o.geometry.computeBoundingBox(); box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } });
+  const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+  const k = (2 * HALF * FILL) / Math.max(size.x, size.y);
+  wrap.scale.setScalar(k); wrap.position.set(-mid.x * k, -mid.y * k + 0.05, 0);
+  // same soft contact shadow under every icon
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  sh.position.set(0, -size.y * k / 2 + 0.03, -5); scene.add(sh);
+  const view = document.createElement('canvas'); view.width = view.height = 300; document.getElementById(name.startsWith("mood") ? "row" : "row2").appendChild(view);
+  const it = { name, scene, wrap, shadow: sh, view, base: wrap.position.y, bounce: -9 };
+  view.onclick = () => (it.bounce = performance.now() / 1000);   // tap-bounce only, no idle motion
+  items.push(it);
+}
+const MASK = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+const OUTLINE = 0x141B3A, OUT_PX = 28;                 // constant outline: 28px at 2048 = 14 @1024 = 7 @512
+function pass(it, icon) {                               // render only the icon, or only the shadow
+  it.wrap.visible = icon; it.shadow.visible = !icon; renderer.render(it.scene, cam);
+  const c = document.createElement('canvas'); c.width = c.height = PX; c.getContext('2d').drawImage(renderer.domElement, 0, 0); return c;
+}
+function compose(it, out) {
+  const icon = pass(it, true), shadow = pass(it, false);
+  it.scene.overrideMaterial = MASK; const mask = pass(it, true); it.scene.overrideMaterial = null;   // opaque silhouette (glass included)
+  it.wrap.visible = it.shadow.visible = true;
+  // outline: stamp the alpha mask around a filled disc of radius OUT_PX (dilation), then tint navy
+  const ol = document.createElement('canvas'); ol.width = ol.height = PX; const o = ol.getContext('2d');
+  for (const r of [OUT_PX, OUT_PX * 0.66, OUT_PX * 0.33]) for (let i = 0; i < 32; i++) {
+    const a = i / 32 * Math.PI * 2; o.drawImage(mask, Math.cos(a) * r, Math.sin(a) * r);
+  }
+  o.globalCompositeOperation = 'source-in'; o.fillStyle = '#' + OUTLINE.toString(16).padStart(6, '0'); o.fillRect(0, 0, PX, PX);
+  o.globalCompositeOperation = 'destination-out'; o.drawImage(mask, 0, 0);   // no navy behind see-through glass
+  const full = document.createElement('canvas'); full.width = full.height = PX; const f = full.getContext('2d');
+  f.drawImage(shadow, 0, 0); f.drawImage(ol, 0, 0); f.drawImage(icon, 0, 0);
+  const c = document.createElement('canvas'); c.width = c.height = out; const x = c.getContext('2d');
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(full, 0, 0, out, out); return c;
+}
+function draw(it) { const x = it.view.getContext('2d'); x.clearRect(0, 0, 300, 300); x.drawImage(compose(it, 300), 0, 0); }
+(function tick() {
+  const now = performance.now() / 1000;
+  for (const it of items) {
+    const t = now - it.bounce, k = it.wrap.scale.x;
+    if (t < 0.9) {                                       // squash, hop, settle (uniform in X/Z vs Y, restored after)
+      const hop = t < 0.35 ? Math.sin(t / 0.35 * Math.PI) * 0.25 : 0, sq = 1 - 0.08 * Math.exp(-7 * t) * Math.cos(20 * t);
+      it.wrap.position.y = it.base + hop; it.wrap.scale.set(k, k, k); it.wrap.children[0].scale.set(2 - sq, sq, 2 - sq);
+      draw(it); it.dirty = true;
+    } else if (it.dirty || !it.drawn) { it.wrap.position.y = it.base; it.wrap.children[0].scale.set(1, 1, 1); draw(it); it.dirty = false; it.drawn = true; }
+  }
+  requestAnimationFrame(tick);
+})();
+
+document.getElementById('bg').onclick = () => document.body.classList.toggle('dark');
+const dl = (url, name) => { const a = document.createElement('a'); a.download = name; a.href = url; a.click(); };
+function still(it, px) {                                // clean still at px, no bounce
+  it.wrap.position.y = it.base; it.wrap.children[0].scale.set(1, 1, 1);
+  return compose(it, px).toDataURL('image/png');
+}
+function sheet() {                                    // faces on top, batteries + bandaid below
+  const c = document.createElement('canvas'); c.width = 5 * 256; c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  items.forEach((it, i) => i < 5 ? x.drawImage(compose(it, 256), i * 256, 0) : x.drawImage(compose(it, 256), 128 + (i - 5) * 256, 256));
+  return c;
+}
+document.getElementById('save').onclick = () => {
+  const c = sheet(), x = null;
+  dl(c.toDataURL('image/png'), 'checkin-row.png');
+};
+const post = (name, data) => fetch('/__icon-save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, data }) }).then(r => { if (!r.ok) throw new Error(r.status); });
+document.getElementById('each').onclick = async () => {   // writes assets-src/icons/row-<name>.png and @2x (dev server)
+  const log = document.getElementById('log'); log.textContent = 'exporting...';
+  try { for (const it of items) { await post(`row-${it.name}.png`, still(it, 512)); await post(`row-${it.name}@2x.png`, still(it, 1024)); }
+    await post('checkin-row-sheet.png', sheet().toDataURL('image/png'));
+    log.textContent = `saved ${items.length * 2} files to assets-src/icons/`; window.__exported = true; }
+  catch (e) { log.textContent = 'export failed: ' + e.message; window.__exported = 'fail ' + e.message; }
+};
+</script>
+</body>
+</html>

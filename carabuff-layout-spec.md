@@ -74,7 +74,7 @@ A gym app built around three ideas:
 | HOME | dumbbell (lime tile when active) | Home (gym) |
 | PLAN | calendar | Your week |
 | CHECK IN | big round lime (+) button, raised above the bar | Check-in, then today's workout |
-| TOWN | city | Gym build mode (place equipment) |
+| GYM | squat rack | Gym build mode (place equipment) |
 | ACTIVITY | target | Progress, Activity tab |
 
 **Rules:**
@@ -237,7 +237,7 @@ A gym app built around three ideas:
 - **Backup:** Save a backup (a file that also works with the web app), Restore from a copied backup.
 - **More:** Flex poses, Take a break, Import a plan from family, Avatar, Kara's voice.
 
-### 4.28 Gym build mode (TOWN tab or hammer widget)
+### 4.28 Gym build mode (GYM tab or hammer widget)
 - Tap a free spot to place equipment (e.g. a squat rack for 50 Iron). It has a build timer, and items level up.
 - Your gym grows as you train.
 

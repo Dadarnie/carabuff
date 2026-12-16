@@ -95,7 +95,7 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
     <main className="screen with-tabs town-screen">
       <header className="town-head">
         <Hud lvl={lvl} sweat={purse.sweat} coins={purse.coins} />
-        <h1 className="game-title">Buff Town</h1>
+        <h1 className="game-title">Buff Gym</h1>
       </header>
       <div className={full ? 'town-full' : 'town-wrap'}>
       {full && <div className="town-full-bar"><Hud lvl={lvl} sweat={purse.sweat} coins={purse.coins} /></div>}
@@ -109,7 +109,7 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
         <small className="muted">{doneToday ? 'It finishes on its own. Your next workout can finish it too.' : 'Finish a workout to complete it now.'}</small>
       </div>}
       {edit && <div className="card white tight edit-bar" role="status">
-        <div className="row-sb"><b className="row-c"><Icon name="edit" size={20} /> Edit town</b><button type="button" className="pill on" onClick={() => { setEdit(false); setSel(null); fx('success'); }}>Done</button></div>
+        <div className="row-sb"><b className="row-c"><Icon name="edit" size={20} /> Edit gym</b><button type="button" className="pill on" onClick={() => { setEdit(false); setSel(null); fx('success'); }}>Done</button></div>
         <small className="muted">{sel?.building ? `Tap a free tile to move the ${t.list.find((x) => x.id === sel.building)?.name}.` : sel?.kind ? `Tap a free tile to place the ${DECOR_NAME[sel.kind].toLowerCase()}.` : sel?.decor != null ? 'Tap a free tile to move it, or put it away.' : 'Tap a building to move it, or pick a decoration below.'}</small>
         {sel?.decor != null && <button type="button" className="link" onClick={() => { onRemoveDecor(sel.decor); setSel(null); }}>Put it away</button>}
         <div className="row-c wrap">
@@ -170,7 +170,7 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
             })}</div>
           </div>
         ))}
-        <span className="label">Decorations (place them with Edit town)</span>
+        <span className="label">Decorations (place them with Edit gym)</span>
         <div className="grid3">{Object.entries(DECOR_SHOP).map(([k, price]) => (
           <button key={k} type="button" className="choice-tile" onClick={() => onBuy({ decor: k, price })}><Icon name={DECOR_ICON[k]} size={28} /><b>{DECOR_NAME[k]}</b><small><Icon name="coin" size={14} /> {price}</small></button>
         ))}</div>

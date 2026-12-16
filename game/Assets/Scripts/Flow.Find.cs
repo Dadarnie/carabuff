@@ -32,6 +32,7 @@ public partial class Flow
         ("Backup & restore", "Settings", "settings", "backup export import restore data"),
         ("Import a plan from family", "Settings", "import", "import file plan friend"),
         ("Avatar", "Settings", "avatar", "avatar character body man woman"),
+        ("Flex poses & progress photos", "Find", "flex", "flex pose photo progress picture mirror physique"),
         ("Kara’s voice & modes", "Settings", "settings", "voice gentle savage quiet mode"),
         ("Coach", "Progress", "coach", "coach advice tips weak muscles plateau"),
     };
@@ -43,6 +44,13 @@ public partial class Flow
         return b.ToString().Replace("\0", "");
     }
 
+    // Find result icons, by destination (same art as the screen each one opens).
+    static string GoIcon(string go) => go switch
+    {
+        "checkin" => "nav_checkin", "cardio" => "cardio_run", "splits" => "clipboard", "forSomeone" => "family", "plan" => "calendar", "skip" => "bolt",
+        "quests" => "target", "shop" => "bag", "activity" => "recent_bars", "badges" => "trophy", "leaders" => "name_badge", "flex" => "dumbbell",
+        "inbox" => "bell", "break" => "bandage", "import" => "import_plan", "avatar" => "kara_bust", "coach" => "coach", _ => "gear",
+    };
     void Go(string where)
     {
         switch (where)
@@ -70,10 +78,18 @@ public partial class Flow
         bool Hit(string t) { var n = Norm(t); return words.All(n.Contains); }
         var places = words.Length > 0 ? Places.Where(p => Hit($"{p.title} {p.where} {p.words}")).ToList() : Places.Take(6).ToList();
         var moves = words.Length > 0 ? Library.All.Where(e => Hit($"{e.name} {e.muscle} {e.equipment} {string.Join(" ", e.place)}")).Take(8).ToList() : new List<Exercise>();
-        if (words.Length == 0) box.Add(LabelText("Popular"));
-        foreach (var p in places) box.Add(Choice(p.title + "  ›", p.where, false, () => Go(p.go)));
-        if (moves.Count > 0) { box.Add(Gap(6)); box.Add(LabelText("Exercises · tap to see how")); box.Add(Gap(6)); }
-        foreach (var e in moves) box.Add(Choice(e.name + "  ›", $"{e.muscle} · {(e.place.Contains("home") ? "home or gym" : "gym")}", false, () => ExerciseScreen(e.id, OpenFind)));
+        if (places.Count > 0)
+        {   // places: one card, list rows with an icon slot each
+            box.Add(Gap(10)); box.Add(LabelText(words.Length == 0 ? "Popular" : "Places")); box.Add(Gap(6));
+            var pc = Card(false, true); Pad(pc, 4, 12); for (int i = 0; i < places.Count; i++) { var p = places[i]; pc.Add(LinkRow(p.title, p.where, () => Go(p.go), i == places.Count - 1, Icon(GoIcon(p.go), 30))); } box.Add(pc);
+        }
+        if (moves.Count > 0)
+        {
+            box.Add(Gap(12)); box.Add(LabelText("Exercises · tap to see how")); box.Add(Gap(6));
+            var mc = Card(false, true); Pad(mc, 4, 12);
+            for (int i = 0; i < moves.Count; i++) { var e = moves[i]; mc.Add(LinkRow(e.name, $"{e.muscle} · {(e.place.Contains("home") ? "home or gym" : "gym")}", () => ExerciseScreen(e.id, OpenFind), i == moves.Count - 1, Icon("dumbbell", 30))); }
+            box.Add(mc);
+        }
         if (words.Length > 0 && places.Count == 0 && moves.Count == 0) box.Add(Sub($"Nothing found for “{q}”. Try a simpler word."));
     }
 
@@ -85,11 +101,10 @@ public partial class Flow
         var units = db.profile.units; double k = units == "lb" ? 2.20462 : 1;
         string Fmt(string m, double v) => m == "reps" ? $"{v} reps" : $"{Math.Round(v * k, 1)} {units}";
         var (body, bottom) = Frame(ex.name, back);
-        var tabs = Row(); tabs.style.marginBottom = 10;
-        foreach (var (t, n) in new[] { ("summary", "Summary"), ("history", "History"), ("how", "How to") })
-        { var p = Pill(n, exTab == t, () => { exTab = t; ExerciseScreen(id, back); }); p.style.flexGrow = 1; tabs.Add(Spaced(p, 6, 0)); }
+        var et = new[] { ("summary", "Summary"), ("history", "History"), ("how", "How to") };
+        var tabs = Tabs("exercise", et.Select(x => x.Item2).ToList(), Math.Max(0, Array.FindIndex(et, x => x.Item1 == exTab)), i => { exTab = et[i].Item1; ExerciseScreen(id, back); }); tabs.style.marginBottom = 10;
         body.Add(tabs);
-        if (exTab != "history" && DemoStage.Has(id)) { var w = Btn("▶ Watch how", Kind.Soft, () => ShowDemo(id, ex.name), true); w.style.alignSelf = Align.FlexStart; body.Add(w); body.Add(Gap(8)); }
+        if (exTab != "history") body.Add(KaraDemo(id, ex.name));
 
         if (exTab == "summary")
         {

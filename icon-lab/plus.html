@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: Check-in plus (three.js copy of the Blender icon)</title>
+<style>
+  body { margin: 0; background: #1B1E24; color: #fff; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  .row { display: flex; gap: 40px; align-items: flex-end; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  canvas, .ref { width: 256px; height: 256px; }
+  /* the PWA's ringed badge (src/styles.css .tabbar button.plus::before), scaled 66px -> 200px */
+  .badge { position: relative; width: 256px; height: 256px; display: grid; place-items: center; }
+  .badge::before { content: ''; position: absolute; width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, #121418 0 27px, #A8E000 30px 52px, #C8FF00 55px 79px, #8FB800 82px 88px, #C8FF00 91px);
+    box-shadow: 0 0 0 9px #0B0E14, 0 18px 42px rgba(0,0,0,.55), 0 0 60px rgba(200,255,0,.35); }
+  .badge canvas, .badge img { position: relative; width: 176px; height: 176px; filter: drop-shadow(0 18px 24px rgba(0,0,0,.5)); }
+  small { color: #9AA3AF; }
+  button { padding: 8px 14px; border: 0; border-radius: 12px; background: #C8FF00; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="row">
+    <div class="col"><img class="ref" src="/icons3d/plus.png"><small>Blender PNG (original)</small></div>
+    <div class="col"><canvas id="c"></canvas><small>three.js copy</small></div>
+  </div>
+  <div class="row">
+    <div class="col"><div class="badge"><img src="/icons3d/plus.png"></div><small>original on badge</small></div>
+    <div class="col"><div class="badge"><canvas id="c2"></canvas></div><small>three.js on badge</small></div>
+  </div>
+  <button id="save">Save PNG (512)</button>
+</div>
+<script type="module">
+// Exact port of assets-src/icons3d.py plus() + its shared look:
+//  - two crossed rounded boxes 0.75 x 2.1 x 0.55, bevel 0.16 (lime #C8FF00)
+//  - a darker copy (#5E9A00) 0.18 behind and 0.12 lower = the thick 3D edge
+//  - "toy" material: roughness 0.38, clear coat 0.35, emission = base colour x 0.135
+//  - navy outline #141B3A: shell pushed out 0.06 along normals, back faces only (Blender Solidify trick)
+//  - pose: Blender rotation (10, 0, -8) deg; orthographic camera framed to bounds x 1.18
+//  - 3 area lights (key 1150, cool fill 320, lime rim 650), world 0.55, "Standard" view = no tone mapping
+// Blender is Z-up / -Y front; three.js is Y-up / +Z front, so (x, y, z)blender -> (x, z, -y)three.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const srgb = (h) => new THREE.Color(h);              // three converts sRGB hex to linear itself
+const VOLT = '#C8FF00', DARK = '#5E9A00', NAVY = '#141B3A';
+
+function toy(hex) {
+  return new THREE.MeshPhysicalMaterial({ color: srgb(hex), roughness: 0.38, clearcoat: 0.35, clearcoatRoughness: 0.3,
+    emissive: srgb(hex), emissiveIntensity: 0.135 });
+}
+const outlineMat = new THREE.MeshBasicMaterial({ color: srgb(NAVY), side: THREE.BackSide });
+function grown(geo, d) {                              // copy of geo pushed out along its normals
+  const g = geo.clone(), p = g.attributes.position, n = g.attributes.normal;
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * d, p.getY(i) + n.getY(i) * d, p.getZ(i) + n.getZ(i) * d);
+  return g;
+}
+// box(w, h, d, loc) in Blender terms: w along x, h along z (up), d along y (depth)
+function box(parent, w, h, d, [bx, by, bz], hex) {
+  const geo = new RoundedBoxGeometry(w, h, d, 6, 0.16);
+  const m = new THREE.Mesh(geo, toy(hex)); m.position.set(bx, bz, -by);
+  m.add(new THREE.Mesh(grown(geo, 0.06), outlineMat));
+  parent.add(m);
+}
+
+function build(canvas, px) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(px, px, false); renderer.setClearColor(0, 0);
+  renderer.toneMapping = THREE.NoToneMapping;           // Blender "Standard" view transform
+  const scene = new THREE.Scene();
+
+  const icon = new THREE.Group(); scene.add(icon);
+  for (const [y, z, c] of [[0.18, -0.12, DARK], [0, 0, VOLT]]) {   // dark base first, lime on top
+    box(icon, 0.75, 2.1, 0.55, [0, y, z], c);
+    box(icon, 2.1, 0.75, 0.55, [0, y, z], c);
+  }
+  // Blender euler XYZ (10, 0, -8): X tilt -> three -X, Z turn -> three Y; Blender applies X then Z
+  icon.rotation.order = 'YXZ'; icon.rotation.set(THREE.MathUtils.degToRad(-10), THREE.MathUtils.degToRad(-8), 0);
+
+  // orthographic camera from the front (Blender -Y = three +Z), framed on bounds x 1.18
+  icon.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(icon), size = bb.getSize(new THREE.Vector3()), mid = bb.getCenter(new THREE.Vector3());
+  const half = Math.max(size.x, size.y) * 1.18 / 2;
+  const cam = new THREE.OrthographicCamera(-half, half, half, -half, 0.1, 50);
+  cam.position.set(mid.x, mid.y, 10); cam.lookAt(mid.x, mid.y, 0);
+
+  // lights: Blender (x, y, z) -> three (x, z, -y); watts scaled to three intensities by the same ratio
+  const L = (bl, watts, col = 0xffffff) => { const l = new THREE.DirectionalLight(col, watts / 520); l.position.set(bl[0], bl[2], -bl[1]); scene.add(l); };
+  L([-4, -6, 5], 1150); L([5, -4, -1], 320, new THREE.Color(0.85, 0.9, 1)); L([2, 5, 4], 650, new THREE.Color(0.85, 1, 0.4));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));   // world strength 0.55
+
+  renderer.render(scene, cam);
+  return renderer;
+}
+build(document.getElementById('c'), 512);
+build(document.getElementById('c2'), 512);
+document.getElementById('save').onclick = () => {
+  const a = document.createElement('a'); a.download = 'plus-three.png'; a.href = document.getElementById('c').toDataURL('image/png'); a.click();
+};
+</script>
+</body>
+</html>

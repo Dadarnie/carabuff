@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Icon lab: export</title>
+<style>body{font-family:Nunito,system-ui,sans-serif;background:#F4F4F6;padding:32px;color:#232A4D} li{font-weight:700} .ok{color:#4E9A0E} .bad{color:#D33}</style></head>
+<body><h1>Export every icon</h1><p>Renders each icon at 512 and 1024 and saves both into <b>assets-src/icons/</b> (dev server only).</p><ol id="log"></ol>
+<script type="module">
+import { makeIcon } from './lab.js';
+import { GROUPS } from './icons.js';
+const log = document.getElementById('log'); let fails = 0;
+const post = (name, data) => fetch('/__icon-save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, data }) }).then(r => { if (!r.ok) throw new Error(r.status); });
+for (const id of GROUPS.flatMap(g => g[1])) {
+  const li = document.createElement('li'); li.textContent = id + ' …'; log.appendChild(li);
+  try {
+    const cv = document.createElement('canvas'); const ic = makeIcon(id, cv);
+    await post(`${id}.png`, ic.render(512)); await post(`${id}@2x.png`, ic.render(1024));
+    ic.dispose(); li.textContent = id + ' saved'; li.className = 'ok';
+  } catch (e) { fails++; li.textContent = id + ' failed: ' + e.message; li.className = 'bad'; }
+}
+document.title = fails ? `Export: ${fails} failed` : 'Export: done';
+document.body.insertAdjacentHTML('beforeend', `<h2 id="done">${fails ? fails + ' failed' : 'All saved'}</h2>`);
+</script></body></html>

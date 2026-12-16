@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Icon lab: gold trophy</title>
+<style>
+  body { margin: 0; background: #1B1E24; font-family: Nunito, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  canvas { width: 320px; height: 320px; }
+  button { padding: 8px 14px; border: 0; border-radius: 12px; background: #C8FF00; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="col">
+  <canvas id="c"></canvas>
+  <button id="save">Save PNG (512)</button>
+</div>
+<script type="module">
+// Gold cup trophy: hollow bowl (open top, dark inside), two loop handles, stem, knot and round base.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(512, 512, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+const GOLD = new THREE.MeshPhysicalMaterial({ color: 0xD9A21E, metalness: 0.95, roughness: 0.24, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+const GOLD_D = new THREE.MeshPhysicalMaterial({ color: 0xB07A14, metalness: 0.95, roughness: 0.3, clearcoat: 0.5 });
+const INSIDE = new THREE.MeshPhysicalMaterial({ color: 0x5A2E08, roughness: 0.7, side: THREE.DoubleSide });
+const NAVY = new THREE.MeshBasicMaterial({ color: 0x141B3A, side: THREE.BackSide });
+const icon = new THREE.Group(); scene.add(icon);
+function add(geo, m, x = 0, y = 0, z = 0, outline = 0.035) {
+  const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); icon.add(o);
+  if (outline) { const sh = new THREE.Mesh(geo, NAVY); sh.position.copy(o.position); sh.rotation.copy(o.rotation);
+    geo.computeBoundingSphere(); sh.scale.setScalar(1 + outline / geo.boundingSphere.radius); icon.add(sh); return [o, sh]; }
+  return [o];
+}
+
+// bowl: lathe profile of a thick cup with a rounded lip, open on top
+const prof = [];
+for (let i = 0; i <= 20; i++) { const t = i / 20; prof.push(new THREE.Vector2(0.18 + 0.72 * Math.sin(t * Math.PI / 2), 0.15 + 1.0 * t)); }
+prof.push(new THREE.Vector2(0.96, 1.18), new THREE.Vector2(0.97, 1.24), new THREE.Vector2(0.9, 1.26));  // rolled lip
+for (let i = 20; i >= 0; i--) { const t = i / 20; prof.push(new THREE.Vector2(0.1 + 0.72 * Math.sin(t * Math.PI / 2), 0.25 + 0.98 * t)); } // inner wall
+const bowl = new THREE.LatheGeometry(prof, 64);
+add(bowl, GOLD, 0, 0.55, 0, 0);
+add(new THREE.LatheGeometry(prof.slice(0, 21).map(v => new THREE.Vector2(v.x + 0.03, v.y)), 64), NAVY, 0, 0.55, 0, 0);    // outer outline
+add(new THREE.LatheGeometry(prof.slice(-21).map(v => new THREE.Vector2(v.x - 0.005, v.y)), 64), INSIDE, 0, 0.55, 0, 0);  // dark interior
+// handles: tubes that start and end on the cup wall (ear shape), so they never float
+for (const sd of [-1, 1]) {
+  const c = new THREE.CatmullRomCurve3([[0.8, 1.5], [1.2, 1.6], [1.36, 1.32], [1.08, 1.0], [0.36, 0.92]]
+    .map(([x, y]) => new THREE.Vector3(sd * x, y, 0)));
+  add(new THREE.TubeGeometry(c, 48, 0.085, 20, false), GOLD_D, 0, 0, 0, 0);
+  add(new THREE.TubeGeometry(c, 48, 0.115, 20, false), NAVY, 0, 0, 0, 0);
+}
+// stem, knot, base
+add(new THREE.CylinderGeometry(0.11, 0.14, 0.45, 32), GOLD_D, 0, 0.45, 0);
+add(new THREE.SphereGeometry(0.18, 32, 20), GOLD, 0, 0.27, 0);
+add(new THREE.CylinderGeometry(0.42, 0.52, 0.16, 48), GOLD, 0, 0.1, 0);
+add(new THREE.CylinderGeometry(0.55, 0.58, 0.08, 48), GOLD_D, 0, -0.02, 0);
+icon.rotation.set(0.55, 0.3, 0);
+icon.position.y = -0.75;
+const cam = new THREE.OrthographicCamera(-1.55, 1.55, 1.55, -1.55, 0.1, 50); cam.position.set(0, 0, 10);
+const L = (x, y, z, i, c = 0xffffff) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); };
+L(-4, 6, 6, 1.4, 0xFFF1D6); L(5, -2, 3, 0.5, 0xFFC27A); L(2, 4, -5, 0.8, 0xE8FFB0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+(function tick() { renderer.render(scene, cam); requestAnimationFrame(tick); })();
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'trophy.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
+</script>
+</body>
+</html>

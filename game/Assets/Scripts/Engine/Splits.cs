@@ -4,7 +4,7 @@ using System.Linq;
 // Port of src/data/splits.js and src/data/ladders.js (F2 splits, F23 ladders).
 namespace Carabuff.Engine
 {
-    public class DayItem { public string id; public int sets; public string ladderId; }
+    public class DayItem { public string id; public int sets; public string ladderId; public int[] reps; public int? restSec; } // reps/restSec: the split builder's own picks (F25)
     public class Day { public string name, title, type; public List<DayItem> items = new(); }
     public record SplitDef(string name, int[] slots, string[] days);
     public record LadderDef(string id, string name, string[] steps);

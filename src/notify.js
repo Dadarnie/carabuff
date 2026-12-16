@@ -12,7 +12,7 @@ const native = () => { try { return Capacitor.isNativePlatform(); } catch { retu
 // High-importance channel: pops up as a banner, shows on the lock screen and stays in the status bar.
 const CH = 'kara';
 let chReady;
-const channel = () => (chReady ||= LocalNotifications.createChannel({ id: CH, name: 'Kara reminders', description: 'Training days, streaks, family and town', importance: 5, visibility: 1, vibration: true }).catch(() => {}));
+const channel = () => (chReady ||= LocalNotifications.createChannel({ id: CH, name: 'Kara reminders', description: 'Training days, streaks, family and gym', importance: 5, visibility: 1, vibration: true }).catch(() => {}));
 const prep = (n) => ({ channelId: CH, smallIcon: 'ic_stat_kara', autoCancel: true, ...n, extra: { go: n.go || 'home' } });
 
 // Tapping a notification opens its screen: cb('checkin' | 'skip' | 'town' | ...).
@@ -72,7 +72,7 @@ export async function scheduleReminders(db, now = new Date()) {
       if (save > now) list.push({ id: 2000 + i, title: 'Keep your streak', body: 'Not today? A 5-minute mission still counts.', schedule: { at: save, allowWhileIdle: true }, go: 'skip' });
     }
     const job = db.game?.job; // G2: say when a build is done
-    if (job && job.endsAt > now.getTime()) list.push({ id: 3000, title: 'Build finished 🔨', body: 'Come see your town.', schedule: { at: new Date(job.endsAt), allowWhileIdle: true }, go: 'town' });
+    if (job && job.endsAt > now.getTime()) list.push({ id: 3000, title: 'Build finished 🔨', body: 'Come see your gym.', schedule: { at: new Date(job.endsAt), allowWhileIdle: true }, go: 'town' });
     await channel();
     if (list.length) await LocalNotifications.schedule({ notifications: list.map(prep) });
     return list.length;

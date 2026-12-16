@@ -146,7 +146,7 @@ export default function App() {
     const r = chestReward(wk, db.decor || []);
     update((d) => ({ chests: { ...(d.chests || {}), [wk]: { ...r, at: new Date().toISOString() } }, ...(r.decor ? { decor: [...(d.decor || []), r.decor] } : {}) }));
     fx('level');
-    reveal({ title: 'Weekly chest!', icon: 'chest', sub: `+${r.coins} coins${r.decor ? ` and a ${DECOR.find(([id]) => id === r.decor)[1].toLowerCase()} for your town` : ''}. ${chest.good} good days this week.` });
+    reveal({ title: 'Weekly chest!', icon: 'chest', sub: `+${r.coins} coins${r.decor ? ` and a ${DECOR.find(([id]) => id === r.decor)[1].toLowerCase()} for your gym` : ''}. ${chest.good} good days this week.` });
   };
   const doneToday = db.sessions.some((s) => s.date === date) || db.missions.some((m) => m.date === date) || (db.cardio || []).some((c) => c.date === date);
   const st = { ...streak(db, date), week: [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = new Date(wk + 'T12:00'); d.setDate(d.getDate() + i); return todayISO(d); }) };
@@ -204,7 +204,7 @@ export default function App() {
       if (why) { toast(why, 'warn'); return; }
       if (item.decor) update((d) => ({ game: spendCoins(settle(d.game || game, Date.now()), item.price), decor: [...(d.decor || []), item.decor] }));
       else update((d) => ({ game: { ...spendCoins(settle(d.game || game, Date.now()), item.price), owned: [...(d.game?.owned || []), `${item.slot}:${item.name}`] }, profile: { ...d.profile, outfit: { ...(d.profile.outfit || {}), [item.slot]: item.name } } }));
-      fx('success'); toast(item.decor ? 'Bought! Place it with Edit town.' : 'Bought and wearing it!', 'success');
+      fx('success'); toast(item.decor ? 'Bought! Place it with Edit gym.' : 'Bought and wearing it!', 'success');
     },
     onWear: (slot, name) => { setProfile({ outfit: { ...(db.profile.outfit || {}), [slot]: name } }); fx('tap'); },
   };
@@ -286,7 +286,7 @@ export default function App() {
   const celebrate = (g, title) => {
     if (g.levelUp) { fx('level'); reveal({ title: 'Level up!', icon: 'kara', level: g.level.level, sub: `Level ${g.level.level} · ${g.level.title}. Kara got buffer.` }); logEvent(`Level ${g.level.level}: ${g.level.title}`, 'Kara got buffer.'); }
     else fx('success');
-    if (g.newBuildings > 0) logEvent('New building unlocked', 'Spend Sweat to build it in your town.');
+    if (g.newBuildings > 0) logEvent('New building unlocked', 'Spend Sweat to build it in your gym.');
     logEvent(title, `+${g.xpGain} XP · +${g.sweatGain} Sweat`);
   };
 

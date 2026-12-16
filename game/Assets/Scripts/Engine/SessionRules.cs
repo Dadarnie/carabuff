@@ -5,7 +5,7 @@ using System.Linq;
 // Port of src/engine/session.js (F5): pre-fill from last time, ramp-up sets, PRs, mid-session swaps.
 namespace Carabuff.Engine
 {
-    public class LiveSet { public int reps; public double weight; public bool done, warmup; public int pct; }
+    public class LiveSet { public int reps; public double weight; public bool done, warmup; public int pct; public int? rpe; }
     public class Prefill { public int targetReps; public double targetWeight; public string why, last; public List<LiveSet> sets = new(); }
 
     public static class SessionRules
