@@ -1,5 +1,7 @@
 # Feature-parity audit: PWA (reference) vs Unity — 2026-12-11
 
+> **Update 2026-12-16:** seen in today's Unity screenshots, so these are no longer missing: F1's six "Anything else?" extras on the safety step; F5's live bar (time / volume / sets), rest −15 / +15, "− Remove last set" and "+ Add weight"; F8's Sounds, Vibration and "Kara speaks warnings" toggles; F11's Advanced mode (RPE per set). The rest of the table is from 2026-12-11 and still needs a recheck.
+
 Checked against the code in `src/` (PWA) and `game/Assets/Scripts/` (Unity) on branch `test/ladder-tests`, including today's uncommitted work.
 Status is for Unity. **Done** = same behaviour as the PWA. **Partial** = what's missing is listed. **Missing** = not in Unity.
 

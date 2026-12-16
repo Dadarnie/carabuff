@@ -750,9 +750,9 @@
     "semantic_hash": ""
   },
   "HANDOFF.md": {
-    "mtime": 1796903000.1732101,
-    "seen": 1796963961.7772005,
-    "ast_hash": "012e7cc251325efad97d3257f4ac1fa5",
+    "mtime": 1797430393.7994144,
+    "seen": 1797430413.316164,
+    "ast_hash": "380983e8cbf985300650ecee25e8c138",
     "semantic_hash": ""
   },
   "assets-src/README.md": {
@@ -762,9 +762,9 @@
     "semantic_hash": ""
   },
   "core-features.md": {
-    "mtime": 1797422192.4838445,
-    "seen": 1797422201.1232486,
-    "ast_hash": "841b18216176d881bf3375b447cf1a32",
+    "mtime": 1797430393.8009226,
+    "seen": 1797430413.316164,
+    "ast_hash": "b8fb7931b9e8a7649258c8a4717886af",
     "semantic_hash": ""
   },
   "game-mode-plan.md": {
@@ -1578,9 +1578,9 @@
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Hud.cs": {
-    "mtime": 1797421346.5306056,
-    "seen": 1797421729.8130198,
-    "ast_hash": "2e9387ca9214c8e25fb6457d9ca9503b",
+    "mtime": 1797430261.781451,
+    "seen": 1797430413.2966552,
+    "ast_hash": "185098781fc5799779aeb67b82f9a965",
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Town.cs": {
@@ -1794,9 +1794,9 @@
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Flow.cs": {
-    "mtime": 1797422001.7935164,
-    "seen": 1797422201.0965784,
-    "ast_hash": "93df7feea5ba2438c507d60bc3c8afcb",
+    "mtime": 1797430298.548035,
+    "seen": 1797430413.2966552,
+    "ast_hash": "458013b89fff219212acbd79bba38685",
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Store.cs": {
@@ -1884,9 +1884,9 @@
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Flow.Extras.cs": {
-    "mtime": 1797421981.9603648,
-    "seen": 1797422201.095579,
-    "ast_hash": "39c67511e5c01da8b46e807ca4af531d",
+    "mtime": 1797430261.7804523,
+    "seen": 1797430413.2956557,
+    "ast_hash": "a96808123eca978fd93abfd47dafe654",
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Flow.Family.cs": {
@@ -2298,9 +2298,9 @@
     "semantic_hash": ""
   },
   "parity-audit.md": {
-    "mtime": 1796966684.6404004,
-    "seen": 1796970610.3578577,
-    "ast_hash": "d998eb1463136b5d777c70ef2b1cfb20",
+    "mtime": 1797430393.8019288,
+    "seen": 1797430413.3246765,
+    "ast_hash": "2921f327fd226f82a8642d9466f7cd70",
     "semantic_hash": ""
   },
   "assets-src/anim_test_clip.py": {
@@ -6875,10 +6875,16 @@
     "ast_hash": "e43ed64b33dd2364c34c821278d0f41a",
     "semantic_hash": ""
   },
+  "README.md": {
+    "mtime": 1797430393.8287337,
+    "seen": 1797430413.316164,
+    "ast_hash": "a6eac59d3aae897c3807cb870c544471",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796903283.001196,
-    "seen": 1796963961.779218,
-    "ast_hash": "f963f996de500087e7e44e348a123c43",
+    "mtime": 1797430226.5670283,
+    "seen": 1797430413.4410157,
+    "ast_hash": "843e564acfaceb330ec86a5c16797ed4",
     "semantic_hash": ""
   }
 }

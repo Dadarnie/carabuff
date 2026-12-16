@@ -5,10 +5,12 @@ Read this first. Then read `core-features.md`, which is the source of truth for 
 ## What it is
 Carabuff is a gym app. It makes skipping the gym harder than going, adapts each workout to how your body feels today, and lets you bring your family in. Kara, a buff carabao (water buffalo), is the mascot. The style is playful, inspired by the alarm app Clucky but not a copy of it.
 
-## Status (2026-11-24)
-- **Planning and design are done. There's no code yet.**
-- The version 1 spec is final, and all decisions are closed.
-- Version 1 is being built as a React + Vite PWA (see Build order in `core-features.md`). Steps 1 (rules engine), 2 (library, missions, ladders) 3 (main screens), 4 (skip flow, streak, Activity, 90 days) 5 (Kara moods, modes, calendar reminders, backup) and 6 (XP, levels, badges, town, gear tips) are done, with tests. An Android APK builds with `npm run apk`. 2D and 3D exercise demos are done. Still open: the PWA manifest and testing on a real phone. The same code will later be wrapped as an Android app for the Play Store; the PWA stays (see "Open decisions" in `core-features.md`).
+## Status (2026-12-16)
+- **The product is the Unity 6 Android app in `game/`.** The React + Vite PWA in `src/` is frozen as the reference and golden tester; don't delete it.
+- Audience is 13+ (teens and adults), with standard teen rules. Nothing leaves the phone: no accounts, no analytics, no server. Family mode and the AI coach are held out of v1 (`src/v1.js`).
+- Currency is Iron + Coins only. Unity is clean; the frozen PWA still calls Iron "Sweat" in its game engine (see `core-features.md`, Open decisions).
+- Build: `npm test` (web, 128 tests), then the Unity batch build (`game/Assets/Editor/BuildApk.cs`) writes `game/Builds/carabuff.apk`. Feature gaps between the two apps are in `parity-audit.md`.
+- Code lives at github.com/Dadarnie/carabuff (private). Images, models and the APK go through Git LFS.
 
 ## Files
 | File | What |

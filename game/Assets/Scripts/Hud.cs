@@ -222,11 +222,6 @@ public class Hud : MonoBehaviour
         var row = Row(); row.style.marginLeft = 10; row.Add(Icon(icon, 34)); InfoOn(row, title, info);
         var t = Game("0", 18); t.style.marginLeft = 4; t.style.minWidth = 26; row.Add(t); parent.Add(row); return t;
     }
-    Label Mini(VisualElement parent, string icon)
-    {
-        var row = Row(); row.style.marginRight = 10; row.Add(Icon(icon, 26));
-        var t = Game("", 14, Ink, 2); t.style.marginLeft = 3; row.Add(t); parent.Add(row); return t;
-    }
     VisualElement[] rails = new VisualElement[0]; VisualElement bottom, topBox;
     // A Flow page is open: hide the Home HUD and Kara, keep only the nav, light its tab.
     public void Page(bool open, string tab)
@@ -295,37 +290,6 @@ public class Hud : MonoBehaviour
                 e.style.opacity = Mathf.Sin(k * Mathf.PI); float sc = 1 - 0.5f * k; e.style.scale = new Scale(new Vector3(sc, sc, 1));
             }
         }).Every(33);
-    }
-    // Streak flame: a gentle breathing pulse (off when motion is reduced).
-    static void Pulse(VisualElement e)
-    {
-        if (ReduceMotion) return;
-        e.schedule.Execute(() => { float s = 1 + 0.06f * (0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 2.4f)); e.style.scale = new Scale(new Vector3(s, s, 1)); }).Every(33);
-    }
-    static VisualElement Chevron()
-    {
-        var e = new VisualElement { pickingMode = PickingMode.Ignore }; e.style.width = e.style.height = 16;
-        e.generateVisualContent += ctx => { var p = ctx.painter2D; p.strokeColor = Muted; p.lineWidth = 2.5f; p.lineCap = LineCap.Round; p.lineJoin = LineJoin.Round; p.BeginPath(); p.MoveTo(new(3, 6)); p.LineTo(new(8, 11)); p.LineTo(new(13, 6)); p.Stroke(); };
-        return e;
-    }
-    Button IconRound(string icon, Action click)
-    {
-        var b = new Button(click) { text = "" }; b.style.width = b.style.height = 48; Radius(b, 24); b.style.backgroundColor = new Color(0.13f, 0.15f, 0.19f, 0.96f); Depth(b, Hex(0x2C323D), Hex(0x16191F), Hex(0x0A0C10), SurfaceLip);
-        Outline(b, 0, Color.clear); Center(b); b.style.marginLeft = 6; b.style.paddingLeft = b.style.paddingRight = 0; b.Add(Slot(icon, 36, 0.9f)); Press(b); return b;
-    }
-    Label Widget(VisualElement parent, string icon, Action click)
-    {
-        var b = new Button(click) { text = "" }; Row(b); b.style.backgroundColor = new Color(0.13f, 0.15f, 0.19f, 0.96f); Radius(b, 22); Outline(b, 0, Color.clear); Depth(b, Hex(0x2C323D), Hex(0x16191F), Hex(0x0A0C10), SurfaceLip); Press(b);
-        b.style.height = 44; b.style.paddingLeft = 0; b.style.paddingRight = 10; b.style.marginLeft = b.style.marginRight = 0;
-        b.Add(Slot(icon, SlotSize, 0.86f)); var t = Game("", 17); t.style.marginLeft = 2; b.Add(t); parent.Add(b); return t;
-    }
-    Label SideButton(VisualElement parent, string icon, string label, Action click)
-    {
-        var b = new Button(click); b.text = ""; b.style.backgroundColor = Color.clear; Outline(b, 0, Color.clear); Pad(b, 0, 0);
-        b.style.alignItems = Align.Center; b.style.marginBottom = 10;
-        b.Add(Icon(icon, 62));
-        var count = Game("", 18); count.style.marginTop = -16; b.Add(count);
-        b.Add(Game(label, 12)); parent.Add(b); return count;
     }
 
     // Slow breathing glow (2.6 s loop); held still with Reduce motion.

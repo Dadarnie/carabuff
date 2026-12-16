@@ -29,6 +29,7 @@ public partial class Flow : MonoBehaviour
         if (!Store.Onboarded) Onboarding(1);
     }
 
+    int restShown = -1, liveShown = -1;   // timer text is rebuilt only when the shown second changes, not every frame
     void Update()
     {
         toaster?.Tick(); TickGps(); TickMission();
@@ -36,9 +37,9 @@ public partial class Flow : MonoBehaviour
         {
             rest -= Time.deltaTime;
             if (rest <= 0) { rest = 0; restBar.style.display = DisplayStyle.None; Fx.Play("timer"); toaster.Show("Rest done. Next set!"); }
-            else { restTime.text = Clock(rest); restFill.style.width = new Length(100 * (1 - rest / restTotal), LengthUnit.Percent); restRing?.MarkDirtyRepaint(); }
+            else { if (Mathf.CeilToInt(rest) != restShown) { restShown = Mathf.CeilToInt(rest); restTime.text = Clock(rest); } restFill.style.width = new Length(100 * (1 - rest / restTotal), LengthUnit.Percent); restRing?.MarkDirtyRepaint(); }
         }
-        if (active != null && liveTime?.panel != null) liveTime.text = Clock(Time.realtimeSinceStartup - active.started);
+        if (active != null && liveTime?.panel != null) { int t = Mathf.CeilToInt(Time.realtimeSinceStartup - active.started); if (t != liveShown) { liveShown = t; liveTime.text = Clock(t); } }
     }
 
     public void Open()

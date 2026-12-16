@@ -52,12 +52,6 @@ public partial class Flow
         var l = Para(label, 15); l.style.unityTextAlign = TextAnchor.MiddleLeft; col.Add(l); if (sub != null) { var s = Sub(sub); s.style.unityTextAlign = TextAnchor.MiddleLeft; col.Add(s); }
         r.Add(col); if (click != null) r.Add(Strong("›", 22, Muted)); return r;
     }
-    VisualElement OldLinkRow(string label, Action click, bool last = false)
-    {
-        var r = new Button(() => { Fx.Play("tap"); click(); }) { text = "" }; Row(r); r.style.alignItems = Align.Center; Pad(r, 10, 2); r.style.marginLeft = r.style.marginRight = 0; r.style.marginTop = r.style.marginBottom = 0;
-        r.style.backgroundColor = Color.clear; Outline(r, 0, Color.clear); if (!last) { r.style.borderBottomWidth = 1; r.style.borderBottomColor = new Color(1, 1, 1, 0.07f); }
-        r.Add(IconSlot(30)); var l = Para(label, 15); l.style.flexGrow = 1; l.style.marginLeft = 12; l.style.unityTextAlign = TextAnchor.MiddleLeft; r.Add(l); r.Add(Strong("›", 22, Muted)); return r;
-    }
     void HealthScreen()
     {
         var db = Store.Db; var p = db.profile; var (body, bottom) = Frame("Health check", SettingsScreen);

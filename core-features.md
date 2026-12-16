@@ -46,7 +46,7 @@ Version 1 = Phase 1 solo PWA: no server, no accounts, everything on the phone.
 | F22 | Form checker (on-device camera) | Later (Phase 4) | (to design) | Medium (small studies) |
 | F17 | Charts, estimated 1RM, periodization | Later (Phase 4) | History v2 (stats) | — |
 
-**Main user:** young men aged 18–30. Women and beginners are served by quiet mode. Families and older adults come in through invites, with the gentle program for them.
+**Main user:** young men, late teens to 30 (the app is 13+; teens get the "Under 18" safety rules). Women and beginners are served by quiet mode. Families and older adults come in through invites, with the gentle program for them.
 
 The **hook** is F3 + F4 + F6: check in, get a workout that fits your body, and you can't skip for free. F15 and F18 keep people coming back through the first 3 months, when most quit.
 
@@ -869,3 +869,4 @@ None for version 1. P12 was approved on 2026-11-25 and is now F24.
 - 2026-12-16: Filled the empty icon spaces in Plan (Daily quests, Search, rest-day moon), Find (icon per destination, dumbbell for exercises) and Settings (section headers + rows) via Flow.RowIcons / GoIcon. New art from icon-lab/settings-row.html: moon, person, speaker, heart_shield, cloud_up, more_dots, clip_heart, restore, camera. Reused cardio_run for the shoe, kara_bust for Avatar, and the blue dumbbell (tpl_gym) for the Training header.
 - 2026-12-16: openGym (AGPL-3.0) is used for ideas only: no code or exercise media copied, so Carabuff stays closed-source. Built our own versions of its body map (front/back figure on each Plan day, Flow.BodyMap) and Strong/Hevy/FitNotes CSV import (Engine/CsvImport.cs, Settings → Backup, pasted from the clipboard since there's no file picker; unmatched exercises and warm-up sets are skipped). Plate math and the one-tap swap already existed.
 - 2026-12-16: Nav bar stays on every Flow page (Hud panel sorts above Flow); PLAN/GYM/ACTIVITY tabs open pages, HOME closes them. "Buff Town" is now the Gym page with a live camera view.
+- 2026-12-16: Pre-release audit. No secrets in the repo or its history; the APK makes no network calls in v1 (Family/Supabase code is unreachable, Unity Analytics and all Unity Cloud services are off). Removed dead HUD/Settings helpers, throttled the workout and rest timer text to once a second, ran `npm audit fix` (dev tools only) and `git gc`. Still open for the owner: drop the INTERNET permission, self-host the PWA fonts, turn on R8 minify with keep rules, set up a release keystore, rename the PWA's Sweat to Iron.
