@@ -1,0 +1,7 @@
+# R8 keep rules for the Java classes C# calls by name through AndroidJavaClass/Object/Proxy.
+# Unity's own player classes
+-keep class com.unity3d.** { *; }
+# Mobile Notifications (reminders, streak saver)
+-keep class com.unity.androidnotifications.** { *; }
+# NativeShare (backup, calendar, workout image): the content provider and listeners are found by name
+-keep class com.yasirkula.unity.** { *; }

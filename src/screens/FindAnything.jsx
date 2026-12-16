@@ -15,7 +15,7 @@ const PLACES = [
   ['family', 'Plan for family', 'Plan › Training tools', 'forSomeone', 'mom dad parent friend someone share gentle'],
   ['calendar', 'This week’s plan', 'Plan tab', 'plan', 'week schedule rest day switch calendar reminders'],
   ['skip', 'Can’t today? 5-minute mission', 'Home', 'skip', 'skip mission busy streak save'],
-  ['town', 'Buff Gym', 'Gym tab', 'town', 'game build buildings sweat coins gym hq'],
+  ['town', 'Buff Gym', 'Gym tab', 'town', 'game build buildings iron sweat coins gym hq'],
   ['quests', 'Daily quests & weekly chest', 'Gym tab', 'town', 'quest chest reward coins'],
   ['shop', 'Protein shop', 'Gym tab', 'town', 'shop outfit shirt headband decor buy coins'],
   ['edit', 'Edit gym', 'Gym tab', 'town', 'move buildings decorations place'],

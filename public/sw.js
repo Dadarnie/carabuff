@@ -9,5 +9,5 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   const keep = (res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; };
   if (req.mode === 'navigate') { e.respondWith(fetch(req).then(keep).catch(() => caches.match('./'))); return; }
-  if (url.origin === location.origin || url.host.includes('fonts.g')) e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(keep)));
+  if (url.origin === location.origin) e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(keep)));
 });

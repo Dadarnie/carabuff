@@ -1,3 +1,6 @@
+// Family mode is held out of v1 (src/v1.js): it needs a server. Define CARABUFF_FAMILY in Player Settings to build it back in;
+// that also brings back the INTERNET permission.
+#if CARABUFF_FAMILY
 using System;
 using System.Text;
 using System.Threading.Tasks;
@@ -68,3 +71,5 @@ public class FamilyClient
 }
 
 static class JExt { public static JObject Add2(this JObject o, string k, string v) { o[k] = v; return o; } }
+
+#endif

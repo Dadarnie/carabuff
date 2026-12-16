@@ -72,7 +72,7 @@ export function badges(db, today) {
 }
 
 // F14: 10 buildings, unlocked by level or by the best streak. Game mode G2: unlocking lets you build it
-// (with Sweat and a timer, see build.js). The town gym is the Gym HQ and is there from the start.
+// (with Iron and a timer, see build.js). The town gym is the Gym HQ and is there from the start.
 // G4: the game plan's building list (ids kept from F14 so saved towns stay the same; names, models and unlocks updated).
 // Unlocks: player level, best streak, or a first-time fact from the log (fact + hint).
 export const TOWN = [

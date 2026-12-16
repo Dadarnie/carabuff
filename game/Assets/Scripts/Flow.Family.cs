@@ -1,3 +1,6 @@
+// Family mode is held out of v1 (src/v1.js): it needs a server. Define CARABUFF_FAMILY in Player Settings to build it back in;
+// that also brings back the INTERNET permission.
+#if CARABUFF_FAMILY
 using System;
 using System.Linq;
 using Carabuff.Engine;
@@ -48,14 +51,6 @@ public partial class Flow
         famBusy = false; RefreshFamily();
     }
 
-    static TextField Field(string label, string value, Action<string> changed, bool password = false)
-    {
-        var f = new TextField(label) { value = value ?? "", isPasswordField = password };
-        f.style.marginBottom = 8; f.RegisterValueChangedCallback(e => changed(e.newValue));
-        var input = f.Q(className: TextField.inputUssClassName); if (input != null) { input.style.backgroundColor = Steel; input.style.color = Ink; Radius(input, 12); Outline(input, 0, Color.clear); Pad(input, 10, 10); }
-        f.labelElement.style.color = Muted; f.labelElement.style.minWidth = 70;
-        return f;
-    }
 
     void FamilyScreen()
     {
@@ -128,3 +123,5 @@ public partial class Flow
         bottom.Add(Btn("Leave family", Kind.Ghost, () => Confirm(root, "Leave this family?", "Your stats stop being shared. You can join again with the code.", "Leave", "Stay", ok => { if (ok) FamilyDo(fam.Leave, "You left the family."); }), true));
     }
 }
+
+#endif

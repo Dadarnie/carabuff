@@ -148,8 +148,8 @@ export function Toaster() {
   </>);
 }
 
-// Game-style top bar: level badge with XP bar, and resource pills (Sweat, coins).
-export function Hud({ lvl, sweat, coins, onLevel }) {
+// Game-style top bar: level badge with XP bar, and resource pills (Iron, coins).
+export function Hud({ lvl, iron, coins, onLevel }) {
   return (
     <div className="hud">
       <button type="button" className="hud-level" onClick={onLevel} aria-label={`Level ${lvl.level}, ${lvl.into} of ${lvl.need} XP`}>
@@ -157,7 +157,7 @@ export function Hud({ lvl, sweat, coins, onLevel }) {
         <span className="hud-bar"><i style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} /><b>{lvl.into}/{lvl.need}</b></span>
       </button>
       <div className="hud-pills">
-        <span className="pill-res" title="Sweat: from workouts, builds your gym"><Icon3D name="drop" size={22} /> {sweat}</span>
+        <span className="pill-res" title="Iron: from workouts, builds your gym"><Icon3D name="drop" size={22} /> {iron}</span>
         <span className="pill-res" title="Coins: from check-ins and honest rest"><Icon3D name="coin" size={22} /> {coins}</span>
       </div>
     </div>

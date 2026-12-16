@@ -170,7 +170,7 @@ export default function App() {
   const game = settle(db.game || initGame([], now), now);
   const purse = wallet(game, db, date);
   const unlocked = unl.list.filter((b) => b.open).map((b) => b.id);
-  const buildCtx = { now, unlocked, playerLevel: lvl.level, sweat: purse.sweat };
+  const buildCtx = { now, unlocked, playerLevel: lvl.level, iron: purse.iron };
   const tw = { ...unl, built: Object.keys(game.levels).length, base: baseSize(game.levels[HQ]),
     list: unl.list.map((b) => ({ ...b, unlocked: b.open, open: !!game.levels[b.id], lvl: game.levels[b.id] || 0, building: game.job?.id === b.id })) };
   // XP and level before → after a workout or mission, for the finish screen (F13).
@@ -178,7 +178,7 @@ export default function App() {
     const after = xpTotal(next, date);
     const l = levelFor(after);
     const t2 = town(l.level, streak(next, date).best, townFacts(next, date));
-    return { xpGain: after - xp, sweatGain: earned(next, date).sweat - earned(db, date).sweat, level: l, levelUp: l.level > lvl.level, nextBuilding: t2.nextByLevel, newBuildings: t2.built - unl.built };
+    return { xpGain: after - xp, ironGain: earned(next, date).iron - earned(db, date).iron, level: l, levelUp: l.level > lvl.level, nextBuilding: t2.nextByLevel, newBuildings: t2.built - unl.built };
   };
   // G4: edit town (move buildings, place decorations) and the Protein shop (coins only).
   const townCtx = { town: tw, place: game.place || {}, decor: game.decor || [], size: tw.base };
@@ -286,8 +286,8 @@ export default function App() {
   const celebrate = (g, title) => {
     if (g.levelUp) { fx('level'); reveal({ title: 'Level up!', icon: 'kara', level: g.level.level, sub: `Level ${g.level.level} · ${g.level.title}. Kara got buffer.` }); logEvent(`Level ${g.level.level}: ${g.level.title}`, 'Kara got buffer.'); }
     else fx('success');
-    if (g.newBuildings > 0) logEvent('New building unlocked', 'Spend Sweat to build it in your gym.');
-    logEvent(title, `+${g.xpGain} XP · +${g.sweatGain} Sweat`);
+    if (g.newBuildings > 0) logEvent('New building unlocked', 'Spend Iron to build it in your gym.');
+    logEvent(title, `+${g.xpGain} XP · +${g.ironGain} Iron`);
   };
 
   // Gentle mode changes the program, so it rebuilds the plan (F11).

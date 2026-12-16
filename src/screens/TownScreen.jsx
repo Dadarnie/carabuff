@@ -1,5 +1,5 @@
 // Game mode town tab: the 3D isometric town (2D picture if WebGL is missing), your avatar and Kara,
-// and muscle levels from real training. G2: Sweat and coins, tap a building to build or upgrade it, one builder
+// and muscle levels from real training. G2: Iron and coins, tap a building to build or upgrade it, one builder
 // with a real-time timer. Layer 1 keeps one main action: build next, or go train.
 // G4 (layer 2): "Edit town" to move buildings and place decorations, and the Protein shop for outfits and decor (coins).
 import { Icon, IconTile, GameButton } from '../icons.jsx';
@@ -94,11 +94,11 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
   return (
     <main className="screen with-tabs town-screen">
       <header className="town-head">
-        <Hud lvl={lvl} sweat={purse.sweat} coins={purse.coins} />
+        <Hud lvl={lvl} iron={purse.iron} coins={purse.coins} />
         <h1 className="game-title">Buff Gym</h1>
       </header>
       <div className={full ? 'town-full' : 'town-wrap'}>
-      {full && <div className="town-full-bar"><Hud lvl={lvl} sweat={purse.sweat} coins={purse.coins} /></div>}
+      {full && <div className="town-full-bar"><Hud lvl={lvl} iron={purse.iron} coins={purse.coins} /></div>}
       <Suspense fallback={<div className="town3d loading">Building your town…</div>}>
         <Town3D town={t} sizes={sizes} avatar={avatar} onPick={pick} onFail={() => setUse3d(false)} full={full} onFull={full ? exitFull : enterFull} onRotate={rotate}
           place={game.place || {}} decor={placed} outfit={outfitColors} edit={edit} />
@@ -120,7 +120,7 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
       {!edit && (picked
         ? <div key={picked.id} className={'card white stack tight pop-in ' + (picked.open || picked.unlocked ? '' : 'locked-card')} role="status">
             <div className="row-sb">
-              <span><b>{picked.open ? <Icon name="check" size={18} /> : picked.unlocked ? null : <Icon name="lock" size={18} />} {picked.name}{picked.lvl ? ` · level ${picked.lvl}` : ''}</b><br /><small className="muted">{picked.building ? 'Being built now.' : picked.open ? (picked.id === 'gym' ? 'Its level caps every other building and grows your base.' : 'Built. Upgrade it to make it bigger.') : picked.unlocked ? 'Unlocked. Build it with Sweat.' : picked.level ? `Unlocks at level ${picked.level}. You’re level ${lvl.level}.` : picked.hint ? `Unlocks with ${picked.hint}.` : `Unlocks at a ${picked.streak}-day streak.`}</small></span>
+              <span><b>{picked.open ? <Icon name="check" size={18} /> : picked.unlocked ? null : <Icon name="lock" size={18} />} {picked.name}{picked.lvl ? ` · level ${picked.lvl}` : ''}</b><br /><small className="muted">{picked.building ? 'Being built now.' : picked.open ? (picked.id === 'gym' ? 'Its level caps every other building and grows your base.' : 'Built. Upgrade it to make it bigger.') : picked.unlocked ? 'Unlocked. Build it with Iron.' : picked.level ? `Unlocks at level ${picked.level}. You’re level ${lvl.level}.` : picked.hint ? `Unlocks with ${picked.hint}.` : `Unlocks at a ${picked.streak}-day streak.`}</small></span>
               <button type="button" className="round" aria-label="Close" onClick={() => setPickedId(null)}>✕</button>
             </div>
             {(picked.open || picked.unlocked) && !picked.building && <Btn kind="soft" blocked={canBuild(picked.id)} onClick={() => onBuild(picked.id)}>
@@ -157,7 +157,7 @@ export default function TownScreen({ t, game, purse, quests = [], onTick, chest,
       </div>
       {ready
         ? <Btn onClick={() => { onBuild(ready.id); setPickedId(null); }}>Build next: {ready.name}{ready.lvl ? ` (level ${ready.lvl + 1})` : ''} · <Icon name="sweat" size={18} /> {cost(ready.id, ready.lvl + 1)}</Btn>
-        : <Btn onClick={onTrain}>{doneToday ? 'Done today. See you tomorrow' : 'Go train to earn Sweat'}</Btn>}
+        : <Btn onClick={onTrain}>{doneToday ? 'Done today. See you tomorrow' : 'Go train to earn Iron'}</Btn>}
       {shop && <Sheet title="Protein shop" onClose={() => setShop(false)}>
         <div className="row-sb"><small className="muted">Coins only. Looks, not power.</small><span className="pill-res"><Icon name="coin" size={18} line="#FFFFFF" /> {purse.coins}</span></div>
         {Object.entries(OUTFITS).map(([slot, list]) => (

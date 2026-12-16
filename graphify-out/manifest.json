@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "android/app/build.gradle": {
-    "mtime": 1795620594.5536568,
-    "seen": 1796793858.6846879,
-    "ast_hash": "f7cafe0d72b9675cee748ec845799046",
+    "mtime": 1797431268.266049,
+    "seen": 1797431754.8148623,
+    "ast_hash": "ad26c7f2767cc9c03632fbeac87c8697",
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1796903958.9659164,
-    "seen": 1796963961.7340746,
-    "ast_hash": "40ff4eb78cc563ba8310aef14d1256c5",
+    "mtime": 1797431735.8930168,
+    "seen": 1797431754.8148623,
+    "ast_hash": "024554d609726a57922161f88ccb0a7c",
     "semantic_hash": ""
   },
   "android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "android/app/src/main/java/app/carabuff/MainActivity.java": {
-    "mtime": 1796183655.8462424,
-    "seen": 1796793858.6846879,
-    "ast_hash": "36eaab7d489ffa05ba217ccde47e9f93",
+    "mtime": 1797431268.2645454,
+    "seen": 1797431754.8148623,
+    "ast_hash": "d3208e18d2cfb542413645801b758369",
     "semantic_hash": ""
   },
   "android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java": {
@@ -42,33 +42,33 @@
     "semantic_hash": ""
   },
   "android/build.gradle": {
-    "mtime": 1794507063.0,
-    "seen": 1796793858.6846879,
-    "ast_hash": "682315a426653617c6a74fc12bef55b6",
+    "mtime": 1797431268.2675655,
+    "seen": 1797431754.8158638,
+    "ast_hash": "068178d3c9a1abea54d89a67b6d1bddb",
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1796903958.9659164,
-    "seen": 1796963961.7360787,
-    "ast_hash": "d70c5b5a81b7362527e6d71aea3bd487",
+    "mtime": 1797431735.8930168,
+    "seen": 1797431754.8158638,
+    "ast_hash": "c5a1e3714e44902f7257a8cbc012e249",
     "semantic_hash": ""
   },
   "android/gradlew": {
-    "mtime": 1794507063.0,
-    "seen": 1796793858.6846879,
-    "ast_hash": "794669d78aef1dd5c7d889ef618b311a",
+    "mtime": 1797431459.694129,
+    "seen": 1797431754.8158638,
+    "ast_hash": "a43be8432bac3ffd05b3769aa42fe996",
     "semantic_hash": ""
   },
   "android/settings.gradle": {
-    "mtime": 1794507063.0,
-    "seen": 1796793858.6846879,
-    "ast_hash": "f6cd925b3f859e23c3d819fe2459e0e4",
+    "mtime": 1797431268.266049,
+    "seen": 1797431754.8158638,
+    "ast_hash": "344315729c5c09e91bf182fde39bc668",
     "semantic_hash": ""
   },
   "android/variables.gradle": {
-    "mtime": 1794507063.0,
-    "seen": 1796793858.6846879,
-    "ast_hash": "4b3fce8ea2a515a9d2e47e74757172ec",
+    "mtime": 1797431461.2152386,
+    "seen": 1797431754.8158638,
+    "ast_hash": "dab29fbd4eb0ef7bd5a1ce63e6afe79b",
     "semantic_hash": ""
   },
   "assets-src/build_kara_body.py": {
@@ -138,21 +138,21 @@
     "semantic_hash": ""
   },
   "capacitor.config.json": {
-    "mtime": 1795620592.858041,
-    "seen": 1796793858.6846879,
-    "ast_hash": "0bf931da64fa1108c69bf9d711dc7412",
+    "mtime": 1797431733.880369,
+    "seen": 1797431754.8263733,
+    "ast_hash": "347dc3bc0b25e8725eecd100b1f7a206",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796903282.9713752,
-    "seen": 1796963961.7541788,
-    "ast_hash": "cadb8af1471c48d6a5a85bf30a75ac79",
+    "mtime": 1797431168.4994614,
+    "seen": 1797431754.839932,
+    "ast_hash": "a819a32afef30604e2af54af9368abde",
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1795694295.264981,
-    "seen": 1796793858.6846879,
-    "ast_hash": "5d5e2d03b6f2e514406bc87d937c119d",
+    "mtime": 1797430991.797651,
+    "seen": 1797431754.839932,
+    "ast_hash": "ca7289e5192bf1ffb664255e9f7674ba",
     "semantic_hash": ""
   },
   "scripts/copy-mediapipe.mjs": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1796962412.5750291,
-    "seen": 1796963961.755179,
-    "ast_hash": "d0eff9a329a4984dedd93b8c2c1ddbd0",
+    "mtime": 1797431016.5093167,
+    "seen": 1797431754.839932,
+    "ast_hash": "b7002bf51d9eadcef328a9f5f838382c",
     "semantic_hash": ""
   },
   "src/data/demos.js": {
@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "src/engine/build.js": {
-    "mtime": 1796793835.3616266,
-    "seen": 1796793858.6846879,
-    "ast_hash": "8c8d61aa6da76ceb337d1b247f5471e9",
+    "mtime": 1797431016.5143209,
+    "seen": 1797431754.8419304,
+    "ast_hash": "9eb412a40983c9c75f449d737435fdb2",
     "semantic_hash": ""
   },
   "src/engine/cardio.js": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "src/engine/game.test.js": {
-    "mtime": 1795693818.842492,
-    "seen": 1796793858.6846879,
-    "ast_hash": "cf2015c5314e506cbcd4924f43af390f",
+    "mtime": 1797431050.5311406,
+    "seen": 1797431754.843929,
+    "ast_hash": "cde6392047dc8b95ba27a3c78ea1ceab",
     "semantic_hash": ""
   },
   "src/engine/gear.js": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "src/engine/shop.js": {
-    "mtime": 1795693811.5760696,
-    "seen": 1796793858.6846879,
-    "ast_hash": "d24a3d333b3f1a1d2da16089a9511e30",
+    "mtime": 1797431016.5103211,
+    "seen": 1797431754.8464339,
+    "ast_hash": "72ea3db3c5e0966faa5012f1f1a2726d",
     "semantic_hash": ""
   },
   "src/engine/splitcheck.js": {
@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "src/engine/xp.js": {
-    "mtime": 1795693793.1835828,
-    "seen": 1796793858.6846879,
-    "ast_hash": "2acdc022d9672d7585b2e9276e6320aa",
+    "mtime": 1797431016.511321,
+    "seen": 1797431754.8484406,
+    "ast_hash": "c1c45c5efb3c906dfe02f1f8cb10e244",
     "semantic_hash": ""
   },
   "src/engine/xp.test.js": {
@@ -582,15 +582,15 @@
     "semantic_hash": ""
   },
   "src/screens/FindAnything.jsx": {
-    "mtime": 1796962412.5765524,
-    "seen": 1796963961.7721977,
-    "ast_hash": "f33670af8bb1c0e210557b90d3687f5d",
+    "mtime": 1797431016.5143209,
+    "seen": 1797431754.8519516,
+    "ast_hash": "851a3ffa31d31c9c17adaa08032156f2",
     "semantic_hash": ""
   },
   "src/screens/Finish.jsx": {
-    "mtime": 1796962412.5770648,
-    "seen": 1796963961.7721977,
-    "ast_hash": "f70c5148f497c2c53870876e5d12fddb",
+    "mtime": 1797431016.5123222,
+    "seen": 1797431754.8519516,
+    "ast_hash": "94e16820dd0fb4ef0b06705f44196199",
     "semantic_hash": ""
   },
   "src/screens/FlexPoses.jsx": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "src/screens/Home.jsx": {
-    "mtime": 1796962399.2016985,
-    "seen": 1796963961.7731986,
-    "ast_hash": "d01c1a48448687626c0b92cdc6a5b5b1",
+    "mtime": 1797431016.5123222,
+    "seen": 1797431754.852951,
+    "ast_hash": "c537a4c140bf4a465087ec4eded38ee4",
     "semantic_hash": ""
   },
   "src/screens/ImportPlan.jsx": {
@@ -702,9 +702,9 @@
     "semantic_hash": ""
   },
   "src/screens/TownScreen.jsx": {
-    "mtime": 1796962416.4394932,
-    "seen": 1796963961.7751977,
-    "ast_hash": "26992ce0e451eeb3b565dd70e0cd1c0b",
+    "mtime": 1797431016.5133207,
+    "seen": 1797431754.854952,
+    "ast_hash": "39ad142097cd50be9fb0dec42dfb71e9",
     "semantic_hash": ""
   },
   "src/screens/Warmup.jsx": {
@@ -732,9 +732,9 @@
     "semantic_hash": ""
   },
   "src/ui.jsx": {
-    "mtime": 1796962399.2006893,
-    "seen": 1796963961.7761989,
-    "ast_hash": "99b2546d6515bcd9903f7e6a30234f72",
+    "mtime": 1797431016.5143209,
+    "seen": 1797431754.854952,
+    "ast_hash": "0d651cbf28b2a98557997bc84a781f82",
     "semantic_hash": ""
   },
   "vite.config.js": {
@@ -786,9 +786,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796801762.2087262,
-    "seen": 1796801767.4266148,
-    "ast_hash": "96a402d3236c0fc5a9cee05f3a220b51",
+    "mtime": 1797430984.8918726,
+    "seen": 1797431754.8661478,
+    "ast_hash": "297df26717a9bd4aaeb29c304a395abe",
     "semantic_hash": ""
   },
   "ux-principles.md": {
@@ -1830,9 +1830,9 @@
     "semantic_hash": ""
   },
   "game/Assets/Editor/BuildApk.cs": {
-    "mtime": 1796823781.4482784,
-    "seen": 1796827497.0739794,
-    "ast_hash": "48310cc203a946b12b60068610b4702d",
+    "mtime": 1797430962.319467,
+    "seen": 1797431754.8263733,
+    "ast_hash": "f66ed3f5f1c422c974b28d01d81cfe0e",
     "semantic_hash": ""
   },
   "game/Assets/Resources/Data/kara.json": {
@@ -1872,9 +1872,9 @@
     "semantic_hash": ""
   },
   "game/Assets/Scripts/FamilyClient.cs": {
-    "mtime": 1796965590.7246146,
-    "seen": 1796966302.5127802,
-    "ast_hash": "fa21049d3a2fee1c7bea3e3aa7c37e9c",
+    "mtime": 1797430922.366542,
+    "seen": 1797431754.8338876,
+    "ast_hash": "9e227acfb20edefd869dff7cba1cd3ef",
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Flow.Cardio.cs": {
@@ -1884,15 +1884,15 @@
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Flow.Extras.cs": {
-    "mtime": 1797430261.7804523,
-    "seen": 1797430413.2956557,
-    "ast_hash": "a96808123eca978fd93abfd47dafe654",
+    "mtime": 1797430932.5113199,
+    "seen": 1797431754.8338876,
+    "ast_hash": "52278341b4dd17c6b3f4b71a4a0333a3",
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Flow.Family.cs": {
-    "mtime": 1796965590.7281232,
-    "seen": 1796966302.5127802,
-    "ast_hash": "a2dd4d9e447877f05c50a5abd79ee50c",
+    "mtime": 1797430932.510321,
+    "seen": 1797431754.8338876,
+    "ast_hash": "f25f7a03f9600370ffd2c3ff1aac4ec8",
     "semantic_hash": ""
   },
   "game/Assets/Scripts/Flow.Find.cs": {
@@ -6881,10 +6881,16 @@
     "ast_hash": "a6eac59d3aae897c3807cb870c544471",
     "semantic_hash": ""
   },
+  "game/Assets/Plugins/Android/proguard-user.txt": {
+    "mtime": 1797430948.9459968,
+    "seen": 1797431754.8569791,
+    "ast_hash": "4178d7987bc08c2ffeddf2b7ced3b019",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1797430226.5670283,
-    "seen": 1797430413.4410157,
-    "ast_hash": "843e564acfaceb330ec86a5c16797ed4",
+    "mtime": 1797431266.8863893,
+    "seen": 1797431755.0059617,
+    "ast_hash": "7693b1b978acd49a982366b0171a5265",
     "semantic_hash": ""
   }
 }

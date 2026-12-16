@@ -1,4 +1,4 @@
-// G4 Protein shop: spend coins (never Sweat, never money) on avatar outfits and town decorations. Cosmetic only.
+// G4 Protein shop: spend coins (never Iron, never money) on avatar outfits and town decorations. Cosmetic only.
 // Owned: db.game.owned (outfit keys), db.decor (decoration kinds, also from weekly chests), db.game.decor (placed ones).
 export const OUTFITS = {
   shirt: [['lime', 0, 0x8fd14f], ['orange', 60, 0xff8a3d], ['sky', 60, 0x5bb8f0], ['pink', 80, 0xf28cb1], ['black', 80, 0x2b2e33]],

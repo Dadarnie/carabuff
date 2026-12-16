@@ -26,6 +26,15 @@ public partial class Flow
         return r;
     }
 
+    // One labelled text input (name, notes, codes).
+    static TextField Field(string label, string value, Action<string> changed, bool password = false)
+    {
+        var f = new TextField(label) { value = value ?? "", isPasswordField = password };
+        f.style.marginBottom = 8; f.RegisterValueChangedCallback(e => changed(e.newValue));
+        var input = f.Q(className: TextField.inputUssClassName); if (input != null) { input.style.backgroundColor = Steel; input.style.color = Ink; Radius(input, 12); Outline(input, 0, Color.clear); Pad(input, 10, 10); }
+        f.labelElement.style.color = Muted; f.labelElement.style.minWidth = 70;
+        return f;
+    }
     // Icon for a Settings section or list row, by its label (art from icon-lab/settings-row.html and the earlier rows).
     static readonly Dictionary<string, string> RowIcons = new()
     {

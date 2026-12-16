@@ -66,20 +66,20 @@ test('scenery stays outside the base and on the map', () => {
   }
 });
 
-// G2: Sweat, coins, Gym HQ, build timers.
+// G2: Iron, coins, Gym HQ, build timers.
 import { earned, wallet, initGame, settle, whyNot, startBuild, rush, cost, buildHours, baseSize, HQ_MAX } from './build.js';
 import { exportBackup, parseBackup } from '../io.js';
 
 const H = 3600000;
 const T0 = Date.parse('2026-11-26T10:00:00Z');
-const ctx = (over = {}) => ({ now: T0 + 2 * H, unlocked: ['hut', 'gym', 'garden', 'well', 'court', 'shop'], playerLevel: 4, sweat: 500, ...over });
+const ctx = (over = {}) => ({ now: T0 + 2 * H, unlocked: ['hut', 'gym', 'garden', 'well', 'court', 'shop'], playerLevel: 4, iron: 500, ...over });
 
 test('new base: Gym HQ and hut built, garden already being built for free', () => {
   const g = initGame(['hut', 'gym'], T0);
   assert.deepEqual(g.levels, { gym: 1, hut: 1 });
   assert.equal(g.job.id, 'garden');
   assert.equal(g.job.endsAt - T0, H);
-  assert.equal(g.spent.sweat, 0);
+  assert.equal(g.spent.iron, 0);
   assert.equal(settle(g, T0 + H).levels.garden, 1, 'done when the hour is up');
   assert.equal(settle(g, T0 + H - 1).job.id, 'garden', 'not before');
 });
@@ -90,27 +90,29 @@ test('existing players keep every building they already had', () => {
   assert.equal(g.job, null);
 });
 
-test('sweat and coins come from the log', () => {
+test('iron and coins come from the log', () => {
   const db = { profile: { createdAt: '2026-11-20T08:00:00' }, plan: { week: ['upper_a', 'upper_a', 'upper_a', 'upper_a', 'upper_a', 'upper_a', null] }, overrides: {}, skips: [], sessions: [legDay('2026-11-20'), { date: '2026-11-22', exercises: [{ id: 'leg_press', sets: [{ reps: 10, weight: 80 }] }] }], missions: [{ date: '2026-11-23' }], checkins: [{ date: '2026-11-20' }, { date: '2026-11-22' }, { date: '2026-11-22' }] };
   const e = earned(db, '2026-11-23');
-  assert.equal(e.sweat, 2 * 50 + 25 + 20); // 2 sessions, 1 mission, 1 PR
+  assert.equal(e.iron, 2 * 50 + 25 + 20); // 2 sessions, 1 mission, 1 PR
   assert.equal(e.coins, 2 * 5); // 2 check-in days (a repeat on the same day counts once)
-  assert.equal(wallet({ spent: { sweat: 60, coins: 0 } }, db, '2026-11-23').sweat, e.sweat - 60);
+  assert.equal(wallet({ spent: { iron: 60, coins: 0 } }, db, '2026-11-23').iron, e.iron - 60);
+  assert.equal(wallet({ spent: { sweat: 60, coins: 0 } }, db, '2026-11-23').iron, e.iron - 60); // save from before the Sweat → Iron rename
 });
 
-test('building spends sweat and starts a real-time timer', () => {
+
+test('building spends iron and starts a real-time timer', () => {
   const g = settle(initGame(['hut', 'gym'], T0), T0 + H);
   const b = startBuild(g, 'well', ctx());
   assert.equal(b.job.id, 'well');
   assert.equal(b.job.endsAt - ctx().now, buildHours(1) * H);
-  assert.equal(b.spent.sweat, cost('well', 1));
+  assert.equal(b.spent.iron, cost('well', 1));
 });
 
 test('says why a build cannot start', () => {
   const g = settle(initGame(['hut', 'gym'], T0), T0 + H);
   assert.match(whyNot(initGame(['hut', 'gym'], T0), 'well', ctx({ now: T0 })), /busy/);
   assert.match(whyNot(g, 'tower', ctx()), /Not unlocked/);
-  assert.match(whyNot(g, 'well', ctx({ sweat: 10 })), /Needs 60 Sweat/);
+  assert.match(whyNot(g, 'well', ctx({ iron: 10 })), /Needs 60 Iron/);
   assert.match(whyNot(g, 'hut', ctx()), /Gym HQ to level 2/, 'buildings are capped by the Gym HQ level');
   assert.match(whyNot(g, 'gym', ctx({ playerLevel: 2 })), /player level 3/);
   assert.equal(whyNot(g, 'gym', ctx()), null);
@@ -168,7 +170,7 @@ test('weekly chest: opens after 4 good days, gives coins and sometimes decor, on
 import { canPlace, isPath } from './townLayout.js';
 import { whyNotBuy, spendCoins, owns, unplaced } from './shop.js';
 test('shop: coins only, needs the Protein shop, free starter outfits', () => {
-  const g = { spent: { sweat: 0, coins: 0 }, owned: [] };
+  const g = { spent: { iron: 0, coins: 0 }, owned: [] };
   assert.match(whyNotBuy(g, 500, 60, { shopBuilt: false }), /Protein shop/);
   assert.match(whyNotBuy(g, 30, 60, { shopBuilt: true }), /Needs 60 coins/);
   assert.equal(whyNotBuy(g, 60, 60, { shopBuilt: true }), null);

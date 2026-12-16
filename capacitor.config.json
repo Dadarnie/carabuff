@@ -1,5 +1,8 @@
 {
   "appId": "app.carabuff",
   "appName": "Carabuff",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css" }
+  }
 }

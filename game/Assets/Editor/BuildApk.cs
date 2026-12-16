@@ -18,7 +18,20 @@ public static class BuildApk
         Debug.Log("ARCH " + PlayerSettings.Android.targetArchitectures);
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
-        PlayerSettings.Android.forceInternetPermission = true; // family server
+        PlayerSettings.Android.forceInternetPermission = false; // offline app: family mode (the only network code) is held out of v1
+        PlayerSettings.Android.minifyRelease = true; // R8; keep rules in Assets/Plugins/Android/proguard-user.txt
+        // Release signing: the keystore lives outside the repo and its passwords come from environment variables,
+        // so nothing secret is in git. Without them the build falls back to Unity's debug key (fine for the emulator).
+        var ks = System.Environment.GetEnvironmentVariable("CARABUFF_KEYSTORE");
+        var ksPass = System.Environment.GetEnvironmentVariable("CARABUFF_KEYSTORE_PASS");
+        var keyPass = System.Environment.GetEnvironmentVariable("CARABUFF_KEY_PASS") ?? ksPass;
+        if (!string.IsNullOrEmpty(ks) && System.IO.File.Exists(ks) && !string.IsNullOrEmpty(ksPass))
+        {
+            PlayerSettings.Android.useCustomKeystore = true; PlayerSettings.Android.keystoreName = ks; PlayerSettings.Android.keystorePass = ksPass;
+            PlayerSettings.Android.keyaliasName = System.Environment.GetEnvironmentVariable("CARABUFF_KEY_ALIAS") ?? "carabuff"; PlayerSettings.Android.keyaliasPass = keyPass;
+            Debug.Log("SIGNING release keystore");
+        }
+        else { PlayerSettings.Android.useCustomKeystore = false; Debug.Log("SIGNING debug key (set CARABUFF_KEYSTORE and CARABUFF_KEYSTORE_PASS for release)"); }
         var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Icons/house.png");
         if (icon) PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
         EditorUserBuildSettings.buildAppBundle = false;

@@ -1,18 +1,18 @@
 # Graph Report - carabuff  (2026-12-16)
 
 ## Corpus Check
-- 267 files · ~274,325 words
+- 268 files · ~274,327 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 304 file(s) not represented in the graph (top: .meta 211, .blend 25, .asset 23)
-- WARNING: 304 of 1451 files seen (21%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 304 of 1452 files seen (21%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 2737 nodes · 8337 edges · 178 communities (103 shown, 75 thin omitted)
-- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 1093 edges (avg confidence: 0.85)
+- 2695 nodes · 8353 edges · 158 communities (98 shown, 60 thin omitted)
+- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 1123 edges (avg confidence: 0.85)
 - Token cost: 625,293 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `debaf48c`
+- Built from commit: `fb35dc42`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,8 +24,8 @@
 - F4 Adaptive workout engine
 - plan.js
 - Carabuff Handoff
-- SplitCheck.Check
-- icons.jsx
+- Safety.NeedsGentle
+- CardioTrack.jsx
 - Habit and Retention Research
 - Older Adult Strength Research
 - Autoregulation Research
@@ -53,21 +53,21 @@
 - 4. Every screen and its layout (top to bottom)
 - build_kara_body.py
 - kara_head.py
-- Profile
+- Kara2D
+- Dictionary
 - ExerciseDetail.jsx
 - Test
 - Library.Get
 - kara_lat_fix.py
 - Demo.jsx
 - Carabuff.Engine
-- TownScreen.jsx
+- splitcheck.js
 - Coach.jsx
 - TestLib.Load
 - Flow
 - FamilyClient
-- Town
 - icon_dumbbell.py
-- Flow.SessionScreen
+- ToastKind
 - com.unity.modules.terrain
 - Streak.Of
 - Icon
@@ -79,7 +79,6 @@
 - packages-lock.json
 - kara_faces.py
 - com.unity.test-framework@1.4.6
-- CsvImport.Read
 - com.unity.modules.ui
 - com.unity.modules.jsonserialize@1.0.0
 - com.unity.modules.androidjni@1.0.0
@@ -98,18 +97,16 @@
 - com.unity.ide.rider
 - kara_head_lp.py
 - dependencies
-- unityengine
 - fx
 - com.unity.modules.wind
 - math
 - IsExternalInit.cs
 - icons.js
 - Screener
-- Kara2D
+- Carabuff
 - com.unity.nuget.mono-cecil@1.11.6
 - Flow
 - com.yasirkula.nativeshare
-- Family.jsx
 - com.unity.modules.imgui@1.0.0
 - com.unity.modules.jsonserialize@1.0.0
 - export-unity-demos.mjs
@@ -130,8 +127,6 @@
 - com.unity.modules.wind@1.0.0
 - com.unity.modules.xr@1.0.0
 - game/README.md
-- Exercise
-- FormCheck.jsx
 - Family.CoopBoard
 - math
 - PoseRunner
@@ -140,7 +135,6 @@
 - com.unity.modules.accessibility@1.0.0
 - com.unity.modules.assetbundle@1.0.0
 - com.unity.burst@1.8.17
-- Flow
 - com.unity.modules.imageconversion@1.0.0
 - com.unity.modules.umbra
 - com.unity.modules.physicscore2d@1.0.0
@@ -154,7 +148,6 @@
 - com.unity.modules.terrainphysics@1.0.0
 - com.unity.modules.umbra@1.0.0
 - com.unity.nuget.newtonsoft-json@3.2.1
-- TipsTests.CardioPaceUnitsAerobic
 - SplitBuilder.jsx
 - kara_retarget.py
 - Xp.PrEvents
@@ -169,32 +162,30 @@
 - townLayout.js
 - kara_lookdev.py
 - Quests.Daily
-- Xp.LevelFor
-- CsvImport.cs
 
 ## God Nodes (most connected - your core abstractions)
-1. `Flow` - 130 edges
+1. `Flow` - 190 edges
 2. `Ui` - 82 edges
-3. `Db` - 71 edges
+3. `Db` - 72 edges
 4. `App()` - 67 edges
-5. `Btn()` - 55 edges
-6. `Carabuff.Engine` - 50 edges
-7. `Kara2D` - 46 edges
-8. `Hud` - 45 edges
-9. `EngineTests` - 44 edges
-10. `TopBar()` - 44 edges
+5. `Carabuff.Engine` - 58 edges
+6. `Btn()` - 55 edges
+7. `Kara2D` - 48 edges
+8. `EngineTests` - 44 edges
+9. `TopBar()` - 44 edges
+10. `Session` - 41 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Port next (priority)` --references--> `Db`  [INFERRED]
   parity-audit.md → game/Assets/Scripts/Engine/Db.cs
-- `Kara in 3D (`public/models/kara.glb`)` --references--> `flexKara()`  [INFERRED]
-  assets-src/README.md → src/screens/karaModel.js
 - `5. Your avatar (the gym-simulator part)` --references--> `weeklySets()`  [INFERRED]
   game-mode-plan.md → src/engine/coach.js
-- `Feature-parity audit: PWA (reference) vs Unity — 2026-12-11` --references--> `Profile`  [INFERRED]
-  parity-audit.md → game/Assets/Scripts/Engine/Db.cs
+- `Kara in 3D (`public/models/kara.glb`)` --references--> `flexKara()`  [INFERRED]
+  assets-src/README.md → src/screens/karaModel.js
 - `PWA features not in the F/G list and missing in Unity` --references--> `fx()`  [INFERRED]
   parity-audit.md → src/feedback.js
+- `Feature-parity audit: PWA (reference) vs Unity — 2026-12-11` --references--> `Profile`  [INFERRED]
+  parity-audit.md → game/Assets/Scripts/Engine/Db.cs
 
 ## Import Cycles
 - None detected.
@@ -205,7 +196,7 @@
 - **openGym Ideas Adopted Into Carabuff** — gym_app_research_opengym [EXTRACTED 1.00]
 - **Simple by default: progressive disclosure** — ux_principles_rule_zero, ux_principles_two_layers, ux_principles_progressive_feature_unlock, ux_principles_cognitive_load, ux_principles_hick_s_law [INFERRED 0.85]
 
-## Communities (178 total, 75 thin omitted)
+## Communities (158 total, 60 thin omitted)
 
 ### Community 2 - "VisualElement"
 Cohesion: 0.13
@@ -216,28 +207,28 @@ Cohesion: 0.14
 Nodes (17): Adaptation rules (plain rules, no AI), Advanced mode, Carabuff Gym App Plan, Core loop (reminder, check-in, adapt, earned skip, done), Exercise tags (muscle, stresses, level, place, equipment), Open decisions (plan), Phase 0: Validate, Phase 1: Solo MVP PWA (+9 more)
 
 ### Community 4 - "f25.test.js"
-Cohesion: 0.08
-Nodes (51): sessionItem(), variants(), gearFor(), gearTip(), PRESS, PRESSES, PULL, SEE_PRO (+43 more)
+Cohesion: 0.11
+Nodes (41): sessionItem(), ANY, BY_ID, ex(), EXERCISES, HOME, JOINTS, registerCustom() (+33 more)
 
 ### Community 5 - "F4 Adaptive workout engine"
 Cohesion: 0.24
 Nodes (10): F19 Leaderboards by showing up, F3 Daily body check-in, F4 Adaptive workout engine, F6 Skipping is earned, Honor system (proof of going), Mission list, Success metrics, Dutch Commitment Lottery Cluster RCT (+2 more)
 
 ### Community 6 - "plan.js"
-Cohesion: 0.10
-Nodes (24): files, out, ANY, BY_ID, ex(), EXERCISES, HOME, JOINTS (+16 more)
+Cohesion: 0.08
+Nodes (34): files, out, CALI_LADDERS, HOME_LADDERS, LADDERS, pushLadder, MISSIONS, pickMissions() (+26 more)
 
 ### Community 7 - "Carabuff Handoff"
 Cohesion: 0.21
 Nodes (8): Carabuff Project Instructions, F24 3D demo figure (three.js), Open decisions (none for v1), three.js (approved for F24 only), Carabuff Handoff, Design canvas, Shipframe, Carabuff UX Principles
 
-### Community 8 - "SplitCheck.Check"
-Cohesion: 0.14
-Nodes (6): Safety, Finding, SplitCheck, AnyYes, BackupTests, SplitCheckTests
+### Community 8 - "Safety.NeedsGentle"
+Cohesion: 0.31
+Nodes (3): Safety, AnyYes, BackupTests
 
-### Community 9 - "icons.jsx"
-Cohesion: 0.12
-Nodes (16): ACHIEVEMENTS, claimable(), GROUPS, progress(), sessions, AREA, D, F (+8 more)
+### Community 9 - "CardioTrack.jsx"
+Cohesion: 0.25
+Nodes (15): KM_PER_MI, addFix(), clock(), GPS_ACTIVITIES, MAX_SPEED, metres(), newTrack(), paceText() (+7 more)
 
 ### Community 10 - "Habit and Retention Research"
 Cohesion: 0.50
@@ -268,8 +259,8 @@ Cohesion: 0.14
 Nodes (18): Bottom tab bar: Home, Plan, Check-in, Family, Activity, Carabuff Core Features v1 (FINAL), Everkinetic / wger images (CC BY-SA fallback), F15 Activity rings and streak cards, F17 Advanced analytics, F20 Gear tips, F22 Form checker (on-device), F26 Cardio and walking log (+10 more)
 
 ### Community 32 - "Db"
-Cohesion: 0.09
-Nodes (19): AchievementDef, AchievementRow, Achievements, BadgeEntry, Cardio, Db, GameState, GymPiece (+11 more)
+Cohesion: 0.11
+Nodes (14): BadgeEntry, DateEntry, Db, GameState, GymPiece, Pause, PendingPlan, Equip (+6 more)
 
 ### Community 33 - "F13 XP, levels and badges"
 Cohesion: 0.29
@@ -284,12 +275,12 @@ Cohesion: 0.09
 Nodes (68): alert(), badge(), bag(), ball(), bandage(), battery(), bell(), bench() (+60 more)
 
 ### Community 36 - "Demo3D"
-Cohesion: 0.12
-Nodes (5): Demo3D, Lime, Plate, Steel, Texture
+Cohesion: 0.07
+Nodes (9): Demo3D, Lime, Plate, Steel, Texture, Town, Db, Hud (+1 more)
 
 ### Community 37 - "Family.jsx"
 Cohesion: 0.05
-Nodes (53): dependencies, @capacitor/android@^8.6.2, @capacitor/core@^8.6.2, @capacitor/local-notifications@8.3.1, leaflet@^1.9.4, @mediapipe/tasks-vision@1.3.0, qrcode@1.5.4, react@^19.3.1 (+45 more)
+Nodes (61): dependencies, @capacitor/android@^8.6.2, @capacitor/core@^8.6.2, @capacitor/local-notifications@8.3.1, leaflet@^1.9.4, @mediapipe/tasks-vision@1.3.0, qrcode@1.5.4, react@^19.3.1 (+53 more)
 
 ### Community 38 - "kara_hy.py"
 Cohesion: 0.18
@@ -315,64 +306,64 @@ Nodes (7): arm(), blob(), hx(), mat(), meta(), to_mesh(), tube()
 Cohesion: 0.38
 Nodes (4): horn(), mat(), smooth(), srgb()
 
-### Community 46 - "Profile"
-Cohesion: 0.26
-Nodes (5): Profile, LegacyCheers, LegacyRemindAt, Ics, PlanBuilder
+### Community 45 - "Kara2D"
+Cohesion: 0.11
+Nodes (9): Kara2D, Data, Ex, File, HasHelpers, Hl, Pat, Prop (+1 more)
+
+### Community 46 - "Dictionary"
+Cohesion: 0.11
+Nodes (13): CardioRules, Cardio, Profile, LegacyCheers, LegacyRemindAt, PlanBuilder, Avatar, MuscleSize (+5 more)
 
 ### Community 47 - "ExerciseDetail.jsx"
-Cohesion: 0.28
-Nodes (14): addDays(), BLOCK, block(), e1rm(), liftSeries(), monday(), byId, S (+6 more)
+Cohesion: 0.14
+Nodes (27): exerciseLog(), liveTotals(), METRICS, metricSeries(), previousSets(), records(), S, val (+19 more)
 
 ### Community 48 - "Test"
-Cohesion: 0.13
-Nodes (7): Adapt, AdaptedWorkout, WorkoutRow, NextTargetResult, Checkin, EngineTests, Upper
+Cohesion: 0.07
+Nodes (18): Adapt, AdaptedWorkout, WorkoutRow, NextTargetResult, Checkin, LoggedExercise, SetLog, Target (+10 more)
 
 ### Community 49 - "Library.Get"
-Cohesion: 0.11
-Nodes (15): Plan, Change, MySplits, Split, Avatar, MuscleSize, Day, DayItem (+7 more)
+Cohesion: 0.10
+Nodes (16): Plan, Change, MySplits, Split, Finding, SplitCheck, Day, DayItem (+8 more)
 
 ### Community 50 - "kara_lat_fix.py"
 Cohesion: 0.33
 Nodes (5): seg_d(), ss(), taper(), wts(), P()
 
 ### Community 51 - "Demo.jsx"
-Cohesion: 0.18
-Nodes (16): demoFor(), ICON_NAMES, Body(), COL, Demo3D, ease(), Figure(), JOINTS (+8 more)
+Cohesion: 0.08
+Nodes (37): demoFor(), AREA, D, F, ICON3D, ICON_NAMES, ICONS, IconTile() (+29 more)
 
 ### Community 52 - "Carabuff.Engine"
-Cohesion: 0.11
-Nodes (7): Carabuff.Engine, PlanRules, Quest, BlockInfo, Milestone, WeekTip, TownBuilding
+Cohesion: 0.12
+Nodes (3): Carabuff.Engine, Js, BlockInfo
 
-### Community 53 - "TownScreen.jsx"
-Cohesion: 0.09
-Nodes (33): addDays(), FULL, GROUPS, muscleSizes(), sizeOf(), weakestGroup(), window4w(), cap() (+25 more)
+### Community 53 - "splitcheck.js"
+Cohesion: 0.27
+Nodes (11): ADD, ADD_HOME, cap(), checkSplit(), clone(), daySets(), liftDays(), order() (+3 more)
 
 ### Community 54 - "Coach.jsx"
 Cohesion: 0.25
 Nodes (13): AI_MODEL, applyChanges(), askCoach(), cleanChanges(), coachPrompt(), describe(), localDraft(), [a, b, c] (+5 more)
 
 ### Community 55 - "TestLib.Load"
-Cohesion: 0.16
-Nodes (3): IcsTests, TestLib, TipsTests
+Cohesion: 0.11
+Nodes (5): Gear, GearItem, WeekTip, TestLib, TipsTests
 
 ### Community 56 - "Flow"
 Cohesion: 0.05
-Nodes (10): Dates, Flow, FlexList, FlexPose, PhotoDir, Active, IsOpen, Screener (+2 more)
+Nodes (9): Flow, DistUnit, FlexList, FlexPose, PhotoDir, IsOpen, Screener, MissionDef (+1 more)
 
 ### Community 57 - "FamilyClient"
-Cohesion: 0.19
+Cohesion: 0.18
 Nodes (4): FamilyClient, Base, Configured, JExt
-
-### Community 58 - "Town"
-Cohesion: 0.11
-Nodes (4): Town, Db, Hud, Now
 
 ### Community 59 - "icon_dumbbell.py"
 Cohesion: 0.47
 Nodes (4): cyl(), outlined(), srgb(), toy()
 
-### Community 60 - "Flow.SessionScreen"
-Cohesion: 0.18
+### Community 60 - "ToastKind"
+Cohesion: 0.40
 Nodes (4): ToastKind, Info, Success, Warn
 
 ### Community 61 - "com.unity.modules.terrain"
@@ -380,20 +371,20 @@ Cohesion: 0.18
 Nodes (11): dependencies, depth, source, version, dependencies, depth, source, version (+3 more)
 
 ### Community 62 - "Streak.Of"
-Cohesion: 0.16
-Nodes (7): DateEntry, Mission, DayStatus, RingInfo, Streak, StreakInfo, StreakTests
+Cohesion: 0.09
+Nodes (11): Dates, Mission, Ics, PlanRules, DayStatus, Milestone, RingInfo, Streak (+3 more)
 
 ### Community 63 - "Icon"
-Cohesion: 0.17
-Nodes (26): ACTIVITIES, activityOrder(), fromDist(), KM_PER_MI, pace(), toDist(), weeklyAerobic(), WHO (+18 more)
+Cohesion: 0.12
+Nodes (35): ACTIVITIES, activityOrder(), fromDist(), pace(), toDist(), weeklyAerobic(), WHO, addDays() (+27 more)
 
 ### Community 64 - "App.jsx"
-Cohesion: 0.09
-Nodes (50): @capacitor/core, App(), achievementCoins(), baseSize(), buildHours(), COIN, cost(), earned() (+42 more)
+Cohesion: 0.07
+Nodes (59): App(), achievementCoins(), ACHIEVEMENTS, claimable(), GROUPS, progress(), sessions, baseSize() (+51 more)
 
 ### Community 65 - "Settings.jsx"
 Cohesion: 0.07
-Nodes (50): karaSay(), karaStats(), LINES, MOOD_FOR, pick(), AGES, draftFor(), parsePlanFile() (+42 more)
+Nodes (45): karaSay(), karaStats(), LINES, MOOD_FOR, pick(), AGES, draftFor(), parsePlanFile() (+37 more)
 
 ### Community 66 - "rig.js"
 Cohesion: 0.29
@@ -405,7 +396,7 @@ Nodes (15): add(), ball(), battery(), box(), cone(), cyl(), done(), gearpts() (+
 
 ### Community 68 - "ui.jsx"
 Cohesion: 0.06
-Nodes (72): react, route(), pickMissions(), board(), dec(), enc(), myCode(), parseCode() (+64 more)
+Nodes (72): @capacitor/core, react, route(), weakestGroup(), board(), owns(), unplaced(), audio() (+64 more)
 
 ### Community 69 - "packages-lock.json"
 Cohesion: 0.12
@@ -465,7 +456,7 @@ Nodes (3): mat(), srgb(), band()
 
 ### Community 85 - "List"
 Cohesion: 0.08
-Nodes (13): Coach, MuscleSets, Untrained, LoggedExercise, Session, SetLog, Gear, Point (+5 more)
+Nodes (17): Coach, MuscleSets, Untrained, CsvImport, Result, CustomExercise, Session, Exercise (+9 more)
 
 ### Community 86 - "gym_equipment.py"
 Cohesion: 0.29
@@ -489,7 +480,7 @@ Nodes (21): dependencies, depth, source, version, dependencies, depth, source, v
 
 ### Community 92 - "fx"
 Cohesion: 0.16
-Nodes (19): FLEX_POSES, RESHOOT_DAYS, STAND, fx(), deletePhoto(), KEY(), loadPhoto(), savePhoto() (+11 more)
+Nodes (18): FLEX_POSES, RESHOOT_DAYS, STAND, deletePhoto(), KEY(), loadPhoto(), savePhoto(), toJpeg() (+10 more)
 
 ### Community 93 - "com.unity.modules.wind"
 Cohesion: 0.40
@@ -503,28 +494,20 @@ Nodes (14): key(), ang_of(), at(), unwrap(), zr(), band(), ell(), mouth_z() (+6 
 Cohesion: 0.13
 Nodes (13): battery(), bolt(), GROUPS, ICONS, MOODS, C, kit(), makeIcon() (+5 more)
 
-### Community 99 - "Kara2D"
-Cohesion: 0.12
-Nodes (9): Kara2D, Data, Ex, File, HasHelpers, Hl, Pat, Prop (+1 more)
+### Community 98 - "Carabuff"
+Cohesion: 0.50
+Nodes (3): Build, Carabuff, Docs
 
 ### Community 100 - "com.unity.nuget.mono-cecil@1.11.6"
 Cohesion: 0.29
 Nodes (7): dependencies, depth, source, url, version, com.unity.nuget.mono-cecil@1.11.6, com.unity.nuget.mono-cecil
 
-### Community 101 - "Flow"
-Cohesion: 0.13
-Nodes (3): Flow, DistUnit, Flow
-
 ### Community 102 - "com.yasirkula.nativeshare"
 Cohesion: 0.33
 Nodes (6): dependencies, depth, hash, source, version, com.yasirkula.nativeshare
 
-### Community 103 - "Family.jsx"
-Cohesion: 0.29
-Nodes (17): cleanCode(), coopBoard(), FACES, fresh(), newCode(), quest(), cheer(), client() (+9 more)
-
 ### Community 106 - "export-unity-demos.mjs"
-Cohesion: 0.15
+Cohesion: 0.13
 Nodes (14): all, J, map, patterns, r(), DEMO, P, PATTERNS (+6 more)
 
 ### Community 107 - "Kind"
@@ -536,52 +519,40 @@ Cohesion: 0.28
 Nodes (11): frame3d(), MUSCLE_PARTS, PART_MUSCLES, PART_NAMES, partInfo(), PARTS, pickQuality(), to3() (+3 more)
 
 ### Community 118 - "P2"
-Cohesion: 0.30
-Nodes (4): FormRules, Measure, P2, RepTracker
-
-### Community 124 - "Exercise"
-Cohesion: 0.13
-Nodes (11): CustomExercise, Exercise, Library, All, Load, LiveSet, Prefill, SessionRules (+3 more)
-
-### Community 125 - "FormCheck.jsx"
-Cohesion: 0.39
-Nodes (6): angle(), L, measure(), mid(), newTracker(), step()
+Cohesion: 0.22
+Nodes (5): FormRules, Measure, P2, RepTracker, CardioFormTests
 
 ### Community 126 - "Family.CoopBoard"
-Cohesion: 0.40
-Nodes (3): Family, Member, ShopFamilyTests
+Cohesion: 0.25
+Nodes (4): Family, Member, Shop, ShopFamilyTests
 
 ### Community 127 - "math"
 Cohesion: 0.17
 Nodes (7): lin(), rgb(), curve(), ellipse(), face_image(), paint(), polyline()
 
 ### Community 130 - "Gps.Stats"
-Cohesion: 0.28
-Nodes (5): Fix, Gps, Track, TrackStats, CardioFormTests
+Cohesion: 0.29
+Nodes (4): Fix, Gps, Track, TrackStats
 
 ### Community 133 - "com.unity.burst@1.8.17"
 Cohesion: 0.11
 Nodes (19): dependencies, depth, source, url, version, dependencies, depth, source (+11 more)
-
-### Community 134 - "Flow"
-Cohesion: 0.27
-Nodes (4): Flow, KaraData, MissionDef, MissionList
 
 ### Community 136 - "com.unity.modules.umbra"
 Cohesion: 0.40
 Nodes (5): dependencies, depth, source, version, com.unity.modules.umbra
 
 ### Community 151 - "SplitBuilder.jsx"
-Cohesion: 0.13
-Nodes (30): PWA features not in the F/G list and missing in Unity, ADD, ADD_HOME, cap(), checkSplit(), clone(), daySets(), liftDays() (+22 more)
+Cohesion: 0.20
+Nodes (21): PWA features not in the F/G list and missing in Unity, MUSCLES, planVolume(), switchPreview(), weekDays(), speak(), dayFor(), splitFromPlan() (+13 more)
 
 ### Community 152 - "kara_retarget.py"
 Cohesion: 0.24
 Nodes (3): guess(), norm(), side()
 
 ### Community 153 - "Xp.PrEvents"
-Cohesion: 0.14
-Nodes (6): Friend, Leaders, Badge, TownInfo, Xp, XpTests
+Cohesion: 0.11
+Nodes (8): Friend, Leaders, Badge, LevelInfo, TownBuilding, TownInfo, Xp, XpTests
 
 ### Community 156 - "iso_sprite.py"
 Cohesion: 0.70
@@ -592,8 +563,8 @@ Cohesion: 0.50
 Nodes (3): 3D game icons (`public/icons3d/`), Asset sources, Kara in 3D (`public/models/kara.glb`)
 
 ### Community 166 - "game.slnx"
-Cohesion: 0.50
-Nodes (3): Assembly-CSharp, Assembly-CSharp-Editor, Carabuff.Engine.Tests
+Cohesion: 0.40
+Nodes (4): Assembly-CSharp, Assembly-CSharp-Editor, Carabuff.Engine, Carabuff.Engine.Tests
 
 ### Community 168 - "KaraVoice.Say"
 Cohesion: 0.19
@@ -608,36 +579,36 @@ Cohesion: 0.47
 Nodes (3): capsule(), done(), sphere()
 
 ### Community 171 - "VisualElement"
-Cohesion: 0.10
+Cohesion: 0.12
 Nodes (4): Hud, Sheet, IsOpen, Toaster
 
 ### Community 172 - "townLayout.js"
-Cohesion: 0.16
-Nodes (21): three, BASE, BASE_START, baseStart(), canPlace(), isPath(), layout(), MAP (+13 more)
+Cohesion: 0.15
+Nodes (22): three@0.187.0, three, BASE, BASE_START, baseStart(), canPlace(), isPath(), layout() (+14 more)
 
 ### Community 175 - "Quests.Daily"
-Cohesion: 0.14
-Nodes (6): Chest, Quests, Shop, WeekTips, Feature-parity audit: PWA (reference) vs Unity — 2026-12-11, Port next (priority)
+Cohesion: 0.13
+Nodes (6): AchievementDef, AchievementRow, Achievements, Chest, Quest, Quests
 
 ## Knowledge Gaps
-- **61 isolated node(s):** `DistUnit`, `Ghost`, `Primary`, `Reward`, `Soft` (+56 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 668 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **75 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **62 isolated node(s):** `Texture`, `LegacyRemindAt`, `LegacyCheers`, `All`, `AllLadders` (+57 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 649 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **60 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Feature-parity audit: PWA (reference) vs Unity — 2026-12-11` connect `Quests.Daily` to `Streak.Of`, `List`, `Profile`, `SplitBuilder.jsx`?**
-  _High betweenness centrality (0.204) - this node is a cross-community bridge._
-- **What connects `DistUnit`, `Ghost`, `Primary` to the rest of the system?**
-  _61 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `Feature-parity audit: PWA (reference) vs Unity — 2026-12-11` connect `Dictionary` to `Quests.Daily`, `Test`, `List`, `SplitBuilder.jsx`, `Family.CoopBoard`, `Streak.Of`?**
+  _High betweenness centrality (0.187) - this node is a cross-community bridge._
+- **What connects `Texture`, `LegacyRemindAt`, `LegacyCheers` to the rest of the system?**
+  _62 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Laws of UX (30 laws)` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `PWA features not in the F/G list and missing in Unity` connect `SplitBuilder.jsx` to `fx`, `Quests.Daily`?**
-  _High betweenness centrality (0.203) - this node is a cross-community bridge._
+- **Why does `PWA features not in the F/G list and missing in Unity` connect `SplitBuilder.jsx` to `ui.jsx`, `Dictionary`?**
+  _High betweenness centrality (0.186) - this node is a cross-community bridge._
 - **Should `VisualElement` be split into smaller, more focused modules?**
-  _Cohesion score 0.13161465400271372 - nodes in this community are weakly interconnected._
-- **Why does `fx()` connect `fx` to `App.jsx`, `Settings.jsx`, `ui.jsx`, `f25.test.js`, `Family.jsx`, `TownScreen.jsx`, `Coach.jsx`, `SplitBuilder.jsx`?**
-  _High betweenness centrality (0.190) - this node is a cross-community bridge._
+  _Cohesion score 0.13060109289617486 - nodes in this community are weakly interconnected._
+- **Why does `fx()` connect `ui.jsx` to `App.jsx`, `Settings.jsx`, `f25.test.js`, `Family.jsx`, `Demo.jsx`, `Coach.jsx`, `SplitBuilder.jsx`, `fx`?**
+  _High betweenness centrality (0.173) - this node is a cross-community bridge._
 - **Should `Carabuff Gym App Plan` be split into smaller, more focused modules?**
   _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._

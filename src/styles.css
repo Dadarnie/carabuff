@@ -1,3 +1,7 @@
+/* Fonts ship with the app (SIL Open Font License, latin subset): no request to Google, works offline. */
+@font-face { font-family: 'Lilita One'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/lilita-one-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 600 900; font-display: swap; src: url('/fonts/nunito-latin.woff2') format('woff2'); }
+
 /* Carabuff theme "Iron & Volt" (owner's pick, 2026-11-28): dark charcoal and steel like gym iron, one bright volt accent.
    Research: training apps use dark surfaces with a single energetic accent; soft greens read as wellness or plants. */
 :root {

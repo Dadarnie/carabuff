@@ -38,7 +38,7 @@ export default function Home({ db, day, doneToday, todayStatus, st, milestone, l
       {use3d ? <Suspense fallback={<GymScene />}><GymBackdrop3D onFail={() => setUse3d(false)} /></Suspense> : <GymScene />}
     </div>
     <main className="screen with-tabs dash">
-      <Hud lvl={lvl} sweat={purse.sweat} coins={purse.coins} onLevel={onActivity} />
+      <Hud lvl={lvl} iron={purse.iron} coins={purse.coins} onLevel={onActivity} />
       <header className="dash-head">
         <div>
           <span className="label">{now.toLocaleDateString('en', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
