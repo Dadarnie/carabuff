@@ -10,7 +10,7 @@ Carabuff is a gym app. It makes skipping the gym harder than going, adapts each 
 - Audience is 13+ (teens and adults), with standard teen rules. Nothing leaves the phone: no accounts, no analytics, no server. Family mode and the AI coach are held out of v1 (`src/v1.js`).
 - Currency is Iron + Coins only. Unity is clean; the frozen PWA still calls Iron "Sweat" in its game engine (see `core-features.md`, Open decisions).
 - Build: `npm test` (web, 128 tests), then the Unity batch build (`game/Assets/Editor/BuildApk.cs`) writes `game/Builds/carabuff.apk`. Feature gaps between the two apps are in `parity-audit.md`.
-- Code lives at github.com/Dadarnie/carabuff (private). Images, models and the APK go through Git LFS.
+- Code lives at github.com/Dadarnie/carabuff (public since 2026-12-18; commits use the GitHub no-reply email). Images, models and the APK go through Git LFS.
 
 ## Files
 | File | What |
